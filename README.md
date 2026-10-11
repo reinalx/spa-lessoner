@@ -1,5 +1,7 @@
 # spa-lessoner
 
+[![CI](https://github.com/reinalx/spa-lessoner/actions/workflows/ci.yml/badge.svg)](https://github.com/reinalx/spa-lessoner/actions/workflows/ci.yml)
+
 SPA de **Lessoner**, una app personal para aprender inglés a partir de los errores. Pensada sobre todo para el
 móvil, para usarla durante la clase.
 
