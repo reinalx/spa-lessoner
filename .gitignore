@@ -1,0 +1,29 @@
+# ---- Dependencias y build ----
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.local
+*.tsbuildinfo
+
+# ---- Logs ----
+*.log
+
+# ---- Editores y SO ----
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+
+# ---- Entorno local ----
+.env
+.env.*
+!.env.example
+
+# ---- Claude Code ----
+.claude/settings.local.json
+.claude/worktrees/
+
+# ---- OpenLore (índice y conexión locales, con rutas de cada máquina) ----
+.openlore/
+.mcp.json
