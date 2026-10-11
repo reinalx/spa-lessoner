@@ -1,0 +1,21 @@
+.github/workflows/ci.yml
+  s_40d2df4b74b719::t_ba9abca87b0885 1-43
+README.md
+  s_40d2df4b74b719::t_b6464df58f34bc 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f002402164449c84ca8d67881f0519bc6cb220cd",
+  "prompts": {},
+  "sessions": {
+    "s_40d2df4b74b719": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e4abc76a-2152-4a2e-a4f3-a23fc2f67e4a",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <andresrci@ext.inditex.com>"
+    }
+  }
+}
