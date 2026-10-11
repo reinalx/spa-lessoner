@@ -1,0 +1,111 @@
+index.html
+  s_40d2df4b74b719::t_9ed4a276b4de3e 7
+package-lock.json
+  s_40d2df4b74b719::t_26bc02dbb88568 11-13,680-706
+package.json
+  s_40d2df4b74b719::t_20d2d1a472caf2 24-26
+src/app/App.test.tsx
+  s_40d2df4b74b719::t_8dbbfeb1cc66fd 6,9
+src/app/App.tsx
+  s_40d2df4b74b719::t_1e6f0868220530 4,13-15
+src/app/PlaceholderPage.module.css
+  s_40d2df4b74b719::t_fdd883ba0296ab 1-17
+src/app/PlaceholderPage.tsx
+  s_40d2df4b74b719::t_40361eff352135 1-16
+src/app/layout/AppLayout.module.css
+  s_40d2df4b74b719::t_98671afda437fb 1-153
+src/app/layout/AppLayout.test.tsx
+  s_40d2df4b74b719::t_54851d3ceef347 1-29
+src/app/layout/AppLayout.tsx
+  s_40d2df4b74b719::t_eb099836fae963 1-38
+src/app/layout/navigation.ts
+  s_40d2df4b74b719::t_6b8606dceaceeb 1-15
+src/app/router.tsx
+  s_40d2df4b74b719::t_fd879543138bdc 1-3,5-17
+src/main.tsx
+  s_40d2df4b74b719::t_ef6ef44bd9ca07 1-6
+src/shared/test/setup.ts
+  s_40d2df4b74b719::t_7e57bac62b56cd 6-18
+src/shared/ui/Badge.module.css
+  s_40d2df4b74b719::t_5520b7e6871172 1-30
+src/shared/ui/Badge.tsx
+  s_40d2df4b74b719::t_65ab7ff28932f7 1-23
+src/shared/ui/BrandMark.module.css
+  s_40d2df4b74b719::t_d6eea46cc86d51 1-15
+src/shared/ui/BrandMark.tsx
+  s_40d2df4b74b719::t_78c068a4eabb3a 1-4,6-8
+src/shared/ui/Button.module.css
+  s_40d2df4b74b719::t_42ac87c19cc7ab 1-68
+src/shared/ui/Button.test.tsx
+  s_40d2df4b74b719::t_8b8e716ee8d9c3 1-31
+src/shared/ui/Button.tsx
+  s_40d2df4b74b719::t_bf2e96d368f66c 1-64
+src/shared/ui/Card.module.css
+  s_40d2df4b74b719::t_fda1e6f577acb9 1-9
+src/shared/ui/Card.tsx
+  s_40d2df4b74b719::t_aa0a0f0e71cf47 1-7
+src/shared/ui/Chip.module.css
+  s_40d2df4b74b719::t_81a0114687eedb 1-26
+src/shared/ui/Chip.test.tsx
+  s_40d2df4b74b719::t_b9722b51039091 1-18
+src/shared/ui/Chip.tsx
+  s_40d2df4b74b719::t_86d34688b19889 1-52
+src/shared/ui/EmptyState.module.css
+  s_40d2df4b74b719::t_c50a354f84cdb7 1-34
+src/shared/ui/EmptyState.tsx
+  s_40d2df4b74b719::t_ceaed8f2a03a5f 1-23
+src/shared/ui/Field.tsx
+  s_40d2df4b74b719::t_75555dfae1f635 1-55
+src/shared/ui/Icon.tsx
+  s_40d2df4b74b719::t_5eaf5b408d996a 1-42
+src/shared/ui/Sheet.module.css
+  s_40d2df4b74b719::t_3b6737cd8bafb7 1-75
+src/shared/ui/Sheet.test.tsx
+  s_40d2df4b74b719::t_00c056e4ade66a 1-43
+src/shared/ui/Sheet.tsx
+  s_40d2df4b74b719::t_c9f753cfef4ce8 1-55
+src/shared/ui/Skeleton.module.css
+  s_40d2df4b74b719::t_1042a4823f5fab 1-12
+src/shared/ui/Skeleton.tsx
+  s_40d2df4b74b719::t_4e2207c23f7485 1-20
+src/shared/ui/TextField.module.css
+  s_40d2df4b74b719::t_2d70380150a926 1-57
+src/shared/ui/TextField.test.tsx
+  s_40d2df4b74b719::t_c51a35a9028e56 1-30
+src/shared/ui/TextField.tsx
+  s_40d2df4b74b719::t_83cf1d36207420 1-66
+src/shared/ui/Toast.module.css
+  s_40d2df4b74b719::t_0e79a09fabea13 1-67
+src/shared/ui/ToastProvider.test.tsx
+  s_40d2df4b74b719::t_7a4c3a6754a5eb 1-60
+src/shared/ui/ToastProvider.tsx
+  s_40d2df4b74b719::t_f2dcb16b2378a6 1-59
+src/shared/ui/base.css
+  s_40d2df4b74b719::t_71bfc7541ced88 1-59
+src/shared/ui/cx.ts
+  s_40d2df4b74b719::t_52018b4f7677d4 1-4
+src/shared/ui/index.ts
+  s_40d2df4b74b719::t_73639d7bf5fdf4 1-14
+src/shared/ui/tagColors.ts
+  s_40d2df4b74b719::t_f77e85ba377cf0 1-16
+src/shared/ui/toastContext.ts
+  s_40d2df4b74b719::t_c94e0add659016 1-26
+src/shared/ui/tokens.css
+  s_40d2df4b74b719::t_c998b4004e591a 1-63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "efd52306c0378fb4ff845e08ac9b28e3ea2fee85",
+  "prompts": {},
+  "sessions": {
+    "s_40d2df4b74b719": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e4abc76a-2152-4a2e-a4f3-a23fc2f67e4a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "reinalx <andresrci@ext.inditex.com>"
+    }
+  }
+}
