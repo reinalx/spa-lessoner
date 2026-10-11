@@ -13,9 +13,23 @@ las épicas, las historias y los diseños viven en `reinalx/mic-lessoner`.
   `git push` a `main`. Las PR las aprueba y mergea un humano. El hook `.claude/hooks/guard-trunk.py` lo
   bloquea; no intentes esquivarlo.
 - El flujo completo (backlog, estados del tablero, ramas, PRs apiladas) está en el CONTRIBUTING de
-  `mic-lessoner` y se aplica igual aquí. En resumen: al empezar una issue, rama `<tipo>/<nº>-<slug>` y PR
-  draft `#<nº> <Título corto>` con `Closes #<nº>`, issue a `In progress`; al terminar, todo en verde,
-  `gh pr ready` e issue a `In review`. Después, para.
+  `mic-lessoner` y se aplica igual aquí.
+- **Tablero**: solo empiezas issues en `Ready` o las que el usuario te mande explícitamente. Mueves la tarjeta a
+  `In progress` al crear la PR y a `In review` al terminar. Nunca la mueves a `Ready` (la aprueba el usuario) ni
+  a `Done` (es automático al cerrarse la issue).
+- **Al especificar una issue** (cuando te lo piden): `/opsx:propose`, resumen de *proposal*, *design* y *tasks*
+  como comentario en la issue, y para. Sin rama, sin PR y sin mover la tarjeta.
+- **Al empezar cualquier issue**, antes de escribir código:
+  1. Rama `<tipo>/<nº>-<slug>` desde `main` actualizada o, si va apilada, desde la rama anterior del stack.
+  2. Commit vacío `chore: start #<nº>`, push y PR draft `#<nº> <Título corto>` con `Closes #<nº>`, contra
+     `main` o contra la rama anterior (`--base <rama-anterior>`).
+  3. Issue a `In progress` en el Project.
+  4. Si tiene un change de OpenSpec aprobado, sus ficheros son el primer commit; después, `/opsx:apply`.
+- **PRs apiladas**: no esperas a que se mergee una PR para seguir; lo que depende de ella va encima, y las
+  subtareas se agrupan en PRs con sentido (ni una por método ni una que lo haga todo). Tras mergearse la de
+  abajo, las de encima se rebasan con `--onto`, nunca con `git merge`.
+- **Al terminar**: `npm run lint && npm run typecheck && npm test && npm run build` en verde, checklist de la
+  issue actualizado, `gh pr ready` e issue a `In review`. Después, para.
 - Commits con Conventional Commits y el trailer `Co-Authored-By` de Claude.
 - Código, identificadores y commits en inglés; textos de la interfaz en español; issues, documentación y specs
   de OpenSpec en español.
