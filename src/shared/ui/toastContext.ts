@@ -8,6 +8,8 @@ export interface ToastOptions {
   action?: { label: string; onClick: () => void }
   /** Milliseconds before it disappears. */
   duration?: number
+  /** Stays until its action is used (ignores `duration`). */
+  persistent?: boolean
 }
 
 export interface ToastApi {

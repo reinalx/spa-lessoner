@@ -23,9 +23,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       show: (options) => {
         const id = nextId.current++
         setToasts((current) => [...current, { ...options, id }])
-        setTimeout(() => {
-          dismiss(id)
-        }, options.duration ?? DEFAULT_DURATION)
+        if (!options.persistent) {
+          setTimeout(() => {
+            dismiss(id)
+          }, options.duration ?? DEFAULT_DURATION)
+        }
       },
     }),
     [dismiss],
