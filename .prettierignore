@@ -1,0 +1,10 @@
+dist
+coverage
+package-lock.json
+src/shared/api/schema.d.ts
+src/shared/api/openapi.yml
+.openlore
+openspec
+.claude
+# Bloque gestionado por OpenLore: no se reformatea
+CLAUDE.md

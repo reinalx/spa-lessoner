@@ -1,0 +1,42 @@
+name: Subtarea de frontend
+description: Trabajo técnico concreto de una historia en la SPA. La historia y su diseño viven en mic-lessoner.
+title: '[FE] '
+labels: ['subtask', 'area:frontend']
+body:
+  - type: input
+    id: historia
+    attributes:
+      label: Historia
+      placeholder: reinalx/mic-lessoner#<nº>
+    validations:
+      required: true
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: Objetivo
+    validations:
+      required: true
+  - type: textarea
+    id: alcance
+    attributes:
+      label: Alcance
+      description: Lo técnico concreto que hay que hacer.
+      value: |
+        -
+    validations:
+      required: true
+  - type: textarea
+    id: hecho
+    attributes:
+      label: Definición de hecho
+      value: |
+        - [ ] Código dentro de su feature (screaming architecture).
+        - [ ] Mobile-first: verificado en 390 px y en escritorio.
+        - [ ] Estados de carga, vacío y error resueltos.
+        - [ ] Tests de componentes con Testing Library.
+  - type: textarea
+    id: dependencias
+    attributes:
+      label: Dependencias
+      description: Las [FE] están bloqueadas por la [Diseño] de su historia.
+      placeholder: '- Bloqueada por reinalx/mic-lessoner#<nº>'
