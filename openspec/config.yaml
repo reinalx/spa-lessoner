@@ -1,0 +1,45 @@
+schema: spec-driven
+
+context: |
+  Language: es
+  All artifacts must be written in es.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Proyecto: Lessoner, app personal para aprender inglés a partir de los errores (registro de errores y
+  mejoras con etiquetas, sesiones de clase y métricas de evolución). Se usa sobre todo desde el móvil
+  durante la clase, así que todo es mobile-first.
+  Este repo (spa-lessoner) es la SPA: React + TypeScript + Vite, screaming architecture (src/features/<dominio>,
+  src/shared, src/app), TanStack Query, React Router y cliente tipado (openapi-fetch) generado desde el
+  contrato OpenAPI del backend (reinalx/mic-lessoner), que se sincroniza con `npm run api:sync`.
+  Las historias y los diseños viven en mic-lessoner; aquí solo las subtareas [FE].
+  Cada change corresponde a una issue de GitHub: su nombre es <nº>-<slug>, igual que la rama, y la
+  propuesta enlaza la issue, su historia de usuario y su diseño.
+
+rules:
+  proposal:
+    - Enlazar la issue de GitHub, su historia de usuario y el diseño de Claude Design.
+    - Indicar qué queda fuera de alcance.
+  tasks:
+    - Seguir la definición de hecho de la issue.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

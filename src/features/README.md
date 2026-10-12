@@ -1,0 +1,18 @@
+# Features
+
+Screaming architecture: el código se organiza por funcionalidad de negocio, no por tipo técnico.
+
+| Feature          | Qué contiene                                                      |
+| ---------------- | ----------------------------------------------------------------- |
+| `auth`           | Acceso, cierre de sesión y protección de rutas.                   |
+| `entries`        | Registro, edición, listado y detalle de errores y mejoras.        |
+| `class-sessions` | Sesiones de clase: iniciar, sesión activa, finalizar e historial. |
+| `tags`           | Etiquetas: catálogo, selector y gestión.                          |
+| `metrics`        | Métricas de evolución.                                            |
+
+Dentro de cada feature, la estructura crece según se necesite: `components/`, `hooks/` (queries y mutations de
+TanStack Query), `api/` (llamadas con `apiClient`), `pages/` (rutas) y `model/` (tipos y lógica pura). Una
+feature expone lo que usan otras desde su `index.ts`; nada importa ficheros internos de otra feature.
+
+Lo que no pertenece a ninguna feature vive en `src/shared` (cliente de la API, UI base, utilidades de test) y
+el arranque de la app en `src/app` (providers, router y layout).
