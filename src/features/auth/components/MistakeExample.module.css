@@ -1,0 +1,36 @@
+.example {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-family: var(--font-phrase);
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.mistake {
+  color: var(--color-error);
+  text-decoration-thickness: 1.5px;
+}
+
+.highlight {
+  padding: 0 3px;
+  border-radius: 3px;
+  background: var(--color-marker);
+}
+
+@media (min-width: 900px) {
+  .example {
+    gap: var(--space-2);
+    font-size: 30px;
+    line-height: 44px;
+  }
+
+  .mistake {
+    text-decoration-thickness: 2px;
+  }
+
+  .highlight {
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+}

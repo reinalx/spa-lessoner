@@ -1,0 +1,33 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { render } from '@testing-library/react'
+import type { ReactNode } from 'react'
+import { createMemoryRouter, RouterProvider, type RouteObject } from 'react-router'
+import { ToastProvider } from '@/shared/ui'
+
+interface RenderOptions {
+  queryClient?: QueryClient
+}
+
+export function createTestQueryClient(): QueryClient {
+  return new QueryClient({
+    defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+  })
+}
+
+export function renderWithProviders(
+  ui: ReactNode,
+  { queryClient = createTestQueryClient() }: RenderOptions = {},
+) {
+  render(
+    <QueryClientProvider client={queryClient}>
+      <ToastProvider>{ui}</ToastProvider>
+    </QueryClientProvider>,
+  )
+  return { queryClient }
+}
+
+export function renderRoutes(routes: RouteObject[], path: string, options: RenderOptions = {}) {
+  const router = createMemoryRouter(routes, { initialEntries: [path] })
+  const { queryClient } = renderWithProviders(<RouterProvider router={router} />, options)
+  return { router, queryClient }
+}

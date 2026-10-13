@@ -127,7 +127,12 @@ export function MenuItem({
       {icon}
       <span className={styles.itemText}>
         <span className={styles.itemLabel}>{label}</span>
-        {description && <span className={styles.itemDescription}>{description}</span>}
+        {description && (
+          <>
+            {' '}
+            <span className={styles.itemDescription}>{description}</span>
+          </>
+        )}
       </span>
     </button>
   )
