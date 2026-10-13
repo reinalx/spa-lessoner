@@ -3,10 +3,6 @@ import type { components } from './schema'
 export type Problem = components['schemas']['Problem']
 export type ProblemFieldError = components['schemas']['ProblemFieldError']
 
-/**
- * A failed API call. Carries the Problem Details (RFC 9457) the backend returns for every error, or a
- * minimal one built from the HTTP status when the response is not a problem (e.g. a proxy error page).
- */
 export class ApiError extends Error {
   readonly problem: Problem
 

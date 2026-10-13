@@ -1,8 +1,4 @@
-/*
- * Phones: content, a floating primary action and a bottom navigation bar.
- * Wide screens: a sidebar with the brand, the primary action, the navigation and the active class.
- * Each slot is a single element placed with grid areas, so nothing is rendered twice.
- */
+/* Every slot is one element placed with grid areas, so nothing renders twice across layouts. */
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

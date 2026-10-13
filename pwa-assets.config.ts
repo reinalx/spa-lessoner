@@ -2,10 +2,7 @@ import { defineConfig, minimal2023Preset } from '@vite-pwa/assets-generator/conf
 
 const INK = '#16181d'
 
-/**
- * Icons generated from public/icon.svg (design: reinalx/mic-lessoner#7). Maskable and Apple icons are
- * full-bleed ink squares with the same composition, which already sits inside the maskable safe zone.
- */
+// Full-bleed maskable and Apple icons: the composition already fits the maskable safe zone.
 export default defineConfig({
   headLinkOptions: { preset: '2023' },
   preset: {

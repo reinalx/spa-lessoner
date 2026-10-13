@@ -3,7 +3,6 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vitest/config'
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [
     react(),
@@ -23,7 +22,6 @@ export default defineConfig({
         background_color: '#f4f5f7',
       },
       workbox: {
-        // Only the app shell is cached: data always comes from the API.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
         // Font subsets for other alphabets are only downloaded if such text ever appears.
         globIgnores: ['**/*-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese}-*.woff2'],
