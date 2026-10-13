@@ -14,9 +14,10 @@ las épicas, las historias y los diseños viven en `reinalx/mic-lessoner`.
   bloquea; no intentes esquivarlo.
 - El flujo completo (backlog, estados del tablero, ramas, PRs apiladas) está en el CONTRIBUTING de
   `mic-lessoner` y se aplica igual aquí.
-- **Tablero**: solo empiezas issues en `Ready` o las que el usuario te mande explícitamente. Mueves la tarjeta a
-  `In progress` al crear la PR y a `In review` al terminar. Nunca la mueves a `Ready` (la aprueba el usuario) ni
-  a `Done` (es automático al cerrarse la issue).
+- **Tablero**: solo empiezas issues en `Ready` o las que el usuario te mande explícitamente. La tarjeta pasa sola a
+  `In progress` al abrir la PR en borrador y a `In review` al marcarla *ready*: el workflow *Project status* lee
+  los `Closes #N` del cuerpo, así que nunca falten. Nunca la mueves a `Ready` (la aprueba el usuario) ni a `Done`
+  (es automático al cerrarse la issue).
 - **Al especificar una issue** (cuando te lo piden): `/opsx:propose`, resumen de *proposal*, *design* y *tasks*
   como comentario en la issue, y para. Sin rama, sin PR y sin mover la tarjeta.
 - **Al empezar cualquier issue**, antes de escribir código:
