@@ -1,0 +1,25 @@
+openspec/changes/4-acceso-sesion/design.md
+  s_8f1856a197c775::t_902f747b9a77dd 1-260
+openspec/changes/4-acceso-sesion/proposal.md
+  s_8f1856a197c775::t_419263c0f671ea 1-71
+openspec/changes/4-acceso-sesion/specs/auth/spec.md
+  s_8f1856a197c775::t_848eb266370960 1-200
+openspec/changes/4-acceso-sesion/tasks.md
+  s_8f1856a197c775::t_a912ca30e866e4 1-94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fa00970eac180b23b6c346d7493b1ecd2446a3a0",
+  "prompts": {},
+  "sessions": {
+    "s_8f1856a197c775": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "79a80122-ade4-4757-98da-20ae102799b4",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
