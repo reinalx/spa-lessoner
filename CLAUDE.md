@@ -33,6 +33,9 @@ las épicas, las historias y los diseños viven en `reinalx/mic-lessoner`.
 - Commits con Conventional Commits y el trailer `Co-Authored-By` de Claude.
 - Código, identificadores y commits en inglés; textos de la interfaz en español; issues, documentación y specs
   de OpenSpec en español.
+- **Clean code: cuantos menos comentarios, mejor.** El código se explica con buenos nombres y funciones
+  pequeñas. Solo se comenta el *porqué* que el código no puede expresar (una decisión no obvia, una limitación
+  externa), nunca el *qué*. Nada de JSDoc que repita la firma ni de código comentado.
 
 ## Arquitectura
 
