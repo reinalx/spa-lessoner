@@ -11,5 +11,26 @@ export const throwOnError: Middleware = {
   },
 }
 
+const CSRF_COOKIE = 'XSRF-TOKEN'
+const CSRF_HEADER = 'X-XSRF-TOKEN'
+const MODIFYING_METHODS = ['POST', 'PUT', 'PATCH', 'DELETE']
+
+function readCookie(name: string): string | undefined {
+  const prefix = `${name}=`
+  const entry = document.cookie.split('; ').find((cookie) => cookie.startsWith(prefix))
+  return entry && decodeURIComponent(entry.slice(prefix.length))
+}
+
+export const csrfHeader: Middleware = {
+  onRequest({ request }) {
+    const token = readCookie(CSRF_COOKIE)
+    if (token && MODIFYING_METHODS.includes(request.method)) {
+      request.headers.set(CSRF_HEADER, token)
+    }
+    return request
+  },
+}
+
 export const apiClient = createClient<paths>({ baseUrl: '/api' })
+apiClient.use(csrfHeader)
 apiClient.use(throwOnError)
