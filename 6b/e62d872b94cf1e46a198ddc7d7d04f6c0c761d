@@ -1,0 +1,49 @@
+src/shared/ui/Field.tsx
+  s_8f1856a197c775::t_4ee22ebaaa726b 2-3,44
+src/shared/ui/Icon.tsx
+  s_8f1856a197c775::t_fd3afda8d76d44 15-23
+src/shared/ui/Menu.module.css
+  s_8f1856a197c775::t_48996497ced18e 1-85
+src/shared/ui/Menu.test.tsx
+  s_8f1856a197c775::t_fb415c1b6137c4 1-91
+src/shared/ui/Menu.tsx
+  s_8f1856a197c775::t_80f014bfb15c1b 1-134
+src/shared/ui/PasswordField.module.css
+  s_8f1856a197c775::t_0baadada565f60 1-26
+src/shared/ui/PasswordField.test.tsx
+  s_8f1856a197c775::t_56e4554bcd9213 1-45
+src/shared/ui/PasswordField.tsx
+  s_8f1856a197c775::t_f710a804ad183b 1-42
+src/shared/ui/SplashScreen.module.css
+  s_8f1856a197c775::t_f511f833f3ff90 1-108
+src/shared/ui/SplashScreen.test.tsx
+  s_8f1856a197c775::t_237627e3a6ffda 1-52
+src/shared/ui/SplashScreen.tsx
+  s_8f1856a197c775::t_57d4f8225961a3 1-79
+src/shared/ui/TextField.tsx
+  s_8f1856a197c775::t_6c8205c972a4ab 1,18,46
+src/shared/ui/index.ts
+  s_8f1856a197c775::t_729d2793b89ae3 9-11,14
+src/shared/ui/motion.module.css
+  s_8f1856a197c775::t_c374662db1ab69 1-20
+src/shared/ui/motion.ts
+  s_8f1856a197c775::t_1800dc971c0aae 1
+src/shared/ui/tokens.css
+  s_8f1856a197c775::t_935f923b7bf881 18-19,24,27,52-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6be62d872b94cf1e46a198ddc7d7d04f6c0c761d",
+  "prompts": {},
+  "sessions": {
+    "s_8f1856a197c775": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "79a80122-ade4-4757-98da-20ae102799b4",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
