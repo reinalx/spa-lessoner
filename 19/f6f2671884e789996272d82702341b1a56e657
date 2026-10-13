@@ -1,0 +1,21 @@
+pwa-assets.config.ts
+  s_40d2df4b74b719::t_60ba11adaaba1a 5
+src/app/layout/AppLayout.module.css
+  s_40d2df4b74b719::t_94dd329c70405a 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "19f6f2671884e789996272d82702341b1a56e657",
+  "prompts": {},
+  "sessions": {
+    "s_40d2df4b74b719": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e4abc76a-2152-4a2e-a4f3-a23fc2f67e4a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
