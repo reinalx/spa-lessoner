@@ -1,0 +1,83 @@
+src/app/App.test.tsx
+  s_8f1856a197c775::t_19b1b29bdf249a 3-4,8-10,13
+src/app/PlaceholderPage.tsx
+  s_8f1856a197c775::t_0ae09151ec2d77 4
+src/app/layout/AppLayout.module.css
+  s_8f1856a197c775::t_fc84137b127574 5,7,14-15,19-31,40,93,95,98-99,116-127,174-181,183
+src/app/layout/AppLayout.test.tsx
+  s_8f1856a197c775::t_050a19474f3bbe 1-2,4-6,9-13,17-18,28-29,35-60
+src/app/layout/AppLayout.tsx
+  s_8f1856a197c775::t_fc513766ae029d 3-4,6,15-16,18,23-30,43-45
+src/app/layout/routeHandle.ts
+  s_8f1856a197c775::t_010bb99de5ec45 1-10
+src/app/queryClient.ts
+  s_f00d74f6476b37::t_6ec9866aa990a7 1,3,13-18,23
+src/app/router.test.tsx
+  s_8f1856a197c775::t_379db99768ba6c 1-49
+src/app/router.tsx
+  s_8f1856a197c775::t_0aa2bee75bf383 2,4,7-10,12,14,16-24
+src/app/sessionEnded.test.tsx
+  s_8f1856a197c775::t_ab6d445546e994 1-100
+src/features/auth/components/LoginForm.module.css
+  s_8f1856a197c775::t_118099ca8608b5 1-29
+src/features/auth/components/LoginForm.tsx
+  s_8f1856a197c775::t_bf90e8bd9829ea 1-98
+src/features/auth/components/LoginNotice.module.css
+  s_8f1856a197c775::t_b8cb5040cb9286 1-78
+src/features/auth/components/LoginNotice.tsx
+  s_8f1856a197c775::t_53020677de1df4 1-87
+src/features/auth/components/Logout.test.tsx
+  s_8f1856a197c775::t_093d67cfe02d78 1-132
+src/features/auth/components/LogoutButton.module.css
+  s_8f1856a197c775::t_0d8f1d4d0d9af8 1-25
+src/features/auth/components/LogoutButton.tsx
+  s_8f1856a197c775::t_47d2308c7cb598 1-21
+src/features/auth/components/LogoutMenuItem.tsx
+  s_8f1856a197c775::t_cce5502825781d 1-18
+src/features/auth/components/MistakeExample.module.css
+  s_8f1856a197c775::t_1f118f88e3d8a9 1-36
+src/features/auth/components/MistakeExample.tsx
+  s_8f1856a197c775::t_03d834fe0052c5 1-12
+src/features/auth/components/RequireAuth.test.tsx
+  s_8f1856a197c775::t_e988512e243ed8 1-88
+src/features/auth/components/RequireAuth.tsx
+  s_8f1856a197c775::t_69528270eeb0c1 1-12
+src/features/auth/components/SessionBoundary.tsx
+  s_8f1856a197c775::t_687955e2ef3e57 1-30
+src/features/auth/index.ts
+  s_8f1856a197c775::t_db74b7dc593c9f 1-6
+src/features/auth/pages/LoginPage.module.css
+  s_8f1856a197c775::t_0ef8e096ac33d7 1-67
+src/features/auth/pages/LoginPage.test.tsx
+  s_8f1856a197c775::t_785478298f348f 1-323
+src/features/auth/pages/LoginPage.tsx
+  s_8f1856a197c775::t_77f634cb1692da 1-42
+src/shared/test/render.tsx
+  s_8f1856a197c775::t_55de70776fcdf2 1-33
+src/shared/ui/Menu.tsx
+  s_8f1856a197c775::t_38058daf1d3e77 130-135
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1bffe958e0c64b2b82db1c5a01c54d27331d6ae5",
+  "prompts": {},
+  "sessions": {
+    "s_8f1856a197c775": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "79a80122-ade4-4757-98da-20ae102799b4",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    },
+    "s_f00d74f6476b37": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ac73055f-84cd-4e89-87e7-e8e9faf48484",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
