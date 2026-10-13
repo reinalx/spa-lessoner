@@ -3,7 +3,68 @@
  * Do not make direct changes to the file.
  */
 
-export type paths = Record<string, never>;
+export interface paths {
+    "/auth/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Log in
+         * @description Starts a session in the device with the configured username and password. The session lasts 30 days without use. After 5 failed attempts in a row the login of that username is locked for 15 minutes.
+         */
+        post: operations["logIn"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Log out
+         * @description Closes the session of the current device and expires its cookie. It is idempotent: it always answers 204, with or without session. The sessions of other devices stay open.
+         */
+        post: operations["logOut"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Check the session
+         * @description Tells whether the request has a valid session. It exposes no data of the user.
+         */
+        get: operations["checkSession"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+}
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
@@ -45,6 +106,10 @@ export interface components {
             code?: string;
             /** @description Field validation errors, present on 400 responses caused by an invalid body */
             errors?: components["schemas"]["ProblemFieldError"][];
+            /** @description Extra data of some errors, e.g. the seconds to wait when the login is locked */
+            details?: {
+                [key: string]: unknown;
+            };
         };
         /** @description A request field that failed validation */
         ProblemFieldError: {
@@ -59,12 +124,143 @@ export interface components {
              */
             message: string;
         };
+        /** @description Credentials of the only user of the app */
+        LoginRequest: {
+            /** @example lessoner */
+            username: string;
+            /** Format: password */
+            password: string;
+        };
+        /** @description The login is locked after too many failed attempts */
+        LoginLockedProblem: components["schemas"]["Problem"] & {
+            details: {
+                /**
+                 * Format: int32
+                 * @description Seconds left until the login is unlocked
+                 * @example 900
+                 */
+                retryAfterSeconds: number;
+            };
+        };
     };
-    responses: never;
+    responses: {
+        /** @description The request is malformed or does not pass validation */
+        BadRequest: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/problem+json": components["schemas"]["Problem"];
+            };
+        };
+        /** @description There is no valid session. The code is UNAUTHENTICATED when the request carries no session and SESSION_EXPIRED when it carries one that no longer works (expired or closed by a password rotation). Wrong credentials on login answer INVALID_CREDENTIALS. */
+        Unauthorized: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/problem+json": components["schemas"]["Problem"];
+            };
+        };
+        /** @description The request is not allowed */
+        Forbidden: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/problem+json": components["schemas"]["Problem"];
+            };
+        };
+        /** @description Unexpected error */
+        InternalServerError: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/problem+json": components["schemas"]["Problem"];
+            };
+        };
+    };
     parameters: never;
     requestBodies: never;
     headers: never;
     pathItems: never;
 }
 export type $defs = Record<string, never>;
-export type operations = Record<string, never>;
+export interface operations {
+    logIn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoginRequest"];
+            };
+        };
+        responses: {
+            /** @description Session started. The session cookie is set in the response. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            /** @description The login is locked. The code is LOGIN_LOCKED. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["LoginLockedProblem"];
+                };
+            };
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    logOut: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Session closed */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: components["responses"]["Forbidden"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    checkSession: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description There is a valid session */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+}

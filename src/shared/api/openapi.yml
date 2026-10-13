@@ -7,9 +7,90 @@ info:
 servers:
   - url: /api
     description: Same origin as the SPA (locally, http://localhost:8080/api)
-tags: []
-paths: {}
+security:
+  - sessionCookie: []
+tags:
+  - name: auth
+    description: Log in and out of the app
+paths:
+  /auth/login:
+    post:
+      tags:
+        - auth
+      operationId: logIn
+      summary: Log in
+      description: |
+        Starts a session in the device with the configured username and password. The session lasts 30 days without use. After 5 failed attempts in a row the login of that username is locked for 15 minutes.
+      security:
+        - csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '204':
+          description: Session started. The session cookie is set in the response.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          description: The login is locked. The code is LOGIN_LOCKED.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/LoginLockedProblem'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /auth/logout:
+    post:
+      tags:
+        - auth
+      operationId: logOut
+      summary: Log out
+      description: |
+        Closes the session of the current device and expires its cookie. It is idempotent: it always answers 204, with or without session. The sessions of other devices stay open.
+      security:
+        - csrfHeader: []
+      responses:
+        '204':
+          description: Session closed
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /auth/me:
+    get:
+      tags:
+        - auth
+      operationId: checkSession
+      summary: Check the session
+      description: |
+        Tells whether the request has a valid session. It exposes no data of the user.
+      responses:
+        '204':
+          description: There is a valid session
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
 components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: SESSION
+      description: Session cookie set by the login. It is HttpOnly, so the SPA never reads it.
+    csrfHeader:
+      type: apiKey
+      in: header
+      name: X-XSRF-TOKEN
+      description: |
+        Value of the XSRF-TOKEN cookie. Required in every POST, PUT, PATCH and DELETE, login and logout included.
   schemas:
     Problem:
       type: object
@@ -51,6 +132,10 @@ components:
           description: Field validation errors, present on 400 responses caused by an invalid body
           items:
             $ref: '#/components/schemas/ProblemFieldError'
+        details:
+          type: object
+          description: Extra data of some errors, e.g. the seconds to wait when the login is locked
+          additionalProperties: true
       required:
         - type
         - title
@@ -70,3 +155,65 @@ components:
       required:
         - field
         - message
+    LoginRequest:
+      type: object
+      description: Credentials of the only user of the app
+      properties:
+        username:
+          type: string
+          minLength: 1
+          maxLength: 100
+          example: lessoner
+        password:
+          type: string
+          format: password
+          minLength: 1
+          maxLength: 72
+      required:
+        - username
+        - password
+    LoginLockedProblem:
+      description: The login is locked after too many failed attempts
+      allOf:
+        - $ref: '#/components/schemas/Problem'
+        - type: object
+          properties:
+            details:
+              type: object
+              properties:
+                retryAfterSeconds:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Seconds left until the login is unlocked
+                  example: 900
+              required:
+                - retryAfterSeconds
+          required:
+            - details
+  responses:
+    BadRequest:
+      description: The request is malformed or does not pass validation
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Unauthorized:
+      description: |
+        There is no valid session. The code is UNAUTHENTICATED when the request carries no session and SESSION_EXPIRED when it carries one that no longer works (expired or closed by a password rotation). Wrong credentials on login answer INVALID_CREDENTIALS.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Forbidden:
+      description: The request is not allowed
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    InternalServerError:
+      description: Unexpected error
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
