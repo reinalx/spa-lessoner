@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes, TextareaHTMLAttributes } from 'react'
+import type { ComponentProps } from 'react'
 import { cx } from './cx'
 import { Field, type FieldProps } from './Field'
 import styles from './TextField.module.css'
@@ -15,7 +15,7 @@ export function TextField({
   phrase = false,
   className,
   ...inputProps
-}: FieldProps & PhraseProps & InputHTMLAttributes<HTMLInputElement>) {
+}: FieldProps & PhraseProps & ComponentProps<'input'>) {
   return (
     <Field label={label} hint={hint} error={error} optional={optional}>
       {(accessibility) => (
@@ -43,7 +43,7 @@ export function TextArea({
   className,
   rows = 3,
   ...textareaProps
-}: FieldProps & PhraseProps & TextareaHTMLAttributes<HTMLTextAreaElement>) {
+}: FieldProps & PhraseProps & ComponentProps<'textarea'>) {
   return (
     <Field label={label} hint={hint} error={error} optional={optional}>
       {(accessibility) => (

@@ -1,0 +1,108 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 100dvh;
+  padding: var(--space-5);
+  background: var(--color-paper);
+}
+
+.icon {
+  animation: icon-in 420ms var(--ease-out) both;
+}
+
+.wordmark {
+  display: flex;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.letter,
+.marker {
+  display: inline-block;
+}
+
+.letter {
+  animation: letter-in 420ms var(--ease-out) both;
+}
+
+.marker {
+  margin-left: 3px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--color-marker);
+  animation: marker-in 320ms cubic-bezier(0.6, 0, 0.2, 1) 950ms both;
+}
+
+.spinner {
+  margin-top: var(--space-3);
+  color: var(--color-ink-soft);
+  animation:
+    fade-in 300ms ease-out both,
+    spin 900ms linear infinite;
+}
+
+.feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 320px;
+  margin-top: var(--space-3);
+  animation: fade-in var(--motion-base) var(--ease-out);
+}
+
+.message {
+  margin: 0;
+  color: var(--color-ink-muted);
+  text-align: center;
+}
+
+@keyframes icon-in {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}
+
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes marker-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* The global reduced-motion rule shortens durations but keeps the letters' delays. */
+@media (prefers-reduced-motion: reduce) {
+  .icon,
+  .letter,
+  .marker,
+  .spinner,
+  .feedback {
+    animation: none;
+  }
+}
