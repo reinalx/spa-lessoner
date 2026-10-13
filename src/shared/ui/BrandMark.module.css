@@ -1,0 +1,15 @@
+.brand {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.dot {
+  margin-left: 0.06em;
+  padding: 0 0.1em;
+  border-radius: 0.07em;
+  background: var(--color-marker);
+  color: var(--color-ink);
+}

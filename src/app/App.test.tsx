@@ -3,9 +3,9 @@ import { describe, expect, it } from 'vitest'
 import { App } from './App'
 
 describe('App', () => {
-  it('renders the home page', () => {
+  it('opens on the entries section', () => {
     render(<App />)
 
-    expect(screen.getByRole('heading', { name: 'Lessoner' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Registros' })).toBeInTheDocument()
   })
 })

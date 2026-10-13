@@ -1,0 +1,153 @@
+/*
+ * Phones: content, a floating primary action and a bottom navigation bar.
+ * Wide screens: a sidebar with the brand, the primary action, the navigation and the active class.
+ * Each slot is a single element placed with grid areas, so nothing is rendered twice.
+ */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'session'
+    'main';
+  min-height: 100dvh;
+}
+
+.sidebar,
+.brand {
+  display: none;
+}
+
+.session {
+  grid-area: session;
+  padding: var(--space-3) var(--space-4) 0;
+}
+
+.main {
+  grid-area: main;
+  min-width: 0;
+  padding: var(--space-4) var(--space-4)
+    calc(var(--bottom-nav-height) + 88px + env(safe-area-inset-bottom));
+}
+
+.action {
+  position: fixed;
+  right: var(--space-4);
+  bottom: calc(var(--bottom-nav-height) + var(--space-4) + env(safe-area-inset-bottom));
+  z-index: 10;
+}
+
+.nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: var(--space-2) var(--space-2) calc(var(--space-3) + env(safe-area-inset-bottom));
+  background: var(--color-surface);
+  box-shadow: 0 -1px 0 var(--color-line);
+}
+
+.navLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 52px;
+  padding-top: 6px;
+  color: var(--color-ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.navIcon {
+  display: inline-flex;
+  padding: 2px 14px;
+  border-radius: var(--radius-full);
+}
+
+.navLink[aria-current='page'] {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.navLink[aria-current='page'] .navIcon {
+  background: var(--color-marker);
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      'brand main'
+      'action main'
+      'nav main'
+      'session main';
+  }
+
+  .sidebar {
+    display: block;
+    grid-column: 1;
+    grid-row: 1 / -1;
+    background: var(--color-surface);
+    box-shadow: 1px 0 0 var(--color-line);
+  }
+
+  .brand {
+    display: block;
+    grid-area: brand;
+    padding: var(--space-5) var(--space-5) 0;
+  }
+
+  .action {
+    position: static;
+    grid-area: action;
+    padding: var(--space-5) var(--space-4) 0;
+  }
+
+  .nav {
+    position: static;
+    grid-area: nav;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-5) var(--space-4);
+    background: none;
+    box-shadow: none;
+  }
+
+  .navLink {
+    flex-direction: row;
+    gap: var(--space-3);
+    min-height: var(--touch-target);
+    padding: 0 var(--space-3);
+    border-radius: 10px;
+    color: var(--color-ink-muted);
+    font-size: 16px;
+  }
+
+  .navIcon {
+    padding: 0;
+  }
+
+  .navLink[aria-current='page'] {
+    background: var(--color-marker-soft);
+    box-shadow: inset 3px 0 0 var(--color-marker-strong);
+  }
+
+  .navLink[aria-current='page'] .navIcon {
+    background: none;
+  }
+
+  .session {
+    grid-area: session;
+    align-self: end;
+    padding: var(--space-4);
+  }
+
+  .main {
+    padding: var(--space-6);
+  }
+}
