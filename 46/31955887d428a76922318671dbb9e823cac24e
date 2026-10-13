@@ -1,0 +1,21 @@
+src/shared/api/client.test.ts
+  s_8f1856a197c775::t_e68209e1f59491 2-3,6-10,13,18,20,28,50,71,81-123
+src/shared/api/client.ts
+  s_8f1856a197c775::t_4059fc38813131 14-33,35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4631955887d428a76922318671dbb9e823cac24e",
+  "prompts": {},
+  "sessions": {
+    "s_8f1856a197c775": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "79a80122-ade4-4757-98da-20ae102799b4",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
