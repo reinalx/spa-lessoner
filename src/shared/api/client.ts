@@ -31,6 +31,7 @@ export const csrfHeader: Middleware = {
   },
 }
 
-export const apiClient = createClient<paths>({ baseUrl: '/api' })
+// An absolute URL, because Request rejects relative ones outside the browser (tests run on jsdom).
+export const apiClient = createClient<paths>({ baseUrl: `${window.location.origin}/api` })
 apiClient.use(csrfHeader)
 apiClient.use(throwOnError)

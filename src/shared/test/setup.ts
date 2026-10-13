@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
-import { afterAll, afterEach, beforeAll } from 'vitest'
+import { afterAll, afterEach } from 'vitest'
 import { server } from './server'
 
 // jsdom has no showModal()/close(): enough of them for components built on the native <dialog>.
@@ -16,9 +16,8 @@ if (!('showModal' in HTMLDialogElement.prototype)) {
   })
 }
 
-beforeAll(() => {
-  server.listen({ onUnhandledRequest: 'error' })
-})
+// Listening at load, not in beforeAll: openapi-fetch keeps the fetch it finds when apiClient is created.
+server.listen({ onUnhandledRequest: 'error' })
 
 afterEach(() => {
   cleanup()
