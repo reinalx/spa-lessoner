@@ -1,0 +1,49 @@
+src/features/auth/api/authApi.test.ts
+  s_8f1856a197c775::t_b14675fb11bdbb 1-61
+src/features/auth/api/authApi.ts
+  s_8f1856a197c775::t_7a69b4ad3092a2 1-25
+src/features/auth/hooks/useCountdown.test.ts
+  s_8f1856a197c775::t_3dc647ddf096f1 1-63
+src/features/auth/hooks/useCountdown.ts
+  s_8f1856a197c775::t_7311444a97599f 1-32
+src/features/auth/hooks/useLogIn.ts
+  s_8f1856a197c775::t_c969c67ea32752 1-15
+src/features/auth/hooks/useLogOut.ts
+  s_8f1856a197c775::t_b5f6ba03ef944c 1-23
+src/features/auth/hooks/useSession.ts
+  s_8f1856a197c775::t_56aeabff18d5bf 1-7
+src/features/auth/model/countdown.test.ts
+  s_8f1856a197c775::t_1bc4321b35ead0 1-22
+src/features/auth/model/countdown.ts
+  s_8f1856a197c775::t_b35bd9914ac135 1-14
+src/features/auth/model/loginFailure.test.ts
+  s_8f1856a197c775::t_c31c1998b90b60 1-31
+src/features/auth/model/loginFailure.ts
+  s_8f1856a197c775::t_7821431e5f580a 1-20
+src/features/auth/model/session.test.ts
+  s_8f1856a197c775::t_9ab22641cb7ad8 1-48
+src/features/auth/model/session.ts
+  s_8f1856a197c775::t_4427554ded7c83 1-32
+src/features/auth/testing/authHandlers.ts
+  s_8f1856a197c775::t_17b330e860df55 1-78
+src/shared/api/client.ts
+  s_8f1856a197c775::t_9123a9fe55305e 34-35
+src/shared/test/setup.ts
+  s_8f1856a197c775::t_d063a700acc659 3,19-20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "518c78579291eca96b90a41499edbc0956583d36",
+  "prompts": {},
+  "sessions": {
+    "s_8f1856a197c775": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "79a80122-ade4-4757-98da-20ae102799b4",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
