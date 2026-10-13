@@ -1,7 +1,6 @@
 import { EmptyState, type IconName } from '@/shared/ui'
 import styles from './PlaceholderPage.module.css'
 
-/** Stands in for a section until its feature arrives. */
 export function PlaceholderPage({ title, icon }: { title: string; icon: IconName }) {
   return (
     <div className={styles.page}>

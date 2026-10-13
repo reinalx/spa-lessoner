@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { useToast } from '@/shared/ui'
 
-/** Offers to reload when a new version of the app has been downloaded. */
 export function UpdatePrompt() {
   const toast = useToast()
   const {

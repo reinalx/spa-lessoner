@@ -5,9 +5,7 @@ import { NAVIGATION } from './navigation'
 import styles from './AppLayout.module.css'
 
 interface AppLayoutProps {
-  /** The main action ("add entry"): floating button on phones, top of the sidebar on wide screens. */
   primaryAction?: ReactNode
-  /** The active class indicator: banner on top on phones, bottom of the sidebar on wide screens. */
   activeSession?: ReactNode
 }
 

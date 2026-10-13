@@ -1,6 +1,5 @@
 import styles from './Skeleton.module.css'
 
-/** Placeholder block shown while content loads. Hidden from assistive technology. */
 export function Skeleton({
   width,
   height,

@@ -8,7 +8,6 @@ function colorStyle(color: TagColor | undefined): CSSProperties | undefined {
   return color && { background: color.background, color: color.foreground }
 }
 
-/** A tag shown as a pill. */
 export function Chip({ label, tagColor }: { label: string; tagColor?: TagColor }) {
   return (
     <span className={styles.chip} style={colorStyle(tagColor)}>
@@ -21,11 +20,9 @@ interface ChipToggleProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 
   label: string
   selected: boolean
   onChange: (selected: boolean) => void
-  /** Colors used while selected. */
   tagColor?: TagColor
 }
 
-/** A selectable tag (e.g. in the tag picker or the filters). */
 export function ChipToggle({
   label,
   selected,

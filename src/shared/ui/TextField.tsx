@@ -4,7 +4,6 @@ import { Field, type FieldProps } from './Field'
 import styles from './TextField.module.css'
 
 interface PhraseProps {
-  /** Shows the value with the serif used for English phrases. */
   phrase?: boolean
 }
 

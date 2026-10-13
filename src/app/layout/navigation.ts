@@ -6,7 +6,6 @@ export interface NavigationItem {
   icon: IconName
 }
 
-/** Main sections: bottom bar on phones, sidebar on wide screens. */
 export const NAVIGATION: readonly NavigationItem[] = [
   { to: '/', label: 'Registros', icon: 'entries' },
   { to: '/clases', label: 'Clases', icon: 'classes' },

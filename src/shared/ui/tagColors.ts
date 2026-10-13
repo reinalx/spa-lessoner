@@ -3,7 +3,6 @@ export interface TagColor {
   foreground: string
 }
 
-/** Background/text pairs for user tags (contrast AA), assigned in order to new tags. */
 export const TAG_COLORS: readonly TagColor[] = [
   { background: '#e0e7ff', foreground: '#3730a3' },
   { background: '#dcfce7', foreground: '#166534' },

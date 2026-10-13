@@ -8,7 +8,6 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant
   size?: 'medium' | 'large'
   fullWidth?: boolean
-  /** Shows a spinner and blocks the button while an action is in flight. */
   loading?: boolean
   icon?: ReactNode
 }

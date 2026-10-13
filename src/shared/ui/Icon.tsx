@@ -22,7 +22,6 @@ interface IconProps {
   strokeWidth?: number
 }
 
-/** Stroke icon on a 24 px grid. Decorative: the control that holds it carries the accessible name. */
 export function Icon({ name, size = 22, strokeWidth = 2 }: IconProps) {
   return (
     <svg

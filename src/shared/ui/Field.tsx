@@ -14,7 +14,6 @@ export interface ControlAccessibility {
   'aria-describedby': string | undefined
 }
 
-/** Label, hint and error around a form control, wired for assistive technology. */
 export function Field({
   label,
   hint,

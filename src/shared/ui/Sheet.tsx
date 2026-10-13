@@ -9,10 +9,6 @@ interface SheetProps {
   children: ReactNode
 }
 
-/**
- * Modal panel built on the native <dialog>, which traps focus and closes with Escape.
- * Slides up from the bottom on phones and is a centered modal on wide screens.
- */
 export function Sheet({ open, onClose, title, children }: SheetProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
