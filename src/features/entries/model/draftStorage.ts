@@ -17,25 +17,24 @@ function isText(value: unknown): value is string {
   return typeof value === 'string'
 }
 
-function isDraft(value: unknown): value is EntryDraft {
-  const draft = value as Partial<EntryDraft> | null
-  return (
-    typeof draft === 'object' &&
-    draft !== null &&
-    isText(draft.originalText) &&
-    isText(draft.correctedText) &&
-    isText(draft.explanation)
-  )
+function isTagIds(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every(isText)
 }
 
-function isAttempt(value: unknown): value is Attempt {
-  const attempt = value as Partial<Attempt> | null
-  return (
-    typeof attempt === 'object' &&
-    attempt !== null &&
-    isText(attempt.key) &&
-    isDraft(attempt.content)
-  )
+// A draft saved before the tags existed has no tagIds: it reads as one without tags.
+function readDraft(value: unknown): EntryDraft | null {
+  const draft = value as Partial<Record<keyof EntryDraft, unknown>> | null
+  if (typeof draft !== 'object' || draft === null) return null
+  const { originalText, correctedText, explanation, tagIds = [] } = draft
+  if (!isText(originalText) || !isText(correctedText) || !isText(explanation)) return null
+  return isTagIds(tagIds) ? { originalText, correctedText, explanation, tagIds } : null
+}
+
+function readAttempt(value: unknown): Attempt | null {
+  const attempt = value as Partial<Record<keyof Attempt, unknown>> | null
+  if (typeof attempt !== 'object' || attempt === null || !isText(attempt.key)) return null
+  const content = readDraft(attempt.content)
+  return content && { key: attempt.key, content }
 }
 
 export function loadUnsaved(slot?: string): UnsavedEntry | null {
@@ -43,8 +42,8 @@ export function loadUnsaved(slot?: string): UnsavedEntry | null {
     const stored = localStorage.getItem(storageKey(slot))
     if (stored === null) return null
     const parsed = JSON.parse(stored) as { version?: unknown; draft?: unknown; attempt?: unknown }
-    if (parsed.version !== VERSION || !isDraft(parsed.draft)) return null
-    return { draft: parsed.draft, attempt: isAttempt(parsed.attempt) ? parsed.attempt : null }
+    const draft = parsed.version === VERSION ? readDraft(parsed.draft) : null
+    return draft && { draft, attempt: readAttempt(parsed.attempt) }
   } catch {
     return null
   }

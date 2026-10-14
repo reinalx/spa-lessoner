@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'vitest'
+import { tagNamed } from '@/features/tags'
 import { entry } from '../testing/entriesHandlers'
-import { draftFromEntry, missingToComplete, toEditRequest } from './entryEdit'
+import { draftFromEntry, missingToComplete, pendingNotice, toEditRequest } from './entryEdit'
 
+const grammar = tagNamed('Gramática')
+const articles = tagNamed('Artículos')
 const saved = entry({
   originalText: 'I have 30 years',
   correctedText: 'I am 30 years old',
   explanation: 'Age goes with to be',
   pending: false,
+  tags: [grammar],
 })
 
 describe('draftFromEntry', () => {
@@ -15,6 +19,7 @@ describe('draftFromEntry', () => {
       originalText: 'I have 30 years',
       correctedText: 'I am 30 years old',
       explanation: 'Age goes with to be',
+      tagIds: [grammar.id],
     })
   })
 
@@ -31,12 +36,13 @@ describe('toEditRequest', () => {
   })
 
   it('has each changed field', () => {
-    const draft = { originalText: 'a', correctedText: 'b', explanation: 'c' }
+    const draft = { originalText: 'a', correctedText: 'b', explanation: 'c', tagIds: [articles.id] }
 
     expect(toEditRequest(saved, draft)).toEqual({
       originalText: 'a',
       correctedText: 'b',
       explanation: 'c',
+      tagIds: [articles.id],
     })
   })
 
@@ -53,6 +59,24 @@ describe('toEditRequest', () => {
     expect(toEditRequest(saved, draft)).toBeNull()
   })
 
+  it('sends the whole list of tags when the set changes', () => {
+    const draft = { ...draftFromEntry(saved), tagIds: [articles.id, grammar.id] }
+
+    expect(toEditRequest(saved, draft)).toEqual({ tagIds: [articles.id, grammar.id] })
+  })
+
+  it('sends an empty list when all the tags were removed', () => {
+    expect(toEditRequest(saved, { ...draftFromEntry(saved), tagIds: [] })).toEqual({ tagIds: [] })
+  })
+
+  it('is null when the same tags come in another order', () => {
+    const tagged = entry({ ...saved, tags: [grammar, articles] })
+
+    expect(
+      toEditRequest(tagged, { ...draftFromEntry(tagged), tagIds: [articles.id, grammar.id] }),
+    ).toBeNull()
+  })
+
   it('is null for an entry without explanation that still has none', () => {
     const pending = entry({ explanation: null })
 
@@ -61,13 +85,25 @@ describe('toEditRequest', () => {
 })
 
 describe('missingToComplete', () => {
-  it('asks for the explanation while it is blank', () => {
-    expect(missingToComplete({ ...draftFromEntry(saved), explanation: ' ' })).toEqual([
-      'explanation',
-    ])
-  })
+  const complete = draftFromEntry(saved)
 
-  it('asks for nothing once the explanation is written', () => {
-    expect(missingToComplete(draftFromEntry(saved))).toEqual([])
+  it.each([
+    ['the explanation while it is blank', { explanation: ' ' }, ['explanation']],
+    ['the tags while there is none', { tagIds: [] }, ['tags']],
+    ['both', { explanation: '', tagIds: [] }, ['explanation', 'tags']],
+    ['nothing once both are there', {}, []],
+  ])('asks for %s', (_case, change, expected) => {
+    expect(missingToComplete({ ...complete, ...change })).toEqual(expected)
+  })
+})
+
+describe('pendingNotice', () => {
+  it.each([
+    [['explanation'], 'Pendiente: falta la explicación'],
+    [['tags'], 'Pendiente: faltan las etiquetas'],
+    [['explanation', 'tags'], 'Pendiente: falta la explicación y las etiquetas'],
+    [[], null],
+  ] as const)('says what is missing: %j', (missing, expected) => {
+    expect(pendingNotice(missing)).toBe(expected)
   })
 })

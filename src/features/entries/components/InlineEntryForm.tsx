@@ -1,5 +1,6 @@
 import { useId, useImperativeHandle, useRef, type Ref, type SubmitEvent } from 'react'
 import { Button, Icon } from '@/shared/ui'
+import { TagPicker, type TagPickerHandle } from '@/features/tags'
 import type { Entry } from '../api/entriesApi'
 import { useEntryCapture } from '../hooks/useEntryCapture'
 import { EntryNotice } from './EntryNotice'
@@ -22,6 +23,7 @@ interface InlineEntryFormProps {
 export function InlineEntryForm({ ref, hint, onSaved }: InlineEntryFormProps) {
   const titleId = useId()
   const phrases = useRef<EntryPhraseFieldsHandle>(null)
+  const tags = useRef<TagPickerHandle>(null)
 
   const capture = useEntryCapture({
     draftSlot: DRAFT_SLOT,
@@ -68,6 +70,15 @@ export function InlineEntryForm({ ref, hint, onSaved }: InlineEntryFormProps) {
         errors={errors}
         onChange={capture.change}
         sideBySide
+        tagsWithExplanation
+        tags={
+          <TagPicker
+            ref={tags}
+            selectedIds={draft.tagIds}
+            onChange={capture.changeTags}
+            error={capture.tagsNotice ?? undefined}
+          />
+        }
         trailing={
           <Button type="submit" loading={capture.saving} className={styles.save}>
             {capture.saving ? 'Guardando…' : failed ? 'Reintentar' : 'Guardar'}

@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { useSearchParams, type RouteObject } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { AddEntryButton, entriesHandlers } from '@/features/entries'
+import { tagsHandlers } from '@/features/tags'
 import { renderRoutes } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
 import { AppLayout } from './layout/AppLayout'
@@ -21,6 +22,7 @@ interface World {
 let world: World
 
 beforeEach(() => {
+  server.use(tagsHandlers.list())
   world = {
     saved: [],
     requests: { table: 0, dependent: 0, independent: 0 },

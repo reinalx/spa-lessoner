@@ -2,8 +2,13 @@ import { describe, expect, it } from 'vitest'
 import { ApiError } from '@/shared/api/ApiError'
 import { saveFailure } from './saveFailure'
 
-function apiError(status: number, code: string, errors?: { field: string; message: string }[]) {
-  return new ApiError({ type: 'about:blank', title: 'Error', status, code, errors })
+function apiError(
+  status: number,
+  code: string,
+  errors?: { field: string; message: string }[],
+  details?: Record<string, unknown>,
+) {
+  return new ApiError({ type: 'about:blank', title: 'Error', status, code, errors, details })
 }
 
 describe('saveFailure', () => {
@@ -26,7 +31,23 @@ describe('saveFailure', () => {
 
   it('tells an entry that no longer exists apart from other 404s', () => {
     expect(saveFailure(apiError(404, 'ENTRY_NOT_FOUND'))).toEqual({ kind: 'notFound' })
-    expect(saveFailure(apiError(404, 'TAG_NOT_FOUND'))).toEqual({ kind: 'unexpected' })
+  })
+
+  it('lists the tags that no longer exist', () => {
+    const error = apiError(404, 'TAG_NOT_FOUND', undefined, { tagIds: ['a', 'b'] })
+
+    expect(saveFailure(error)).toEqual({ kind: 'tagNotFound', tagIds: ['a', 'b'] })
+  })
+
+  it.each([
+    ['details', undefined],
+    ['tagIds', {}],
+    ['a list in tagIds', { tagIds: 'a' }],
+  ])('reads no tags when the answer has no %s', (_case, details) => {
+    expect(saveFailure(apiError(404, 'TAG_NOT_FOUND', undefined, details))).toEqual({
+      kind: 'tagNotFound',
+      tagIds: [],
+    })
   })
 
   it('tells a reused key and an ended session apart', () => {

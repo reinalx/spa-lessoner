@@ -1,6 +1,7 @@
 import { useImperativeHandle, useRef, type Ref, type SubmitEvent } from 'react'
 import type { Entry } from '../api/entriesApi'
 import { Button } from '@/shared/ui'
+import { TagPicker, type TagPickerHandle } from '@/features/tags'
 import { useEntryCapture } from '../hooks/useEntryCapture'
 import { savedMessage } from '../model/savedMessage'
 import { EntryNotice } from './EntryNotice'
@@ -18,12 +19,14 @@ interface EntryFormProps {
 
 export function EntryForm({ ref, onSaved }: EntryFormProps) {
   const phrases = useRef<EntryPhraseFieldsHandle>(null)
+  const tags = useRef<TagPickerHandle>(null)
 
   const capture = useEntryCapture({
     onInvalid: (field) => phrases.current?.focusInvalid(field),
     savedMessage,
     onSaved: (entry) => {
       phrases.current?.closeExplanation()
+      tags.current?.collapse()
       phrases.current?.focusField('originalText')
       onSaved?.(entry)
     },
@@ -43,7 +46,20 @@ export function EntryForm({ ref, onSaved }: EntryFormProps) {
 
   return (
     <form className={styles.form} onSubmit={submit} noValidate>
-      <EntryPhraseFields ref={phrases} draft={draft} errors={errors} onChange={capture.change} />
+      <EntryPhraseFields
+        ref={phrases}
+        draft={draft}
+        errors={errors}
+        onChange={capture.change}
+        tags={
+          <TagPicker
+            ref={tags}
+            selectedIds={draft.tagIds}
+            onChange={capture.changeTags}
+            error={capture.tagsNotice ?? undefined}
+          />
+        }
+      />
       {notice && <EntryNotice notice={notice} savedText={capture.savedText} />}
       <Button type="submit" size="large" fullWidth loading={capture.saving}>
         {capture.saving ? 'Guardando…' : failed ? 'Reintentar' : 'Guardar'}

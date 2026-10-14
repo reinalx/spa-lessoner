@@ -1,7 +1,9 @@
 import { http, HttpResponse } from 'msw'
 import type { components, operations } from '@/shared/api/schema'
+import { CATALOG } from '@/features/tags'
 
 type Entry = components['schemas']['Entry']
+type Tag = components['schemas']['Tag']
 type RegisterEntryRequest = components['schemas']['RegisterEntryRequest']
 type EditEntryRequest = components['schemas']['EditEntryRequest']
 type Problem = components['schemas']['Problem']
@@ -42,12 +44,18 @@ export function entry(overrides: Partial<Entry> = {}): Entry {
   }
 }
 
+function tagsOf(tagIds: readonly string[] | null | undefined): Tag[] {
+  return CATALOG.filter(({ id }) => tagIds?.includes(id))
+}
+
 function entryFrom(body: RegisterEntryRequest, classSessionId: string | null): Entry {
+  const tags = tagsOf(body.tagIds)
   return entry({
     originalText: body.originalText,
     correctedText: body.correctedText,
     explanation: body.explanation ?? null,
-    pending: !body.explanation,
+    pending: !body.explanation || !tags.length,
+    tags,
     classSessionId,
   })
 }
@@ -58,6 +66,10 @@ function problem(status: Status, code: string, title: string, extra: Partial<Pro
     status,
     headers: { 'Content-Type': 'application/problem+json' },
   })
+}
+
+function tagNotFound(tagIds: string[]) {
+  return problem(404, 'TAG_NOT_FOUND', 'Not Found', { details: { tagIds } })
 }
 
 function registering(respond: (body: RegisterEntryRequest) => Response, onRequest?: OnRequest) {
@@ -78,12 +90,14 @@ function answering(status: 200 | 201, onRequest?: OnRequest, classSessionId: str
 function editedFrom(original: Entry, body: EditEntryRequest): Entry {
   const written = body.explanation === undefined ? original.explanation : body.explanation
   const explanation = written?.trim() ? written.trim() : null
+  const tags = body.tagIds ? tagsOf(body.tagIds) : original.tags
   return {
     ...original,
     originalText: body.originalText ?? original.originalText,
     correctedText: body.correctedText ?? original.correctedText,
     explanation,
-    pending: !explanation,
+    tags,
+    pending: !explanation || !tags.length,
     updatedAt: new Date().toISOString(),
   }
 }
@@ -118,6 +132,8 @@ export const entriesHandlers = {
   keyReused: (onRequest?: OnRequest) =>
     registering(() => problem(409, 'IDEMPOTENCY_KEY_REUSED', 'Conflict'), onRequest),
 
+  registerTagNotFound: (...tagIds: string[]) => registering(() => tagNotFound(tagIds)),
+
   sessionExpired: () => registering(() => problem(401, 'SESSION_EXPIRED', 'Unauthorized')),
 
   edited: (original: Entry, onEdit?: OnEdit) =>
@@ -131,6 +147,8 @@ export const entriesHandlers = {
     ),
 
   editNotFound: () => editing(() => problem(404, 'ENTRY_NOT_FOUND', 'Not Found')),
+
+  editTagNotFound: (...tagIds: string[]) => editing(() => tagNotFound(tagIds)),
 
   editOffline: (onEdit?: OnEdit) => editing(() => HttpResponse.error(), onEdit),
 

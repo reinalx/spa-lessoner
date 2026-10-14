@@ -1,7 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { clearUnsaved, loadUnsaved, storeUnsaved } from './draftStorage'
 
-const draft = { originalText: 'I have 30 years', correctedText: 'I am 30', explanation: 'Age' }
+const draft = {
+  originalText: 'I have 30 years',
+  correctedText: 'I am 30',
+  explanation: 'Age',
+  tagIds: ['tag-1', 'tag-2'],
+}
 const unsaved = { draft, attempt: { key: 'key-1', content: draft } }
 
 describe('draftStorage', () => {
@@ -33,6 +38,32 @@ describe('draftStorage', () => {
     storeUnsaved({ draft, attempt: null })
 
     expect(loadUnsaved()).toEqual({ draft, attempt: null })
+  })
+
+  it('reads a draft saved before the tags existed as one without tags', () => {
+    const before = {
+      originalText: draft.originalText,
+      correctedText: draft.correctedText,
+      explanation: draft.explanation,
+    }
+    localStorage.setItem(
+      'lessoner.entries.unsavedDraft',
+      JSON.stringify({ version: 1, draft: before, attempt: { key: 'key-1', content: before } }),
+    )
+
+    expect(loadUnsaved()).toEqual({
+      draft: { ...before, tagIds: [] },
+      attempt: { key: 'key-1', content: { ...before, tagIds: [] } },
+    })
+  })
+
+  it('discards a draft whose tags are not a list of ids', () => {
+    localStorage.setItem(
+      'lessoner.entries.unsavedDraft',
+      JSON.stringify({ version: 1, draft: { ...draft, tagIds: [1] } }),
+    )
+
+    expect(loadUnsaved()).toBeNull()
   })
 
   it.each(['not json', '{"version":2,"draft":{}}', '{"version":1,"draft":{"originalText":1}}'])(

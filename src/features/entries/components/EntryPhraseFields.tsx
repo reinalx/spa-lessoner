@@ -33,6 +33,8 @@ interface EntryPhraseFieldsProps {
   onChange: (field: EntryField, value: string) => void
   explanationOpen?: boolean
   sideBySide?: boolean
+  tags?: ReactNode
+  tagsWithExplanation?: boolean
   trailing?: ReactNode
 }
 
@@ -43,6 +45,8 @@ export function EntryPhraseFields({
   onChange,
   explanationOpen = false,
   sideBySide = false,
+  tags,
+  tagsWithExplanation = false,
   trailing,
 }: EntryPhraseFieldsProps) {
   const originalRef = useRef<HTMLInputElement>(null)
@@ -72,7 +76,12 @@ export function EntryPhraseFields({
     },
   }))
 
-  const showExplanation = explanationOpened || draft.explanation !== '' || !!errors.explanation
+  const foldsTags = tags !== undefined && tagsWithExplanation
+  const showExplanation =
+    explanationOpened ||
+    draft.explanation !== '' ||
+    !!errors.explanation ||
+    (foldsTags && draft.tagIds.length > 0)
 
   const moveToCorrected = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
@@ -89,7 +98,7 @@ export function EntryPhraseFields({
 
   const addExplanation = (
     <Button variant="ghost" className={styles.addExplanation} onClick={openExplanation}>
-      Añadir explicación
+      {foldsTags ? 'Añadir explicación y etiquetas' : 'Añadir explicación'}
     </Button>
   )
 
@@ -134,6 +143,7 @@ export function EntryPhraseFields({
           }}
         />
       )}
+      {(!foldsTags || showExplanation) && tags}
       {trailing ? (
         <div className={styles.actions}>
           {!showExplanation && addExplanation}

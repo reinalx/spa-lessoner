@@ -1,6 +1,7 @@
 import { http, HttpResponse } from 'msw'
 import { describe, expect, it } from 'vitest'
 import { server } from '@/shared/test/server'
+import { tagNamed } from '@/features/tags'
 import {
   entriesHandlers,
   entry as anEntry,
@@ -26,6 +27,17 @@ describe('registerEntry', () => {
     expect(entry).toMatchObject({ ...request, explanation: null, pending: true })
   })
 
+  it('sends the tags and returns them in the entry', async () => {
+    const grammar = tagNamed('Gramática')
+    let captured: CapturedRegistration | undefined
+    server.use(entriesHandlers.registered((registration) => (captured = registration)))
+
+    const entry = await registerEntry({ ...request, tagIds: [grammar.id] }, 'key-1')
+
+    expect(captured?.body).toEqual({ ...request, tagIds: [grammar.id] })
+    expect(entry.tags).toEqual([grammar])
+  })
+
   it('fails when the server answers without an entry', async () => {
     server.use(http.post('/api/entries', () => new HttpResponse(null, { status: 201 })))
 
@@ -34,8 +46,26 @@ describe('registerEntry', () => {
 })
 
 describe('editEntry', () => {
+  it('replaces the tags with the ones sent', async () => {
+    const original = anEntry({ tags: [tagNamed('Gramática')] })
+    const articles = tagNamed('Artículos')
+    server.use(entriesHandlers.edited(original))
+
+    const edited = await editEntry(original.id, { tagIds: [articles.id] })
+
+    expect(edited.tags).toEqual([articles])
+  })
+
+  it('removes every tag with an empty list and keeps them when tagIds is absent', async () => {
+    const original = anEntry({ tags: [tagNamed('Gramática')] })
+    server.use(entriesHandlers.edited(original))
+
+    expect((await editEntry(original.id, { correctedText: 'x' })).tags).toEqual(original.tags)
+    expect((await editEntry(original.id, { tagIds: [] })).tags).toEqual([])
+  })
+
   it('patches the entry with the changes and returns the edited entry', async () => {
-    const original = anEntry()
+    const original = anEntry({ tags: [tagNamed('Gramática')] })
     let captured: CapturedEdit | undefined
     server.use(entriesHandlers.edited(original, (edit) => (captured = edit)))
 

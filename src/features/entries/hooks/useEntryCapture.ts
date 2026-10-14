@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
+import { tagsQueryKeys } from '@/features/tags'
 import type { Entry } from '../api/entriesApi'
 import { clearUnsaved, loadUnsaved, storeUnsaved } from '../model/draftStorage'
 import {
@@ -6,7 +8,9 @@ import {
   emptyDraft,
   firstInvalidField,
   messageFor,
+  TAG_GONE_MESSAGE,
   toRequest,
+  withoutTags,
   type EntryDraft,
   type EntryField,
   type FieldErrors,
@@ -32,11 +36,13 @@ export function useEntryCapture({
   draftSlot,
   savedMessage,
 }: EntryCaptureOptions = {}) {
+  const queryClient = useQueryClient()
   const registration = useRegisterEntry()
   const [initial] = useState(() => loadUnsaved(draftSlot))
   const [draft, setDraft] = useState<EntryDraft>(initial?.draft ?? emptyDraft)
   const [errors, setErrors] = useState<FieldErrors>({})
   const [notice, setNotice] = useState<CaptureNotice | null>(null)
+  const [tagsNotice, setTagsNotice] = useState<string | null>(null)
   const [savedText, setSavedText] = useState<string | null>(null)
   const lastAttempt = useRef<Attempt | null>(initial?.attempt ?? null)
   const hasStoredDraft = useRef(initial !== null)
@@ -61,6 +67,12 @@ export function useEntryCapture({
     setNotice((current) => (current === 'saved' ? null : current))
   }, [])
 
+  const changeTags = useCallback((tagIds: string[]) => {
+    setDraft((current) => ({ ...current, tagIds }))
+    setTagsNotice(null)
+    setNotice((current) => (current === 'saved' ? null : current))
+  }, [])
+
   const reject = (found: FieldErrors) => {
     setErrors(found)
     const field = firstInvalidField(found)
@@ -73,6 +85,7 @@ export function useEntryCapture({
     lastAttempt.current = null
     setDraft(emptyDraft)
     setErrors({})
+    setTagsNotice(null)
     setSavedText(savedMessage?.(entry) ?? null)
     setNotice('saved')
     onSaved?.(entry)
@@ -82,6 +95,12 @@ export function useEntryCapture({
     const failure = saveFailure(error)
     if (failure.kind === 'invalid') {
       reject(Object.fromEntries(failure.fields.map((field) => [field, messageFor(field)])))
+      return
+    }
+    if (failure.kind === 'tagNotFound') {
+      setDraft((current) => withoutTags(current, failure.tagIds))
+      void queryClient.invalidateQueries({ queryKey: tagsQueryKeys.all })
+      setTagsNotice(TAG_GONE_MESSAGE)
       return
     }
     if (failure.kind === 'keyReused') {
@@ -116,9 +135,11 @@ export function useEntryCapture({
     draft,
     errors,
     notice,
+    tagsNotice,
     savedText,
     saving: registration.isPending,
     change,
+    changeTags,
     save,
   }
 }
