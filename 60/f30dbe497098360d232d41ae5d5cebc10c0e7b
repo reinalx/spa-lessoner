@@ -1,0 +1,33 @@
+src/shared/ui/Alert.module.css
+  s_48eaf81900e522::t_cf279e86e77808 1-18
+src/shared/ui/Alert.test.tsx
+  s_48eaf81900e522::t_c9bbab4c495c66 1-11
+src/shared/ui/Alert.tsx
+  s_48eaf81900e522::t_b7176fa617b3a8 1-19
+src/shared/ui/Dialog.module.css
+  s_48eaf81900e522::t_e043046862a78d 1-39
+src/shared/ui/Dialog.test.tsx
+  s_48eaf81900e522::t_54c7af1392f004 1-48
+src/shared/ui/Dialog.tsx
+  s_48eaf81900e522::t_fdf7470c63a934 1-53
+src/shared/ui/Icon.tsx
+  s_48eaf81900e522::t_8e30477574d556 12
+src/shared/ui/index.ts
+  s_48eaf81900e522::t_27c599a78eca02 1,8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "60f30dbe497098360d232d41ae5d5cebc10c0e7b",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
