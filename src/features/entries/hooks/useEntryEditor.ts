@@ -1,11 +1,14 @@
 import { useCallback, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { invalidateDependentQueries } from '@/shared/api/dependentQueries'
+import { tagsQueryKeys } from '@/features/tags'
 import type { Entry } from '../api/entriesApi'
 import {
   draftErrors,
   firstInvalidField,
   messageFor,
+  TAG_GONE_MESSAGE,
+  withoutTags,
   type EntryDraft,
   type EntryField,
   type FieldErrors,
@@ -34,10 +37,16 @@ export function useEntryEditor(
   const [draft, setDraft] = useState<EntryDraft>(() => draftFromEntry(entry))
   const [errors, setErrors] = useState<FieldErrors>({})
   const [notice, setNotice] = useState<EditNotice | null>(null)
+  const [tagsNotice, setTagsNotice] = useState<string | null>(null)
 
   const change = useCallback((field: EntryField, value: string) => {
     setDraft((current) => ({ ...current, [field]: value }))
     setErrors((current) => ({ ...current, [field]: undefined }))
+  }, [])
+
+  const changeTags = useCallback((tagIds: string[]) => {
+    setDraft((current) => ({ ...current, tagIds }))
+    setTagsNotice(null)
   }, [])
 
   const reject = (found: FieldErrors) => {
@@ -53,6 +62,10 @@ export function useEntryEditor(
     } else if (failure.kind === 'notFound') {
       invalidateDependentQueries(queryClient, 'entries')
       onGone()
+    } else if (failure.kind === 'tagNotFound') {
+      setDraft((current) => withoutTags(current, failure.tagIds))
+      void queryClient.invalidateQueries({ queryKey: tagsQueryKeys.all })
+      setTagsNotice(TAG_GONE_MESSAGE)
     } else if (failure.kind !== 'sessionEnded') {
       setNotice(failure.kind === 'offline' ? 'offline' : 'unexpected')
     }
@@ -74,6 +87,7 @@ export function useEntryEditor(
     }
 
     setNotice(null)
+    setTagsNotice(null)
     try {
       const saved = await editing.mutateAsync({ id: entry.id, request })
       invalidateDependentQueries(queryClient, 'entries')
@@ -89,8 +103,10 @@ export function useEntryEditor(
     draft,
     errors,
     notice,
+    tagsNotice,
     saving: editing.isPending,
     change,
+    changeTags,
     submit,
   }
 }

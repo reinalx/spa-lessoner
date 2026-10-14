@@ -1,20 +1,24 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { delay, http, HttpResponse } from 'msw'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { renderWithProviders } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
+import { tagNamed, tagsHandlers } from '@/features/tags'
 import { entriesHandlers, entry, type CapturedEdit } from '../testing/entriesHandlers'
 import { EditEntryButton } from './EditEntryButton'
 
 const OFFLINE = 'Sin conexión. Los cambios no se han guardado, pero siguen aquí.'
 const UNEXPECTED = 'No se han podido guardar los cambios. Inténtalo de nuevo.'
 const MISSING = 'Pendiente: falta la explicación'
+const MISSING_BOTH = 'Pendiente: falta la explicación y las etiquetas'
+const MISSING_TAGS = 'Pendiente: faltan las etiquetas'
 
 const explained = entry({
   originalText: 'I have 30 years',
   correctedText: 'I am 30 years old',
   explanation: 'Age goes with to be',
+  tags: [tagNamed('Gramática')],
   pending: false,
 })
 const pending = entry({ originalText: 'I have 30 years', correctedText: 'I am 30 years old' })
@@ -45,6 +49,10 @@ async function replace(user: ReturnType<typeof userEvent.setup>, field: HTMLElem
 }
 
 describe('EditEntryButton', () => {
+  beforeEach(() => {
+    server.use(tagsHandlers.list())
+  })
+
   afterEach(() => {
     document.cookie = 'XSRF-TOKEN=; max-age=0'
   })
@@ -74,10 +82,10 @@ describe('EditEntryButton', () => {
       expect(sheet()).not.toBeInTheDocument()
     })
 
-    it('opens a pending entry with its missing explanation and the way to add it', async () => {
+    it('opens a pending entry with what it is missing and the way to add the explanation', async () => {
       await open(pending)
 
-      expect(screen.getByText(MISSING)).toBeInTheDocument()
+      expect(screen.getByText(MISSING_BOTH)).toBeInTheDocument()
       expect(screen.getByRole('button', { name: 'Añadir explicación' })).toBeInTheDocument()
       expect(screen.queryByLabelText(/Explicación/)).not.toBeInTheDocument()
     })
@@ -89,13 +97,16 @@ describe('EditEntryButton', () => {
       expect(explanation()).toHaveFocus()
     })
 
-    it('stops asking for the explanation once it is written', async () => {
+    it('stops asking for the explanation once it is written, and for the tags once chosen', async () => {
       const { user } = await open(pending)
 
       await user.click(screen.getByRole('button', { name: 'Añadir explicación' }))
       await user.type(explanation(), 'Age goes with to be')
+      expect(screen.getByText(MISSING_TAGS)).toBeInTheDocument()
 
-      expect(screen.queryByText(MISSING)).not.toBeInTheDocument()
+      await user.click(await screen.findByRole('button', { name: 'Gramática' }))
+
+      expect(screen.queryByText(/Pendiente/)).not.toBeInTheDocument()
     })
 
     it('keeps the explanation field while it is cleared', async () => {
@@ -208,6 +219,7 @@ describe('EditEntryButton', () => {
 
       await user.click(screen.getByRole('button', { name: 'Añadir explicación' }))
       await user.type(explanation(), 'Age goes with to be')
+      await user.click(await screen.findByRole('button', { name: 'Gramática' }))
       await user.click(save())
 
       expect(await screen.findByText('Entrada completada.')).toBeInTheDocument()
