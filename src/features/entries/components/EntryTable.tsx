@@ -1,4 +1,5 @@
 import { Badge, cx } from '@/shared/ui'
+import { TagList } from '@/features/tags'
 import type { Entry } from '../api/entriesApi'
 import { entryKind } from '../model/entryKind'
 import { formatEntryTime } from '../model/entryTime'
@@ -49,12 +50,15 @@ export function EntryTable({ entries, highlightedIds }: EntryTableProps) {
                   <CorrectedPhrase original={entry.originalText} corrected={entry.correctedText} />
                 </td>
                 <td>
-                  {entry.pending && (
-                    <span className={styles.pending}>
-                      <Badge tone="pending">Pendiente</Badge>
-                      <EditEntryButton entry={entry} variant="complete" />
-                    </span>
-                  )}
+                  <div className={styles.tags}>
+                    <TagList tags={entry.tags} />
+                    {entry.pending && (
+                      <span className={styles.pending}>
+                        <Badge tone="pending">Pendiente</Badge>
+                        <EditEntryButton entry={entry} variant="complete" />
+                      </span>
+                    )}
+                  </div>
                 </td>
                 <td className={styles.actions}>
                   <EditEntryButton entry={entry} />

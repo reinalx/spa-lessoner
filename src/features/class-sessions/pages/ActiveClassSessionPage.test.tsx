@@ -4,6 +4,7 @@ import { delay, http, HttpResponse } from 'msw'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { LogoutMenuItem } from '@/features/auth'
 import { entry } from '@/features/entries'
+import { tagNamed, tagsHandlers } from '@/features/tags'
 import { setViewport } from '@/shared/test/matchMedia'
 import { renderRoutes } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
@@ -72,6 +73,7 @@ function serve(data = classSessionEntries(entriesOfTheClass())) {
 
 beforeEach(() => {
   vi.useFakeTimers(FAKE_CLOCK)
+  server.use(tagsHandlers.list())
 })
 
 afterEach(() => {
@@ -530,5 +532,60 @@ describe('ActiveClassSessionPage editing entries', () => {
 
     expect(within(firstRow()).getByRole('button', { name: 'Editar entrada' })).toBeInTheDocument()
     expect(within(firstRow()).getByRole('button', { name: 'Completar' })).toBeInTheDocument()
+  })
+})
+
+describe('ActiveClassSessionPage tags', () => {
+  const grammar = tagNamed('Gramática')
+
+  it('shows the chips of the tags of each entry in the cards and the table', async () => {
+    const tagged = entry({ occurredAt: at(18, 41), tags: [grammar], pending: false })
+    server.use(
+      classSessionHandlers.active(session),
+      classSessionHandlers.entries(session.id, classSessionEntries([tagged])),
+    )
+    renderScreen()
+
+    const card = await screen.findByRole('article')
+    expect(within(card).getByRole('list', { name: 'Etiquetas' })).toHaveTextContent('Gramática')
+  })
+
+  it('shows an entry saved with a tag with its chip, and asks for the tags again', async () => {
+    setViewport('desktop')
+    let tagRequests = 0
+    let stored: ReturnType<typeof entry>[] = []
+    server.use(
+      classSessionHandlers.active(session),
+      http.get('/api/class-sessions/:id/entries', () =>
+        HttpResponse.json(classSessionEntries(stored)),
+      ),
+      tagsHandlers.list(undefined, () => tagRequests++),
+      http.post('/api/entries', async ({ request }) => {
+        const body = (await request.json()) as { tagIds?: string[] }
+        const saved = entry({
+          originalText: 'Everybody were happy.',
+          correctedText: 'Everybody was happy.',
+          classSessionId: session.id,
+          tags: body.tagIds?.includes(grammar.id) ? [grammar] : [],
+        })
+        stored = [saved]
+        return HttpResponse.json(saved, { status: 201 })
+      }),
+    )
+    renderScreen()
+    await screen.findByRole('form', { name: 'Nueva entrada' })
+    const person = user()
+
+    await person.type(screen.getByLabelText('Lo que dije'), 'Everybody were happy.')
+    await person.type(screen.getByLabelText('Cómo se dice'), 'Everybody was happy.')
+    await person.click(screen.getByRole('button', { name: 'Añadir explicación y etiquetas' }))
+    await person.click(await screen.findByRole('button', { name: 'Gramática' }))
+    await person.click(screen.getByRole('button', { name: /^Guardar/ }))
+
+    const table = await screen.findByRole('table')
+    expect(await within(table).findByText('Gramática')).toBeInTheDocument()
+    await waitFor(() => {
+      expect(tagRequests).toBe(2)
+    })
   })
 })
