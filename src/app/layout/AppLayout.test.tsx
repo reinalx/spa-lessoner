@@ -59,4 +59,17 @@ describe('AppLayout', () => {
 
     expect(screen.queryByRole('menuitem')).not.toBeInTheDocument()
   })
+
+  it.each(['/', '/clases', '/metricas', '/etiquetas'])(
+    'offers to write a new entry from %s without leaving it',
+    async (path) => {
+      const { router } = await renderAt(path)
+
+      await userEvent.click(screen.getByRole('button', { name: 'Nueva entrada' }))
+
+      const dialog = screen.getByRole('dialog', { name: 'Nueva entrada' })
+      expect(within(dialog).getByLabelText('Lo que dije')).toHaveFocus()
+      expect(router.state.location.pathname).toBe(path)
+    },
+  )
 })

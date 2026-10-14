@@ -1,5 +1,6 @@
 import { createBrowserRouter, type RouteObject } from 'react-router'
 import { LoginPage, RequireAuth } from '@/features/auth'
+import { AddEntryButton } from '@/features/entries'
 import { ACTIVE_CLASS_SESSION_PATH, ClassSessionIndicator } from '@/features/class-sessions'
 import { AppLayout } from './layout/AppLayout'
 import type { RouteHandle } from './layout/routeHandle'
@@ -15,7 +16,9 @@ export const routes: RouteObject[] = [
     element: <RequireAuth />,
     children: [
       {
-        element: <AppLayout activeSession={<ClassSessionIndicator />} />,
+        element: (
+          <AppLayout activeSession={<ClassSessionIndicator />} primaryAction={<AddEntryButton />} />
+        ),
         children: [
           { index: true, ...section('Registros'), element: <PlaceholderPage icon="entries" /> },
           { path: 'clases', ...section('Clases'), element: <PlaceholderPage icon="classes" /> },
