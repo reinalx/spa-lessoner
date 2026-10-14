@@ -1,0 +1,68 @@
+import { screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, describe, expect, it } from 'vitest'
+import { renderWithProviders } from '@/shared/test/render'
+import { AddEntryButton } from './AddEntryButton'
+
+const button = () => screen.getByRole('button', { name: 'Nueva entrada' })
+
+describe('AddEntryButton shortcut', () => {
+  afterEach(() => {
+    localStorage.clear()
+  })
+
+  it('opens the form with N and leaves the letter out of the fields', async () => {
+    renderWithProviders(<AddEntryButton />)
+
+    await userEvent.keyboard('n')
+
+    expect(screen.getByRole('dialog', { name: 'Nueva entrada' })).toBeInTheDocument()
+    expect(screen.getByLabelText('Lo que dije')).toHaveValue('')
+    expect(screen.getByLabelText('Lo que dije')).toHaveFocus()
+  })
+
+  it('writes the letter in a text field instead of opening the form', async () => {
+    renderWithProviders(
+      <>
+        <input aria-label="Buscar" />
+        <AddEntryButton />
+      </>,
+    )
+
+    await userEvent.type(screen.getByLabelText('Buscar'), 'n')
+
+    expect(screen.getByLabelText('Buscar')).toHaveValue('n')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('does nothing while the sheet is open', async () => {
+    renderWithProviders(<AddEntryButton />)
+    await userEvent.click(button())
+    screen.getByRole('button', { name: 'Cerrar' }).focus()
+
+    await userEvent.keyboard('n')
+
+    expect(screen.getAllByRole('dialog')).toHaveLength(1)
+    expect(screen.getByLabelText('Lo que dije')).toHaveValue('')
+  })
+
+  it.each([
+    ['Ctrl', '{Control>}n{/Control}'],
+    ['Cmd', '{Meta>}n{/Meta}'],
+    ['Alt', '{Alt>}n{/Alt}'],
+  ])('does not open the form with %s+N', async (_name, keys) => {
+    renderWithProviders(<AddEntryButton />)
+
+    await userEvent.keyboard(keys)
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('announces the shortcut without changing the accessible name', () => {
+    renderWithProviders(<AddEntryButton />)
+
+    expect(button()).toHaveAttribute('aria-keyshortcuts', 'N')
+    expect(button()).toHaveTextContent('N')
+    expect(button().querySelector('kbd')).toHaveAttribute('aria-hidden', 'true')
+  })
+})
