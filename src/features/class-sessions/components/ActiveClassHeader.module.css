@@ -12,6 +12,7 @@
 
 .back {
   grid-area: back;
+  justify-self: start;
 }
 
 .title {
