@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Button } from './Button'
 import styles from './SplashScreen.module.css'
+import { SPLASH_ANIMATION_MS } from './splash'
 
 const WORDMARK = 'Lessoner'
-const SPINNER_DELAY_MS = 1300
 
 interface SplashScreenProps {
   message?: string
@@ -52,7 +52,7 @@ function DelayedSpinner() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setVisible(true)
-    }, SPINNER_DELAY_MS)
+    }, SPLASH_ANIMATION_MS)
     return () => {
       clearTimeout(timer)
     }
