@@ -2,6 +2,10 @@ import type { EntryDraft } from './entryDraft'
 import type { Attempt } from './idempotencyKey'
 
 const STORAGE_KEY = 'lessoner.entries.unsavedDraft'
+
+function storageKey(slot?: string): string {
+  return slot ? `${STORAGE_KEY}.${slot}` : STORAGE_KEY
+}
 const VERSION = 1
 
 export interface UnsavedEntry {
@@ -34,9 +38,9 @@ function isAttempt(value: unknown): value is Attempt {
   )
 }
 
-export function loadUnsaved(): UnsavedEntry | null {
+export function loadUnsaved(slot?: string): UnsavedEntry | null {
   try {
-    const stored = localStorage.getItem(STORAGE_KEY)
+    const stored = localStorage.getItem(storageKey(slot))
     if (stored === null) return null
     const parsed = JSON.parse(stored) as { version?: unknown; draft?: unknown; attempt?: unknown }
     if (parsed.version !== VERSION || !isDraft(parsed.draft)) return null
@@ -46,17 +50,17 @@ export function loadUnsaved(): UnsavedEntry | null {
   }
 }
 
-export function storeUnsaved(unsaved: UnsavedEntry): void {
+export function storeUnsaved(unsaved: UnsavedEntry, slot?: string): void {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: VERSION, ...unsaved }))
+    localStorage.setItem(storageKey(slot), JSON.stringify({ version: VERSION, ...unsaved }))
   } catch {
     // Private mode or no space left: the draft stays in memory.
   }
 }
 
-export function clearUnsaved(): void {
+export function clearUnsaved(slot?: string): void {
   try {
-    localStorage.removeItem(STORAGE_KEY)
+    localStorage.removeItem(storageKey(slot))
   } catch {
     // Nothing to clear if storage is not available.
   }

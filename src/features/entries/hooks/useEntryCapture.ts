@@ -22,14 +22,22 @@ const SAVED_NOTICE_MS = 4000
 interface EntryCaptureOptions {
   onSaved?: (entry: Entry) => void
   onInvalid?: (field: EntryField) => void
+  draftSlot?: string
+  savedMessage?: (entry: Entry) => string
 }
 
-export function useEntryCapture({ onSaved, onInvalid }: EntryCaptureOptions = {}) {
+export function useEntryCapture({
+  onSaved,
+  onInvalid,
+  draftSlot,
+  savedMessage,
+}: EntryCaptureOptions = {}) {
   const registration = useRegisterEntry()
-  const [initial] = useState(loadUnsaved)
+  const [initial] = useState(() => loadUnsaved(draftSlot))
   const [draft, setDraft] = useState<EntryDraft>(initial?.draft ?? emptyDraft)
   const [errors, setErrors] = useState<FieldErrors>({})
   const [notice, setNotice] = useState<CaptureNotice | null>(null)
+  const [savedText, setSavedText] = useState<string | null>(null)
   const lastAttempt = useRef<Attempt | null>(initial?.attempt ?? null)
   const hasStoredDraft = useRef(initial !== null)
 
@@ -44,8 +52,8 @@ export function useEntryCapture({ onSaved, onInvalid }: EntryCaptureOptions = {}
   }, [notice])
 
   useEffect(() => {
-    if (hasStoredDraft.current) storeUnsaved({ draft, attempt: lastAttempt.current })
-  }, [draft])
+    if (hasStoredDraft.current) storeUnsaved({ draft, attempt: lastAttempt.current }, draftSlot)
+  }, [draft, draftSlot])
 
   const change = useCallback((field: EntryField, value: string) => {
     setDraft((current) => ({ ...current, [field]: value }))
@@ -60,11 +68,12 @@ export function useEntryCapture({ onSaved, onInvalid }: EntryCaptureOptions = {}
   }
 
   const handleSaved = (entry: Entry) => {
-    clearUnsaved()
+    clearUnsaved(draftSlot)
     hasStoredDraft.current = false
     lastAttempt.current = null
     setDraft(emptyDraft)
     setErrors({})
+    setSavedText(savedMessage?.(entry) ?? null)
     setNotice('saved')
     onSaved?.(entry)
   }
@@ -77,7 +86,7 @@ export function useEntryCapture({ onSaved, onInvalid }: EntryCaptureOptions = {}
     }
     if (failure.kind === 'keyReused') {
       lastAttempt.current = null
-      storeUnsaved({ draft, attempt: null })
+      storeUnsaved({ draft, attempt: null }, draftSlot)
     }
     if (failure.kind === 'sessionEnded') return
     setNotice(failure.kind === 'offline' ? 'offline' : 'unexpected')
@@ -95,7 +104,7 @@ export function useEntryCapture({ onSaved, onInvalid }: EntryCaptureOptions = {}
     const attempt: Attempt = { key: keyForAttempt(draft, lastAttempt.current), content: draft }
     lastAttempt.current = attempt
     hasStoredDraft.current = true
-    storeUnsaved({ draft, attempt })
+    storeUnsaved({ draft, attempt }, draftSlot)
     setNotice(null)
     registration.mutate(
       { request: toRequest(draft), idempotencyKey: attempt.key },
@@ -107,6 +116,7 @@ export function useEntryCapture({ onSaved, onInvalid }: EntryCaptureOptions = {}
     draft,
     errors,
     notice,
+    savedText,
     saving: registration.isPending,
     change,
     save,
