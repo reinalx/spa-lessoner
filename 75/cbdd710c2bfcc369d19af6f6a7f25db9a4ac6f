@@ -1,0 +1,57 @@
+src/app/App.test.tsx
+  s_48eaf81900e522::t_c1c74a8a963ea3 4,10
+src/app/layout/AppLayout.test.tsx
+  s_48eaf81900e522::t_1d6988b87c2845 5,11
+src/app/router.test.tsx
+  s_48eaf81900e522::t_84c9b6a15dd4a0 5,22,42
+src/app/router.tsx
+  s_48eaf81900e522::t_34ecf0d4007f85 3,18,22-26
+src/features/class-sessions/components/ActiveClassBanner.tsx
+  s_48eaf81900e522::t_d21a2468973e09 1-28
+src/features/class-sessions/components/ActiveClassSession.tsx
+  s_48eaf81900e522::t_ba579e152297a1 1-28
+src/features/class-sessions/components/AlreadyActiveDialog.tsx
+  s_48eaf81900e522::t_50707382369537 1-37
+src/features/class-sessions/components/ClassSessionFields.tsx
+  s_48eaf81900e522::t_356b33519328e3 1-45
+src/features/class-sessions/components/ClassSessionForm.module.css
+  s_48eaf81900e522::t_cac5164504946f 1-31
+src/features/class-sessions/components/ClassSessionIndicator.module.css
+  s_48eaf81900e522::t_fe8cd1230f50e6 1-111
+src/features/class-sessions/components/ClassSessionIndicator.test.tsx
+  s_48eaf81900e522::t_8396379426f0b8 1-151
+src/features/class-sessions/components/ClassSessionIndicator.tsx
+  s_48eaf81900e522::t_17ecfdfd49a78f 1-19
+src/features/class-sessions/components/EditClassSessionSheet.test.tsx
+  s_48eaf81900e522::t_ed4c88b3a0eea0 1-106
+src/features/class-sessions/components/EditClassSessionSheet.tsx
+  s_48eaf81900e522::t_871b16b3404258 1-80
+src/features/class-sessions/components/FailureNotice.tsx
+  s_48eaf81900e522::t_795b48e2b30d4e 1-12
+src/features/class-sessions/components/ForgottenClassBanner.tsx
+  s_48eaf81900e522::t_baa1272a49b23f 1-29
+src/features/class-sessions/components/StartClassPrompt.tsx
+  s_48eaf81900e522::t_a3155e5b7a76ca 1-39
+src/features/class-sessions/components/StartClassSheet.test.tsx
+  s_48eaf81900e522::t_87c4d354e9a034 1-227
+src/features/class-sessions/components/StartClassSheet.tsx
+  s_48eaf81900e522::t_4b22996dc935d3 1-109
+src/features/class-sessions/index.ts
+  s_48eaf81900e522::t_ad9a381803764b 1-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "75cbdd710c2bfcc369d19af6f6a7f25db9a4ac6f",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
