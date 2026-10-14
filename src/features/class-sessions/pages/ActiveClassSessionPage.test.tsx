@@ -265,6 +265,7 @@ describe('ActiveClassSessionPage entries', () => {
       'Lo que dije',
       'Cómo se dice',
       'Etiquetas',
+      'Acciones',
     ])
     expect(screen.queryByRole('article')).not.toBeInTheDocument()
     expect(screen.getByRole('form', { name: 'Nueva entrada' })).toBeInTheDocument()
@@ -440,5 +441,94 @@ describe('ActiveClassSessionPage adding entries', () => {
     await act(() => vi.advanceTimersByTimeAsync(4000))
 
     expect(firstRow().className).not.toMatch(/highlighted/)
+  })
+})
+
+describe('ActiveClassSessionPage editing entries', () => {
+  const pendingEntry = entry({
+    originalText: 'We arrived to Madrid at night.',
+    correctedText: 'We arrived in Madrid at night.',
+    occurredAt: at(18, 14),
+    classSessionId: session.id,
+  })
+
+  function serveAServerThatEditsEntries() {
+    const edits: unknown[] = []
+    let stored = [pendingEntry]
+    server.use(
+      classSessionHandlers.active(session),
+      http.get('/api/class-sessions/:id/entries', () =>
+        HttpResponse.json(classSessionEntries(stored)),
+      ),
+      http.patch('/api/entries/:id', async ({ request }) => {
+        const body = (await request.json()) as { correctedText?: string; explanation?: string }
+        edits.push(body)
+        const edited = {
+          ...pendingEntry,
+          correctedText: body.correctedText ?? pendingEntry.correctedText,
+          explanation: body.explanation ?? pendingEntry.explanation,
+          pending: !(body.explanation ?? pendingEntry.explanation),
+        }
+        stored = [edited]
+        return HttpResponse.json(edited)
+      }),
+    )
+    return edits
+  }
+
+  it('shows the corrected phrase of an edited entry without reloading', async () => {
+    const edits = serveAServerThatEditsEntries()
+    renderScreen()
+    const person = user()
+    await person.click(await screen.findByRole('button', { name: 'Editar entrada' }))
+
+    await person.clear(screen.getByLabelText('Cómo se dice'))
+    await person.type(screen.getByLabelText('Cómo se dice'), 'We got to Madrid at night.')
+    await person.click(screen.getByRole('button', { name: 'Guardar cambios' }))
+
+    expect(await screen.findByText('Cambios guardados.')).toBeInTheDocument()
+    expect(await screen.findByText('got')).toHaveProperty('tagName', 'MARK')
+    expect(edits).toEqual([{ correctedText: 'We got to Madrid at night.' }])
+  })
+
+  it('stops marking as pending an entry that is completed', async () => {
+    serveAServerThatEditsEntries()
+    renderScreen()
+    const person = user()
+    await person.click(await screen.findByRole('button', { name: 'Completar' }))
+
+    await person.type(screen.getByLabelText(/Explicación/), 'Arrive in a city')
+    await person.click(screen.getByRole('button', { name: 'Guardar cambios' }))
+
+    expect(await screen.findByText('Entrada completada.')).toBeInTheDocument()
+    await waitFor(() => {
+      expect(screen.queryByText('Pendiente')).not.toBeInTheDocument()
+    })
+    expect(screen.getByText('Arrive in a city')).toBeInTheDocument()
+  })
+
+  it('leaves the list as it was when the edit is cancelled', async () => {
+    const edits = serveAServerThatEditsEntries()
+    renderScreen()
+    const person = user()
+    await person.click(await screen.findByRole('button', { name: 'Editar entrada' }))
+    await person.type(screen.getByLabelText('Lo que dije'), ' and more')
+
+    await person.click(screen.getByRole('button', { name: 'Cancelar' }))
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(screen.getByText('We arrived to Madrid at night.')).toBeInTheDocument()
+    expect(edits).toEqual([])
+  })
+
+  it('has an edit button on every row of the desktop table', async () => {
+    setViewport('desktop')
+    serveAServerThatEditsEntries()
+    renderScreen()
+
+    await screen.findByRole('table')
+
+    expect(within(firstRow()).getByRole('button', { name: 'Editar entrada' })).toBeInTheDocument()
+    expect(within(firstRow()).getByRole('button', { name: 'Completar' })).toBeInTheDocument()
   })
 })
