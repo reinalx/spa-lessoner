@@ -2,6 +2,7 @@ import { act, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { authHandlers } from '@/features/auth'
+import { classSessionHandlers } from '@/features/class-sessions'
 import { createTestQueryClient, renderRoutes } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
 import { routes } from './router'
@@ -18,7 +19,7 @@ describe('routes', () => {
   })
 
   it('logs out from the menu on mobile and leaves no private screen behind', async () => {
-    server.use(authHandlers.signedIn(), authHandlers.logOutAccepted())
+    server.use(authHandlers.signedIn(), authHandlers.logOutAccepted(), classSessionHandlers.none())
     const queryClient = createTestQueryClient()
     const { router } = renderRoutes(routes, '/etiquetas', { queryClient })
     await screen.findByRole('heading', { level: 1, name: 'Etiquetas' })
@@ -38,7 +39,7 @@ describe('routes', () => {
   })
 
   it('logs out from the side menu on desktop', async () => {
-    server.use(authHandlers.signedIn(), authHandlers.logOutAccepted())
+    server.use(authHandlers.signedIn(), authHandlers.logOutAccepted(), classSessionHandlers.none())
     renderRoutes(routes, '/')
     await screen.findByRole('heading', { level: 1, name: 'Registros' })
 

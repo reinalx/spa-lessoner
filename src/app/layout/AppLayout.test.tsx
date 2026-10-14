@@ -2,12 +2,13 @@ import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { authHandlers } from '@/features/auth'
+import { classSessionHandlers } from '@/features/class-sessions'
 import { renderRoutes } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
 import { routes } from '../router'
 
 async function renderAt(path: string) {
-  server.use(authHandlers.signedIn())
+  server.use(authHandlers.signedIn(), classSessionHandlers.none())
   const view = renderRoutes(routes, path)
   await screen.findByRole('navigation', { name: 'Principal' })
   return view
