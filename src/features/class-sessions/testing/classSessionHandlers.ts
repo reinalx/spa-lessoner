@@ -3,12 +3,14 @@ import type { components, operations } from '@/shared/api/schema'
 import type { ClassSession } from '../model/classSession'
 
 type Status<Operation extends keyof operations> = keyof operations[Operation]['responses']
+type ClassSessionEntries = components['schemas']['ClassSessionEntries']
 type StartRequest = components['schemas']['StartClassSessionRequest']
 type UpdateRequest = components['schemas']['UpdateClassSessionRequest']
 
 const COLLECTION_URL = '/api/class-sessions'
 const ACTIVE_URL = '/api/class-sessions/active'
 const DETAIL_URL = '/api/class-sessions/:id'
+const ENTRIES_URL = '/api/class-sessions/:id/entries'
 
 export function classSession(overrides: Partial<ClassSession> = {}): ClassSession {
   return {
@@ -19,6 +21,13 @@ export function classSession(overrides: Partial<ClassSession> = {}): ClassSessio
     endedAt: null,
     ...overrides,
   }
+}
+
+export function classSessionEntries(
+  entries: ClassSessionEntries['entries'] = [],
+  overrides: Partial<ClassSessionEntries> = {},
+): ClassSessionEntries {
+  return { errorCount: entries.length, improvementCount: 0, entries, ...overrides }
 }
 
 function problem(status: number, code: string, title: string, extra: object = {}) {
@@ -39,6 +48,20 @@ export const classSessionHandlers = {
   activeUnavailable: () =>
     http.get(ACTIVE_URL, () =>
       problem(500 satisfies Status<'getActiveClassSession'>, 'INTERNAL_ERROR', 'Error'),
+    ),
+
+  entries: (id: string, data: ClassSessionEntries | (() => ClassSessionEntries)) =>
+    http.get(ENTRIES_URL, ({ params }) =>
+      params.id === id
+        ? HttpResponse.json(typeof data === 'function' ? data() : data)
+        : problem(404, 'CLASS_SESSION_NOT_FOUND', 'Not Found'),
+    ),
+
+  entriesUnavailable: (id: string) =>
+    http.get(ENTRIES_URL, ({ params }) =>
+      params.id === id
+        ? problem(500 satisfies Status<'listClassSessionEntries'>, 'INTERNAL_ERROR', 'Error')
+        : problem(404, 'CLASS_SESSION_NOT_FOUND', 'Not Found'),
     ),
 
   startAccepted: (onRequest?: (request: StartRequest) => void) =>
