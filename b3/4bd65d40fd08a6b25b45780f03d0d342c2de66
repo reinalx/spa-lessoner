@@ -1,0 +1,41 @@
+src/features/entries/api/entriesApi.test.ts
+  s_48eaf81900e522::t_a549f7084f4d5c 1-29
+src/features/entries/api/entriesApi.ts
+  s_48eaf81900e522::t_a6017ae8f37820 1-17
+src/features/entries/model/draftStorage.test.ts
+  s_48eaf81900e522::t_a86ca912aea37e 1-55
+src/features/entries/model/draftStorage.ts
+  s_48eaf81900e522::t_077c3138e3d311 1-63
+src/features/entries/model/entriesQueryKeys.ts
+  s_48eaf81900e522::t_99e09a2a390490 1-3
+src/features/entries/model/entryDraft.test.ts
+  s_48eaf81900e522::t_cfdb956f779f5e 1-42
+src/features/entries/model/entryDraft.ts
+  s_48eaf81900e522::t_fcc939809ca6ca 1-54
+src/features/entries/model/idempotencyKey.test.ts
+  s_48eaf81900e522::t_74502fb5808beb 1-34
+src/features/entries/model/idempotencyKey.ts
+  s_48eaf81900e522::t_de7fbe2b54d8a6 1-26
+src/features/entries/model/saveFailure.test.ts
+  s_48eaf81900e522::t_493b374c239cec 1-37
+src/features/entries/model/saveFailure.ts
+  s_48eaf81900e522::t_460020b1efc1f8 1-28
+src/features/entries/testing/entriesHandlers.ts
+  s_48eaf81900e522::t_cc6c602d11350d 1-73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b34bd65d40fd08a6b25b45780f03d0d342c2de66",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
