@@ -1,0 +1,19 @@
+openspec/changes/5-iniciar-sesion-clase/tasks.md
+  s_48eaf81900e522::t_2428b3d772fb11 3,7,13,17,20,26,29,35,39,43,54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ebbc48273239d7b917d9f96fd35a576b7d265c7d",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
