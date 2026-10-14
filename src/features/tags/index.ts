@@ -1,0 +1,7 @@
+export { TagChip } from './components/TagChip'
+export { TagList } from './components/TagList'
+export { TagPicker, type TagPickerHandle } from './components/TagPicker'
+export { tagsQueryKeys, useTags } from './hooks/useTags'
+export type { Tag } from './model/tag'
+export { tagColor } from './model/tagColor'
+export { CATALOG, mostUsed, tagNamed, tagsHandlers } from './testing/tagsHandlers'
