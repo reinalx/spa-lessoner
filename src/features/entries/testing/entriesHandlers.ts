@@ -3,16 +3,26 @@ import type { components, operations } from '@/shared/api/schema'
 
 type Entry = components['schemas']['Entry']
 type RegisterEntryRequest = components['schemas']['RegisterEntryRequest']
+type EditEntryRequest = components['schemas']['EditEntryRequest']
 type Problem = components['schemas']['Problem']
-type Status = keyof operations['registerEntry']['responses']
+type Status =
+  keyof operations['registerEntry']['responses'] | keyof operations['editEntry']['responses']
 
 const ENTRIES_URL = '/api/entries'
+const ENTRY_URL = '/api/entries/:id'
 
 export interface CapturedRegistration {
   body: RegisterEntryRequest
   headers: Headers
 }
 
+export interface CapturedEdit {
+  id: string
+  body: EditEntryRequest
+  headers: Headers
+}
+
+type OnEdit = (edit: CapturedEdit) => void
 type OnRequest = (registration: CapturedRegistration) => void
 
 export function entry(overrides: Partial<Entry> = {}): Entry {
@@ -65,6 +75,28 @@ function answering(status: 200 | 201, onRequest?: OnRequest, classSessionId: str
   )
 }
 
+function editedFrom(original: Entry, body: EditEntryRequest): Entry {
+  const written = body.explanation === undefined ? original.explanation : body.explanation
+  const explanation = written?.trim() ? written.trim() : null
+  return {
+    ...original,
+    originalText: body.originalText ?? original.originalText,
+    correctedText: body.correctedText ?? original.correctedText,
+    explanation,
+    pending: !explanation,
+    updatedAt: new Date().toISOString(),
+  }
+}
+
+function editing(respond: (body: EditEntryRequest, id: string) => Response, onEdit?: OnEdit) {
+  return http.patch(ENTRY_URL, async ({ request, params }) => {
+    const body = (await request.json()) as EditEntryRequest
+    const id = String(params.id)
+    onEdit?.({ id, body, headers: request.headers })
+    return respond(body, id)
+  })
+}
+
 export const entriesHandlers = {
   registered: (onRequest?: OnRequest, classSessionId: string | null = null) =>
     answering(201, onRequest, classSessionId),
@@ -87,4 +119,23 @@ export const entriesHandlers = {
     registering(() => problem(409, 'IDEMPOTENCY_KEY_REUSED', 'Conflict'), onRequest),
 
   sessionExpired: () => registering(() => problem(401, 'SESSION_EXPIRED', 'Unauthorized')),
+
+  edited: (original: Entry, onEdit?: OnEdit) =>
+    editing((body) => HttpResponse.json(editedFrom(original, body)), onEdit),
+
+  editInvalid: (...fields: string[]) =>
+    editing(() =>
+      problem(400, 'VALIDATION_ERROR', 'Bad Request', {
+        errors: fields.map((field) => ({ field, message: 'size must be between 0 and 2000' })),
+      }),
+    ),
+
+  editNotFound: () => editing(() => problem(404, 'ENTRY_NOT_FOUND', 'Not Found')),
+
+  editOffline: (onEdit?: OnEdit) => editing(() => HttpResponse.error(), onEdit),
+
+  editServerError: (onEdit?: OnEdit) =>
+    editing(() => problem(500, 'INTERNAL_ERROR', 'Error'), onEdit),
+
+  editSessionExpired: () => editing(() => problem(401, 'SESSION_EXPIRED', 'Unauthorized')),
 }

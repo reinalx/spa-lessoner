@@ -6,6 +6,7 @@ export type SaveFailure =
   | { kind: 'invalid'; fields: EntryField[] }
   | { kind: 'offline' }
   | { kind: 'keyReused' }
+  | { kind: 'notFound' }
   | { kind: 'sessionEnded' }
   | { kind: 'unexpected' }
 
@@ -20,6 +21,7 @@ export function saveFailure(error: unknown): SaveFailure {
       const fields = error.fieldErrors.map(({ field }) => field).filter(isEntryField)
       if (fields.length > 0) return { kind: 'invalid', fields }
     }
+    if (error.status === 404 && error.code === 'ENTRY_NOT_FOUND') return { kind: 'notFound' }
     if (error.status === 409 && error.code === 'IDEMPOTENCY_KEY_REUSED') {
       return { kind: 'keyReused' }
     }
