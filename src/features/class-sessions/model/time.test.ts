@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest'
+import { describeStart, formatDuration, formatElapsed } from './time'
+
+const start = (hours: number, minutes = 0, day = 13) =>
+  new Date(2026, 9, day, hours, minutes).toISOString()
+
+describe('formatElapsed', () => {
+  const startedAt = start(10)
+
+  it.each([
+    [0, '00:00'],
+    [72, '01:12'],
+    [27 * 60 + 5, '27:05'],
+  ])('shows %i minutes as %s', (minutes, expected) => {
+    expect(formatElapsed(startedAt, new Date(startedAt).getTime() + minutes * 60_000)).toBe(
+      expected,
+    )
+  })
+
+  it('never goes below zero when the device clock is behind the server', () => {
+    expect(formatElapsed(startedAt, new Date(startedAt).getTime() - 90_000)).toBe('00:00')
+  })
+})
+
+describe('describeStart', () => {
+  const now = new Date(2026, 9, 13, 20, 0).getTime()
+
+  it('says today', () => {
+    expect(describeStart(start(18), now)).toBe('hoy a las 18:00')
+  })
+
+  it('says yesterday', () => {
+    expect(describeStart(start(18, 5, 12), now)).toBe('ayer a las 18:05')
+  })
+
+  it('names the day when it is older', () => {
+    expect(describeStart(start(18, 0, 11), now)).toBe('el dom 11 oct a las 18:00')
+  })
+})
+
+describe('formatDuration', () => {
+  it.each([
+    [200, '3 h 20 min'],
+    [180, '3 h'],
+    [45, '45 min'],
+    [0, '0 min'],
+    [26 * 60 + 10, '26 h 10 min'],
+  ])('writes %i minutes as %s', (minutes, expected) => {
+    expect(formatDuration(minutes * 60_000)).toBe(expected)
+  })
+})

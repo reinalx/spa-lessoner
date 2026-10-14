@@ -1,0 +1,83 @@
+import { http, HttpResponse } from 'msw'
+import type { components, operations } from '@/shared/api/schema'
+import type { ClassSession } from '../model/classSession'
+
+type Status<Operation extends keyof operations> = keyof operations[Operation]['responses']
+type StartRequest = components['schemas']['StartClassSessionRequest']
+type UpdateRequest = components['schemas']['UpdateClassSessionRequest']
+
+const COLLECTION_URL = '/api/class-sessions'
+const ACTIVE_URL = '/api/class-sessions/active'
+const DETAIL_URL = '/api/class-sessions/:id'
+
+export function classSession(overrides: Partial<ClassSession> = {}): ClassSession {
+  return {
+    id: '5d4a1c1e-6a52-4a39-9a8a-2f6ad2b3c001',
+    title: null,
+    note: null,
+    startedAt: new Date().toISOString(),
+    endedAt: null,
+    ...overrides,
+  }
+}
+
+function problem(status: number, code: string, title: string, extra: object = {}) {
+  return HttpResponse.json(
+    { type: 'about:blank', title, status, code, ...extra },
+    { status, headers: { 'Content-Type': 'application/problem+json' } },
+  )
+}
+
+export const classSessionHandlers = {
+  none: () => http.get(ACTIVE_URL, () => new HttpResponse(null, { status: 204 })),
+
+  active: (session: ClassSession | (() => ClassSession)) =>
+    http.get(ACTIVE_URL, () =>
+      HttpResponse.json(typeof session === 'function' ? session() : session),
+    ),
+
+  activeUnavailable: () =>
+    http.get(ACTIVE_URL, () =>
+      problem(500 satisfies Status<'getActiveClassSession'>, 'INTERNAL_ERROR', 'Error'),
+    ),
+
+  startAccepted: (onRequest?: (request: StartRequest) => void) =>
+    http.post(COLLECTION_URL, async ({ request }) => {
+      const body = (await request.json()) as StartRequest
+      onRequest?.(body)
+      return HttpResponse.json(
+        classSession({ title: body.title ?? null, note: body.note ?? null }),
+        { status: 201 satisfies Status<'startClassSession'> },
+      )
+    }),
+
+  startConflict: (activeSession: ClassSession) =>
+    http.post(COLLECTION_URL, () =>
+      problem(
+        409 satisfies Status<'startClassSession'>,
+        'CLASS_SESSION_ALREADY_ACTIVE',
+        'Conflict',
+        { details: { activeSession } },
+      ),
+    ),
+
+  startPending: () => http.post(COLLECTION_URL, () => new Promise<never>(() => undefined)),
+
+  startOffline: () => http.post(COLLECTION_URL, () => HttpResponse.error()),
+
+  startUnavailable: () =>
+    http.post(COLLECTION_URL, () =>
+      problem(500 satisfies Status<'startClassSession'>, 'INTERNAL_ERROR', 'Error'),
+    ),
+
+  updateAccepted: (session: ClassSession, onRequest?: (request: UpdateRequest) => void) =>
+    http.patch(DETAIL_URL, async ({ request }) => {
+      const body = (await request.json()) as UpdateRequest
+      onRequest?.(body)
+      return HttpResponse.json({ ...session, title: body.title ?? null, note: body.note ?? null })
+    }),
+
+  updatePending: () => http.patch(DETAIL_URL, () => new Promise<never>(() => undefined)),
+
+  updateOffline: () => http.patch(DETAIL_URL, () => HttpResponse.error()),
+}
