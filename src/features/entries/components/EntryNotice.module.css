@@ -1,0 +1,27 @@
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: var(--space-3) 14px;
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.notice svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.success {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  box-shadow: 0 0 0 1px var(--color-success-line);
+}
+
+.error {
+  background: var(--color-error-bg);
+  color: var(--color-error-ink);
+  box-shadow: 0 0 0 1px var(--color-error-line);
+}
