@@ -12,6 +12,8 @@ security:
 tags:
   - name: auth
     description: Log in and out of the app
+  - name: class-sessions
+    description: Start class sessions and follow the one in progress
 paths:
   /auth/login:
     post:
@@ -76,6 +78,107 @@ paths:
           description: There is a valid session
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /class-sessions:
+    post:
+      tags:
+        - class-sessions
+      operationId: startClassSession
+      summary: Start a class session
+      description: |
+        Starts a class session with an optional title and note. Only one class session can be in progress.
+      security:
+        - sessionCookie: []
+          csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StartClassSessionRequest'
+      responses:
+        '201':
+          description: The class session started
+          headers:
+            Location:
+              schema:
+                type: string
+              description: /api/class-sessions/{id}
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClassSession'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          description: There is already a class session in progress. The code is CLASS_SESSION_ALREADY_ACTIVE.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ClassSessionAlreadyActiveProblem'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /class-sessions/active:
+    get:
+      tags:
+        - class-sessions
+      operationId: getActiveClassSession
+      summary: Get the class session in progress
+      responses:
+        '200':
+          description: The class session in progress
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClassSession'
+        '204':
+          description: There is no class session in progress
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /class-sessions/{id}:
+    patch:
+      tags:
+        - class-sessions
+      operationId: updateClassSession
+      summary: Change the title and note of a class session
+      security:
+        - sessionCookie: []
+          csrfHeader: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateClassSessionRequest'
+      responses:
+        '200':
+          description: The class session with its new title and note
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClassSession'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
         '500':
           $ref: '#/components/responses/InternalServerError'
 components:
@@ -191,6 +294,81 @@ components:
                 - retryAfterSeconds
           required:
             - details
+    ClassSession:
+      type: object
+      required:
+        - id
+        - title
+        - note
+        - startedAt
+        - endedAt
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+          nullable: true
+          maxLength: 120
+          description: Null when the class has no title. The SPA then shows a default name; it is not stored.
+          example: Clase con Sarah
+        note:
+          type: string
+          nullable: true
+          maxLength: 1000
+          example: Passive voice
+        startedAt:
+          type: string
+          format: date-time
+          description: Set by the server when the class starts
+        endedAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: Null while the class is in progress
+    StartClassSessionRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          nullable: true
+          maxLength: 120
+        note:
+          type: string
+          nullable: true
+          maxLength: 1000
+        finishActive:
+          type: boolean
+          default: false
+          description: |
+            Finish the class in progress, if any, at the same instant the new one starts. Without it, starting while a class is in progress answers 409 CLASS_SESSION_ALREADY_ACTIVE.
+    UpdateClassSessionRequest:
+      type: object
+      description: |
+        Title and note the class must have. A missing, null or blank field leaves the class without it.
+      properties:
+        title:
+          type: string
+          nullable: true
+          maxLength: 120
+        note:
+          type: string
+          nullable: true
+          maxLength: 1000
+    ClassSessionAlreadyActiveProblem:
+      allOf:
+        - $ref: '#/components/schemas/Problem'
+        - type: object
+          required:
+            - details
+          properties:
+            details:
+              type: object
+              required:
+                - activeSession
+              properties:
+                activeSession:
+                  $ref: '#/components/schemas/ClassSession'
   responses:
     BadRequest:
       description: The request is malformed or does not pass validation
@@ -213,6 +391,12 @@ components:
             $ref: '#/components/schemas/Problem'
     InternalServerError:
       description: Unexpected error
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    NotFound:
+      description: The resource does not exist or does not belong to the authenticated user
       content:
         application/problem+json:
           schema:
