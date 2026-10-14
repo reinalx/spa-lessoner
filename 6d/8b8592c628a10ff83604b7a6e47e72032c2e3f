@@ -1,0 +1,25 @@
+openspec/changes/7-finalizar-sesion-clase/design.md
+  s_48eaf81900e522::t_5ed2e54f5eac1f 1-196
+openspec/changes/7-finalizar-sesion-clase/proposal.md
+  s_48eaf81900e522::t_0a24265d642d97 1-83
+openspec/changes/7-finalizar-sesion-clase/specs/class-sessions/spec.md
+  s_48eaf81900e522::t_2bcc77cb6d5797 1-215
+openspec/changes/7-finalizar-sesion-clase/tasks.md
+  s_48eaf81900e522::t_c2208ac510a949 1-73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6d8b8592c628a10ff83604b7a6e47e72032c2e3f",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
