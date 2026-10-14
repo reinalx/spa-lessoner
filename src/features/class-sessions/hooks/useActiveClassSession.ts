@@ -7,6 +7,7 @@ export function useActiveClassSession() {
     queryKey: activeClassSessionKey,
     queryFn: getActiveClassSession,
     staleTime: 30_000,
+    meta: { dependsOn: ['entries'] },
   })
 }
 

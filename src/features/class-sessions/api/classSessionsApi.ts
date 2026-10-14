@@ -2,6 +2,7 @@ import { apiClient } from '@/shared/api/client'
 import type { components } from '@/shared/api/schema'
 import type { ClassSession } from '../model/classSession'
 
+export type ClassSessionEntries = components['schemas']['ClassSessionEntries']
 export type StartClassSessionRequest = components['schemas']['StartClassSessionRequest']
 export type UpdateClassSessionRequest = components['schemas']['UpdateClassSessionRequest']
 
@@ -24,4 +25,11 @@ export async function updateClassSession(
     body: request,
   })
   return data as ClassSession
+}
+
+export async function listClassSessionEntries(id: string): Promise<ClassSessionEntries> {
+  const { data } = await apiClient.GET('/class-sessions/{id}/entries', {
+    params: { path: { id } },
+  })
+  return data as ClassSessionEntries
 }
