@@ -1,0 +1,108 @@
+.header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'back title actions'
+    '. details details'
+    'counters counters counters';
+  align-items: center;
+  column-gap: var(--space-1);
+  row-gap: var(--space-1);
+}
+
+.back {
+  grid-area: back;
+}
+
+.title {
+  grid-area: title;
+  overflow: hidden;
+  font-size: 24px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.details {
+  grid-area: details;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+  padding-right: var(--space-3);
+  color: var(--color-ink-soft);
+  font-size: 14px;
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.liveDot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-marker-strong);
+  box-shadow: 0 0 0 3px rgb(255 224 102 / 45%);
+}
+
+.note {
+  flex-basis: 100%;
+  overflow: hidden;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.counters {
+  grid-area: counters;
+  margin-top: var(--space-3);
+}
+
+@media (min-width: 900px) {
+  .header {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      'back back back'
+      'title counters actions'
+      'details counters actions';
+    column-gap: var(--space-5);
+    row-gap: 6px;
+  }
+
+  .title {
+    overflow: visible;
+    font-size: 32px;
+    white-space: normal;
+  }
+
+  .details {
+    padding-right: 0;
+    font-size: 15px;
+  }
+
+  .note {
+    flex-basis: auto;
+  }
+
+  .counters {
+    margin-top: 0;
+    align-self: center;
+  }
+
+  .actions {
+    align-self: center;
+  }
+}

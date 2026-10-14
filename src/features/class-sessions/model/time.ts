@@ -39,3 +39,7 @@ export function describeStart(startedAt: string, now: number): string {
   if (daysAgo === 1) return `ayer ${time}`
   return `el ${shortDate(start)} ${time}`
 }
+
+export function describeStartedLine(startedAt: string, now: number): string {
+  return `Empezó ${describeStart(startedAt, now).replace(/^hoy /, '')}`
+}

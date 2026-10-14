@@ -34,6 +34,13 @@ describe('AppLayout', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Métricas' })).toBeInTheDocument()
   })
 
+  it('only marks Registros on the root, so that a subroute marks its own section', async () => {
+    await renderAt('/clases')
+
+    expect(screen.getByRole('link', { name: 'Clases' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: 'Registros' })).not.toHaveAttribute('aria-current')
+  })
+
   it.each([
     ['/', 'Registros'],
     ['/clases', 'Clases'],

@@ -1,9 +1,15 @@
 import { act, cleanup, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { delay, http } from 'msw'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { entry } from '@/features/entries'
 import { renderRoutes } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
-import { classSession, classSessionHandlers } from '../testing/classSessionHandlers'
+import {
+  classSession,
+  classSessionEntries,
+  classSessionHandlers,
+} from '../testing/classSessionHandlers'
 import { ACTIVE_CLASS_SESSION_PATH } from '../paths'
 import { ClassSessionIndicator } from './ClassSessionIndicator'
 
@@ -23,6 +29,10 @@ function renderIndicator() {
     '/',
   )
 }
+
+beforeEach(() => {
+  server.use(classSessionHandlers.entries(classSession().id, classSessionEntries()))
+})
 
 afterEach(() => {
   vi.useRealTimers()
@@ -147,5 +157,70 @@ describe('ClassSessionIndicator', () => {
 
     expect(screen.getByText('Clase en curso · 03:20')).toBeInTheDocument()
     vi.restoreAllMocks()
+  })
+})
+
+describe('ClassSessionIndicator counters', () => {
+  const session = classSession({ startedAt: startedAgo(42) })
+
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval'], now: NOW })
+  })
+
+  it('shows the errors and improvements of the class under the time', async () => {
+    server.use(
+      classSessionHandlers.active(session),
+      classSessionHandlers.entries(
+        session.id,
+        classSessionEntries([entry(), entry(), entry(), entry()], { improvementCount: 1 }),
+      ),
+    )
+
+    renderIndicator()
+
+    expect(await screen.findByText('Clase en curso · 00:42')).toBeInTheDocument()
+    expect(await screen.findByText('4 errores · 1 mejora')).toBeInTheDocument()
+  })
+
+  it('shows no counters while they are asked for', async () => {
+    server.use(
+      classSessionHandlers.active(session),
+      http.get('/api/class-sessions/:id/entries', () => delay('infinite')),
+    )
+
+    renderIndicator()
+
+    expect(await screen.findByText('Clase en curso · 00:42')).toBeInTheDocument()
+    expect(screen.queryByText(/errores|error ·/)).not.toBeInTheDocument()
+  })
+
+  it('leaves the counters out when they cannot be asked', async () => {
+    server.use(
+      classSessionHandlers.active(session),
+      classSessionHandlers.entriesUnavailable(session.id),
+    )
+
+    const { queryClient } = renderIndicator()
+
+    expect(await screen.findByText('Clase en curso · 00:42')).toBeInTheDocument()
+    await vi.waitFor(() => {
+      expect(queryClient.getQueryState(['class-sessions', session.id, 'entries'])?.status).toBe(
+        'error',
+      )
+    })
+    expect(screen.queryByText(/mejora/)).not.toBeInTheDocument()
+  })
+
+  it('is not shown on the screen of the class itself', async () => {
+    server.use(classSessionHandlers.active(session))
+
+    renderRoutes(
+      [{ path: ACTIVE_CLASS_SESSION_PATH, element: <ClassSessionIndicator /> }],
+      ACTIVE_CLASS_SESSION_PATH,
+    )
+
+    await new Promise((resolve) => setTimeout(resolve, 20))
+    expect(screen.queryByText(/Clase en curso/)).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Empezar clase/ })).not.toBeInTheDocument()
   })
 })

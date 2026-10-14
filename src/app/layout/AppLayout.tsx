@@ -3,7 +3,7 @@ import { NavLink, Outlet } from 'react-router'
 import { LogoutButton, LogoutMenuItem } from '@/features/auth'
 import { BrandMark, cx, Icon, Menu, motion } from '@/shared/ui'
 import { NAVIGATION } from './navigation'
-import { useSectionTitle } from './routeHandle'
+import { useOwnHeader, useSectionTitle } from './routeHandle'
 import styles from './AppLayout.module.css'
 
 interface AppLayoutProps {
@@ -13,25 +13,28 @@ interface AppLayoutProps {
 
 export function AppLayout({ primaryAction, activeSession }: AppLayoutProps) {
   const title = useSectionTitle()
+  const ownHeader = useOwnHeader()
 
   return (
-    <div className={cx(styles.layout, motion.fadeIn)}>
+    <div className={cx(styles.layout, ownHeader && styles.ownHeader, motion.fadeIn)}>
       <div className={styles.sidebar} aria-hidden="true" />
       <div className={styles.brand}>
         <BrandMark />
       </div>
-      <header className={styles.topbar}>
-        <h1 className={styles.title}>{title}</h1>
-        <div className={styles.more}>
-          <Menu label="Más opciones" icon={<Icon name="more" strokeWidth={3} />}>
-            {(close) => <LogoutMenuItem onFailure={close} />}
-          </Menu>
-        </div>
-      </header>
+      {!ownHeader && (
+        <header className={styles.topbar}>
+          <h1 className={styles.title}>{title}</h1>
+          <div className={styles.more}>
+            <Menu label="Más opciones" icon={<Icon name="more" strokeWidth={3} />}>
+              {(close) => <LogoutMenuItem onFailure={close} />}
+            </Menu>
+          </div>
+        </header>
+      )}
       {primaryAction && <div className={styles.action}>{primaryAction}</div>}
       <nav className={styles.nav} aria-label="Principal">
         {NAVIGATION.map((item) => (
-          <NavLink key={item.to} to={item.to} end className={styles.navLink}>
+          <NavLink key={item.to} to={item.to} end={item.to === '/'} className={styles.navLink}>
             <span className={styles.navIcon}>
               <Icon name={item.icon} />
             </span>

@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
+export const DESKTOP_QUERY = '(min-width: 900px)'
+
 export function useMediaQuery(query: string): boolean {
   return useSyncExternalStore(
     (notify) => {
