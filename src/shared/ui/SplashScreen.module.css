@@ -37,7 +37,9 @@
   padding: 0 5px;
   border-radius: 4px;
   background: var(--color-marker);
-  animation: marker-in 320ms cubic-bezier(0.6, 0, 0.2, 1) 950ms both;
+  /* Pops up from the baseline with a small overshoot; ends exactly when SPLASH_ANIMATION_MS does. */
+  transform-origin: 50% 100%;
+  animation: marker-pop 400ms cubic-bezier(0.34, 1.56, 0.64, 1) 900ms both;
 }
 
 .spinner {
@@ -78,9 +80,10 @@
   }
 }
 
-@keyframes marker-in {
+@keyframes marker-pop {
   from {
-    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+    transform: translateY(0.5em) scale(0.6, 0.15);
   }
 }
 
