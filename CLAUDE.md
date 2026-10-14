@@ -17,7 +17,9 @@ las épicas, las historias y los diseños viven en `reinalx/mic-lessoner`.
 - **Tablero**: solo empiezas issues en `Ready` o las que el usuario te mande explícitamente. La tarjeta pasa sola a
   `In progress` al abrir la PR en borrador y a `In review` al marcarla *ready*: el workflow *Project status* lee
   los `Closes #N` del cuerpo, así que nunca falten. Nunca la mueves a `Ready` (la aprueba el usuario) ni a `Done`
-  (es automático al cerrarse la issue).
+  (es automático al cerrarse la issue). Las historias y épicas siguen solas a sus sub-issues (ver «Estado de las
+  issues padre» en el CONTRIBUTING de `mic-lessoner`): no las muevas; si mueves una issue a mano porque el usuario
+  te lo pide, lanza después `gh workflow run project-status.yml -R reinalx/<repo> -f issue=<nº>`.
 - **Al especificar una issue** (cuando te lo piden): `/opsx:propose`, resumen de *proposal*, *design* y *tasks*
   como comentario en la issue, y para. Sin rama, sin PR y sin mover la tarjeta.
 - **Al empezar cualquier issue**, antes de escribir código:
