@@ -1,0 +1,28 @@
+import { ApiError } from '@/shared/api/ApiError'
+import { isSessionEnded } from '@/features/auth'
+import { ENTRY_FIELDS, type EntryField } from './entryDraft'
+
+export type SaveFailure =
+  | { kind: 'invalid'; fields: EntryField[] }
+  | { kind: 'offline' }
+  | { kind: 'keyReused' }
+  | { kind: 'sessionEnded' }
+  | { kind: 'unexpected' }
+
+function isEntryField(name: string): name is EntryField {
+  return (ENTRY_FIELDS as readonly string[]).includes(name)
+}
+
+export function saveFailure(error: unknown): SaveFailure {
+  if (isSessionEnded(error)) return { kind: 'sessionEnded' }
+  if (error instanceof ApiError) {
+    if (error.status === 400 && error.code === 'VALIDATION_ERROR') {
+      const fields = error.fieldErrors.map(({ field }) => field).filter(isEntryField)
+      if (fields.length > 0) return { kind: 'invalid', fields }
+    }
+    if (error.status === 409 && error.code === 'IDEMPOTENCY_KEY_REUSED') {
+      return { kind: 'keyReused' }
+    }
+  }
+  return error instanceof TypeError ? { kind: 'offline' } : { kind: 'unexpected' }
+}
