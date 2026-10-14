@@ -1,0 +1,79 @@
+src/app/activeClass.test.tsx
+  s_48eaf81900e522::t_a5d0f7da59df63 1-148
+src/app/layout/AppLayout.module.css
+  s_48eaf81900e522::t_d2a19648ae0f18 37-40,128-136
+src/app/layout/AppLayout.test.tsx
+  s_48eaf81900e522::t_02e94109dd1225 37-43
+src/app/layout/AppLayout.tsx
+  s_48eaf81900e522::t_795d10416f5eea 6,16,19,24-33,37
+src/app/layout/EntryAction.tsx
+  s_48eaf81900e522::t_3264ec6780a017 1-14
+src/app/layout/routeHandle.ts
+  s_48eaf81900e522::t_0e2cd111ec4f4a 5,12-15
+src/app/router.test.tsx
+  s_48eaf81900e522::t_0d541a3319cbf5 11,69
+src/app/router.tsx
+  s_48eaf81900e522::t_02063729421008 2-7,9,24,31-36
+src/features/class-sessions/components/ActiveClassBanner.tsx
+  s_48eaf81900e522::t_d5ce8c1fab0483 4-5,16-17,25-30
+src/features/class-sessions/components/ActiveClassHeader.module.css
+  s_48eaf81900e522::t_ce6ba927a252d0 1-108
+src/features/class-sessions/components/ActiveClassHeader.tsx
+  s_48eaf81900e522::t_c8c5c752c3e6ed 1-69
+src/features/class-sessions/components/ActiveClassSkeleton.module.css
+  s_48eaf81900e522::t_b7c8b3450ffc69 1-21
+src/features/class-sessions/components/ActiveClassSkeleton.tsx
+  s_48eaf81900e522::t_538d554785be64 1-24
+src/features/class-sessions/components/BackButton.module.css
+  s_48eaf81900e522::t_217f2effa6bddf 1-42
+src/features/class-sessions/components/BackButton.tsx
+  s_48eaf81900e522::t_1efe7a8a9e6aa8 1-21
+src/features/class-sessions/components/ClassEntries.module.css
+  s_48eaf81900e522::t_0540cd8f995ca3 1-17
+src/features/class-sessions/components/ClassEntries.tsx
+  s_48eaf81900e522::t_c6a596f07412dd 1-59
+src/features/class-sessions/components/ClassSessionIndicator.module.css
+  s_48eaf81900e522::t_9702620158ecef 80-86
+src/features/class-sessions/components/ClassSessionIndicator.test.tsx
+  s_48eaf81900e522::t_07072e2c8a53e8 3-5,8-12,33-36,162-226
+src/features/class-sessions/components/ClassSessionIndicator.tsx
+  s_48eaf81900e522::t_cc36eb648a5081 1,4,11-13
+src/features/class-sessions/components/EntryCounters.module.css
+  s_48eaf81900e522::t_4533262a86cfd8 1-64
+src/features/class-sessions/components/EntryCounters.tsx
+  s_48eaf81900e522::t_d2db9ff35408c5 1-37
+src/features/class-sessions/index.ts
+  s_48eaf81900e522::t_24930ec71b3d9f 1,5,8-12
+src/features/class-sessions/model/time.test.ts
+  s_48eaf81900e522::t_fa07cd584adecd 2,52-63
+src/features/class-sessions/model/time.ts
+  s_48eaf81900e522::t_fc43636c552157 42-45
+src/features/class-sessions/pages/ActiveClassSessionPage.module.css
+  s_48eaf81900e522::t_772a5c1f238e23 1-36
+src/features/class-sessions/pages/ActiveClassSessionPage.test.tsx
+  s_48eaf81900e522::t_9c1b02d7147cf4 1-444
+src/features/class-sessions/pages/ActiveClassSessionPage.tsx
+  s_48eaf81900e522::t_a3d095216b8172 1-103
+src/features/class-sessions/paths.ts
+  s_48eaf81900e522::t_d58b50c3e182c6 2
+src/shared/ui/index.ts
+  s_48eaf81900e522::t_ad47ebeb60f702 20
+src/shared/ui/useMediaQuery.ts
+  s_48eaf81900e522::t_21731f377dcedf 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0ee3b1edebb485d40d07ce60e0b03f640c2f9204",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
