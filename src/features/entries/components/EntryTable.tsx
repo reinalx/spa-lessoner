@@ -3,6 +3,7 @@ import type { Entry } from '../api/entriesApi'
 import { entryKind } from '../model/entryKind'
 import { formatEntryTime } from '../model/entryTime'
 import { CorrectedPhrase } from './CorrectedPhrase'
+import { EditEntryButton } from './EditEntryButton'
 import { EntryKindBadge } from './EntryKindBadge'
 import styles from './EntryTable.module.css'
 
@@ -22,6 +23,9 @@ export function EntryTable({ entries, highlightedIds }: EntryTableProps) {
             <th scope="col">Lo que dije</th>
             <th scope="col">Cómo se dice</th>
             <th scope="col">Etiquetas</th>
+            <th scope="col">
+              <span className="visually-hidden">Acciones</span>
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -44,7 +48,17 @@ export function EntryTable({ entries, highlightedIds }: EntryTableProps) {
                 <td className={styles.phrase}>
                   <CorrectedPhrase original={entry.originalText} corrected={entry.correctedText} />
                 </td>
-                <td>{entry.pending && <Badge tone="pending">Pendiente</Badge>}</td>
+                <td>
+                  {entry.pending && (
+                    <span className={styles.pending}>
+                      <Badge tone="pending">Pendiente</Badge>
+                      <EditEntryButton entry={entry} variant="complete" />
+                    </span>
+                  )}
+                </td>
+                <td className={styles.actions}>
+                  <EditEntryButton entry={entry} />
+                </td>
               </tr>
             )
           })}

@@ -16,7 +16,7 @@ const second = entry({
 })
 
 describe('EntryTable', () => {
-  it('has the five columns inside a box that scrolls sideways', () => {
+  it('has the six columns inside a box that scrolls sideways', () => {
     render(<EntryTable entries={[first]} />)
 
     expect(screen.getAllByRole('columnheader').map((header) => header.textContent)).toEqual([
@@ -25,6 +25,7 @@ describe('EntryTable', () => {
       'Lo que dije',
       'Cómo se dice',
       'Etiquetas',
+      'Acciones',
     ])
     expect(screen.getByRole('region', { name: 'Entradas' })).toBeInTheDocument()
   })

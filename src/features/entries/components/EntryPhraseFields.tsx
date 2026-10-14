@@ -6,8 +6,9 @@ import {
   type ReactNode,
   type Ref,
 } from 'react'
-import { Button, cx, TextArea, TextField } from '@/shared/ui'
+import { Button, cx, TextField } from '@/shared/ui'
 import type { EntryDraft, EntryField, FieldErrors } from '../model/entryDraft'
+import { ExplanationField } from './ExplanationField'
 import styles from './EntryPhraseFields.module.css'
 
 const PHRASE_ATTRIBUTES = {
@@ -30,6 +31,7 @@ interface EntryPhraseFieldsProps {
   draft: EntryDraft
   errors: FieldErrors
   onChange: (field: EntryField, value: string) => void
+  explanationOpen?: boolean
   sideBySide?: boolean
   trailing?: ReactNode
 }
@@ -39,13 +41,14 @@ export function EntryPhraseFields({
   draft,
   errors,
   onChange,
+  explanationOpen = false,
   sideBySide = false,
   trailing,
 }: EntryPhraseFieldsProps) {
   const originalRef = useRef<HTMLInputElement>(null)
   const correctedRef = useRef<HTMLInputElement>(null)
   const explanationRef = useRef<HTMLTextAreaElement>(null)
-  const [explanationOpened, setExplanationOpened] = useState(false)
+  const [explanationOpened, setExplanationOpened] = useState(explanationOpen)
 
   const focusField = (field: EntryField) => {
     const targets = {
@@ -122,16 +125,12 @@ export function EntryPhraseFields({
         />
       </div>
       {showExplanation && (
-        <TextArea
+        <ExplanationField
           ref={explanationRef}
-          label="Explicación"
-          name="explanation"
-          optional
           value={draft.explanation}
           error={errors.explanation}
-          maxLength={2000}
-          onChange={(event) => {
-            onChange('explanation', event.target.value)
+          onChange={(value) => {
+            onChange('explanation', value)
           }}
         />
       )}

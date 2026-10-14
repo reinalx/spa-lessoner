@@ -1,0 +1,26 @@
+.edit,
+.complete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  border: 0;
+  background: transparent;
+  color: var(--color-improvement);
+  cursor: pointer;
+}
+
+.edit {
+  margin: -10px;
+  border-radius: var(--radius-full);
+  color: var(--color-ink-soft);
+}
+
+.complete {
+  margin: -10px 0;
+  padding: 0 var(--space-2);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+}
