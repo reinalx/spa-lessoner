@@ -1,0 +1,47 @@
+src/features/entries/components/CorrectedPhrase.module.css
+  s_48eaf81900e522::t_0f6749a2dc30af 1-10
+src/features/entries/components/CorrectedPhrase.tsx
+  s_48eaf81900e522::t_5c334a7349f76c 1-14
+src/features/entries/components/EntryCard.module.css
+  s_48eaf81900e522::t_f1356385235a03 1-52
+src/features/entries/components/EntryCard.test.tsx
+  s_48eaf81900e522::t_d1a7fbb790e2cd 1-55
+src/features/entries/components/EntryCard.tsx
+  s_48eaf81900e522::t_706341d8306ff7 1-35
+src/features/entries/components/EntryKindBadge.tsx
+  s_48eaf81900e522::t_8349f1f45ee148 1-8
+src/features/entries/components/EntryTable.module.css
+  s_48eaf81900e522::t_cb8f13d3d3ead6 1-55
+src/features/entries/components/EntryTable.test.tsx
+  s_48eaf81900e522::t_c2516664f04928 1-57
+src/features/entries/components/EntryTable.tsx
+  s_48eaf81900e522::t_56e04a12f2dd71 1-55
+src/features/entries/index.ts
+  s_48eaf81900e522::t_f60b4c58dfbd4e 2,4,9-10
+src/features/entries/model/correctionMarks.test.ts
+  s_48eaf81900e522::t_ab78be058b5158 1-39
+src/features/entries/model/correctionMarks.ts
+  s_48eaf81900e522::t_bbba040c91a9bf 1-61
+src/features/entries/model/entryKind.test.ts
+  s_48eaf81900e522::t_8348470a4ca2a1 1-9
+src/features/entries/model/entryKind.ts
+  s_48eaf81900e522::t_6ad1a30874e7f8 1-9
+src/features/entries/model/entryTime.ts
+  s_48eaf81900e522::t_0dd1d3910aee7a 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5b00d67ae0adb902631134510cfa7fc9018ea8f1",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
