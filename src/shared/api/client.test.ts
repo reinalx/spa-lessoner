@@ -1,25 +1,23 @@
 import { http, HttpResponse } from 'msw'
-import createClient from 'openapi-fetch'
-import { describe, expect, it } from 'vitest'
+import createClient, { type Middleware } from 'openapi-fetch'
+import { afterEach, describe, expect, it } from 'vitest'
 import { server } from '@/shared/test/server'
 import { ApiError } from './ApiError'
-import { throwOnError } from './client'
+import { csrfHeader, throwOnError } from './client'
+
+interface ProbeResponses {
+  responses: { 200: { content: { 'application/json': { ok: boolean } } } }
+}
 
 interface ProbePaths {
-  '/probe': {
-    get: {
-      responses: {
-        200: { content: { 'application/json': { ok: boolean } } }
-      }
-    }
-  }
+  '/probe': { get: ProbeResponses; post: ProbeResponses }
 }
 
 const BASE_URL = 'http://localhost/api'
 
-function probeClient() {
+function probeClient(...middleware: Middleware[]) {
   const client = createClient<ProbePaths>({ baseUrl: BASE_URL })
-  client.use(throwOnError)
+  client.use(...middleware)
   return client
 }
 
@@ -27,7 +25,7 @@ describe('apiClient error handling', () => {
   it('returns the data of a successful response', async () => {
     server.use(http.get(`${BASE_URL}/probe`, () => HttpResponse.json({ ok: true })))
 
-    const { data } = await probeClient().GET('/probe')
+    const { data } = await probeClient(throwOnError).GET('/probe')
 
     expect(data).toEqual({ ok: true })
   })
@@ -49,7 +47,7 @@ describe('apiClient error handling', () => {
       ),
     )
 
-    const error = await probeClient()
+    const error = await probeClient(throwOnError)
       .GET('/probe')
       .catch((e: unknown) => e)
 
@@ -70,7 +68,7 @@ describe('apiClient error handling', () => {
       ),
     )
 
-    const error = await probeClient()
+    const error = await probeClient(throwOnError)
       .GET('/probe')
       .catch((e: unknown) => e)
 
@@ -78,5 +76,48 @@ describe('apiClient error handling', () => {
     expect((error as ApiError).status).toBe(502)
     expect((error as ApiError).code).toBeUndefined()
     expect((error as ApiError).fieldErrors).toEqual([])
+  })
+})
+
+describe('csrfHeader', () => {
+  afterEach(() => {
+    document.cookie = 'XSRF-TOKEN=; max-age=0; path=/'
+  })
+
+  function captureCsrfHeader(method: 'get' | 'post') {
+    let received: string | null = 'not-called'
+    server.use(
+      http[method](`${BASE_URL}/probe`, ({ request }) => {
+        received = request.headers.get('X-XSRF-TOKEN')
+        return HttpResponse.json({ ok: true })
+      }),
+    )
+    return () => received
+  }
+
+  it('sends the token from the cookie on requests that modify', async () => {
+    document.cookie = 'XSRF-TOKEN=abc%3D123; path=/'
+    const header = captureCsrfHeader('post')
+
+    await probeClient(csrfHeader).POST('/probe')
+
+    expect(header()).toBe('abc=123')
+  })
+
+  it('does not send it on reads', async () => {
+    document.cookie = 'XSRF-TOKEN=abc123; path=/'
+    const header = captureCsrfHeader('get')
+
+    await probeClient(csrfHeader).GET('/probe')
+
+    expect(header()).toBeNull()
+  })
+
+  it('sends nothing when there is no cookie yet', async () => {
+    const header = captureCsrfHeader('post')
+
+    await probeClient(csrfHeader).POST('/probe')
+
+    expect(header()).toBeNull()
   })
 })

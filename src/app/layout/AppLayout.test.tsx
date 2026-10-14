@@ -1,15 +1,21 @@
-import { render, screen, within } from '@testing-library/react'
-import { createMemoryRouter, RouterProvider } from 'react-router'
+import { screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
+import { authHandlers } from '@/features/auth'
+import { renderRoutes } from '@/shared/test/render'
+import { server } from '@/shared/test/server'
 import { routes } from '../router'
 
-function renderAt(path: string) {
-  render(<RouterProvider router={createMemoryRouter(routes, { initialEntries: [path] })} />)
+async function renderAt(path: string) {
+  server.use(authHandlers.signedIn())
+  const view = renderRoutes(routes, path)
+  await screen.findByRole('navigation', { name: 'Principal' })
+  return view
 }
 
 describe('AppLayout', () => {
-  it('shows the four sections in the main navigation', () => {
-    renderAt('/')
+  it('shows the four sections in the main navigation', async () => {
+    await renderAt('/')
 
     const navigation = screen.getByRole('navigation', { name: 'Principal' })
     expect(
@@ -19,11 +25,37 @@ describe('AppLayout', () => {
     ).toEqual(['Registros', 'Clases', 'Métricas', 'Etiquetas'])
   })
 
-  it('marks the current section and renders its page', () => {
-    renderAt('/metricas')
+  it('marks the current section and shows its title in the top bar', async () => {
+    await renderAt('/metricas')
 
     expect(screen.getByRole('link', { name: 'Métricas' })).toHaveAttribute('aria-current', 'page')
     expect(screen.getByRole('link', { name: 'Registros' })).not.toHaveAttribute('aria-current')
     expect(screen.getByRole('heading', { level: 1, name: 'Métricas' })).toBeInTheDocument()
+  })
+
+  it.each([
+    ['/', 'Registros'],
+    ['/clases', 'Clases'],
+    ['/metricas', 'Métricas'],
+    ['/etiquetas', 'Etiquetas'],
+  ])('offers to log out from %s', async (path, title) => {
+    await renderAt(path)
+
+    expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Más opciones' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Cerrar sesión' })).toBeInTheDocument()
+  })
+
+  it('only has the log out menu item while the menu is open', async () => {
+    await renderAt('/')
+    expect(screen.queryByRole('menuitem')).not.toBeInTheDocument()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Más opciones' }))
+
+    expect(screen.getByRole('menuitem', { name: /Cerrar sesión/ })).toBeInTheDocument()
+
+    await userEvent.keyboard('{Escape}')
+
+    expect(screen.queryByRole('menuitem')).not.toBeInTheDocument()
   })
 })

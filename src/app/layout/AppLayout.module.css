@@ -2,16 +2,31 @@
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto auto 1fr;
   grid-template-areas:
+    'topbar'
     'session'
     'main';
   min-height: 100dvh;
 }
 
 .sidebar,
-.brand {
+.brand,
+.logout {
   display: none;
+}
+
+.topbar {
+  grid-area: topbar;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-3) var(--space-2) var(--space-5);
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 800;
 }
 
 .session {
@@ -22,7 +37,7 @@
 .main {
   grid-area: main;
   min-width: 0;
-  padding: var(--space-4) var(--space-4)
+  padding: var(--space-2) var(--space-4)
     calc(var(--bottom-nav-height) + 88px + env(safe-area-inset-bottom));
 }
 
@@ -75,12 +90,13 @@
 @media (min-width: 900px) {
   .layout {
     grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
-    grid-template-rows: auto auto auto 1fr;
+    grid-template-rows: auto auto auto 1fr auto;
     grid-template-areas:
-      'brand main'
+      'brand topbar'
       'action main'
       'nav main'
-      'session main';
+      'session main'
+      'logout main';
   }
 
   .sidebar {
@@ -95,6 +111,18 @@
     display: block;
     grid-area: brand;
     padding: var(--space-5) var(--space-5) 0;
+  }
+
+  .topbar {
+    padding: var(--space-6) var(--space-6) 0;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .more {
+    display: none;
   }
 
   .action {
@@ -143,7 +171,15 @@
     padding: var(--space-4);
   }
 
+  .logout {
+    display: block;
+    grid-area: logout;
+    margin: 0 var(--space-4) var(--space-5);
+    padding-top: var(--space-3);
+    box-shadow: 0 -1px 0 var(--color-line);
+  }
+
   .main {
-    padding: var(--space-6);
+    padding: var(--space-5) var(--space-6) var(--space-6);
   }
 }

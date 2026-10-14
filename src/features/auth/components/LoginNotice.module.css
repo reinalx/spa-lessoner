@@ -1,0 +1,78 @@
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: var(--space-3) 14px;
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.notice svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.error {
+  background: var(--color-error-bg);
+  color: var(--color-error-ink);
+  box-shadow: 0 0 0 1px var(--color-error-line);
+}
+
+.success {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  box-shadow: 0 0 0 1px var(--color-success-line);
+}
+
+.pending {
+  background: var(--color-pending-bg);
+  color: var(--color-pending);
+  box-shadow: 0 0 0 1px var(--color-pending-line);
+}
+
+.locked {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--color-ink);
+  color: #fff;
+}
+
+.lockIcon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--color-marker);
+  color: var(--color-ink);
+}
+
+.lockText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lockTitle {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.lockDetail {
+  color: var(--color-line-strong);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.countdown {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-marker);
+}

@@ -1,4 +1,6 @@
 import { useId, type ReactNode } from 'react'
+import { cx } from './cx'
+import { motion } from './motion'
 import styles from './TextField.module.css'
 
 export interface FieldProps {
@@ -39,7 +41,7 @@ export function Field({
       </label>
       {children({ id, 'aria-invalid': error ? true : undefined, 'aria-describedby': describedBy })}
       {error ? (
-        <div id={errorId} className={styles.error}>
+        <div id={errorId} className={cx(styles.error, motion.rise)}>
           {error}
         </div>
       ) : (

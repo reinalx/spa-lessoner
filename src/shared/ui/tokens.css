@@ -15,12 +15,16 @@
 
   --color-error: #c2410c;
   --color-error-bg: #fdeee6;
+  --color-error-ink: #9a3412;
+  --color-error-line: #f6cdb6;
   --color-improvement: #1d4ed8;
   --color-improvement-bg: #e8eefd;
   --color-pending: #7a4e00;
   --color-pending-bg: #fcefc7;
+  --color-pending-line: #f1db9b;
   --color-success: #15803d;
   --color-success-bg: #e7f5ec;
+  --color-success-line: #bfe3cc;
   --color-danger: #b91c1c;
   --color-focus: #1d4ed8;
   --color-scrim: rgb(22 24 29 / 0.45);
@@ -44,6 +48,10 @@
   --shadow-card: 0 0 0 1px var(--color-line), 0 1px 2px rgb(22 24 29 / 0.06);
   --shadow-raised: 0 8px 24px rgb(22 24 29 / 0.24);
   --shadow-sheet: 0 -8px 32px rgb(22 24 29 / 0.18);
+
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   --touch-target: 44px;
   --bottom-nav-height: 72px;
