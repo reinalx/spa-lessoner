@@ -1,0 +1,55 @@
+import { render, screen, within } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
+import { entry } from '../testing/entriesHandlers'
+import { EntryCard } from './EntryCard'
+
+const at1835 = new Date(2026, 9, 13, 18, 35).toISOString()
+
+describe('EntryCard', () => {
+  it('shows an error with its time, what was said struck out and the corrected part marked', () => {
+    render(
+      <EntryCard
+        entry={entry({
+          originalText: 'She explained me the problem.',
+          correctedText: 'She explained the problem to me.',
+          occurredAt: at1835,
+        })}
+      />,
+    )
+
+    const card = screen.getByRole('article')
+    expect(within(card).getByText('Error')).toBeInTheDocument()
+    expect(within(card).getByText('Pendiente')).toBeInTheDocument()
+    expect(within(card).getByText('18:35')).toBeInTheDocument()
+    expect(within(card).getByText('She explained me the problem.').tagName).toBe('DEL')
+    expect(card.querySelector('mark')).toHaveTextContent('the problem to me')
+  })
+
+  it('marks only the corrected word', () => {
+    render(
+      <EntryCard
+        entry={entry({
+          originalText: 'The bridge was build in 1990.',
+          correctedText: 'The bridge was built in 1990.',
+        })}
+      />,
+    )
+
+    expect(screen.getByRole('article').querySelector('mark')).toHaveTextContent(/^built$/)
+  })
+
+  it('shows the explanation and is not pending when it has one', () => {
+    render(
+      <EntryCard entry={entry({ explanation: 'Age goes with the verb to be', pending: false })} />,
+    )
+
+    expect(screen.getByText('Age goes with the verb to be')).toBeInTheDocument()
+    expect(screen.queryByText('Pendiente')).not.toBeInTheDocument()
+  })
+
+  it('does not mark anything when the corrected phrase has no changes', () => {
+    render(<EntryCard entry={entry({ originalText: 'Fine.', correctedText: 'Fine.' })} />)
+
+    expect(screen.getByRole('article').querySelector('mark')).toBeNull()
+  })
+})
