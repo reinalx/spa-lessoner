@@ -1,0 +1,19 @@
+openspec/changes/11-anadir-y-refrescar/tasks.md
+  s_48eaf81900e522::t_f061cbed024f99 3,9,12,17,19,23,28,38,52,60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "09c4a269aa3a81be27c3cbf12d6c67d4157d19ab",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
