@@ -1,0 +1,29 @@
+src/features/auth/components/SessionBoundary.test.tsx
+  s_8f1856a197c775::t_048f0a00371166 1-94
+src/features/auth/components/SessionBoundary.tsx
+  s_8f1856a197c775::t_55147fb424f972 2,8,10
+src/shared/test/setup.ts
+  s_8f1856a197c775::t_dfd7a77949159b 19-25
+src/shared/ui/SplashScreen.tsx
+  s_8f1856a197c775::t_88d2d634a6d8ee 4,55
+src/shared/ui/index.ts
+  s_8f1856a197c775::t_3ab97a5e49a34d 15
+src/shared/ui/splash.ts
+  s_8f1856a197c775::t_68361381374772 1-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "530364e3df02c8c07eaf98a08c09ae89359c5464",
+  "prompts": {},
+  "sessions": {
+    "s_8f1856a197c775": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "79a80122-ade4-4757-98da-20ae102799b4",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
