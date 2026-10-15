@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import {
+  deviceTimeZone,
   describeStart,
   describeStartedLine,
   formatClockTime,
   formatDuration,
+  formatClassStart,
   formatElapsed,
+  formatMonth,
   formatTimeRange,
+  monthKey,
 } from './time'
 
 const start = (hours: number, minutes = 0, day = 13) =>
@@ -88,5 +92,37 @@ describe('formatTimeRange', () => {
     [45, 'mar 13 oct · 18:00–19:05 · 45 min'],
   ])('writes %i minutes as "%s"', (minutes, expected) => {
     expect(formatTimeRange(session, minutes)).toBe(expected)
+  })
+})
+
+describe('formatClassStart', () => {
+  it('writes the day and the local start time', () => {
+    expect(formatClassStart(start(18, 0, 8))).toBe('jue 8 oct · 18:00')
+  })
+})
+
+describe('formatMonth', () => {
+  it.each([
+    ['2026-10', 'Octubre 2026'],
+    ['2026-09', 'Septiembre 2026'],
+    ['2027-01', 'Enero 2027'],
+  ])('writes %s as %s', (month, expected) => {
+    expect(formatMonth(month)).toBe(expected)
+  })
+})
+
+describe('monthKey', () => {
+  it('uses the month of the time zone, not the one of the instant in UTC', () => {
+    const startedAt = '2026-10-31T23:30:00Z'
+
+    expect(monthKey(startedAt, 'UTC')).toBe('2026-10')
+    expect(monthKey(startedAt, 'Europe/Madrid')).toBe('2026-11')
+    expect(monthKey(startedAt, 'America/Bogota')).toBe('2026-10')
+  })
+})
+
+describe('deviceTimeZone', () => {
+  it('is an IANA zone the server accepts', () => {
+    expect(deviceTimeZone()).toMatch(/^[A-Za-z_]+(\/[A-Za-z_+-]+)*$/)
   })
 })
