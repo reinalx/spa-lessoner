@@ -240,6 +240,52 @@ paths:
                 $ref: '#/components/schemas/ClassSessionAlreadyActiveProblem'
         '500':
           $ref: '#/components/responses/InternalServerError'
+    get:
+      tags:
+        - class-sessions
+      operationId: listClassSessions
+      summary: List the finished classes
+      description: |
+        The finished classes of the authenticated owner, most recent first (startedAt, then id), with their duration and their number of mistakes, improvements and pending entries. The class in progress is never listed. Months are computed with the time zone of the client.
+      parameters:
+        - name: timeZone
+          in: query
+          required: true
+          description: IANA region time zone of the client. Months are computed with it.
+          schema:
+            type: string
+            maxLength: 64
+            example: Europe/Madrid
+        - name: page
+          in: query
+          description: Page number, starting at 0
+          schema:
+            type: integer
+            format: int32
+            minimum: 0
+            default: 0
+        - name: size
+          in: query
+          description: Classes per page
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 50
+            default: 20
+      responses:
+        '200':
+          description: A page of finished classes
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClassSessionPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
   /class-sessions/active:
     get:
       tags:
@@ -731,22 +777,92 @@ components:
           type: integer
           format: int32
           minimum: 1
-    StartClassSessionRequest:
+    ClassSessionPage:
       type: object
+      required:
+        - items
+        - months
+        - page
+        - size
+        - totalElements
+        - totalPages
       properties:
-        title:
-          type: string
-          nullable: true
-          maxLength: 120
-        note:
-          type: string
-          nullable: true
-          maxLength: 1000
-        finishActive:
-          type: boolean
-          default: false
+        items:
+          type: array
+          description: Finished classes, most recent first (startedAt, then id). The one in progress is never listed.
+          items:
+            $ref: '#/components/schemas/ClassSessionOverview'
+        months:
+          type: array
           description: |
-            Finish the class in progress, if any, at the same instant the new one starts. Without it, starting while a class is in progress answers 409 CLASS_SESSION_ALREADY_ACTIVE.
+            One element per month with some class in items, most recent first. classCount is the owner's total of finished classes starting in that month, in the requested time zone, whether or not they are in this page.
+          items:
+            $ref: '#/components/schemas/ClassSessionMonth'
+        page:
+          type: integer
+          format: int32
+          minimum: 0
+        size:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 50
+        totalElements:
+          type: integer
+          format: int64
+          minimum: 0
+        totalPages:
+          type: integer
+          format: int32
+          minimum: 0
+    ClassSessionOverview:
+      type: object
+      description: Same values as ClassSessionSummary of the class, without topTags
+      required:
+        - session
+        - durationMinutes
+        - entryCount
+        - errorCount
+        - improvementCount
+        - pendingCount
+      properties:
+        session:
+          $ref: '#/components/schemas/ClassSession'
+        durationMinutes:
+          type: integer
+          format: int32
+          minimum: 0
+        entryCount:
+          type: integer
+          format: int32
+          minimum: 0
+        errorCount:
+          type: integer
+          format: int32
+          minimum: 0
+          description: Until entries have a type, every entry counts as a mistake.
+        improvementCount:
+          type: integer
+          format: int32
+          minimum: 0
+        pendingCount:
+          type: integer
+          format: int32
+          minimum: 0
+    ClassSessionMonth:
+      type: object
+      required:
+        - month
+        - classCount
+      properties:
+        month:
+          type: string
+          pattern: ^\d{4}-(0[1-9]|1[0-2])$
+          example: 2026-10
+        classCount:
+          type: integer
+          format: int32
+          minimum: 1
     ClassSession:
       type: object
       required:
@@ -779,6 +895,22 @@ components:
           format: date-time
           nullable: true
           description: Null while the class is in progress
+    StartClassSessionRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          nullable: true
+          maxLength: 120
+        note:
+          type: string
+          nullable: true
+          maxLength: 1000
+        finishActive:
+          type: boolean
+          default: false
+          description: |
+            Finish the class in progress, if any, at the same instant the new one starts. Without it, starting while a class is in progress answers 409 CLASS_SESSION_ALREADY_ACTIVE.
     ClassSessionAlreadyActiveProblem:
       description: There is already a class in progress. The code is CLASS_SESSION_ALREADY_ACTIVE.
       allOf:

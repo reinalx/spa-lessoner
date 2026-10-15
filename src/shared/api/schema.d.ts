@@ -131,7 +131,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /**
+         * List the finished classes
+         * @description The finished classes of the authenticated owner, most recent first (startedAt, then id), with their duration and their number of mistakes, improvements and pending entries. The class in progress is never listed. Months are computed with the time zone of the client.
+         */
+        get: operations["listClassSessions"];
         put?: never;
         /**
          * Start a class session
@@ -418,14 +422,42 @@ export interface components {
             /** Format: int32 */
             count: number;
         };
-        StartClassSessionRequest: {
-            title?: string | null;
-            note?: string | null;
+        ClassSessionPage: {
+            /** @description Finished classes, most recent first (startedAt, then id). The one in progress is never listed. */
+            items: components["schemas"]["ClassSessionOverview"][];
+            /** @description One element per month with some class in items, most recent first. classCount is the owner's total of finished classes starting in that month, in the requested time zone, whether or not they are in this page. */
+            months: components["schemas"]["ClassSessionMonth"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: int64 */
+            totalElements: number;
+            /** Format: int32 */
+            totalPages: number;
+        };
+        /** @description Same values as ClassSessionSummary of the class, without topTags */
+        ClassSessionOverview: {
+            session: components["schemas"]["ClassSession"];
+            /** Format: int32 */
+            durationMinutes: number;
+            /** Format: int32 */
+            entryCount: number;
             /**
-             * @description Finish the class in progress, if any, at the same instant the new one starts. Without it, starting while a class is in progress answers 409 CLASS_SESSION_ALREADY_ACTIVE.
-             * @default false
+             * Format: int32
+             * @description Until entries have a type, every entry counts as a mistake.
              */
-            finishActive: boolean;
+            errorCount: number;
+            /** Format: int32 */
+            improvementCount: number;
+            /** Format: int32 */
+            pendingCount: number;
+        };
+        ClassSessionMonth: {
+            /** @example 2026-10 */
+            month: string;
+            /** Format: int32 */
+            classCount: number;
         };
         ClassSession: {
             /** Format: uuid */
@@ -447,6 +479,15 @@ export interface components {
              * @description Null while the class is in progress
              */
             endedAt: string | null;
+        };
+        StartClassSessionRequest: {
+            title?: string | null;
+            note?: string | null;
+            /**
+             * @description Finish the class in progress, if any, at the same instant the new one starts. Without it, starting while a class is in progress answers 409 CLASS_SESSION_ALREADY_ACTIVE.
+             * @default false
+             */
+            finishActive: boolean;
         };
         /** @description There is already a class in progress. The code is CLASS_SESSION_ALREADY_ACTIVE. */
         ClassSessionAlreadyActiveProblem: components["schemas"]["Problem"] & {
@@ -732,6 +773,36 @@ export interface operations {
                     "application/json": components["schemas"]["Tag"][];
                 };
             };
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    listClassSessions: {
+        parameters: {
+            query: {
+                /** @description IANA region time zone of the client. Months are computed with it. */
+                timeZone: string;
+                /** @description Page number, starting at 0 */
+                page?: number;
+                /** @description Classes per page */
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A page of finished classes */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassSessionPage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
             500: components["responses"]["InternalServerError"];
         };
