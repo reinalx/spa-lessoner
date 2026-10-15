@@ -10,5 +10,6 @@ export {
   classSession,
   classSessionEntries,
   classSessionHandlers,
+  classSessionOverview,
   classSessionSummary,
 } from './testing/classSessionHandlers'
