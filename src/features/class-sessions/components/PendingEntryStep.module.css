@@ -1,5 +1,6 @@
 .form {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: var(--space-4);
 }
@@ -13,10 +14,18 @@
   background: var(--color-paper);
 }
 
+/* The bar covers the bottom padding of the sheet so nothing shows through under it. */
 .actions {
+  position: sticky;
+  bottom: calc(-28px - env(safe-area-inset-bottom));
+  z-index: 1;
   display: grid;
   grid-template-columns: 1fr 1.5fr;
   gap: var(--space-3);
+  margin: auto 0 calc(-28px - env(safe-area-inset-bottom));
+  padding: var(--space-4) 0 calc(28px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-line);
+  background: var(--color-surface);
 }
 
 .actions button {
@@ -25,7 +34,10 @@
 
 @media (min-width: 900px) {
   .actions {
+    bottom: calc(-1 * var(--space-5));
     display: flex;
     justify-content: flex-end;
+    margin-bottom: calc(-1 * var(--space-5));
+    padding: var(--space-5) 0 var(--space-5);
   }
 }
