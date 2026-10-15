@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { entry } from '@/features/entries'
-import { pendingQueue } from './pendingQueue'
+import { tagNamed } from '@/features/tags'
+import { pendingGaps, pendingQueue } from './pendingQueue'
 
 describe('pendingQueue', () => {
   it('keeps only the pending entries, the oldest first', () => {
@@ -24,5 +25,26 @@ describe('pendingQueue', () => {
     pendingQueue(entries)
 
     expect(entries).toEqual(before)
+  })
+})
+
+describe('pendingGaps', () => {
+  it('asks for both the explanation and the tags when the entry has neither', () => {
+    expect(pendingGaps(entry())).toEqual({ explanation: true, tags: true })
+  })
+
+  it('asks only for what the entry lacks', () => {
+    expect(pendingGaps(entry({ explanation: 'Third person' }))).toEqual({
+      explanation: false,
+      tags: true,
+    })
+    expect(pendingGaps(entry({ tags: [tagNamed('Gramática')] }))).toEqual({
+      explanation: true,
+      tags: false,
+    })
+  })
+
+  it('does not count a blank explanation as written', () => {
+    expect(pendingGaps(entry({ explanation: '  ' })).explanation).toBe(true)
   })
 })
