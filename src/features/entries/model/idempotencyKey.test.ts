@@ -7,6 +7,7 @@ const draft = {
   correctedText: 'I am 30',
   explanation: '',
   tagIds: [],
+  classSessionId: null,
 }
 
 describe('idempotencyKey', () => {
@@ -43,5 +44,12 @@ describe('idempotencyKey', () => {
 
     expect(keyForAttempt({ ...draft, correctedText: 'I am 31' }, attempt)).not.toBe('key-1')
     expect(keyForAttempt(draft, null)).toMatch(UUID_V4)
+  })
+
+  it('asks for a new key when the class changes', () => {
+    const attempt = { key: 'key-1', content: { ...draft, classSessionId: 'class-1' } }
+
+    expect(keyForAttempt({ ...draft, classSessionId: 'class-1' }, attempt)).toBe('key-1')
+    expect(keyForAttempt({ ...draft, classSessionId: 'class-2' }, attempt)).not.toBe('key-1')
   })
 })

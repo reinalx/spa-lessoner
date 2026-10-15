@@ -28,6 +28,18 @@ const PRESENTATIONS = {
     icon: 'alert',
     text: 'No se ha podido guardar. Inténtalo de nuevo.',
   },
+  classInProgress: {
+    tone: 'error',
+    role: 'alert',
+    icon: 'alert',
+    text: 'Ha empezado una clase. La entrada se guardará en ella.',
+  },
+  classNotFound: {
+    tone: 'error',
+    role: 'alert',
+    icon: 'alert',
+    text: 'Esa clase ya no existe. Elige otra.',
+  },
 } satisfies Record<CaptureNotice, Presentation>
 
 interface EntryNoticeProps {

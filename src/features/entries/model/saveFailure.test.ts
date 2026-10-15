@@ -50,6 +50,15 @@ describe('saveFailure', () => {
     })
   })
 
+  it('tells a class that has started or no longer exists apart', () => {
+    expect(saveFailure(apiError(409, 'CLASS_SESSION_ALREADY_ACTIVE'))).toEqual({
+      kind: 'classInProgress',
+    })
+    expect(saveFailure(apiError(404, 'CLASS_SESSION_NOT_FOUND'))).toEqual({
+      kind: 'classNotFound',
+    })
+  })
+
   it('tells a reused key and an ended session apart', () => {
     expect(saveFailure(apiError(409, 'IDEMPOTENCY_KEY_REUSED'))).toEqual({ kind: 'keyReused' })
     expect(saveFailure(apiError(401, 'SESSION_EXPIRED'))).toEqual({ kind: 'sessionEnded' })

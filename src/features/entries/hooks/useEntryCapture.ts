@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
+import { invalidateDependentQueries } from '@/shared/api/dependentQueries'
 import { tagsQueryKeys } from '@/features/tags'
 import type { Entry } from '../api/entriesApi'
 import { clearUnsaved, loadUnsaved, storeUnsaved } from '../model/draftStorage'
@@ -19,7 +20,7 @@ import { keyForAttempt, type Attempt } from '../model/idempotencyKey'
 import { saveFailure } from '../model/saveFailure'
 import { useRegisterEntry } from './useRegisterEntry'
 
-export type CaptureNotice = 'saved' | 'offline' | 'unexpected'
+export type CaptureNotice = 'saved' | 'offline' | 'unexpected' | 'classInProgress' | 'classNotFound'
 
 const SAVED_NOTICE_MS = 4000
 
@@ -73,6 +74,15 @@ export function useEntryCapture({
     setNotice((current) => (current === 'saved' ? null : current))
   }, [])
 
+  const changeClass = useCallback((classSessionId: string | null) => {
+    setDraft((current) => ({ ...current, classSessionId }))
+    setNotice((current) => (current === 'saved' || current === 'classNotFound' ? null : current))
+  }, [])
+
+  const releaseClass = useCallback(() => {
+    if (!hasStoredDraft.current) setDraft((current) => ({ ...current, classSessionId: null }))
+  }, [])
+
   const reject = (found: FieldErrors) => {
     setErrors(found)
     const field = firstInvalidField(found)
@@ -83,7 +93,7 @@ export function useEntryCapture({
     clearUnsaved(draftSlot)
     hasStoredDraft.current = false
     lastAttempt.current = null
-    setDraft(emptyDraft)
+    setDraft((current) => ({ ...emptyDraft, classSessionId: current.classSessionId }))
     setErrors({})
     setTagsNotice(null)
     setSavedText(savedMessage?.(entry) ?? null)
@@ -101,6 +111,13 @@ export function useEntryCapture({
       setDraft((current) => withoutTags(current, failure.tagIds))
       void queryClient.invalidateQueries({ queryKey: tagsQueryKeys.all })
       setTagsNotice(TAG_GONE_MESSAGE)
+      return
+    }
+    if (failure.kind === 'classInProgress' || failure.kind === 'classNotFound') {
+      lastAttempt.current = null
+      setDraft((current) => ({ ...current, classSessionId: null }))
+      invalidateDependentQueries(queryClient, 'entries')
+      setNotice(failure.kind)
       return
     }
     if (failure.kind === 'keyReused') {
@@ -140,6 +157,8 @@ export function useEntryCapture({
     saving: registration.isPending,
     change,
     changeTags,
+    changeClass,
+    releaseClass,
     save,
   }
 }

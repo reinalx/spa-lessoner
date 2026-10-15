@@ -3,6 +3,7 @@ import type { Entry } from '../api/entriesApi'
 import { Button } from '@/shared/ui'
 import { TagPicker, type TagPickerHandle } from '@/features/tags'
 import { useEntryCapture } from '../hooks/useEntryCapture'
+import type { ClassFieldSlot } from '../model/classFieldSlot'
 import { savedMessage } from '../model/savedMessage'
 import { EntryNotice } from './EntryNotice'
 import { EntryPhraseFields, type EntryPhraseFieldsHandle } from './EntryPhraseFields'
@@ -10,14 +11,16 @@ import styles from './EntryForm.module.css'
 
 export interface EntryFormHandle {
   focusFirstField: () => void
+  releaseClass: () => void
 }
 
 interface EntryFormProps {
   ref?: Ref<EntryFormHandle>
   onSaved?: (entry: Entry) => void
+  renderClassField?: ClassFieldSlot
 }
 
-export function EntryForm({ ref, onSaved }: EntryFormProps) {
+export function EntryForm({ ref, onSaved, renderClassField }: EntryFormProps) {
   const phrases = useRef<EntryPhraseFieldsHandle>(null)
   const tags = useRef<TagPickerHandle>(null)
 
@@ -34,6 +37,7 @@ export function EntryForm({ ref, onSaved }: EntryFormProps) {
 
   useImperativeHandle(ref, () => ({
     focusFirstField: () => phrases.current?.focusField('originalText'),
+    releaseClass: capture.releaseClass,
   }))
 
   const { draft, errors, notice } = capture
@@ -46,6 +50,12 @@ export function EntryForm({ ref, onSaved }: EntryFormProps) {
 
   return (
     <form className={styles.form} onSubmit={submit} noValidate>
+      {renderClassField?.({
+        value: draft.classSessionId,
+        onChange: capture.changeClass,
+        mode: 'new',
+        disabled: capture.saving,
+      })}
       <EntryPhraseFields
         ref={phrases}
         draft={draft}

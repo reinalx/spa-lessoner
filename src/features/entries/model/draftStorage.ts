@@ -6,7 +6,8 @@ const STORAGE_KEY = 'lessoner.entries.unsavedDraft'
 function storageKey(slot?: string): string {
   return slot ? `${STORAGE_KEY}.${slot}` : STORAGE_KEY
 }
-const VERSION = 1
+const VERSION = 2
+const READABLE_VERSIONS: readonly unknown[] = [1, VERSION]
 
 export interface UnsavedEntry {
   draft: EntryDraft
@@ -21,13 +22,15 @@ function isTagIds(value: unknown): value is string[] {
   return Array.isArray(value) && value.every(isText)
 }
 
-// A draft saved before the tags existed has no tagIds: it reads as one without tags.
+// A draft saved before the tags existed has no tagIds, and one saved before the class (version 1) has no
+// classSessionId: they read as one without tags and without class.
 function readDraft(value: unknown): EntryDraft | null {
   const draft = value as Partial<Record<keyof EntryDraft, unknown>> | null
   if (typeof draft !== 'object' || draft === null) return null
-  const { originalText, correctedText, explanation, tagIds = [] } = draft
+  const { originalText, correctedText, explanation, tagIds = [], classSessionId = null } = draft
   if (!isText(originalText) || !isText(correctedText) || !isText(explanation)) return null
-  return isTagIds(tagIds) ? { originalText, correctedText, explanation, tagIds } : null
+  if (!isTagIds(tagIds) || (classSessionId !== null && !isText(classSessionId))) return null
+  return { originalText, correctedText, explanation, tagIds, classSessionId }
 }
 
 function readAttempt(value: unknown): Attempt | null {
@@ -42,7 +45,7 @@ export function loadUnsaved(slot?: string): UnsavedEntry | null {
     const stored = localStorage.getItem(storageKey(slot))
     if (stored === null) return null
     const parsed = JSON.parse(stored) as { version?: unknown; draft?: unknown; attempt?: unknown }
-    const draft = parsed.version === VERSION ? readDraft(parsed.draft) : null
+    const draft = READABLE_VERSIONS.includes(parsed.version) ? readDraft(parsed.draft) : null
     return draft && { draft, attempt: readAttempt(parsed.attempt) }
   } catch {
     return null

@@ -7,6 +7,7 @@ export function draftFromEntry(entry: Entry): EntryDraft {
     correctedText: entry.correctedText,
     explanation: entry.explanation ?? '',
     tagIds: entry.tags.map(({ id }) => id),
+    classSessionId: entry.classSessionId,
   }
 }
 
@@ -20,6 +21,9 @@ export function toEditRequest(entry: Entry, draft: EntryDraft): EditEntryRequest
   if (correctedText !== current.correctedText) request.correctedText = correctedText
   if (explanation !== current.explanation.trim()) request.explanation = explanation
   if (!sameTagIds(draft.tagIds, current.tagIds)) request.tagIds = draft.tagIds
+  if (draft.classSessionId !== current.classSessionId) {
+    request.classSession = { id: draft.classSessionId }
+  }
   return Object.keys(request).length > 0 ? request : null
 }
 

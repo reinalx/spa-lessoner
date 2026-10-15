@@ -1,8 +1,9 @@
 import { Badge, cx } from '@/shared/ui'
 import { TagList } from '@/features/tags'
 import type { Entry } from '../api/entriesApi'
+import type { ClassFieldSlot } from '../model/classFieldSlot'
 import { entryKind } from '../model/entryKind'
-import { formatEntryTime } from '../model/entryTime'
+import { formatEntryDateTime, formatEntryTime } from '../model/entryTime'
 import { CorrectedPhrase } from './CorrectedPhrase'
 import { EditEntryButton } from './EditEntryButton'
 import { EntryKindBadge } from './EntryKindBadge'
@@ -11,9 +12,19 @@ import styles from './EntryTable.module.css'
 interface EntryTableProps {
   entries: readonly Entry[]
   highlightedIds?: ReadonlySet<string>
+  isLoggedLate?: (entry: Entry) => boolean
+  renderClassField?: ClassFieldSlot
+  onMoved?: (saved: Entry, movedFrom: string | null) => void
 }
 
-export function EntryTable({ entries, highlightedIds }: EntryTableProps) {
+export function EntryTable({
+  entries,
+  highlightedIds,
+  isLoggedLate,
+  renderClassField,
+  onMoved,
+}: EntryTableProps) {
+  const editing = { renderClassField, onMoved }
   return (
     <div className={styles.scroll} role="region" aria-label="Entradas" tabIndex={0}>
       <table className={styles.table}>
@@ -32,13 +43,21 @@ export function EntryTable({ entries, highlightedIds }: EntryTableProps) {
         <tbody>
           {entries.map((entry) => {
             const kind = entryKind(entry)
+            const loggedLate = isLoggedLate?.(entry) ?? false
             return (
               <tr
                 key={entry.id}
                 className={cx(highlightedIds?.has(entry.id) && styles.highlighted)}
               >
                 <td className={styles.time}>
-                  <time dateTime={entry.occurredAt}>{formatEntryTime(entry.occurredAt)}</time>
+                  <div className={styles.stamp}>
+                    {loggedLate && <Badge tone="neutral">Apuntada después</Badge>}
+                    <time dateTime={entry.occurredAt}>
+                      {loggedLate
+                        ? formatEntryDateTime(entry.occurredAt)
+                        : formatEntryTime(entry.occurredAt)}
+                    </time>
+                  </div>
                 </td>
                 <td>
                   <EntryKindBadge kind={kind} />
@@ -55,13 +74,13 @@ export function EntryTable({ entries, highlightedIds }: EntryTableProps) {
                     {entry.pending && (
                       <span className={styles.pending}>
                         <Badge tone="pending">Pendiente</Badge>
-                        <EditEntryButton entry={entry} variant="complete" />
+                        <EditEntryButton entry={entry} variant="complete" {...editing} />
                       </span>
                     )}
                   </div>
                 </td>
                 <td className={styles.actions}>
-                  <EditEntryButton entry={entry} />
+                  <EditEntryButton entry={entry} {...editing} />
                 </td>
               </tr>
             )

@@ -72,4 +72,16 @@ describe('EntryTable', () => {
     expect(firstRow?.className).not.toMatch(/highlighted/)
     expect(secondRow?.className).toMatch(/highlighted/)
   })
+
+  it('marks only the entries the caller says were logged late', () => {
+    render(
+      <EntryTable entries={[first, second]} isLoggedLate={(candidate) => candidate === first} />,
+    )
+
+    const late = screen.getByRole('row', { name: /I have 30 years/ })
+    const other = screen.getByRole('row', { name: /We arrived to Madrid/ })
+    expect(within(late).getByText('Apuntada después')).toBeInTheDocument()
+    expect(within(late).getByText('mar 13 oct · 18:06')).toBeInTheDocument()
+    expect(within(other).queryByText('Apuntada después')).not.toBeInTheDocument()
+  })
 })

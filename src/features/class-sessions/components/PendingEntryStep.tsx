@@ -60,7 +60,12 @@ export function PendingEntryStep({
         onChange={editor.changeTags}
         error={editor.tagsNotice ?? undefined}
       />
-      {editor.notice && <FailureNotice failure={editor.notice} messages={SAVE_FAILURES} />}
+      {editor.notice && (
+        <FailureNotice
+          failure={editor.notice === 'offline' ? 'offline' : 'unexpected'}
+          messages={SAVE_FAILURES}
+        />
+      )}
       <div className={styles.actions}>
         <Button variant="secondary" size="large" disabled={editor.saving} onClick={onNext}>
           Saltar

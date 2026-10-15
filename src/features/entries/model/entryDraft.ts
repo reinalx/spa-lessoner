@@ -5,9 +5,10 @@ export interface EntryDraft {
   correctedText: string
   explanation: string
   tagIds: string[]
+  classSessionId: string | null
 }
 
-export type EntryField = Exclude<keyof EntryDraft, 'tagIds'>
+export type EntryField = Exclude<keyof EntryDraft, 'tagIds' | 'classSessionId'>
 export type FieldErrors = Partial<Record<EntryField, string>>
 
 export const emptyDraft: EntryDraft = {
@@ -15,6 +16,7 @@ export const emptyDraft: EntryDraft = {
   correctedText: '',
   explanation: '',
   tagIds: [],
+  classSessionId: null,
 }
 
 export const ENTRY_FIELDS: readonly EntryField[] = ['originalText', 'correctedText', 'explanation']
@@ -47,6 +49,7 @@ export function toRequest(draft: EntryDraft): RegisterEntryRequest {
     correctedText: draft.correctedText.trim(),
     ...(explanation !== '' && { explanation }),
     ...(draft.tagIds.length > 0 && { tagIds: draft.tagIds }),
+    ...(draft.classSessionId !== null && { classSession: { id: draft.classSessionId } }),
   }
 }
 
@@ -68,6 +71,7 @@ export function sameContent(a: EntryDraft, b: EntryDraft): boolean {
     left.originalText === right.originalText &&
     left.correctedText === right.correctedText &&
     left.explanation === right.explanation &&
-    sameTagIds(a.tagIds, b.tagIds)
+    sameTagIds(a.tagIds, b.tagIds) &&
+    a.classSessionId === b.classSessionId
   )
 }

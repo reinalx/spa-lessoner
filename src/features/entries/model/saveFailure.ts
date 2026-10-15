@@ -8,6 +8,8 @@ export type SaveFailure =
   | { kind: 'keyReused' }
   | { kind: 'notFound' }
   | { kind: 'tagNotFound'; tagIds: string[] }
+  | { kind: 'classInProgress' }
+  | { kind: 'classNotFound' }
   | { kind: 'sessionEnded' }
   | { kind: 'unexpected' }
 
@@ -30,6 +32,12 @@ export function saveFailure(error: unknown): SaveFailure {
     if (error.status === 404 && error.code === 'ENTRY_NOT_FOUND') return { kind: 'notFound' }
     if (error.status === 404 && error.code === 'TAG_NOT_FOUND') {
       return { kind: 'tagNotFound', tagIds: missingTagIds(error) }
+    }
+    if (error.status === 404 && error.code === 'CLASS_SESSION_NOT_FOUND') {
+      return { kind: 'classNotFound' }
+    }
+    if (error.status === 409 && error.code === 'CLASS_SESSION_ALREADY_ACTIVE') {
+      return { kind: 'classInProgress' }
     }
     if (error.status === 409 && error.code === 'IDEMPOTENCY_KEY_REUSED') {
       return { kind: 'keyReused' }

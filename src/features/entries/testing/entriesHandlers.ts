@@ -7,6 +7,7 @@ type Tag = components['schemas']['Tag']
 type RegisterEntryRequest = components['schemas']['RegisterEntryRequest']
 type EditEntryRequest = components['schemas']['EditEntryRequest']
 type Problem = components['schemas']['Problem']
+type ClassSession = components['schemas']['ClassSession']
 type Status =
   keyof operations['registerEntry']['responses'] | keyof operations['editEntry']['responses']
 
@@ -82,9 +83,18 @@ function registering(respond: (body: RegisterEntryRequest) => Response, onReques
 
 function answering(status: 200 | 201, onRequest?: OnRequest, classSessionId: string | null = null) {
   return registering(
-    (body) => HttpResponse.json(entryFrom(body, classSessionId), { status }),
+    (body) =>
+      HttpResponse.json(entryFrom(body, body.classSession?.id ?? classSessionId), { status }),
     onRequest,
   )
+}
+
+function classInProgress(activeSession: ClassSession) {
+  return problem(409, 'CLASS_SESSION_ALREADY_ACTIVE', 'Conflict', { details: { activeSession } })
+}
+
+function classNotFound() {
+  return problem(404, 'CLASS_SESSION_NOT_FOUND', 'Not Found')
 }
 
 function editedFrom(original: Entry, body: EditEntryRequest): Entry {
@@ -97,6 +107,7 @@ function editedFrom(original: Entry, body: EditEntryRequest): Entry {
     correctedText: body.correctedText ?? original.correctedText,
     explanation,
     tags,
+    classSessionId: body.classSession ? body.classSession.id : original.classSessionId,
     pending: !explanation || !tags.length,
     updatedAt: new Date().toISOString(),
   }
@@ -132,6 +143,11 @@ export const entriesHandlers = {
   keyReused: (onRequest?: OnRequest) =>
     registering(() => problem(409, 'IDEMPOTENCY_KEY_REUSED', 'Conflict'), onRequest),
 
+  registerClassInProgress: (activeSession: ClassSession, onRequest?: OnRequest) =>
+    registering(() => classInProgress(activeSession), onRequest),
+
+  registerClassNotFound: (onRequest?: OnRequest) => registering(() => classNotFound(), onRequest),
+
   registerTagNotFound: (...tagIds: string[]) => registering(() => tagNotFound(tagIds)),
 
   sessionExpired: () => registering(() => problem(401, 'SESSION_EXPIRED', 'Unauthorized')),
@@ -147,6 +163,11 @@ export const entriesHandlers = {
     ),
 
   editNotFound: () => editing(() => problem(404, 'ENTRY_NOT_FOUND', 'Not Found')),
+
+  editClassInProgress: (activeSession: ClassSession, onEdit?: OnEdit) =>
+    editing(() => classInProgress(activeSession), onEdit),
+
+  editClassNotFound: (onEdit?: OnEdit) => editing(() => classNotFound(), onEdit),
 
   editTagNotFound: (...tagIds: string[]) => editing(() => tagNotFound(tagIds)),
 

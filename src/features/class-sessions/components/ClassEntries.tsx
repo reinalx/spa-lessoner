@@ -1,7 +1,10 @@
 import { useMemo } from 'react'
 import { EmptyState, DESKTOP_QUERY, useMediaQuery } from '@/shared/ui'
 import { EntryCard, EntryTable, type Entry } from '@/features/entries'
+import { useEntryMovedNotice } from '../hooks/useEntryMovedNotice'
 import { useNewlyAdded } from '../hooks/useNewlyAdded'
+import { isLoggedLate } from '../model/loggedLate'
+import { classSessionFieldSlot } from './classSessionFieldSlot'
 import styles from './ClassEntries.module.css'
 
 const EMPTY_TITLE = 'Aún no has apuntado nada'
@@ -12,7 +15,13 @@ const EMPTY_TEXT = {
     'Cuando te corrijan algo, escríbelo arriba y pulsa Enter. Lo que guardes aparecerá aquí, lo más reciente arriba.',
 }
 
-export function ClassEntries({ entries }: { entries: readonly Entry[] }) {
+interface ClassEntriesProps {
+  entries: readonly Entry[]
+  session: { endedAt?: string | null }
+}
+
+export function ClassEntries({ entries, session }: ClassEntriesProps) {
+  const onMoved = useEntryMovedNotice()
   const desktop = useMediaQuery(DESKTOP_QUERY)
   const ids = useMemo(() => entries.map(({ id }) => id), [entries])
   const highlighted = useNewlyAdded(ids)
@@ -29,11 +38,27 @@ export function ClassEntries({ entries }: { entries: readonly Entry[] }) {
       </div>
     )
   }
-  if (desktop) return <EntryTable entries={entries} highlightedIds={highlighted} />
+  const editing = { renderClassField: classSessionFieldSlot, onMoved }
+  if (desktop) {
+    return (
+      <EntryTable
+        entries={entries}
+        highlightedIds={highlighted}
+        isLoggedLate={({ occurredAt }) => isLoggedLate(occurredAt, session)}
+        {...editing}
+      />
+    )
+  }
   return (
     <div className={styles.cards}>
       {entries.map((entry) => (
-        <EntryCard key={entry.id} entry={entry} highlighted={highlighted.has(entry.id)} />
+        <EntryCard
+          key={entry.id}
+          entry={entry}
+          highlighted={highlighted.has(entry.id)}
+          loggedLate={isLoggedLate(entry.occurredAt, session)}
+          {...editing}
+        />
       ))}
     </div>
   )

@@ -6,6 +6,7 @@ const draft = {
   correctedText: 'I am 30',
   explanation: 'Age',
   tagIds: ['tag-1', 'tag-2'],
+  classSessionId: 'class-1',
 }
 const unsaved = { draft, attempt: { key: 'key-1', content: draft } }
 
@@ -52,9 +53,44 @@ describe('draftStorage', () => {
     )
 
     expect(loadUnsaved()).toEqual({
-      draft: { ...before, tagIds: [] },
-      attempt: { key: 'key-1', content: { ...before, tagIds: [] } },
+      draft: { ...before, tagIds: [], classSessionId: null },
+      attempt: { key: 'key-1', content: { ...before, tagIds: [], classSessionId: null } },
     })
+  })
+
+  it('reads a draft of version 1 as one without class', () => {
+    const before = {
+      originalText: draft.originalText,
+      correctedText: draft.correctedText,
+      explanation: draft.explanation,
+      tagIds: draft.tagIds,
+    }
+    localStorage.setItem(
+      'lessoner.entries.unsavedDraft',
+      JSON.stringify({ version: 1, draft: before }),
+    )
+
+    expect(loadUnsaved()?.draft).toEqual({ ...before, classSessionId: null })
+  })
+
+  it('stores the version 2 with the class', () => {
+    storeUnsaved(unsaved)
+
+    expect(JSON.parse(localStorage.getItem('lessoner.entries.unsavedDraft') ?? '{}')).toMatchObject(
+      {
+        version: 2,
+        draft: { classSessionId: 'class-1' },
+      },
+    )
+  })
+
+  it('discards a draft whose class is not an id', () => {
+    localStorage.setItem(
+      'lessoner.entries.unsavedDraft',
+      JSON.stringify({ version: 2, draft: { ...draft, classSessionId: 7 } }),
+    )
+
+    expect(loadUnsaved()).toBeNull()
   })
 
   it('discards a draft whose tags are not a list of ids', () => {

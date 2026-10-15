@@ -94,4 +94,20 @@ describe('EntryCard', () => {
 
     expect(screen.getByRole('article').querySelector('mark')).toBeNull()
   })
+
+  it('marks an entry logged after its class with the date and the time', () => {
+    render(<EntryCard entry={entry({ occurredAt: at1835 })} loggedLate />)
+
+    const card = screen.getByRole('article')
+    expect(within(card).getByText('Apuntada después')).toBeInTheDocument()
+    expect(within(card).getByText('mar 13 oct · 18:35')).toBeInTheDocument()
+  })
+
+  it('shows only the time and no mark when it is not logged late', () => {
+    render(<EntryCard entry={entry({ occurredAt: at1835 })} />)
+
+    const card = screen.getByRole('article')
+    expect(within(card).queryByText('Apuntada después')).not.toBeInTheDocument()
+    expect(within(card).getByText('18:35')).toBeInTheDocument()
+  })
 })

@@ -20,7 +20,12 @@ describe('draftFromEntry', () => {
       correctedText: 'I am 30 years old',
       explanation: 'Age goes with to be',
       tagIds: [grammar.id],
+      classSessionId: null,
     })
+  })
+
+  it('takes the class of the entry', () => {
+    expect(draftFromEntry(entry({ classSessionId: 'class-1' })).classSessionId).toBe('class-1')
   })
 
   it('turns a missing explanation into an empty one', () => {
@@ -36,7 +41,13 @@ describe('toEditRequest', () => {
   })
 
   it('has each changed field', () => {
-    const draft = { originalText: 'a', correctedText: 'b', explanation: 'c', tagIds: [articles.id] }
+    const draft = {
+      originalText: 'a',
+      correctedText: 'b',
+      explanation: 'c',
+      tagIds: [articles.id],
+      classSessionId: null,
+    }
 
     expect(toEditRequest(saved, draft)).toEqual({
       originalText: 'a',
@@ -81,6 +92,35 @@ describe('toEditRequest', () => {
     const pending = entry({ explanation: null })
 
     expect(toEditRequest(pending, { ...draftFromEntry(pending), explanation: '  ' })).toBeNull()
+  })
+})
+
+describe('toEditRequest with the class', () => {
+  const inClass = entry({ ...saved, classSessionId: 'class-1' })
+
+  it('has only the class when it is the only change', () => {
+    expect(
+      toEditRequest(inClass, { ...draftFromEntry(inClass), classSessionId: 'class-2' }),
+    ).toEqual({ classSession: { id: 'class-2' } })
+  })
+
+  it('sends a null id to take the entry out of its class', () => {
+    expect(toEditRequest(inClass, { ...draftFromEntry(inClass), classSessionId: null })).toEqual({
+      classSession: { id: null },
+    })
+  })
+
+  it('sends the class of an entry without one', () => {
+    expect(toEditRequest(saved, { ...draftFromEntry(saved), classSessionId: 'class-2' })).toEqual({
+      classSession: { id: 'class-2' },
+    })
+  })
+
+  it('does not send the class when it is the same', () => {
+    expect(toEditRequest(inClass, draftFromEntry(inClass))).toBeNull()
+    expect(
+      toEditRequest(inClass, { ...draftFromEntry(inClass), correctedText: 'I am thirty' }),
+    ).not.toHaveProperty('classSession')
   })
 })
 
