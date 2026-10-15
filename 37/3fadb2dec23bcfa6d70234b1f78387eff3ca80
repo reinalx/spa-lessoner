@@ -1,0 +1,111 @@
+src/app/layout/EntryAction.tsx
+  s_48eaf81900e522::t_747e8083656077 1,7
+src/features/class-sessions/components/ClassEntries.tsx
+  s_48eaf81900e522::t_4d36ebd46da526 4,6-7,18-24,41-51,55-61
+src/features/class-sessions/components/ClassSessionField.module.css
+  s_48eaf81900e522::t_d0dfc20002f27c 1,17,34-40,42,44-46,53-60,74,78-96,102-105
+src/features/class-sessions/components/ClassSessionField.tsx
+  s_48eaf81900e522::t_b3ff4a61da5c28 1-136
+src/features/class-sessions/components/ClassSessionOptions.module.css
+  s_48eaf81900e522::t_e472858c000d44 1-103
+src/features/class-sessions/components/ClassSessionOptions.tsx
+  s_48eaf81900e522::t_22616d919f4597 1-161
+src/features/class-sessions/components/ClassSessionPicker.module.css
+  s_48eaf81900e522::t_d74abd7fed48f2 1-45
+src/features/class-sessions/components/ClassSessionPicker.tsx
+  s_48eaf81900e522::t_76600669a0ef9b 1-73,76-90,92-97
+src/features/class-sessions/components/PendingEntryStep.tsx
+  s_48eaf81900e522::t_aa9b88a10f30d9 63-68
+src/features/class-sessions/components/classSessionFieldSlot.tsx
+  s_48eaf81900e522::t_6d38d05d44e7f0 1-4
+src/features/class-sessions/hooks/useClassSessionLabel.ts
+  s_48eaf81900e522::t_6a9ee5485ac59e 1-31
+src/features/class-sessions/hooks/useClassSessionSummary.ts
+  s_48eaf81900e522::t_700bb797fb7b19 5,9
+src/features/class-sessions/hooks/useEntryMovedNotice.ts
+  s_48eaf81900e522::t_38cdc8d5bf276e 1-49
+src/features/class-sessions/index.ts
+  s_48eaf81900e522::t_a7ba3090252be7 6
+src/features/class-sessions/model/classPicker.ts
+  s_48eaf81900e522::t_44ae646a993c98 1-23
+src/features/class-sessions/model/loggedLate.ts
+  s_48eaf81900e522::t_e8af4da9a2f4d8 1-2
+src/features/class-sessions/pages/ActiveClassSessionPage.tsx
+  s_48eaf81900e522::t_b7241550de0009 79
+src/features/class-sessions/pages/ClassSessionPage.tsx
+  s_48eaf81900e522::t_0ce25b61245e05 56
+src/features/entries/components/AddEntryButton.tsx
+  s_48eaf81900e522::t_bf3c4810471724 4,10,14,43
+src/features/entries/components/EditEntryButton.tsx
+  s_48eaf81900e522::t_f17fe1c38a1cba 5,12-13,16-21,55-56
+src/features/entries/components/EditEntryForm.tsx
+  s_48eaf81900e522::t_21e00c6409a141 4-5,15-17,30,32,37-44,68-74
+src/features/entries/components/EditEntrySheet.tsx
+  s_48eaf81900e522::t_9d73e4070269b1 5,12-13,17-23,33-38,65,67
+src/features/entries/components/EntryCard.test.tsx
+  s_48eaf81900e522::t_1765611d683ef1 97-112
+src/features/entries/components/EntryCard.tsx
+  s_48eaf81900e522::t_a029ebe1408d02 4,12-14,17-24,29-31
+src/features/entries/components/EntryForm.tsx
+  s_48eaf81900e522::t_db418680f2155b 6,14,20,23,40,53-58
+src/features/entries/components/EntryNotice.tsx
+  s_48eaf81900e522::t_1262b48da9351e 31-42
+src/features/entries/components/EntryPhrases.tsx
+  s_48eaf81900e522::t_a49b30d10c3443 5,14,17-22,36-39
+src/features/entries/components/EntryTable.module.css
+  s_48eaf81900e522::t_5f73392657a7e7 75-81
+src/features/entries/components/EntryTable.test.tsx
+  s_48eaf81900e522::t_a33a559f404200 75-86
+src/features/entries/components/EntryTable.tsx
+  s_48eaf81900e522::t_508ddab6e57b8a 4,6,15-17,20-27,46,53-60,77,83
+src/features/entries/components/NewEntrySheet.tsx
+  s_48eaf81900e522::t_e222547d6151e7 4,10,14,19,24
+src/features/entries/hooks/useEntryCapture.ts
+  s_48eaf81900e522::t_5ef9b0249dc310 3,23,77-85,96,116-122,160-161
+src/features/entries/hooks/useEntryEditor.ts
+  s_48eaf81900e522::t_64507c4b369274 20,23,52-56,74-77,103-106,122
+src/features/entries/index.ts
+  s_48eaf81900e522::t_615b2c20d09e62 15,17
+src/features/entries/model/classFieldSlot.ts
+  s_48eaf81900e522::t_a0a161593ad55d 1-12
+src/features/entries/model/draftStorage.test.ts
+  s_48eaf81900e522::t_9117ce81ed4ead 9,56-57,61-95
+src/features/entries/model/draftStorage.ts
+  s_48eaf81900e522::t_4e3ebca85df138 9-10,25-26,30,32-33,48
+src/features/entries/model/entryDraft.test.ts
+  s_48eaf81900e522::t_75f5948382933d 9,65-82
+src/features/entries/model/entryDraft.ts
+  s_48eaf81900e522::t_6764e0517601ca 8,11,19,52,74-75
+src/features/entries/model/entryEdit.test.ts
+  s_48eaf81900e522::t_f0154a9dfbf453 23,27-30,44-50,98-126
+src/features/entries/model/entryEdit.ts
+  s_48eaf81900e522::t_f7447a5e7dace2 10,24-26
+src/features/entries/model/entryTime.ts
+  s_48eaf81900e522::t_1ae7fcda95ee6b 1-2,11-14
+src/features/entries/model/idempotencyKey.test.ts
+  s_48eaf81900e522::t_fc40daca229615 10,48-54
+src/features/entries/model/saveFailure.test.ts
+  s_48eaf81900e522::t_d5a2151be6deae 53-61
+src/features/entries/model/saveFailure.ts
+  s_48eaf81900e522::t_475f72be03a5e1 11-12,36-41
+src/features/entries/testing/entriesHandlers.ts
+  s_48eaf81900e522::t_39d6d76b2b7ccb 10,86-87,92-99,110,146-150,167-171
+src/shared/ui/Sheet.module.css
+  s_48eaf81900e522::t_304e8895664d38 19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "373fadb2dec23bcfa6d70234b1f78387eff3ca80",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
