@@ -33,10 +33,14 @@ export function EntryPhrases({
               {pendingAction}
             </>
           )}
-          {loggedLate && <Badge tone="neutral">Apuntada después</Badge>}
-          <time dateTime={entry.occurredAt}>
-            {loggedLate ? formatEntryDateTime(entry.occurredAt) : formatEntryTime(entry.occurredAt)}
-          </time>
+          <span className={styles.stamp}>
+            {loggedLate && <Badge tone="neutral">Apuntada después</Badge>}
+            <time dateTime={entry.occurredAt}>
+              {loggedLate
+                ? formatEntryDateTime(entry.occurredAt)
+                : formatEntryTime(entry.occurredAt)}
+            </time>
+          </span>
           {trailing}
         </span>
       </header>
