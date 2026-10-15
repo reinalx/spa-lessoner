@@ -1,0 +1,21 @@
+src/shared/api/openapi.yml
+  s_48eaf81900e522::t_059a28523113f2 241-286,778,780-786,788-794,796-863,896-911
+src/shared/api/schema.d.ts
+  s_48eaf81900e522::t_ffd17179ef1f7c 134-138,425-445,447-448,450-460,483-491,780-809
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ac050abdf247ab73e55e0878d6afd2694c66c09e",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
