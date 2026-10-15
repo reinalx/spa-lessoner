@@ -1,0 +1,27 @@
+src/features/class-sessions/components/CompletePendingSheet.test.tsx
+  s_48eaf81900e522::t_c139f8fb682c38 97-99,161,167-169,173-191,198
+src/features/class-sessions/components/PendingEntryStep.tsx
+  s_48eaf81900e522::t_a8c3ff8614d9f5 1,5,14-18,35,50-53,56-63,70,72,77
+src/features/class-sessions/model/pendingQueue.test.ts
+  s_48eaf81900e522::t_e3d0cd4e5d81e4 3-4,30-50
+src/features/class-sessions/model/pendingQueue.ts
+  s_48eaf81900e522::t_bc8f33d387ccf0 8-19
+src/features/entries/components/ExplanationField.tsx
+  s_48eaf81900e522::t_daee24952a1244 8,12-18,24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "308354e0c49c80c71e0dc791ffe05d9018f0178d",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
