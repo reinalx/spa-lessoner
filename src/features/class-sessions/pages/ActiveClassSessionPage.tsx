@@ -7,6 +7,7 @@ import { ActiveClassSkeleton } from '../components/ActiveClassSkeleton'
 import { BackButton } from '../components/BackButton'
 import { ClassEntries } from '../components/ClassEntries'
 import { EntryCounters } from '../components/EntryCounters'
+import { FinishClassSessionButton } from '../components/FinishClassSessionButton'
 import { useActiveClassSession } from '../hooks/useActiveClassSession'
 import { useClassSessionEntries } from '../hooks/useClassSessionEntries'
 import { useRecordSavedEntry } from '../hooks/useRecordSavedEntry'
@@ -72,6 +73,7 @@ function LoadedClass({
       <ActiveClassHeader
         session={session}
         accountMenu={accountMenu}
+        actions={<FinishClassSessionButton session={session} />}
         counters={<EntryCounters errorCount={errorCount} improvementCount={improvementCount} />}
       />
       {desktop && <InlineEntryForm hint="Se guarda en esta clase" onSaved={recordSavedEntry} />}

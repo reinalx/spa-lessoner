@@ -1,6 +1,7 @@
 import { Button, cx } from '@/shared/ui'
 import type { ClassSession } from '../model/classSession'
 import { describeStart, elapsedSince, formatDuration } from '../model/time'
+import { FinishClassSessionButton } from './FinishClassSessionButton'
 import styles from './ClassSessionIndicator.module.css'
 
 interface ForgottenClassBannerProps {
@@ -21,9 +22,12 @@ export function ForgottenClassBanner({ session, now, onStillInClass }: Forgotten
         </span>
         <span className={styles.subtitle}>{`Empezó ${since}, hace ${duration}.`}</span>
       </span>
-      <Button size="medium" onClick={onStillInClass}>
-        Sigo en clase
-      </Button>
+      <div className={styles.actions}>
+        <Button size="medium" onClick={onStillInClass}>
+          Sigo en clase
+        </Button>
+        <FinishClassSessionButton session={session} />
+      </div>
     </section>
   )
 }

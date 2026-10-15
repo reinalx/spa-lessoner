@@ -138,14 +138,13 @@ describe('ActiveClassSessionPage header', () => {
     expect(screen.getByText('En curso · 00:43')).toBeInTheDocument()
   })
 
-  it('does not offer to finish the class yet', async () => {
+  it('offers to finish the class', async () => {
     serve()
 
     renderScreen()
     await screen.findByText('En curso · 00:42')
 
-    expect(screen.queryByRole('button', { name: /Finalizar/ })).not.toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: /Finalizar/ })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Finalizar' })).toBeInTheDocument()
   })
 
   it('goes back to the screen the user came from', async () => {
