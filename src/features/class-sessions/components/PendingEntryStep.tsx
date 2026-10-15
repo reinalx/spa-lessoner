@@ -1,8 +1,14 @@
 import { useEffect, useState, type SubmitEvent } from 'react'
-import { EntryPhrases, ExplanationField, useEntryEditor, type Entry } from '@/features/entries'
+import {
+  EntryPhrases,
+  ExplanationField,
+  pendingGaps,
+  useEntryEditor,
+  type Entry,
+  type PendingGaps,
+} from '@/features/entries'
 import { TagPicker } from '@/features/tags'
 import { Button, useToast } from '@/shared/ui'
-import { pendingGaps, type PendingGaps } from '../model/pendingQueue'
 import { FailureNotice } from './FailureNotice'
 import styles from './PendingEntryStep.module.css'
 

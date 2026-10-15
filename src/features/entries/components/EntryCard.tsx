@@ -2,6 +2,7 @@ import { Card, cx } from '@/shared/ui'
 import { TagList } from '@/features/tags'
 import type { Entry } from '../api/entriesApi'
 import type { ClassFieldSlot } from '../model/classFieldSlot'
+import { missingLabel } from '../model/pendingGaps'
 import { EditEntryButton } from './EditEntryButton'
 import { EntryPhrases } from './EntryPhrases'
 import styles from './EntryCard.module.css'
@@ -27,11 +28,16 @@ export function EntryCard({
       <EntryPhrases
         entry={entry}
         loggedLate={loggedLate}
-        pendingAction={<EditEntryButton entry={entry} variant="complete" {...editing} />}
         trailing={<EditEntryButton entry={entry} {...editing} />}
       />
       {entry.explanation && <p className={styles.explanation}>{entry.explanation}</p>}
       <TagList tags={entry.tags} />
+      {entry.pending && (
+        <div className={styles.pendingRow}>
+          <span className={styles.missing}>{missingLabel(entry)}</span>
+          <EditEntryButton entry={entry} variant="complete" {...editing} />
+        </div>
+      )}
     </Card>
   )
 }

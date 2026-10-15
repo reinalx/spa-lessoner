@@ -9,17 +9,11 @@ import styles from './EntryPhrases.module.css'
 
 interface EntryPhrasesProps {
   entry: Entry
-  pendingAction?: ReactNode
   trailing?: ReactNode
   loggedLate?: boolean
 }
 
-export function EntryPhrases({
-  entry,
-  pendingAction,
-  trailing,
-  loggedLate = false,
-}: EntryPhrasesProps) {
+export function EntryPhrases({ entry, trailing, loggedLate = false }: EntryPhrasesProps) {
   const kind = entryKind(entry)
 
   return (
@@ -27,12 +21,7 @@ export function EntryPhrases({
       <header className={styles.header}>
         <EntryKindBadge kind={kind} />
         <span className={styles.meta}>
-          {entry.pending && (
-            <>
-              <Badge tone="pending">Pendiente</Badge>
-              {pendingAction}
-            </>
-          )}
+          {entry.pending && <Badge tone="pending">Pendiente</Badge>}
           <span className={styles.stamp}>
             {loggedLate && <Badge tone="neutral">Apuntada después</Badge>}
             <time dateTime={entry.occurredAt}>
