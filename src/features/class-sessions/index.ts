@@ -1,12 +1,14 @@
 export { ActiveClassSessionPage } from './pages/ActiveClassSessionPage'
+export { ClassSessionPage } from './pages/ClassSessionPage'
 export { ClassSessionIndicator } from './components/ClassSessionIndicator'
 export { EditClassSessionSheet } from './components/EditClassSessionSheet'
 export { useActiveClassSession } from './hooks/useActiveClassSession'
 export { useRecordSavedEntry } from './hooks/useRecordSavedEntry'
 export { displayTitle, type ClassSession } from './model/classSession'
-export { ACTIVE_CLASS_SESSION_PATH } from './paths'
+export { ACTIVE_CLASS_SESSION_PATH, classSessionPath } from './paths'
 export {
   classSession,
   classSessionEntries,
   classSessionHandlers,
+  classSessionSummary,
 } from './testing/classSessionHandlers'

@@ -3,7 +3,7 @@ import { NavLink, Outlet } from 'react-router'
 import { LogoutButton, LogoutMenuItem } from '@/features/auth'
 import { BrandMark, cx, Icon, Menu, motion } from '@/shared/ui'
 import { NAVIGATION } from './navigation'
-import { useOwnHeader, useSectionTitle } from './routeHandle'
+import { useDesktopOnlySessionIndicator, useOwnHeader, useSectionTitle } from './routeHandle'
 import styles from './AppLayout.module.css'
 
 interface AppLayoutProps {
@@ -14,6 +14,7 @@ interface AppLayoutProps {
 export function AppLayout({ primaryAction, activeSession }: AppLayoutProps) {
   const title = useSectionTitle()
   const ownHeader = useOwnHeader()
+  const desktopOnlySession = useDesktopOnlySessionIndicator()
 
   return (
     <div className={cx(styles.layout, ownHeader && styles.ownHeader, motion.fadeIn)}>
@@ -42,7 +43,11 @@ export function AppLayout({ primaryAction, activeSession }: AppLayoutProps) {
           </NavLink>
         ))}
       </nav>
-      {activeSession && <div className={styles.session}>{activeSession}</div>}
+      {activeSession && (
+        <div className={cx(styles.session, desktopOnlySession && styles.desktopOnly)}>
+          {activeSession}
+        </div>
+      )}
       <div className={styles.logout}>
         <LogoutButton />
       </div>
