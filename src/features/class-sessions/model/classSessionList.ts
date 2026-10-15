@@ -19,6 +19,10 @@ export interface MonthGroup {
   items: ClassSessionOverview[]
 }
 
+export function monthHeading({ label, classCount }: Pick<MonthGroup, 'label' | 'classCount'>) {
+  return `${label} · ${classCount.toString()} ${classCount === 1 ? 'clase' : 'clases'}`
+}
+
 export function nextPageNumber(last: ClassSessionPage): number | undefined {
   return last.page + 1 < last.totalPages ? last.page + 1 : undefined
 }

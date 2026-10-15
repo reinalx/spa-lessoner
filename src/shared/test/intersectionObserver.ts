@@ -51,6 +51,16 @@ export function reveal(target: Element, isIntersecting = true): void {
   })
 }
 
+export function revealObserved(): void {
+  act(() => {
+    TestIntersectionObserver.active.forEach((observer) => {
+      observer.targets.forEach((target) => {
+        observer.report(target, true)
+      })
+    })
+  })
+}
+
 export function isObserved(target: Element): boolean {
   return observersOf(target).length > 0
 }
