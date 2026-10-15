@@ -1,0 +1,25 @@
+src/features/class-sessions/index.ts
+  s_48eaf81900e522::t_125174da9a0e22 13
+src/features/class-sessions/testing/classSessionHandlers.ts
+  s_48eaf81900e522::t_8804082ae7741e 4,9-10,54-90,99-130
+src/shared/test/intersectionObserver.ts
+  s_48eaf81900e522::t_d7c3b64c50011c 1-63
+src/shared/test/setup.ts
+  s_48eaf81900e522::t_f23d7ac6f9abb6 4,25-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "74b3389531fd72c19e40d95ccde89eb4600b5f83",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
