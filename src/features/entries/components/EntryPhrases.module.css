@@ -1,0 +1,29 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 13px;
+  color: var(--color-ink-soft);
+}
+
+.said,
+.correct {
+  margin: 0;
+  font-family: var(--font-phrase);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.error {
+  color: var(--color-error);
+}
+
+.improvement {
+  color: var(--color-ink-soft);
+}
