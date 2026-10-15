@@ -1,11 +1,23 @@
 import { apiClient } from '@/shared/api/client'
-import type { components } from '@/shared/api/schema'
+import type { components, paths } from '@/shared/api/schema'
 import type { ClassSession } from '../model/classSession'
 
+export type ClassSessionMonth = components['schemas']['ClassSessionMonth']
+export type ClassSessionOverview = components['schemas']['ClassSessionOverview']
+export type ClassSessionPage = components['schemas']['ClassSessionPage']
 export type ClassSessionEntries = components['schemas']['ClassSessionEntries']
 export type ClassSessionSummary = components['schemas']['ClassSessionSummary']
 export type StartClassSessionRequest = components['schemas']['StartClassSessionRequest']
 export type UpdateClassSessionRequest = components['schemas']['UpdateClassSessionRequest']
+
+export type ClassSessionListQuery = NonNullable<
+  paths['/class-sessions']['get']['parameters']['query']
+>
+
+export async function listClassSessions(query: ClassSessionListQuery): Promise<ClassSessionPage> {
+  const { data } = await apiClient.GET('/class-sessions', { params: { query } })
+  return data as ClassSessionPage
+}
 
 export async function getActiveClassSession(): Promise<ClassSession | null> {
   const { data } = await apiClient.GET('/class-sessions/active')
