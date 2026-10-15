@@ -11,7 +11,12 @@ export { NewEntrySheet } from './components/NewEntrySheet'
 export { useEntryCapture } from './hooks/useEntryCapture'
 export { useEntryEditor } from './hooks/useEntryEditor'
 export { entriesQueryKeys } from './model/entriesQueryKeys'
-export { entriesHandlers, entry } from './testing/entriesHandlers'
+export {
+  entriesHandlers,
+  entry,
+  type CapturedEdit,
+  type CapturedRegistration,
+} from './testing/entriesHandlers'
 export { editEntry, type Entry } from './api/entriesApi'
 export { entryKind, type EntryKind } from './model/entryKind'
 export type { ClassFieldProps, ClassFieldSlot } from './model/classFieldSlot'

@@ -81,7 +81,7 @@ export function ClassSessionOptions({ value, onSelect }: ClassSessionOptionsProp
         ))}
       </div>
       {list.isPending && <Loading />}
-      {list.isError && (
+      {list.isError && !list.data && (
         <Failure
           message="No se han podido cargar las clases."
           onRetry={() => {
