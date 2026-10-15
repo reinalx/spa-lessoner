@@ -27,8 +27,26 @@ export function formatDuration(milliseconds: number): string {
   const minutes = totalMinutes % 60
   const parts = []
   if (hours > 0) parts.push(`${hours.toString()} h`)
-  if (minutes > 0 || hours === 0) parts.push(`${minutes.toString()} min`)
+  if (minutes > 0 || hours === 0) {
+    parts.push(`${hours > 0 ? pad(minutes) : minutes.toString()} min`)
+  }
   return parts.join(' ')
+}
+
+export function formatClockTime(date: string | number): string {
+  const time = new Date(date)
+  return `${pad(time.getHours())}:${pad(time.getMinutes())}`
+}
+
+export function formatTimeRange(
+  session: { startedAt: string; endedAt?: string | null },
+  durationMinutes: number | null,
+): string {
+  const parts = [shortDate(new Date(session.startedAt))]
+  const start = formatClockTime(session.startedAt)
+  parts.push(session.endedAt ? `${start}–${formatClockTime(session.endedAt)}` : start)
+  if (durationMinutes !== null) parts.push(formatDuration(durationMinutes * MINUTE))
+  return parts.join(' · ')
 }
 
 export function describeStart(startedAt: string, now: number): string {

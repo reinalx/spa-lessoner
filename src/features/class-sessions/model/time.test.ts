@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { describeStart, describeStartedLine, formatDuration, formatElapsed } from './time'
+import {
+  describeStart,
+  describeStartedLine,
+  formatClockTime,
+  formatDuration,
+  formatElapsed,
+  formatTimeRange,
+} from './time'
 
 const start = (hours: number, minutes = 0, day = 13) =>
   new Date(2026, 9, day, hours, minutes).toISOString()
@@ -45,6 +52,7 @@ describe('formatDuration', () => {
     [45, '45 min'],
     [0, '0 min'],
     [26 * 60 + 10, '26 h 10 min'],
+    [65, '1 h 05 min'],
   ])('writes %i minutes as %s', (minutes, expected) => {
     expect(formatDuration(minutes * 60_000)).toBe(expected)
   })
@@ -59,5 +67,26 @@ describe('describeStartedLine', () => {
     [start(18, 0, 10), 'Empezó el sáb 10 oct a las 18:00'],
   ])('writes %s as "%s"', (startedAt, expected) => {
     expect(describeStartedLine(startedAt, now)).toBe(expected)
+  })
+})
+
+describe('formatClockTime', () => {
+  it('writes the local time with two digits', () => {
+    expect(formatClockTime(new Date(2026, 9, 13, 9, 5).toISOString())).toBe('09:05')
+  })
+})
+
+describe('formatTimeRange', () => {
+  const session = {
+    startedAt: new Date(2026, 9, 13, 18, 0).toISOString(),
+    endedAt: new Date(2026, 9, 13, 19, 5).toISOString(),
+  }
+
+  it.each([
+    [65, 'mar 13 oct · 18:00–19:05 · 1 h 05 min'],
+    [60, 'mar 13 oct · 18:00–19:05 · 1 h'],
+    [45, 'mar 13 oct · 18:00–19:05 · 45 min'],
+  ])('writes %i minutes as "%s"', (minutes, expected) => {
+    expect(formatTimeRange(session, minutes)).toBe(expected)
   })
 })

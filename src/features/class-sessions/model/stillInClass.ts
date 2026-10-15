@@ -26,3 +26,11 @@ export function saveStillInClass(sessionId: string, confirmedAt: number): void {
     // Without storage the answer only lasts for this visit.
   }
 }
+
+export function clearStillInClass(sessionId: string): void {
+  try {
+    localStorage.removeItem(STORAGE_PREFIX + sessionId)
+  } catch {
+    // Nothing was stored without storage.
+  }
+}
