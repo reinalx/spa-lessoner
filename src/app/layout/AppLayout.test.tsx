@@ -8,7 +8,7 @@ import { server } from '@/shared/test/server'
 import { routes } from '../router'
 
 async function renderAt(path: string) {
-  server.use(authHandlers.signedIn(), classSessionHandlers.none())
+  server.use(authHandlers.signedIn(), classSessionHandlers.none(), classSessionHandlers.listEmpty())
   const view = renderRoutes(routes, path)
   await screen.findByRole('navigation', { name: 'Principal' })
   return view
