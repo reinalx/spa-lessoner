@@ -1,0 +1,47 @@
+src/app/finishClass.test.tsx
+  s_48eaf81900e522::t_016ca639d1e470 1-95
+src/app/layout/AppLayout.module.css
+  s_48eaf81900e522::t_f0d1facba4a57e 37-38,188-191
+src/app/layout/AppLayout.tsx
+  s_48eaf81900e522::t_0cb38af3165ed1 6,17,46-50
+src/app/layout/routeHandle.ts
+  s_48eaf81900e522::t_6daa61359fbc4e 6,17-22
+src/app/router.tsx
+  s_48eaf81900e522::t_266dd657f60d08 7,39-49
+src/features/class-sessions/components/ClassSummary.module.css
+  s_48eaf81900e522::t_b5aebdc3937e33 1-40
+src/features/class-sessions/components/ClassSummary.tsx
+  s_48eaf81900e522::t_125150276056d4 1-81
+src/features/class-sessions/components/PendingEntriesCard.module.css
+  s_48eaf81900e522::t_c76029c1fa31f1 1-35
+src/features/class-sessions/components/PendingEntriesCard.tsx
+  s_48eaf81900e522::t_9e4bfc0f04916b 1-24
+src/features/class-sessions/components/TopTags.module.css
+  s_48eaf81900e522::t_1d1b198200a525 1-41
+src/features/class-sessions/components/TopTags.tsx
+  s_48eaf81900e522::t_722e0d5d7d21ac 1-29
+src/features/class-sessions/index.ts
+  s_48eaf81900e522::t_ce6e1de68f2090 2,8,13
+src/features/class-sessions/pages/ClassSessionPage.module.css
+  s_48eaf81900e522::t_e000b54ff5b6ce 1-16
+src/features/class-sessions/pages/ClassSessionPage.test.tsx
+  s_48eaf81900e522::t_7021495ad32db7 1-392
+src/features/class-sessions/pages/ClassSessionPage.tsx
+  s_48eaf81900e522::t_a5483c3b16e4cb 1-96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "56a20491c5ce792250bbf00fdc7641b676bab427",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
