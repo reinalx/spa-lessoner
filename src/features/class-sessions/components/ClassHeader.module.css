@@ -72,6 +72,12 @@
   margin-top: var(--space-3);
 }
 
+.withoutCounters {
+  grid-template-areas:
+    'back title actions'
+    '. details details';
+}
+
 @media (min-width: 900px) {
   .header {
     grid-template-columns: minmax(0, 1fr) auto auto;
@@ -105,5 +111,13 @@
 
   .actions {
     align-self: center;
+  }
+
+  .withoutCounters {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'back back'
+      'title actions'
+      'details actions';
   }
 }

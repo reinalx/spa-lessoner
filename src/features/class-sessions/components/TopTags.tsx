@@ -15,11 +15,15 @@ export function TopTags({ topTags }: { topTags: ClassSessionSummary['topTags'] }
         {topTagBars(topTags).map(({ tag, count, width }) => (
           <li key={tag.id} className={styles.item}>
             <TagChip tag={tag} />
-            <span
-              className={styles.bar}
-              aria-hidden="true"
-              style={{ width: `${width.toString()}%`, background: tagColor(tag.color).foreground }}
-            />
+            <span className={styles.track} aria-hidden="true">
+              <span
+                className={styles.bar}
+                style={{
+                  width: `${width.toString()}%`,
+                  background: tagColor(tag.color).foreground,
+                }}
+              />
+            </span>
             <span className={styles.count}>{count}</span>
           </li>
         ))}

@@ -200,7 +200,7 @@ describe('ClassSessionPage summary', () => {
       'Traducción literal1',
     ])
     const widths = items.map(
-      (item) => item.querySelector<HTMLElement>('[aria-hidden]')?.style.width,
+      (item) => item.querySelector<HTMLElement>('[aria-hidden] > span')?.style.width,
     )
     expect(widths).toEqual(['100%', '50%', '50%'])
   })

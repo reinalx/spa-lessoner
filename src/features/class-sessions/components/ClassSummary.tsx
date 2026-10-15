@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { Entry } from '@/features/entries'
 import { Icon } from '@/shared/ui'
 import type { ClassSessionSummary } from '../api/classSessionsApi'
+import { EntryCounters } from './EntryCounters'
 import { CompletePendingSheet } from './CompletePendingSheet'
 import { PendingEntriesCard } from './PendingEntriesCard'
 import { TopTags } from './TopTags'
@@ -13,17 +14,28 @@ interface ClassSummaryProps {
 }
 
 export function ClassSummary({ summary, entries }: ClassSummaryProps) {
-  if (summary.entryCount === 0) return <NoMistakes />
+  const empty = summary.entryCount === 0
 
   return (
-    <>
-      <TopTags topTags={summary.topTags} />
-      <Pending
-        classSessionId={summary.session.id}
-        pendingCount={summary.pendingCount}
-        entries={entries}
+    <div className={styles.stats}>
+      <EntryCounters
+        stacked
+        errorCount={summary.errorCount}
+        improvementCount={summary.improvementCount}
       />
-    </>
+      {empty ? (
+        <NoMistakes />
+      ) : (
+        <>
+          <Pending
+            classSessionId={summary.session.id}
+            pendingCount={summary.pendingCount}
+            entries={entries}
+          />
+          <TopTags topTags={summary.topTags} />
+        </>
+      )}
+    </div>
   )
 }
 

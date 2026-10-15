@@ -6,11 +6,16 @@ import styles from './EntryCounters.module.css'
 interface EntryCountersProps {
   errorCount: number
   improvementCount: number
+  stacked?: boolean
 }
 
-export function EntryCounters({ errorCount, improvementCount }: EntryCountersProps) {
+export function EntryCounters({
+  errorCount,
+  improvementCount,
+  stacked = false,
+}: EntryCountersProps) {
   return (
-    <div className={styles.counters}>
+    <div className={cx(styles.counters, stacked && styles.stacked)}>
       <Counter kind="error" count={errorCount} />
       <Counter kind="improvement" count={improvementCount} />
     </div>
