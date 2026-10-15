@@ -28,3 +28,8 @@
   background: var(--color-success-bg);
   color: var(--color-success);
 }
+
+.neutral {
+  background: var(--color-line);
+  color: var(--color-ink-muted);
+}

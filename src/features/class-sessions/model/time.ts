@@ -1,4 +1,4 @@
-import { shortDate } from './classSession'
+import { shortDate } from '@/shared/format/shortDate'
 
 const MINUTE = 60_000
 const HOUR = 60 * MINUTE
