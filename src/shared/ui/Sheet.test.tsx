@@ -40,4 +40,30 @@ describe('Sheet', () => {
 
     expect(onClose).toHaveBeenCalledTimes(2)
   })
+
+  it('is a bottom sheet by default and takes the whole screen when it is full', () => {
+    const { rerender, onClose } = renderSheet(true)
+    expect(screen.getByRole('dialog').className).not.toMatch(/full/)
+
+    rerender(
+      <Sheet open onClose={onClose} title="Nueva entrada" size="full">
+        <p>Contenido</p>
+      </Sheet>,
+    )
+
+    expect(screen.getByRole('dialog').className).toMatch(/full/)
+  })
+
+  it('names the close button as asked', async () => {
+    const onClose = vi.fn()
+    render(
+      <Sheet open onClose={onClose} title="Completar" closeLabel="Cerrar y volver al resumen">
+        <p>Contenido</p>
+      </Sheet>,
+    )
+
+    await userEvent.click(screen.getByRole('button', { name: 'Cerrar y volver al resumen' }))
+
+    expect(onClose).toHaveBeenCalledOnce()
+  })
 })

@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { cx } from './cx'
 import { Icon } from './Icon'
 import styles from './Sheet.module.css'
 
@@ -6,10 +7,19 @@ interface SheetProps {
   open: boolean
   onClose: () => void
   title: string
+  size?: 'default' | 'full'
+  closeLabel?: string
   children: ReactNode
 }
 
-export function Sheet({ open, onClose, title, children }: SheetProps) {
+export function Sheet({
+  open,
+  onClose,
+  title,
+  size = 'default',
+  closeLabel = 'Cerrar',
+  children,
+}: SheetProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
 
@@ -23,7 +33,7 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
   return (
     <dialog
       ref={dialogRef}
-      className={styles.sheet}
+      className={cx(styles.sheet, size === 'full' && styles.full)}
       aria-labelledby={titleId}
       onCancel={(event) => {
         event.preventDefault()
@@ -40,7 +50,7 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
           <h2 id={titleId} className={styles.title}>
             {title}
           </h2>
-          <button type="button" className={styles.close} aria-label="Cerrar" onClick={onClose}>
+          <button type="button" className={styles.close} aria-label={closeLabel} onClick={onClose}>
             <Icon name="close" />
           </button>
         </header>

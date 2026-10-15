@@ -56,6 +56,21 @@
   cursor: pointer;
 }
 
+.full {
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+}
+
+.full .content {
+  min-height: 100dvh;
+  max-height: 100dvh;
+}
+
+.full .handle {
+  display: none;
+}
+
 @media (min-width: 900px) {
   .sheet {
     width: min(520px, calc(100% - 48px));
@@ -70,5 +85,17 @@
 
   .content {
     padding: var(--space-5);
+  }
+
+  .full {
+    width: min(640px, calc(100% - 48px));
+    height: auto;
+    max-height: 92dvh;
+    border-radius: 16px;
+  }
+
+  .full .content {
+    min-height: 0;
+    max-height: 92dvh;
   }
 }

@@ -1,0 +1,26 @@
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.position {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-line);
+}
+
+.fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-marker-strong);
+  transition: width var(--motion-base) var(--ease-out);
+}
