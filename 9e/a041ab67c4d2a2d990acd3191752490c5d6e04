@@ -1,0 +1,27 @@
+openspec/changes/24-asignar-clase-entrada/design.md
+  s_48eaf81900e522::t_337ee6a147e7d4 1-262
+openspec/changes/24-asignar-clase-entrada/proposal.md
+  s_48eaf81900e522::t_86b894b0c49260 1-80
+openspec/changes/24-asignar-clase-entrada/specs/class-sessions/spec.md
+  s_48eaf81900e522::t_e0f5fe5e7a548a 1-75
+openspec/changes/24-asignar-clase-entrada/specs/entries/spec.md
+  s_48eaf81900e522::t_c0d0ed82e0e0c0 1-132
+openspec/changes/24-asignar-clase-entrada/tasks.md
+  s_48eaf81900e522::t_2bdb4d53f839ae 1-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9ea041ab67c4d2a2d990acd3191752490c5d6e04",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
