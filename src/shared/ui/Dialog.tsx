@@ -6,10 +6,11 @@ interface DialogProps {
   onCancel: () => void
   title: string
   description: string
+  notice?: ReactNode
   children: ReactNode
 }
 
-export function Dialog({ open, onCancel, title, description, children }: DialogProps) {
+export function Dialog({ open, onCancel, title, description, notice, children }: DialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const actionsRef = useRef<HTMLDivElement>(null)
   const titleId = useId()
@@ -44,6 +45,7 @@ export function Dialog({ open, onCancel, title, description, children }: DialogP
         <p id={descriptionId} className={styles.description}>
           {description}
         </p>
+        {notice}
         <div ref={actionsRef} className={styles.actions}>
           {children}
         </div>

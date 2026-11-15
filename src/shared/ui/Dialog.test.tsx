@@ -31,6 +31,16 @@ describe('Dialog', () => {
     expect(screen.getByRole('button', { name: 'Volver' })).toHaveFocus()
   })
 
+  it('shows a notice between the description and the actions', () => {
+    render(
+      <Dialog open onCancel={vi.fn()} title="Título" description="Texto" notice={<p>Aviso</p>}>
+        <button type="button">Aceptar</button>
+      </Dialog>,
+    )
+
+    expect(screen.getByText('Aviso')).toBeInTheDocument()
+  })
+
   it('stays closed until it is opened', () => {
     renderDialog(false)
 

@@ -34,7 +34,8 @@
   padding: var(--space-3) var(--space-4) 0;
 }
 
-.session:empty {
+.session:empty,
+.desktopOnly {
   display: none;
 }
 
@@ -182,6 +183,10 @@
     grid-area: session;
     align-self: end;
     padding: var(--space-4);
+  }
+
+  .desktopOnly:not(:empty) {
+    display: block;
   }
 
   .logout {

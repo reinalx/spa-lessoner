@@ -1,0 +1,40 @@
+.done {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-success-bg);
+  box-shadow: 0 0 0 1px var(--color-success-line);
+  color: var(--color-success);
+  font-weight: 700;
+}
+
+.none {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.noneTitle {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.mark {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--color-marker);
+  color: inherit;
+}
+
+.noneText {
+  margin: 0;
+  color: var(--color-ink-muted);
+  line-height: 24px;
+}

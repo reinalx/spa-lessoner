@@ -1,0 +1,41 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) 2ch;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.item > :first-child {
+  justify-self: start;
+}
+
+.bar {
+  display: block;
+  height: 8px;
+  border-radius: var(--radius-full);
+}
+
+.count {
+  font-weight: 700;
+  text-align: right;
+}

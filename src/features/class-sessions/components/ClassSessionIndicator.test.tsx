@@ -104,7 +104,7 @@ describe('ClassSessionIndicator', () => {
   describe('after 3 hours', () => {
     const session = () => classSession({ startedAt: new Date(2026, 9, 13, 15, 10).toISOString() })
 
-    it('asks if the user is still in class without finishing anything', async () => {
+    it('asks if the user is still in class and offers to finish the class', async () => {
       vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval'], now: NOW })
       server.use(classSessionHandlers.active(session()))
 
@@ -112,7 +112,7 @@ describe('ClassSessionIndicator', () => {
 
       expect(await screen.findByText('¿Sigues en clase?')).toBeInTheDocument()
       expect(screen.getByText('Empezó hoy a las 15:10, hace 3 h 20 min.')).toBeInTheDocument()
-      expect(screen.queryByRole('button', { name: /Finalizar/ })).not.toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'Finalizar' })).toBeInTheDocument()
     })
 
     it('goes back to the class and remembers the answer after a reload', async () => {

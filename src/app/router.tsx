@@ -4,6 +4,7 @@ import {
   ACTIVE_CLASS_SESSION_PATH,
   ActiveClassSessionPage,
   ClassSessionIndicator,
+  ClassSessionPage,
 } from '@/features/class-sessions'
 import { AppLayout } from './layout/AppLayout'
 import { EntryAction } from './layout/EntryAction'
@@ -33,6 +34,17 @@ export const routes: RouteObject[] = [
               <ActiveClassSessionPage
                 accountMenu={(close) => <LogoutMenuItem onFailure={close} />}
               />
+            ),
+          },
+          {
+            path: 'clases/:id',
+            handle: {
+              title: 'Clase',
+              ownHeader: true,
+              sessionIndicator: 'desktop',
+            } satisfies RouteHandle,
+            element: (
+              <ClassSessionPage accountMenu={(close) => <LogoutMenuItem onFailure={close} />} />
             ),
           },
           { path: 'metricas', ...section('Métricas'), element: <PlaceholderPage icon="metrics" /> },

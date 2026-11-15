@@ -4,6 +4,7 @@ import type { ClassSession } from '../model/classSession'
 
 type Status<Operation extends keyof operations> = keyof operations[Operation]['responses']
 type ClassSessionEntries = components['schemas']['ClassSessionEntries']
+type ClassSessionSummary = components['schemas']['ClassSessionSummary']
 type StartRequest = components['schemas']['StartClassSessionRequest']
 type UpdateRequest = components['schemas']['UpdateClassSessionRequest']
 
@@ -11,6 +12,8 @@ const COLLECTION_URL = '/api/class-sessions'
 const ACTIVE_URL = '/api/class-sessions/active'
 const DETAIL_URL = '/api/class-sessions/:id'
 const ENTRIES_URL = '/api/class-sessions/:id/entries'
+const FINISH_URL = '/api/class-sessions/:id/finish'
+const SUMMARY_URL = '/api/class-sessions/:id/summary'
 
 export function classSession(overrides: Partial<ClassSession> = {}): ClassSession {
   return {
@@ -28,6 +31,21 @@ export function classSessionEntries(
   overrides: Partial<ClassSessionEntries> = {},
 ): ClassSessionEntries {
   return { errorCount: entries.length, improvementCount: 0, entries, ...overrides }
+}
+
+export function classSessionSummary(
+  overrides: Partial<ClassSessionSummary> = {},
+): ClassSessionSummary {
+  return {
+    session: classSession({ endedAt: new Date().toISOString() }),
+    durationMinutes: 65,
+    entryCount: 0,
+    errorCount: 0,
+    improvementCount: 0,
+    pendingCount: 0,
+    topTags: [],
+    ...overrides,
+  }
 }
 
 function problem(status: number, code: string, title: string, extra: object = {}) {
@@ -103,4 +121,51 @@ export const classSessionHandlers = {
   updatePending: () => http.patch(DETAIL_URL, () => new Promise<never>(() => undefined)),
 
   updateOffline: () => http.patch(DETAIL_URL, () => HttpResponse.error()),
+
+  finishAccepted: (finished: ClassSession, onRequest?: () => void) =>
+    http.post(FINISH_URL, () => {
+      onRequest?.()
+      return HttpResponse.json(finished)
+    }),
+
+  finishAlreadyFinished: () =>
+    http.post(FINISH_URL, () =>
+      problem(
+        409 satisfies Status<'finishClassSession'>,
+        'CLASS_SESSION_ALREADY_FINISHED',
+        'Conflict',
+      ),
+    ),
+
+  finishPending: () => http.post(FINISH_URL, () => new Promise<never>(() => undefined)),
+
+  finishOffline: () => http.post(FINISH_URL, () => HttpResponse.error()),
+
+  finishUnavailable: () =>
+    http.post(FINISH_URL, () =>
+      problem(500 satisfies Status<'finishClassSession'>, 'INTERNAL_ERROR', 'Error'),
+    ),
+
+  summary: (id: string, data: ClassSessionSummary | (() => ClassSessionSummary)) =>
+    http.get(SUMMARY_URL, ({ params }) =>
+      params.id === id
+        ? HttpResponse.json(typeof data === 'function' ? data() : data)
+        : problem(404, 'CLASS_SESSION_NOT_FOUND', 'Not Found'),
+    ),
+
+  summaryNotFound: () =>
+    http.get(SUMMARY_URL, () =>
+      problem(
+        404 satisfies Status<'getClassSessionSummary'>,
+        'CLASS_SESSION_NOT_FOUND',
+        'Not Found',
+      ),
+    ),
+
+  summaryUnavailable: (id: string) =>
+    http.get(SUMMARY_URL, ({ params }) =>
+      params.id === id
+        ? problem(500 satisfies Status<'getClassSessionSummary'>, 'INTERNAL_ERROR', 'Error')
+        : problem(404, 'CLASS_SESSION_NOT_FOUND', 'Not Found'),
+    ),
 }

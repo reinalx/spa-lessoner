@@ -3,6 +3,9 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vitest/config'
 
+const reactRouterBuild = (file: string) =>
+  fileURLToPath(new URL(`./node_modules/react-router/dist/development/${file}`, import.meta.url))
+
 export default defineConfig({
   plugins: [
     react(),
@@ -41,5 +44,11 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/shared/test/setup.ts'],
     restoreMocks: true,
+    // Node would load react-router and react-router/dom from different builds (CommonJS and ESM): two routers.
+    alias: [
+      { find: /^react-router$/, replacement: reactRouterBuild('index.mjs') },
+      { find: /^react-router\/dom$/, replacement: reactRouterBuild('dom-export.mjs') },
+    ],
+    server: { deps: { inline: [/react-router/] } },
   },
 })

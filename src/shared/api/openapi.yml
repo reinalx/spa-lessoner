@@ -12,10 +12,14 @@ security:
 tags:
   - name: auth
     description: Log in and out of the app
-  - name: class-sessions
-    description: Start class sessions and follow the one in progress
   - name: entries
     description: Register what was said wrong and how it is said right
+  - name: tags
+    description: Classify entries with tags
+  - name: class-sessions
+    description: Start a class and keep its title and note
+  - name: class-sessions
+    description: Start class sessions and follow the one in progress
 paths:
   /auth/login:
     post:
@@ -82,6 +86,116 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalServerError'
+  /entries:
+    post:
+      tags:
+        - entries
+      operationId: registerEntry
+      summary: Register an entry
+      description: |
+        Registers what the owner said wrong and how it is said right. The date is the moment of the registration. Repeating the same Idempotency-Key with the same content returns the entry already registered (200) instead of creating another one; with other content it fails with IDEMPOTENCY_KEY_REUSED.
+      security:
+        - sessionCookie: []
+          csrfHeader: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterEntryRequest'
+      responses:
+        '200':
+          description: The key was already used with the same content. The entry registered then.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Entry'
+        '201':
+          description: Entry registered
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Entry'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          description: Some of the tags sent do not exist or belong to another user (TAG_NOT_FOUND)
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/TagNotFoundProblem'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /entries/{id}:
+    patch:
+      tags:
+        - entries
+      operationId: editEntry
+      summary: Edit an entry
+      description: |
+        Changes the sent fields of an entry of the authenticated owner; the rest keep their value. A blank explanation removes it. The date of the entry is never changed.
+      security:
+        - sessionCookie: []
+          csrfHeader: []
+      parameters:
+        - $ref: '#/components/parameters/EntryId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EditEntryRequest'
+      responses:
+        '200':
+          description: The entry as it is after the edit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Entry'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          description: |
+            The entry does not exist or does not belong to the authenticated user (ENTRY_NOT_FOUND), or some of the tags sent do not exist or belong to another user (TAG_NOT_FOUND, with details.tagIds).
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /tags:
+    get:
+      tags:
+        - tags
+      operationId: listTags
+      summary: List the tags
+      description: |
+        Returns the tags of the authenticated owner, the most used first. Ties are ordered by name.
+      responses:
+        '200':
+          description: The tags, ordered by use
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Tag'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
   /class-sessions:
     post:
       tags:
@@ -104,9 +218,10 @@ paths:
           description: The class session started
           headers:
             Location:
+              description: /api/class-sessions/{id}
               schema:
                 type: string
-              description: /api/class-sessions/{id}
+                example: /api/class-sessions/0f8fad5b-d9cb-469f-a165-70867728950e
           content:
             application/json:
               schema:
@@ -150,6 +265,8 @@ paths:
         - class-sessions
       operationId: updateClassSession
       summary: Change the title and note of a class session
+      description: |
+        Replaces the title and the note of a class, in progress or finished. The start and end times do not change.
       security:
         - sessionCookie: []
           csrfHeader: []
@@ -183,46 +300,105 @@ paths:
           $ref: '#/components/responses/NotFound'
         '500':
           $ref: '#/components/responses/InternalServerError'
-  /entries:
+  /class-sessions/{id}/entries:
+    get:
+      tags:
+        - class-sessions
+      operationId: listClassSessionEntries
+      summary: List the entries of a class
+      description: |
+        Every entry of a class of the authenticated owner, in progress or finished, most recent first, with the number of mistakes and improvements. It is not paginated.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: The entries of the class and their counters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClassSessionEntries'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /class-sessions/{id}/finish:
     post:
       tags:
-        - entries
-      operationId: registerEntry
-      summary: Register an entry
+        - class-sessions
+      operationId: finishClassSession
+      summary: Finish a class
       description: |
-        Registers what the owner said wrong and how it is said right. The date is the moment of the registration. Repeating the same Idempotency-Key with the same content returns the entry already registered (200) instead of creating another one; with other content it fails with IDEMPOTENCY_KEY_REUSED.
+        Finishes a class in progress of the authenticated owner. The server sets the end time to the moment it processes the request, even if the class has been open for hours. A class without entries can be finished too. A class that is already finished answers 409 CLASS_SESSION_ALREADY_FINISHED and keeps its end time.
       security:
         - sessionCookie: []
           csrfHeader: []
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/RegisterEntryRequest'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
       responses:
         '200':
-          description: The key was already used with the same content. The entry registered then.
+          description: The finished class
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Entry'
-        '201':
-          description: Entry registered
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Entry'
+                $ref: '#/components/schemas/ClassSession'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
         '409':
-          $ref: '#/components/responses/Conflict'
+          description: The class is already finished. The code is CLASS_SESSION_ALREADY_FINISHED.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /class-sessions/{id}/summary:
+    get:
+      tags:
+        - class-sessions
+      operationId: getClassSessionSummary
+      summary: Summary of a class
+      description: |
+        The class with its duration, the number of mistakes, improvements and pending entries, and its most repeated tags. It works for any class of the authenticated owner, in progress or finished.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: The summary of the class
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClassSessionSummary'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
         '500':
           $ref: '#/components/responses/InternalServerError'
 components:
@@ -338,6 +514,239 @@ components:
                 - retryAfterSeconds
           required:
             - details
+    RegisterEntryRequest:
+      type: object
+      description: What the owner said wrong, how it is said right and, optionally, why
+      properties:
+        originalText:
+          type: string
+          minLength: 1
+          maxLength: 500
+          pattern: '[\s\S]*\S[\s\S]*'
+          example: I have 30 years
+        correctedText:
+          type: string
+          minLength: 1
+          maxLength: 500
+          pattern: '[\s\S]*\S[\s\S]*'
+          example: I am 30 years old
+        explanation:
+          type: string
+          nullable: true
+          maxLength: 2000
+          example: Age goes with the verb to be
+        tagIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+          description: Tags of the entry. Absent, null or empty, the entry has no tags. Repeated ids count once.
+      required:
+        - originalText
+        - correctedText
+    EditEntryRequest:
+      type: object
+      description: Changes to apply to the entry. A property that is absent or null keeps its current value.
+      properties:
+        originalText:
+          type: string
+          minLength: 1
+          maxLength: 500
+          pattern: '[\s\S]*\S[\s\S]*'
+          example: I have 30 years
+        correctedText:
+          type: string
+          minLength: 1
+          maxLength: 500
+          pattern: '[\s\S]*\S[\s\S]*'
+          example: I am 30 years old
+        explanation:
+          type: string
+          nullable: true
+          maxLength: 2000
+          description: A blank value removes the explanation.
+          example: Age goes with the verb to be
+        tagIds:
+          type: array
+          nullable: true
+          items:
+            type: string
+            format: uuid
+          description: Absent or null keeps the tags, an empty list removes them all and a list replaces them.
+    Entry:
+      type: object
+      description: A registered entry
+      properties:
+        id:
+          type: string
+          format: uuid
+        originalText:
+          type: string
+        correctedText:
+          type: string
+        explanation:
+          type: string
+          nullable: true
+        pending:
+          type: boolean
+          description: True while the entry lacks data to be complete (today, the explanation)
+        tags:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tag'
+          description: Tags of the entry, ordered by name. Empty when it has none.
+        classSessionId:
+          type: string
+          format: uuid
+          nullable: true
+          description: |
+            Class session the entry belongs to, or null. On registration the server sets it to the class in progress, if any; the request cannot choose it.
+        occurredAt:
+          type: string
+          format: date-time
+          description: When it happened. Set by the server on registration
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - originalText
+        - correctedText
+        - explanation
+        - pending
+        - tags
+        - classSessionId
+        - occurredAt
+        - createdAt
+        - updatedAt
+    TagColor:
+      type: string
+      description: |
+        Key of the tag palette. The SPA maps each key to its background and text colors; the API never sends colors.
+      enum:
+        - INDIGO
+        - GREEN
+        - ORANGE
+        - PINK
+        - SKY
+        - PURPLE
+        - YELLOW
+        - TEAL
+        - LIME
+        - CYAN
+        - RED
+        - SLATE
+    Tag:
+      type: object
+      description: A tag to classify entries
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          example: Preposiciones
+        color:
+          $ref: '#/components/schemas/TagColor'
+      required:
+        - id
+        - name
+        - color
+    TagNotFoundProblem:
+      description: Some of the tags sent do not exist or belong to another user
+      allOf:
+        - $ref: '#/components/schemas/Problem'
+        - type: object
+          properties:
+            details:
+              type: object
+              properties:
+                tagIds:
+                  type: array
+                  minItems: 1
+                  items:
+                    type: string
+                    format: uuid
+              required:
+                - tagIds
+          required:
+            - details
+    ClassSessionSummary:
+      type: object
+      required:
+        - session
+        - durationMinutes
+        - entryCount
+        - errorCount
+        - improvementCount
+        - pendingCount
+        - topTags
+      properties:
+        session:
+          $ref: '#/components/schemas/ClassSession'
+        durationMinutes:
+          type: integer
+          format: int32
+          minimum: 0
+          nullable: true
+          description: |
+            Minutes between the clock minutes of startedAt and endedAt (18:00 to 19:05 is 65). Null while in progress.
+        entryCount:
+          type: integer
+          format: int32
+          minimum: 0
+        errorCount:
+          type: integer
+          format: int32
+          minimum: 0
+          description: Same count as listClassSessionEntries. Until entries have a type, every entry counts as a mistake.
+        improvementCount:
+          type: integer
+          format: int32
+          minimum: 0
+        pendingCount:
+          type: integer
+          format: int32
+          minimum: 0
+          description: Entries of the class whose pending is true
+        topTags:
+          type: array
+          maxItems: 3
+          description: |
+            Most repeated tags in the entries of the class, by number of entries, then by name (Spanish alphabetical order, ignoring case and accents). Only tags used in the class.
+          items:
+            $ref: '#/components/schemas/TagCount'
+    TagCount:
+      type: object
+      required:
+        - tag
+        - count
+      properties:
+        tag:
+          $ref: '#/components/schemas/Tag'
+        count:
+          type: integer
+          format: int32
+          minimum: 1
+    StartClassSessionRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          nullable: true
+          maxLength: 120
+        note:
+          type: string
+          nullable: true
+          maxLength: 1000
+        finishActive:
+          type: boolean
+          default: false
+          description: |
+            Finish the class in progress, if any, at the same instant the new one starts. Without it, starting while a class is in progress answers 409 CLASS_SESSION_ALREADY_ACTIVE.
     ClassSession:
       type: object
       required:
@@ -370,6 +779,128 @@ components:
           format: date-time
           nullable: true
           description: Null while the class is in progress
+    ClassSessionAlreadyActiveProblem:
+      description: There is already a class in progress. The code is CLASS_SESSION_ALREADY_ACTIVE.
+      allOf:
+        - $ref: '#/components/schemas/Problem'
+        - type: object
+          required:
+            - details
+          properties:
+            details:
+              type: object
+              required:
+                - activeSession
+              properties:
+                activeSession:
+                  $ref: '#/components/schemas/ClassSession'
+    UpdateClassSessionRequest:
+      type: object
+      description: |
+        Title and note the class must have. A missing, null or blank field leaves the class without it.
+      properties:
+        title:
+          type: string
+          nullable: true
+          maxLength: 120
+        note:
+          type: string
+          nullable: true
+          maxLength: 1000
+    ClassSessionEntries:
+      type: object
+      required:
+        - errorCount
+        - improvementCount
+        - entries
+      properties:
+        errorCount:
+          type: integer
+          format: int32
+          minimum: 0
+          description: Entries that are mistakes. Until entries have a type, every entry counts as a mistake.
+        improvementCount:
+          type: integer
+          format: int32
+          minimum: 0
+          description: Entries that are improvements. Always 0 until entries have a type.
+        entries:
+          type: array
+          description: Every entry of the class, most recent first (occurredAt, then createdAt)
+          items:
+            $ref: '#/components/schemas/Entry'
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: |
+        UUID generated by the client for each entry. Repeating it with the same content returns the entry already registered instead of creating another one.
+      schema:
+        type: string
+        format: uuid
+    EntryId:
+      name: id
+      in: path
+      required: true
+      description: Identifier of the entry
+      schema:
+        type: string
+        format: uuid
+    ClassSession:
+      type: object
+      required:
+        - id
+        - title
+        - note
+        - startedAt
+        - endedAt
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+          nullable: true
+          maxLength: 120
+          description: Null when the class has no title. The SPA then shows a default name; it is not stored.
+          example: Clase con Sarah
+        note:
+          type: string
+          nullable: true
+          maxLength: 1000
+          example: Passive voice
+        startedAt:
+          type: string
+          format: date-time
+          description: Set by the server when the class starts
+        endedAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: Null while the class is in progress
+    ClassSessionEntries:
+      type: object
+      required:
+        - errorCount
+        - improvementCount
+        - entries
+      properties:
+        errorCount:
+          type: integer
+          format: int32
+          minimum: 0
+          description: Entries that are mistakes. Until entries have a type, every entry counts as a mistake.
+        improvementCount:
+          type: integer
+          format: int32
+          minimum: 0
+          description: Entries that are improvements. Always 0 until entries have a type.
+        entries:
+          type: array
+          description: Every entry of the class, most recent first (occurredAt, then createdAt)
+          items:
+            $ref: '#/components/schemas/Entry'
     StartClassSessionRequest:
       type: object
       properties:
@@ -400,6 +931,7 @@ components:
           nullable: true
           maxLength: 1000
     ClassSessionAlreadyActiveProblem:
+      description: There is already a class in progress. The code is CLASS_SESSION_ALREADY_ACTIVE.
       allOf:
         - $ref: '#/components/schemas/Problem'
         - type: object
@@ -413,66 +945,6 @@ components:
               properties:
                 activeSession:
                   $ref: '#/components/schemas/ClassSession'
-    RegisterEntryRequest:
-      type: object
-      description: What the owner said wrong, how it is said right and, optionally, why
-      properties:
-        originalText:
-          type: string
-          minLength: 1
-          maxLength: 500
-          pattern: '[\s\S]*\S[\s\S]*'
-          example: I have 30 years
-        correctedText:
-          type: string
-          minLength: 1
-          maxLength: 500
-          pattern: '[\s\S]*\S[\s\S]*'
-          example: I am 30 years old
-        explanation:
-          type: string
-          nullable: true
-          maxLength: 2000
-          example: Age goes with the verb to be
-      required:
-        - originalText
-        - correctedText
-    Entry:
-      type: object
-      description: A registered entry
-      properties:
-        id:
-          type: string
-          format: uuid
-        originalText:
-          type: string
-        correctedText:
-          type: string
-        explanation:
-          type: string
-          nullable: true
-        pending:
-          type: boolean
-          description: True while the entry lacks data to be complete (today, the explanation)
-        occurredAt:
-          type: string
-          format: date-time
-          description: When it happened. Set by the server on registration
-        createdAt:
-          type: string
-          format: date-time
-        updatedAt:
-          type: string
-          format: date-time
-      required:
-        - id
-        - originalText
-        - correctedText
-        - explanation
-        - pending
-        - occurredAt
-        - createdAt
-        - updatedAt
   responses:
     BadRequest:
       description: The request is malformed or does not pass validation
@@ -499,25 +971,15 @@ components:
         application/problem+json:
           schema:
             $ref: '#/components/schemas/Problem'
-    NotFound:
-      description: The resource does not exist or does not belong to the authenticated user
-      content:
-        application/problem+json:
-          schema:
-            $ref: '#/components/schemas/Problem'
     Conflict:
       description: The request conflicts with the current state of the resource
       content:
         application/problem+json:
           schema:
             $ref: '#/components/schemas/Problem'
-  parameters:
-    IdempotencyKey:
-      name: Idempotency-Key
-      in: header
-      required: true
-      description: |
-        UUID generated by the client for each entry. Repeating it with the same content returns the entry already registered instead of creating another one.
-      schema:
-        type: string
-        format: uuid
+    NotFound:
+      description: The resource does not exist or does not belong to the authenticated user
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'

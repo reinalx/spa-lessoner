@@ -64,6 +64,66 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Register an entry
+         * @description Registers what the owner said wrong and how it is said right. The date is the moment of the registration. Repeating the same Idempotency-Key with the same content returns the entry already registered (200) instead of creating another one; with other content it fails with IDEMPOTENCY_KEY_REUSED.
+         */
+        post: operations["registerEntry"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/entries/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Edit an entry
+         * @description Changes the sent fields of an entry of the authenticated owner; the rest keep their value. A blank explanation removes it. The date of the entry is never changed.
+         */
+        patch: operations["editEntry"];
+        trace?: never;
+    };
+    "/tags": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the tags
+         * @description Returns the tags of the authenticated owner, the most used first. Ties are ordered by name.
+         */
+        get: operations["listTags"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/class-sessions": {
         parameters: {
             query?: never;
@@ -114,11 +174,34 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        /** Change the title and note of a class session */
+        /**
+         * Change the title and note of a class session
+         * @description Replaces the title and the note of a class, in progress or finished. The start and end times do not change.
+         */
         patch: operations["updateClassSession"];
         trace?: never;
     };
-    "/entries": {
+    "/class-sessions/{id}/entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the entries of a class
+         * @description Every entry of a class of the authenticated owner, in progress or finished, most recent first, with the number of mistakes and improvements. It is not paginated.
+         */
+        get: operations["listClassSessionEntries"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/class-sessions/{id}/finish": {
         parameters: {
             query?: never;
             header?: never;
@@ -128,10 +211,30 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Register an entry
-         * @description Registers what the owner said wrong and how it is said right. The date is the moment of the registration. Repeating the same Idempotency-Key with the same content returns the entry already registered (200) instead of creating another one; with other content it fails with IDEMPOTENCY_KEY_REUSED.
+         * Finish a class
+         * @description Finishes a class in progress of the authenticated owner. The server sets the end time to the moment it processes the request, even if the class has been open for hours. A class without entries can be finished too. A class that is already finished answers 409 CLASS_SESSION_ALREADY_FINISHED and keeps its end time.
          */
-        post: operations["registerEntry"];
+        post: operations["finishClassSession"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/class-sessions/{id}/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Summary of a class
+         * @description The class with its duration, the number of mistakes, improvements and pending entries, and its most repeated tags. It works for any class of the authenticated owner, in progress or finished.
+         */
+        get: operations["getClassSessionSummary"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -216,6 +319,114 @@ export interface components {
                 retryAfterSeconds: number;
             };
         };
+        /** @description What the owner said wrong, how it is said right and, optionally, why */
+        RegisterEntryRequest: {
+            /** @example I have 30 years */
+            originalText: string;
+            /** @example I am 30 years old */
+            correctedText: string;
+            /** @example Age goes with the verb to be */
+            explanation?: string | null;
+            /** @description Tags of the entry. Absent, null or empty, the entry has no tags. Repeated ids count once. */
+            tagIds?: string[];
+        };
+        /** @description Changes to apply to the entry. A property that is absent or null keeps its current value. */
+        EditEntryRequest: {
+            /** @example I have 30 years */
+            originalText?: string;
+            /** @example I am 30 years old */
+            correctedText?: string;
+            /**
+             * @description A blank value removes the explanation.
+             * @example Age goes with the verb to be
+             */
+            explanation?: string | null;
+            /** @description Absent or null keeps the tags, an empty list removes them all and a list replaces them. */
+            tagIds?: string[] | null;
+        };
+        /** @description A registered entry */
+        Entry: {
+            /** Format: uuid */
+            id: string;
+            originalText: string;
+            correctedText: string;
+            explanation: string | null;
+            /** @description True while the entry lacks data to be complete (today, the explanation) */
+            pending: boolean;
+            /** @description Tags of the entry, ordered by name. Empty when it has none. */
+            tags: components["schemas"]["Tag"][];
+            /**
+             * Format: uuid
+             * @description Class session the entry belongs to, or null. On registration the server sets it to the class in progress, if any; the request cannot choose it.
+             */
+            classSessionId: string | null;
+            /**
+             * Format: date-time
+             * @description When it happened. Set by the server on registration
+             */
+            occurredAt: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        /**
+         * @description Key of the tag palette. The SPA maps each key to its background and text colors; the API never sends colors.
+         * @enum {string}
+         */
+        TagColor: "INDIGO" | "GREEN" | "ORANGE" | "PINK" | "SKY" | "PURPLE" | "YELLOW" | "TEAL" | "LIME" | "CYAN" | "RED" | "SLATE";
+        /** @description A tag to classify entries */
+        Tag: {
+            /** Format: uuid */
+            id: string;
+            /** @example Preposiciones */
+            name: string;
+            color: components["schemas"]["TagColor"];
+        };
+        /** @description Some of the tags sent do not exist or belong to another user */
+        TagNotFoundProblem: components["schemas"]["Problem"] & {
+            details: {
+                tagIds: string[];
+            };
+        };
+        ClassSessionSummary: {
+            session: components["schemas"]["ClassSession"];
+            /**
+             * Format: int32
+             * @description Minutes between the clock minutes of startedAt and endedAt (18:00 to 19:05 is 65). Null while in progress.
+             */
+            durationMinutes: number | null;
+            /** Format: int32 */
+            entryCount: number;
+            /**
+             * Format: int32
+             * @description Same count as listClassSessionEntries. Until entries have a type, every entry counts as a mistake.
+             */
+            errorCount: number;
+            /** Format: int32 */
+            improvementCount: number;
+            /**
+             * Format: int32
+             * @description Entries of the class whose pending is true
+             */
+            pendingCount: number;
+            /** @description Most repeated tags in the entries of the class, by number of entries, then by name (Spanish alphabetical order, ignoring case and accents). Only tags used in the class. */
+            topTags: components["schemas"]["TagCount"][];
+        };
+        TagCount: {
+            tag: components["schemas"]["Tag"];
+            /** Format: int32 */
+            count: number;
+        };
+        StartClassSessionRequest: {
+            title?: string | null;
+            note?: string | null;
+            /**
+             * @description Finish the class in progress, if any, at the same instant the new one starts. Without it, starting while a class is in progress answers 409 CLASS_SESSION_ALREADY_ACTIVE.
+             * @default false
+             */
+            finishActive: boolean;
+        };
         ClassSession: {
             /** Format: uuid */
             id: string;
@@ -237,52 +448,30 @@ export interface components {
              */
             endedAt: string | null;
         };
-        StartClassSessionRequest: {
-            title?: string | null;
-            note?: string | null;
-            /**
-             * @description Finish the class in progress, if any, at the same instant the new one starts. Without it, starting while a class is in progress answers 409 CLASS_SESSION_ALREADY_ACTIVE.
-             * @default false
-             */
-            finishActive: boolean;
+        /** @description There is already a class in progress. The code is CLASS_SESSION_ALREADY_ACTIVE. */
+        ClassSessionAlreadyActiveProblem: components["schemas"]["Problem"] & {
+            details: {
+                activeSession: components["schemas"]["ClassSession"];
+            };
         };
         /** @description Title and note the class must have. A missing, null or blank field leaves the class without it. */
         UpdateClassSessionRequest: {
             title?: string | null;
             note?: string | null;
         };
-        ClassSessionAlreadyActiveProblem: components["schemas"]["Problem"] & {
-            details: {
-                activeSession: components["schemas"]["ClassSession"];
-            };
-        };
-        /** @description What the owner said wrong, how it is said right and, optionally, why */
-        RegisterEntryRequest: {
-            /** @example I have 30 years */
-            originalText: string;
-            /** @example I am 30 years old */
-            correctedText: string;
-            /** @example Age goes with the verb to be */
-            explanation?: string | null;
-        };
-        /** @description A registered entry */
-        Entry: {
-            /** Format: uuid */
-            id: string;
-            originalText: string;
-            correctedText: string;
-            explanation: string | null;
-            /** @description True while the entry lacks data to be complete (today, the explanation) */
-            pending: boolean;
+        ClassSessionEntries: {
             /**
-             * Format: date-time
-             * @description When it happened. Set by the server on registration
+             * Format: int32
+             * @description Entries that are mistakes. Until entries have a type, every entry counts as a mistake.
              */
-            occurredAt: string;
-            /** Format: date-time */
-            createdAt: string;
-            /** Format: date-time */
-            updatedAt: string;
+            errorCount: number;
+            /**
+             * Format: int32
+             * @description Entries that are improvements. Always 0 until entries have a type.
+             */
+            improvementCount: number;
+            /** @description Every entry of the class, most recent first (occurredAt, then createdAt) */
+            entries: components["schemas"]["Entry"][];
         };
     };
     responses: {
@@ -322,8 +511,8 @@ export interface components {
                 "application/problem+json": components["schemas"]["Problem"];
             };
         };
-        /** @description The resource does not exist or does not belong to the authenticated user */
-        NotFound: {
+        /** @description The request conflicts with the current state of the resource */
+        Conflict: {
             headers: {
                 [name: string]: unknown;
             };
@@ -331,8 +520,8 @@ export interface components {
                 "application/problem+json": components["schemas"]["Problem"];
             };
         };
-        /** @description The request conflicts with the current state of the resource */
-        Conflict: {
+        /** @description The resource does not exist or does not belong to the authenticated user */
+        NotFound: {
             headers: {
                 [name: string]: unknown;
             };
@@ -344,6 +533,15 @@ export interface components {
     parameters: {
         /** @description UUID generated by the client for each entry. Repeating it with the same content returns the entry already registered instead of creating another one. */
         IdempotencyKey: string;
+        /** @description Identifier of the entry */
+        EntryId: string;
+        ClassSession: string;
+        ClassSessionEntries: string;
+        StartClassSessionRequest: string;
+        /** @description Title and note the class must have. A missing, null or blank field leaves the class without it. */
+        UpdateClassSessionRequest: string;
+        /** @description There is already a class in progress. The code is CLASS_SESSION_ALREADY_ACTIVE. */
+        ClassSessionAlreadyActiveProblem: string;
     };
     requestBodies: never;
     headers: never;
@@ -421,6 +619,118 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    registerEntry: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description UUID generated by the client for each entry. Repeating it with the same content returns the entry already registered instead of creating another one. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterEntryRequest"];
+            };
+        };
+        responses: {
+            /** @description The key was already used with the same content. The entry registered then. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Entry"];
+                };
+            };
+            /** @description Entry registered */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Entry"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            /** @description Some of the tags sent do not exist or belong to another user (TAG_NOT_FOUND) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["TagNotFoundProblem"];
+                };
+            };
+            409: components["responses"]["Conflict"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    editEntry: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifier of the entry */
+                id: components["parameters"]["EntryId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditEntryRequest"];
+            };
+        };
+        responses: {
+            /** @description The entry as it is after the edit */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Entry"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            /** @description The entry does not exist or does not belong to the authenticated user (ENTRY_NOT_FOUND), or some of the tags sent do not exist or belong to another user (TAG_NOT_FOUND, with details.tagIds). */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    listTags: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The tags, ordered by use */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Tag"][];
+                };
             };
             401: components["responses"]["Unauthorized"];
             500: components["responses"]["InternalServerError"];
@@ -525,44 +835,91 @@ export interface operations {
             500: components["responses"]["InternalServerError"];
         };
     };
-    registerEntry: {
+    listClassSessionEntries: {
         parameters: {
             query?: never;
-            header: {
-                /** @description UUID generated by the client for each entry. Repeating it with the same content returns the entry already registered instead of creating another one. */
-                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            header?: never;
+            path: {
+                id: string;
             };
-            path?: never;
             cookie?: never;
         };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RegisterEntryRequest"];
-            };
-        };
+        requestBody?: never;
         responses: {
-            /** @description The key was already used with the same content. The entry registered then. */
+            /** @description The entries of the class and their counters */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Entry"];
+                    "application/json": components["schemas"]["ClassSessionEntries"];
                 };
             };
-            /** @description Entry registered */
-            201: {
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    finishClassSession: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The finished class */
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Entry"];
+                    "application/json": components["schemas"]["ClassSession"];
                 };
             };
             400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
-            409: components["responses"]["Conflict"];
+            404: components["responses"]["NotFound"];
+            /** @description The class is already finished. The code is CLASS_SESSION_ALREADY_FINISHED. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    getClassSessionSummary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The summary of the class */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassSessionSummary"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
             500: components["responses"]["InternalServerError"];
         };
     };

@@ -1,0 +1,16 @@
+.entries {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.entriesTitle {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.link {
+  color: var(--color-ink);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
