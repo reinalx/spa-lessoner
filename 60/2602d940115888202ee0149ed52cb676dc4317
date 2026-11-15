@@ -1,0 +1,59 @@
+src/app/addEntryAnywhere.test.tsx
+  s_48eaf81900e522::t_5048a9dd8901dc 7,25
+src/features/entries/api/entriesApi.test.ts
+  s_48eaf81900e522::t_efa9c4fc823583 4,30-40,49-66,68
+src/features/entries/components/EntryForm.tsx
+  s_48eaf81900e522::t_7c31304b7e97d3 4,22,29,49-62
+src/features/entries/components/EntryPhraseFields.tsx
+  s_48eaf81900e522::t_fceea8561396ea 36-37,48-49,79-84,101,146
+src/features/entries/components/InlineEntryForm.test.tsx
+  s_48eaf81900e522::t_cdfa23a990c0c4 3,6,25-28,40-42
+src/features/entries/components/InlineEntryForm.tsx
+  s_48eaf81900e522::t_cef74af34c8393 3,26,73-81
+src/features/entries/components/InlineEntryFormTags.test.tsx
+  s_48eaf81900e522::t_e0b97d07227e42 1-141
+src/features/entries/components/NewEntrySheet.test.tsx
+  s_48eaf81900e522::t_d062c85da48337 4,7,44-47
+src/features/entries/components/NewEntrySheetInClass.test.tsx
+  s_48eaf81900e522::t_8c5e3481f64d54 3,6,26-29
+src/features/entries/components/NewEntrySheetTags.test.tsx
+  s_48eaf81900e522::t_de280ecf286db1 1-301
+src/features/entries/hooks/useEntryCapture.ts
+  s_48eaf81900e522::t_f73ba23671859d 2-3,11,13,39,45,70-75,88,100-105,138,142
+src/features/entries/model/draftStorage.test.ts
+  s_48eaf81900e522::t_8995b69bfbd8da 4-9,43-68
+src/features/entries/model/draftStorage.ts
+  s_48eaf81900e522::t_1ebfc6456f9ae8 20-21,24-37,45-46
+src/features/entries/model/entryDraft.test.ts
+  s_48eaf81900e522::t_783c1da53678c9 2,8,43-63
+src/features/entries/model/entryDraft.ts
+  s_48eaf81900e522::t_16c9848e0227ef 7,10,13-18,49,53-63,70-71
+src/features/entries/model/entryEdit.test.ts
+  s_48eaf81900e522::t_2dcdfaa262e9f8 2,4,6-7,13,22,39,45,62-79,88-96,98,100-107
+src/features/entries/model/entryEdit.ts
+  s_48eaf81900e522::t_f89454b8b6bf0a 2,9,22,26-42
+src/features/entries/model/idempotencyKey.test.ts
+  s_48eaf81900e522::t_b4a8a00f8a4a85 5-10,33-40
+src/features/entries/model/saveFailure.test.ts
+  s_48eaf81900e522::t_70e920ea351688 5-11,34-50
+src/features/entries/model/saveFailure.ts
+  s_48eaf81900e522::t_0cf803da7b907d 10,18-22,31-33
+src/features/entries/testing/entriesHandlers.ts
+  s_48eaf81900e522::t_ab4e9bcd44463a 3,6,47-50,52,57-58,71-74,93,99-100,135-136,151-152
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "602602d940115888202ee0149ed52cb676dc4317",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

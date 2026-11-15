@@ -1,0 +1,37 @@
+src/features/entries/api/entriesApi.test.ts
+  s_48eaf81900e522::t_90305eb73971c1 4-10,35-58
+src/features/entries/api/entriesApi.ts
+  s_48eaf81900e522::t_b5d3aed73fe1bc 5,19-27
+src/features/entries/hooks/useEditEntry.ts
+  s_48eaf81900e522::t_71a91dbd1794a4 1-14
+src/features/entries/hooks/useEntryEditor.test.tsx
+  s_48eaf81900e522::t_66d75e6a278a43 1-73
+src/features/entries/hooks/useEntryEditor.ts
+  s_48eaf81900e522::t_bccea99e129f31 1-96
+src/features/entries/model/entryEdit.test.ts
+  s_48eaf81900e522::t_6340e12abc4995 1-73
+src/features/entries/model/entryEdit.ts
+  s_48eaf81900e522::t_15a50c42fe2af9 1-26
+src/features/entries/model/saveFailure.test.ts
+  s_48eaf81900e522::t_97a92c2eee8799 27-31
+src/features/entries/model/saveFailure.ts
+  s_48eaf81900e522::t_213ba37444bbe6 9,24
+src/features/entries/testing/entriesHandlers.ts
+  s_48eaf81900e522::t_83de291d672d0f 6,8-9,12,19-25,78-99,122-140
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "973f325864c3970836b04f8fa5c7fb55223ca197",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+openspec/changes/6-entradas-clase-activa/design.md
+  s_48eaf81900e522::t_17fef8b79fad7f 1-211
+openspec/changes/6-entradas-clase-activa/proposal.md
+  s_48eaf81900e522::t_77e346c484853b 1-94
+openspec/changes/6-entradas-clase-activa/specs/class-sessions/spec.md
+  s_48eaf81900e522::t_e24274c5b45544 1-166
+openspec/changes/6-entradas-clase-activa/specs/entries/spec.md
+  s_48eaf81900e522::t_82dcf44d393168 1-75
+openspec/changes/6-entradas-clase-activa/tasks.md
+  s_48eaf81900e522::t_3ba1ca93ff1586 1-77
+openspec/changes/5-iniciar-sesion-clase/design.md
+  s_48eaf81900e522::t_20b0d2d9891e48 1-158
+openspec/changes/5-iniciar-sesion-clase/proposal.md
+  s_48eaf81900e522::t_f40db11dbfd5cd 1-65
+openspec/changes/5-iniciar-sesion-clase/specs/class-sessions/spec.md
+  s_48eaf81900e522::t_c5362efaf1f006 1-193
+openspec/changes/5-iniciar-sesion-clase/tasks.md
+  s_48eaf81900e522::t_8b751a5413ddbb 1-2,4-6,8-12,14-16,18-19,21-25,27-28,30-34,36-38,40-42,44-53,55
+src/shared/ui/Alert.module.css
+  s_48eaf81900e522::t_cf279e86e77808 1-18
+src/shared/ui/Alert.test.tsx
+  s_48eaf81900e522::t_c9bbab4c495c66 1-11
+src/shared/ui/Alert.tsx
+  s_48eaf81900e522::t_b7176fa617b3a8 1-19
+src/shared/ui/Dialog.module.css
+  s_48eaf81900e522::t_e043046862a78d 1-39
+src/shared/ui/Dialog.test.tsx
+  s_48eaf81900e522::t_54c7af1392f004 1-48
+src/shared/ui/Dialog.tsx
+  s_48eaf81900e522::t_fdf7470c63a934 1-53
+src/shared/ui/Icon.tsx
+  s_48eaf81900e522::t_8e30477574d556 12
+src/shared/ui/index.ts
+  s_48eaf81900e522::t_27c599a78eca02 1,8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ce68b11d862837a1940d62d772fdb0dc79b5fed2",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

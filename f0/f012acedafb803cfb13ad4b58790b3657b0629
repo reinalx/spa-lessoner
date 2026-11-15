@@ -1,0 +1,23 @@
+src/app/entriesSessionEnded.test.tsx
+  s_48eaf81900e522::t_c6f72e9f5d9de4 1-37
+src/app/layout/AppLayout.test.tsx
+  s_48eaf81900e522::t_db1fd0fae1ab3f 62-74
+src/app/router.tsx
+  s_48eaf81900e522::t_f2b611da938878 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f0f012acedafb803cfb13ad4b58790b3657b0629",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

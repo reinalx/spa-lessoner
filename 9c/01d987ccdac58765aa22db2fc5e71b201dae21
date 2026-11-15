@@ -1,0 +1,37 @@
+src/features/class-sessions/components/PendingEntryStep.tsx
+  s_48eaf81900e522::t_bbaec3a0e8b45c 2-9
+src/features/class-sessions/model/pendingQueue.test.ts
+  s_48eaf81900e522::t_5815f915286b51 3
+src/features/entries/components/EditEntryButton.module.css
+  s_48eaf81900e522::t_f4f1e8a5577cba 14,20-38
+src/features/entries/components/EntryCard.module.css
+  s_48eaf81900e522::t_f5d9df2945954b 13-29
+src/features/entries/components/EntryCard.test.tsx
+  s_48eaf81900e522::t_b4927f3c01b733 29-36
+src/features/entries/components/EntryCard.tsx
+  s_48eaf81900e522::t_30f0c49909ca48 5,35-40
+src/features/entries/components/EntryPhrases.tsx
+  s_48eaf81900e522::t_ce55c9b397dff3 16,24
+src/features/entries/index.ts
+  s_48eaf81900e522::t_f2d691ce50157e 21
+src/features/entries/model/pendingGaps.test.ts
+  s_48eaf81900e522::t_2ed59e6891cc27 1-33
+src/features/entries/model/pendingGaps.ts
+  s_48eaf81900e522::t_ea7f1372d97f13 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9c01d987ccdac58765aa22db2fc5e71b201dae21",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

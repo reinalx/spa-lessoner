@@ -1,0 +1,55 @@
+src/app/App.tsx
+  s_48eaf81900e522::t_d4654e82ff0894 3
+src/features/class-sessions/api/classSessionsApi.ts
+  s_48eaf81900e522::t_462e180ab5f43f 6,37-50
+src/features/class-sessions/hooks/classSessionFinishHooks.test.tsx
+  s_48eaf81900e522::t_921a7ce3cd9c9f 1-195
+src/features/class-sessions/hooks/useClassSessionSummary.ts
+  s_48eaf81900e522::t_0ab6ec9b8b14cf 1-12
+src/features/class-sessions/hooks/useFinishClassSession.ts
+  s_48eaf81900e522::t_b150b9d6c8376c 1-47
+src/features/class-sessions/hooks/useRecordEditedEntry.ts
+  s_48eaf81900e522::t_9aec2b9a98808c 1-27
+src/features/class-sessions/model/classSessionSummary.test.ts
+  s_48eaf81900e522::t_1baaeb04e8808d 1-79
+src/features/class-sessions/model/classSessionSummary.ts
+  s_48eaf81900e522::t_71c7b884bbc4f2 1-43
+src/features/class-sessions/model/finishFailure.test.ts
+  s_48eaf81900e522::t_a4d2e96d4e0fba 1-31
+src/features/class-sessions/model/finishFailure.ts
+  s_48eaf81900e522::t_b4036126a1ab09 1-14
+src/features/class-sessions/model/finishPrompt.test.ts
+  s_48eaf81900e522::t_208f1c450fd9ad 1-67
+src/features/class-sessions/model/finishPrompt.ts
+  s_48eaf81900e522::t_03407378a4d174 1-44
+src/features/class-sessions/model/stillInClass.ts
+  s_48eaf81900e522::t_39e50e11046b48 29-36
+src/features/class-sessions/model/time.test.ts
+  s_48eaf81900e522::t_940376ba8738b8 2-9,55,72-92
+src/features/class-sessions/model/time.ts
+  s_48eaf81900e522::t_923db0e656355e 30-32,36-51
+src/features/class-sessions/paths.ts
+  s_48eaf81900e522::t_785d9f1f9e4e4a 3-6
+src/features/class-sessions/testing/classSessionHandlers.ts
+  s_48eaf81900e522::t_7363fee93a80a6 7,15-16,36-50,124-170
+src/shared/test/render.tsx
+  s_48eaf81900e522::t_6f02c5f18020b7 4-5
+vite.config.ts
+  s_48eaf81900e522::t_068300b89c4b77 6-8,47-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d86df6baaf031f2207ccef959897bf06d8ad8cd2",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

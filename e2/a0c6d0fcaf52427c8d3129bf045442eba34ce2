@@ -1,0 +1,20 @@
+src/features/class-sessions/components/PendingEntryStep.module.css
+  s_48eaf81900e522::t_856027fcacad3d 3,17,19-21,25-28,37,40-41
+  s_48eaf81900e522::t_2821d42b12488a 3,17,19-21,25-28,37,40-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e2a0c6d0fcaf52427c8d3129bf045442eba34ce2",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

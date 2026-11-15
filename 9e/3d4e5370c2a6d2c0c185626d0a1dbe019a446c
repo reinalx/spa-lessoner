@@ -1,0 +1,27 @@
+src/features/class-sessions/api/classSessionsApi.ts
+  s_48eaf81900e522::t_baf6b12b633be7 2,5-7,13-21
+src/features/class-sessions/model/classBadges.test.ts
+  s_48eaf81900e522::t_e640fcb0c717a8 1-45
+src/features/class-sessions/model/classBadges.ts
+  s_48eaf81900e522::t_c53fcf41d6d3ae 1-32
+src/features/class-sessions/model/classSessionList.test.ts
+  s_48eaf81900e522::t_12cc734ec9b997 1-109
+src/features/class-sessions/model/classSessionList.ts
+  s_48eaf81900e522::t_a276ed479f4d70 1-61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9e3d4e5370c2a6d2c0c185626d0a1dbe019a446c",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

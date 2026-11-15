@@ -1,0 +1,29 @@
+src/features/class-sessions/pages/ActiveClassSessionPage.test.tsx
+  s_48eaf81900e522::t_9fddc33d194e40 7,76,537-591
+src/features/entries/components/EntryCard.test.tsx
+  s_48eaf81900e522::t_d117b66d688fbd 3,51-91
+src/features/entries/components/EntryCard.tsx
+  s_48eaf81900e522::t_5cf81723b79d1d 2,41
+src/features/entries/components/EntryTable.module.css
+  s_48eaf81900e522::t_93d7b9a1d0a215 57-63
+src/features/entries/components/EntryTable.test.tsx
+  s_48eaf81900e522::t_7b0b7ff9b336cf 3,46-61
+src/features/entries/components/EntryTable.tsx
+  s_48eaf81900e522::t_374aa7851161e3 2,53-61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c620dc76fc3dccf2d4ce7e2eff7264796a633840",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
