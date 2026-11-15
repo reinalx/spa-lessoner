@@ -1,0 +1,21 @@
+src/features/class-sessions/hooks/classSessionListHooks.test.tsx
+  s_48eaf81900e522::t_5812e28c13aa5f 1-93
+src/features/class-sessions/hooks/useClassSessionList.ts
+  s_48eaf81900e522::t_cfd9117069366d 1-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fe095fb83c17f50938917118ea662137f461f442",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+src/features/README.md
+  s_48eaf81900e522::t_1fddb27e0b92c4 19-29
+src/features/entries/hooks/useRegisterEntry.ts
+  s_48eaf81900e522::t_1ae2b2fa14a153 2,17-19
+src/shared/api/dependentQueries.test.ts
+  s_48eaf81900e522::t_d8e67dacf3f304 1-47
+src/shared/api/dependentQueries.ts
+  s_48eaf81900e522::t_14705acc3c6906 1-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "30fd6beb4ec0a676cef2dd189546c7ba7b086162",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
