@@ -1,5 +1,6 @@
 import { createBrowserRouter, type RouteObject } from 'react-router'
 import { LoginPage, RequireAuth } from '@/features/auth'
+import { ACTIVE_CLASS_SESSION_PATH, ClassSessionIndicator } from '@/features/class-sessions'
 import { AppLayout } from './layout/AppLayout'
 import type { RouteHandle } from './layout/routeHandle'
 import { PlaceholderPage } from './PlaceholderPage'
@@ -14,10 +15,15 @@ export const routes: RouteObject[] = [
     element: <RequireAuth />,
     children: [
       {
-        element: <AppLayout />,
+        element: <AppLayout activeSession={<ClassSessionIndicator />} />,
         children: [
           { index: true, ...section('Registros'), element: <PlaceholderPage icon="entries" /> },
           { path: 'clases', ...section('Clases'), element: <PlaceholderPage icon="classes" /> },
+          {
+            path: ACTIVE_CLASS_SESSION_PATH.slice(1),
+            ...section('Clase en curso'),
+            element: <PlaceholderPage icon="classes" />,
+          },
           { path: 'metricas', ...section('Métricas'), element: <PlaceholderPage icon="metrics" /> },
           { path: 'etiquetas', ...section('Etiquetas'), element: <PlaceholderPage icon="tag" /> },
         ],

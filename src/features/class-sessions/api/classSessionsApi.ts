@@ -1,0 +1,27 @@
+import { apiClient } from '@/shared/api/client'
+import type { components } from '@/shared/api/schema'
+import type { ClassSession } from '../model/classSession'
+
+export type StartClassSessionRequest = components['schemas']['StartClassSessionRequest']
+export type UpdateClassSessionRequest = components['schemas']['UpdateClassSessionRequest']
+
+export async function getActiveClassSession(): Promise<ClassSession | null> {
+  const { data } = await apiClient.GET('/class-sessions/active')
+  return data ?? null
+}
+
+export async function startClassSession(request: StartClassSessionRequest): Promise<ClassSession> {
+  const { data } = await apiClient.POST('/class-sessions', { body: request })
+  return data as ClassSession
+}
+
+export async function updateClassSession(
+  id: string,
+  request: UpdateClassSessionRequest,
+): Promise<ClassSession> {
+  const { data } = await apiClient.PATCH('/class-sessions/{id}', {
+    params: { path: { id } },
+    body: request,
+  })
+  return data as ClassSession
+}
