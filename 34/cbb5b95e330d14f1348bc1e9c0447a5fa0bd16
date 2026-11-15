@@ -1,0 +1,37 @@
+src/features/class-sessions/components/CompletePendingSheet.module.css
+  s_48eaf81900e522::t_60917697e37f06 1-26
+src/features/class-sessions/components/CompletePendingSheet.test.tsx
+  s_48eaf81900e522::t_033f136f34675f 1-258
+src/features/class-sessions/components/CompletePendingSheet.tsx
+  s_48eaf81900e522::t_4a43cac4c3ab95 1-78
+src/features/class-sessions/components/PendingEntryStep.module.css
+  s_48eaf81900e522::t_22a2317b9197b5 1-31
+src/features/class-sessions/components/PendingEntryStep.tsx
+  s_48eaf81900e522::t_040500e62a9a48 1-80
+src/features/class-sessions/model/pendingQueue.test.ts
+  s_48eaf81900e522::t_342c37d302fc61 1-28
+src/features/class-sessions/model/pendingQueue.ts
+  s_48eaf81900e522::t_657792ad01ba98 1-7
+src/shared/ui/Sheet.module.css
+  s_48eaf81900e522::t_e7c61df6a853c5 59-73,89-100
+src/shared/ui/Sheet.test.tsx
+  s_48eaf81900e522::t_68d2065f1d4f01 43-68
+src/shared/ui/Sheet.tsx
+  s_48eaf81900e522::t_919ff22f0e3620 2,10-11,15-22,36,53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "34cbb5b95e330d14f1348bc1e9c0447a5fa0bd16",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

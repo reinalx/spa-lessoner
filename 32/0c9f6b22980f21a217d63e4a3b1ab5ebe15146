@@ -1,0 +1,37 @@
+src/features/class-sessions/components/ClassSessionIndicator.module.css
+  s_48eaf81900e522::t_981823c5b75527 66-71
+src/features/class-sessions/components/ClassSessionIndicator.test.tsx
+  s_48eaf81900e522::t_78fde9378150b9 107,115
+src/features/class-sessions/components/FinishClassSessionButton.tsx
+  s_48eaf81900e522::t_4914eb423b0e55 1-29
+src/features/class-sessions/components/FinishClassSessionDialog.test.tsx
+  s_48eaf81900e522::t_fb461c785cadf8 1-249
+src/features/class-sessions/components/FinishClassSessionDialog.tsx
+  s_48eaf81900e522::t_f777f7cd7daf51 1-67
+src/features/class-sessions/components/ForgottenClassBanner.tsx
+  s_48eaf81900e522::t_f871583359192c 4,25-30
+src/features/class-sessions/pages/ActiveClassSessionPage.test.tsx
+  s_48eaf81900e522::t_83aa8e3e574330 141,147
+src/features/class-sessions/pages/ActiveClassSessionPage.tsx
+  s_48eaf81900e522::t_6d9f0091cbb116 10,76
+src/shared/ui/Dialog.test.tsx
+  s_48eaf81900e522::t_2f302b44660779 34-43
+src/shared/ui/Dialog.tsx
+  s_48eaf81900e522::t_9e86b42f1ee9ea 9,13,48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "320c9f6b22980f21a217d63e4a3b1ab5ebe15146",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

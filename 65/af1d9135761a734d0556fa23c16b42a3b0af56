@@ -1,0 +1,21 @@
+src/features/class-sessions/model/time.test.ts
+  s_48eaf81900e522::t_8b16a850fe6290 3,8,10,12,97-128
+src/features/class-sessions/model/time.ts
+  s_48eaf81900e522::t_d171d3cae6fd8d 36-39,52,68-93
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "65af1d9135761a734d0556fa23c16b42a3b0af56",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

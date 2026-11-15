@@ -1,0 +1,41 @@
+openspec/changes/24-asignar-clase-entrada/tasks.md
+  s_48eaf81900e522::t_86b0cbeafdf16e 3,6,10,16,20-21,24,28,33,36,38,41,47,51,54,61
+src/app/assignClass.test.tsx
+  s_48eaf81900e522::t_50e627c19deeb0 1-241
+src/features/class-sessions/components/ClassSessionField.test.tsx
+  s_48eaf81900e522::t_a50dae3ca8fd6a 1-326
+src/features/class-sessions/components/ClassSessionFieldEdit.test.tsx
+  s_48eaf81900e522::t_e414b22a352e6e 1-251
+src/features/class-sessions/components/ClassSessionFieldFailures.test.tsx
+  s_48eaf81900e522::t_945103140aba54 1-197
+src/features/class-sessions/components/ClassSessionOptions.tsx
+  s_48eaf81900e522::t_58cb6db69525d9 84
+src/features/class-sessions/hooks/useClassSessionLabel.test.tsx
+  s_48eaf81900e522::t_e07e837aabe305 1-89
+src/features/class-sessions/model/classPicker.test.ts
+  s_48eaf81900e522::t_c13dc92543051c 1-55
+src/features/class-sessions/model/loggedLate.test.ts
+  s_48eaf81900e522::t_498db23b72edc3 1-19
+src/features/class-sessions/testing/classSessionHandlers.ts
+  s_48eaf81900e522::t_9888a5850bb9e8 138-145
+src/features/entries/hooks/useEntryEditor.test.tsx
+  s_48eaf81900e522::t_deb809d35110f3 10-16,19,34,80-158
+src/features/entries/index.ts
+  s_48eaf81900e522::t_6187cbe8b5009a 14-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9f5ce066061156461f8ca36f79dd3db3864ad153",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
