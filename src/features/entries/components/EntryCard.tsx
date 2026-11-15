@@ -3,6 +3,7 @@ import type { Entry } from '../api/entriesApi'
 import { entryKind } from '../model/entryKind'
 import { formatEntryTime } from '../model/entryTime'
 import { CorrectedPhrase } from './CorrectedPhrase'
+import { EditEntryButton } from './EditEntryButton'
 import { EntryKindBadge } from './EntryKindBadge'
 import styles from './EntryCard.module.css'
 
@@ -19,8 +20,14 @@ export function EntryCard({ entry, highlighted = false }: EntryCardProps) {
       <header className={styles.header}>
         <EntryKindBadge kind={kind} />
         <span className={styles.meta}>
-          {entry.pending && <Badge tone="pending">Pendiente</Badge>}
+          {entry.pending && (
+            <>
+              <Badge tone="pending">Pendiente</Badge>
+              <EditEntryButton entry={entry} variant="complete" />
+            </>
+          )}
           <time dateTime={entry.occurredAt}>{formatEntryTime(entry.occurredAt)}</time>
+          <EditEntryButton entry={entry} />
         </span>
       </header>
       <p className={cx(styles.said, styles[kind])}>

@@ -1,0 +1,67 @@
+import { useImperativeHandle, useRef, type Ref, type SubmitEvent } from 'react'
+import { Alert, Badge, Button } from '@/shared/ui'
+import type { EntryField } from '../model/entryDraft'
+import { missingToComplete } from '../model/entryEdit'
+import type { EntryEditor } from '../hooks/useEntryEditor'
+import { EntryPhraseFields, type EntryPhraseFieldsHandle } from './EntryPhraseFields'
+import styles from './EditEntryForm.module.css'
+
+const NOTICES = {
+  offline: 'Sin conexión. Los cambios no se han guardado, pero siguen aquí.',
+  unexpected: 'No se han podido guardar los cambios. Inténtalo de nuevo.',
+}
+
+export type EditMode = 'edit' | 'complete'
+
+export interface EditEntryFormHandle {
+  focusField: (field: EntryField) => void
+  focusInvalid: (field: EntryField) => void
+}
+
+interface EditEntryFormProps {
+  ref?: Ref<EditEntryFormHandle>
+  editor: EntryEditor
+  explanationOpen: boolean
+  onCancel: () => void
+}
+
+export function EditEntryForm({ ref, editor, explanationOpen, onCancel }: EditEntryFormProps) {
+  const phrases = useRef<EntryPhraseFieldsHandle>(null)
+  const { draft, errors, notice, saving } = editor
+
+  useImperativeHandle(ref, () => ({
+    focusField: (field) => phrases.current?.focusField(field),
+    focusInvalid: (field) => phrases.current?.focusInvalid(field),
+  }))
+
+  const submit = (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    void editor.submit()
+  }
+
+  return (
+    <form className={styles.form} onSubmit={submit} noValidate>
+      {missingToComplete(draft).length > 0 && (
+        <div>
+          <Badge tone="pending">Pendiente: falta la explicación</Badge>
+        </div>
+      )}
+      <EntryPhraseFields
+        ref={phrases}
+        draft={draft}
+        errors={errors}
+        onChange={editor.change}
+        explanationOpen={explanationOpen}
+      />
+      {notice && <Alert icon={notice === 'offline' ? 'offline' : 'alert'}>{NOTICES[notice]}</Alert>}
+      <div className={styles.actions}>
+        <Button variant="secondary" size="large" onClick={onCancel}>
+          Cancelar
+        </Button>
+        <Button type="submit" size="large" loading={saving}>
+          {saving ? 'Guardando…' : notice ? 'Reintentar' : 'Guardar cambios'}
+        </Button>
+      </div>
+    </form>
+  )
+}

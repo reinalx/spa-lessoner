@@ -24,6 +24,11 @@ describe('saveFailure', () => {
     expect(saveFailure(apiError(400, 'VALIDATION_ERROR'))).toEqual({ kind: 'unexpected' })
   })
 
+  it('tells an entry that no longer exists apart from other 404s', () => {
+    expect(saveFailure(apiError(404, 'ENTRY_NOT_FOUND'))).toEqual({ kind: 'notFound' })
+    expect(saveFailure(apiError(404, 'TAG_NOT_FOUND'))).toEqual({ kind: 'unexpected' })
+  })
+
   it('tells a reused key and an ended session apart', () => {
     expect(saveFailure(apiError(409, 'IDEMPOTENCY_KEY_REUSED'))).toEqual({ kind: 'keyReused' })
     expect(saveFailure(apiError(401, 'SESSION_EXPIRED'))).toEqual({ kind: 'sessionEnded' })
