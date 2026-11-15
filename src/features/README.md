@@ -16,3 +16,14 @@ feature expone lo que usan otras desde su `index.ts`; nada importa ficheros inte
 
 Lo que no pertenece a ninguna feature vive en `src/shared` (cliente de la API, UI base, utilidades de test) y
 el arranque de la app en `src/app` (providers, router y layout).
+
+## Refrescar lo que sale de las entradas
+
+Cuando se guarda, cambia o elimina una entrada, se refresca todo lo que muestra entradas o datos que salen de ellas:
+
+- Las consultas de `entries` cuelgan de `entriesQueryKeys.all` (`['entries', …]`).
+- Las de otras features que muestren entradas o datos derivados (contadores, resúmenes, métricas) declaran
+  `meta: { dependsOn: ['entries'] }`.
+- Toda mutación que cree, cambie o elimine entradas llama a `invalidateDependentQueries(queryClient, 'entries')`
+  (`@/shared/api/dependentQueries`) sin esperarla.
+- Una vista muestra el esqueleto solo mientras no tiene datos (`isPending`), no mientras refresca (`isFetching`).

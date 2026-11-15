@@ -15,12 +15,14 @@
   box-shadow: var(--shadow-raised);
 }
 
-.long {
+.long,
+.key {
   display: none;
 }
 
 @media (min-width: 900px) {
   .button {
+    position: relative;
     width: 100%;
     min-height: var(--touch-target);
     border-radius: var(--radius-md);
@@ -34,5 +36,21 @@
 
   .long {
     display: inline;
+  }
+
+  .key {
+    position: absolute;
+    right: var(--space-3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border: 1px solid rgb(255 255 255 / 40%);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
   }
 }

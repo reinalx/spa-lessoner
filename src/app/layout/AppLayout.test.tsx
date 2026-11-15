@@ -72,4 +72,32 @@ describe('AppLayout', () => {
       expect(router.state.location.pathname).toBe(path)
     },
   )
+
+  it('does not offer to write a new entry on the access screen', async () => {
+    server.use(authHandlers.signedOut())
+    renderRoutes(routes, '/acceso')
+    await screen.findByRole('heading', { name: 'Entra en tu cuaderno' })
+
+    expect(screen.queryByRole('button', { name: 'Nueva entrada' })).not.toBeInTheDocument()
+  })
+
+  it('opens the new entry form with N without leaving the screen', async () => {
+    const { router } = await renderAt('/metricas')
+
+    await userEvent.keyboard('n')
+
+    const dialog = screen.getByRole('dialog', { name: 'Nueva entrada' })
+    expect(within(dialog).getByLabelText('Lo que dije')).toHaveValue('')
+    expect(within(dialog).getByLabelText('Lo que dije')).toHaveFocus()
+    expect(router.state.location.pathname).toBe('/metricas')
+  })
+
+  it('does not open the new entry form with N while the options menu is open', async () => {
+    await renderAt('/')
+    await userEvent.click(screen.getByRole('button', { name: 'Más opciones' }))
+
+    await userEvent.keyboard('n')
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
 })

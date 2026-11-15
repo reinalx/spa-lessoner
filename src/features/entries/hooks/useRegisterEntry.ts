@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { invalidateDependentQueries } from '@/shared/api/dependentQueries'
 import { registerEntry, type RegisterEntryRequest } from '../api/entriesApi'
-import { entriesQueryKeys } from '../model/entriesQueryKeys'
 
 interface Registration {
   request: RegisterEntryRequest
@@ -14,6 +14,8 @@ export function useRegisterEntry() {
     mutationFn: ({ request, idempotencyKey }: Registration) =>
       registerEntry(request, idempotencyKey),
     networkMode: 'always',
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: entriesQueryKeys.all }),
+    onSuccess: () => {
+      invalidateDependentQueries(queryClient, 'entries')
+    },
   })
 }
