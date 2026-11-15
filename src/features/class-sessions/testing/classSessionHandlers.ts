@@ -1,10 +1,13 @@
 import { http, HttpResponse } from 'msw'
 import type { components, operations } from '@/shared/api/schema'
 import type { ClassSession } from '../model/classSession'
+import { monthKey } from '../model/time'
 
 type Status<Operation extends keyof operations> = keyof operations[Operation]['responses']
 type ClassSessionEntries = components['schemas']['ClassSessionEntries']
 type ClassSessionSummary = components['schemas']['ClassSessionSummary']
+type ClassSessionOverview = components['schemas']['ClassSessionOverview']
+type ClassSessionPage = components['schemas']['ClassSessionPage']
 type StartRequest = components['schemas']['StartClassSessionRequest']
 type UpdateRequest = components['schemas']['UpdateClassSessionRequest']
 
@@ -48,6 +51,43 @@ export function classSessionSummary(
   }
 }
 
+export function classSessionOverview(
+  overrides: Partial<ClassSessionOverview> = {},
+): ClassSessionOverview {
+  return {
+    session: classSession({
+      id: crypto.randomUUID(),
+      endedAt: new Date().toISOString(),
+    }),
+    durationMinutes: 65,
+    entryCount: 0,
+    errorCount: 0,
+    improvementCount: 0,
+    pendingCount: 0,
+    ...overrides,
+  }
+}
+
+function pageOf(
+  overviews: readonly ClassSessionOverview[],
+  { timeZone, page, size }: { timeZone: string; page: number; size: number },
+): ClassSessionPage {
+  const monthOf = ({ session }: ClassSessionOverview) => monthKey(session.startedAt, timeZone)
+  const items = overviews.slice(page * size, (page + 1) * size)
+  const months = [...new Set(items.map(monthOf))].map((month) => ({
+    month,
+    classCount: overviews.filter((overview) => monthOf(overview) === month).length,
+  }))
+  return {
+    items,
+    months,
+    page,
+    size,
+    totalElements: overviews.length,
+    totalPages: Math.ceil(overviews.length / size),
+  }
+}
+
 function problem(status: number, code: string, title: string, extra: object = {}) {
   return HttpResponse.json(
     { type: 'about:blank', title, status, code, ...extra },
@@ -56,6 +96,38 @@ function problem(status: number, code: string, title: string, extra: object = {}
 }
 
 export const classSessionHandlers = {
+  list: (
+    overviews: readonly ClassSessionOverview[] | (() => readonly ClassSessionOverview[]),
+    onRequest?: (query: URLSearchParams) => void,
+  ) =>
+    http.get(COLLECTION_URL, ({ request }) => {
+      const query = new URL(request.url).searchParams
+      onRequest?.(query)
+      return HttpResponse.json(
+        pageOf(typeof overviews === 'function' ? overviews() : overviews, {
+          timeZone: query.get('timeZone') ?? 'UTC',
+          page: Number(query.get('page') ?? 0),
+          size: Number(query.get('size') ?? 20),
+        }),
+      )
+    }),
+
+  listEmpty: () => classSessionHandlers.list([]),
+
+  listPending: () => http.get(COLLECTION_URL, () => new Promise<never>(() => undefined)),
+
+  listUnavailable: () =>
+    http.get(COLLECTION_URL, () =>
+      problem(500 satisfies Status<'listClassSessions'>, 'INTERNAL_ERROR', 'Error'),
+    ),
+
+  listPageUnavailable: (page: number) =>
+    http.get(COLLECTION_URL, ({ request }) =>
+      Number(new URL(request.url).searchParams.get('page')) === page
+        ? problem(500 satisfies Status<'listClassSessions'>, 'INTERNAL_ERROR', 'Error')
+        : undefined,
+    ),
+
   none: () => http.get(ACTIVE_URL, () => new HttpResponse(null, { status: 204 })),
 
   active: (session: ClassSession | (() => ClassSession)) =>

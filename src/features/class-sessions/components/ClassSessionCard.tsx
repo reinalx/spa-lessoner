@@ -1,0 +1,31 @@
+import { Link } from 'react-router'
+import { Card, Icon } from '@/shared/ui'
+import type { ClassSessionOverview } from '../api/classSessionsApi'
+import { displayTitle } from '../model/classSession'
+import { formatClassStart, formatDurationMinutes } from '../model/time'
+import { classSessionPath } from '../paths'
+import { ClassSessionBadges } from './ClassSessionBadges'
+import styles from './ClassSessionCard.module.css'
+
+export function ClassSessionCard({ overview }: { overview: ClassSessionOverview }) {
+  const { session, durationMinutes } = overview
+
+  return (
+    <Card className={styles.card}>
+      <div className={styles.text}>
+        <h3 className={styles.title}>
+          <Link to={classSessionPath(session.id)} className={styles.link}>
+            {displayTitle(session)}
+          </Link>
+        </h3>
+        <p className={styles.when}>
+          {`${formatClassStart(session.startedAt)} · ${formatDurationMinutes(durationMinutes)}`}
+        </p>
+        <ClassSessionBadges overview={overview} />
+      </div>
+      <span className={styles.chevron}>
+        <Icon name="chevron" size={20} />
+      </span>
+    </Card>
+  )
+}

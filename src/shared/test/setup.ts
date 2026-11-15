@@ -1,6 +1,7 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
 import { afterAll, afterEach } from 'vitest'
+import { installIntersectionObserver } from './intersectionObserver'
 import { installMatchMedia } from './matchMedia'
 import { server } from './server'
 
@@ -20,6 +21,9 @@ if (!('showModal' in HTMLDialogElement.prototype)) {
 // jsdom has no matchMedia. Width queries follow setViewport (mobile by default); any other query matches, so
 // tests run as if the user asked for reduced motion and the splash does not hold the screen for its animation.
 installMatchMedia()
+
+// jsdom has no IntersectionObserver: tests drive it by hand with reveal().
+installIntersectionObserver()
 
 // Listening at load, not in beforeAll: openapi-fetch keeps the fetch it finds when apiClient is created.
 server.listen({ onUnhandledRequest: 'error' })

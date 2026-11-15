@@ -1,5 +1,6 @@
 export { ActiveClassSessionPage } from './pages/ActiveClassSessionPage'
 export { ClassSessionPage } from './pages/ClassSessionPage'
+export { ClassSessionsPage } from './pages/ClassSessionsPage'
 export { ClassSessionIndicator } from './components/ClassSessionIndicator'
 export { EditClassSessionSheet } from './components/EditClassSessionSheet'
 export { useActiveClassSession } from './hooks/useActiveClassSession'
@@ -10,5 +11,6 @@ export {
   classSession,
   classSessionEntries,
   classSessionHandlers,
+  classSessionOverview,
   classSessionSummary,
 } from './testing/classSessionHandlers'

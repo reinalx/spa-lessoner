@@ -33,6 +33,10 @@ export function formatDuration(milliseconds: number): string {
   return parts.join(' ')
 }
 
+export function formatDurationMinutes(minutes: number): string {
+  return formatDuration(minutes * MINUTE)
+}
+
 export function formatClockTime(date: string | number): string {
   const time = new Date(date)
   return `${pad(time.getHours())}:${pad(time.getMinutes())}`
@@ -45,7 +49,7 @@ export function formatTimeRange(
   const parts = [shortDate(new Date(session.startedAt))]
   const start = formatClockTime(session.startedAt)
   parts.push(session.endedAt ? `${start}–${formatClockTime(session.endedAt)}` : start)
-  if (durationMinutes !== null) parts.push(formatDuration(durationMinutes * MINUTE))
+  if (durationMinutes !== null) parts.push(formatDurationMinutes(durationMinutes))
   return parts.join(' · ')
 }
 
@@ -60,4 +64,30 @@ export function describeStart(startedAt: string, now: number): string {
 
 export function describeStartedLine(startedAt: string, now: number): string {
   return `Empezó ${describeStart(startedAt, now).replace(/^hoy /, '')}`
+}
+
+export function deviceTimeZone(): string {
+  return Intl.DateTimeFormat().resolvedOptions().timeZone
+}
+
+export function monthKey(startedAt: string, timeZone: string): string {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+  }).formatToParts(new Date(startedAt))
+  const part = (type: string) => parts.find((candidate) => candidate.type === type)?.value ?? ''
+  return `${part('year')}-${part('month')}`
+}
+
+export function formatMonth(month: string): string {
+  const [year = 0, number = 1] = month.split('-').map(Number)
+  const name = new Intl.DateTimeFormat('es-ES', { timeZone: 'UTC', month: 'long' }).format(
+    Date.UTC(year, number - 1, 15),
+  )
+  return `${name.charAt(0).toUpperCase()}${name.slice(1)} ${year.toString()}`
+}
+
+export function formatClassStart(startedAt: string): string {
+  return `${shortDate(new Date(startedAt))} · ${formatClockTime(startedAt)}`
 }

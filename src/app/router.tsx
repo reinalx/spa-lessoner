@@ -5,6 +5,7 @@ import {
   ActiveClassSessionPage,
   ClassSessionIndicator,
   ClassSessionPage,
+  ClassSessionsPage,
 } from '@/features/class-sessions'
 import { AppLayout } from './layout/AppLayout'
 import { EntryAction } from './layout/EntryAction'
@@ -26,7 +27,7 @@ export const routes: RouteObject[] = [
         ),
         children: [
           { index: true, ...section('Registros'), element: <PlaceholderPage icon="entries" /> },
-          { path: 'clases', ...section('Clases'), element: <PlaceholderPage icon="classes" /> },
+          { path: 'clases', ...section('Clases'), element: <ClassSessionsPage /> },
           {
             path: ACTIVE_CLASS_SESSION_PATH.slice(1),
             handle: { title: 'Clase en curso', ownHeader: true } satisfies RouteHandle,
