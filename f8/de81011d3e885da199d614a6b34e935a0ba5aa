@@ -1,0 +1,32 @@
+src/app/entriesSessionEnded.test.tsx
+  s_48eaf81900e522::t_c6f72e9f5d9de4 1-37
+src/app/router.tsx
+  s_48eaf81900e522::t_f2b611da938878 3
+  s_6c087ddf1f9d4f::t_76decc824acee1 19-21
+src/app/layout/AppLayout.test.tsx
+  s_48eaf81900e522::t_db1fd0fae1ab3f 62-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f8de81011d3e885da199d614a6b34e935a0ba5aa",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    },
+    "s_6c087ddf1f9d4f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1a4d9c5d-1096-441b-832e-ddcd715f88e6",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
