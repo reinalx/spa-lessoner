@@ -1,8 +1,9 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 import { renderWithProviders } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
+import { tagsHandlers } from '@/features/tags'
 import { entriesHandlers, type CapturedRegistration } from '../testing/entriesHandlers'
 import { AddEntryButton } from './AddEntryButton'
 
@@ -22,6 +23,10 @@ async function save(user: ReturnType<typeof userEvent.setup>) {
 }
 
 describe('NewEntrySheet in a class', () => {
+  beforeEach(() => {
+    server.use(tagsHandlers.list())
+  })
+
   it('shows the fixed class field with its name, status and lock', async () => {
     const { dialog } = await openSheet({ title: 'Clase con Sarah' })
 

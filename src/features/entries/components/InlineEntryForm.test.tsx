@@ -1,8 +1,9 @@
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderWithProviders } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
+import { tagsHandlers } from '@/features/tags'
 import { entriesHandlers, type CapturedRegistration } from '../testing/entriesHandlers'
 import { AddEntryButton } from './AddEntryButton'
 import { InlineEntryForm } from './InlineEntryForm'
@@ -21,6 +22,10 @@ function renderForm(onSaved?: (entry: unknown) => void) {
 }
 
 describe('InlineEntryForm', () => {
+  beforeEach(() => {
+    server.use(tagsHandlers.list())
+  })
+
   afterEach(() => {
     localStorage.clear()
   })
@@ -32,7 +37,9 @@ describe('InlineEntryForm', () => {
     expect(screen.getByText(HINT)).toBeInTheDocument()
     expect(original()).toBeInTheDocument()
     expect(corrected()).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Añadir explicación' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Añadir explicación y etiquetas' }),
+    ).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Guardar' })).toBeInTheDocument()
   })
 

@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { draftErrors, emptyDraft, sameContent, toRequest } from './entryDraft'
+import { draftErrors, emptyDraft, sameContent, toRequest, withoutTags } from './entryDraft'
 
 const draft = {
   originalText: '  I have 30 years ',
   correctedText: 'I am 30 years old',
   explanation: '',
+  tagIds: [],
 }
 
 describe('entryDraft', () => {
@@ -38,5 +39,26 @@ describe('entryDraft', () => {
       sameContent(draft, { ...draft, originalText: 'I have 30 years', explanation: ' ' }),
     ).toBe(true)
     expect(sameContent(draft, { ...draft, correctedText: 'I am 30' })).toBe(false)
+  })
+
+  it('sends tagIds only when there is any', () => {
+    expect(toRequest(draft)).not.toHaveProperty('tagIds')
+    expect(toRequest({ ...draft, tagIds: ['a', 'b'] }).tagIds).toEqual(['a', 'b'])
+  })
+
+  it('compares the tags as a set', () => {
+    const tagged = { ...draft, tagIds: ['a', 'b'] }
+
+    expect(sameContent(tagged, { ...draft, tagIds: ['b', 'a'] })).toBe(true)
+    expect(sameContent(tagged, { ...draft, tagIds: ['a'] })).toBe(false)
+    expect(sameContent(tagged, { ...draft, tagIds: ['a', 'c'] })).toBe(false)
+    expect(sameContent(tagged, draft)).toBe(false)
+  })
+
+  it('drops the tags that no longer exist', () => {
+    const tagged = { ...draft, tagIds: ['a', 'b', 'c'] }
+
+    expect(withoutTags(tagged, ['b', 'z']).tagIds).toEqual(['a', 'c'])
+    expect(withoutTags(tagged, [])).toEqual(tagged)
   })
 })

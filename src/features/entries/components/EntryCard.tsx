@@ -1,4 +1,5 @@
 import { Badge, Card, cx } from '@/shared/ui'
+import { TagList } from '@/features/tags'
 import type { Entry } from '../api/entriesApi'
 import { entryKind } from '../model/entryKind'
 import { formatEntryTime } from '../model/entryTime'
@@ -37,6 +38,7 @@ export function EntryCard({ entry, highlighted = false }: EntryCardProps) {
         <CorrectedPhrase original={entry.originalText} corrected={entry.correctedText} />
       </p>
       {entry.explanation && <p className={styles.explanation}>{entry.explanation}</p>}
+      <TagList tags={entry.tags} />
     </Card>
   )
 }

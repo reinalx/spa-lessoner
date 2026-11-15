@@ -1,9 +1,10 @@
 import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { delay, http, HttpResponse } from 'msw'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderWithProviders } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
+import { tagsHandlers } from '@/features/tags'
 import { entriesHandlers, type CapturedRegistration } from '../testing/entriesHandlers'
 import { AddEntryButton } from './AddEntryButton'
 
@@ -40,6 +41,10 @@ async function fillIn(
 }
 
 describe('NewEntrySheet', () => {
+  beforeEach(() => {
+    server.use(tagsHandlers.list())
+  })
+
   afterEach(() => {
     localStorage.clear()
   })

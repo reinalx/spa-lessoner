@@ -4,12 +4,18 @@ export interface EntryDraft {
   originalText: string
   correctedText: string
   explanation: string
+  tagIds: string[]
 }
 
-export type EntryField = keyof EntryDraft
+export type EntryField = Exclude<keyof EntryDraft, 'tagIds'>
 export type FieldErrors = Partial<Record<EntryField, string>>
 
-export const emptyDraft: EntryDraft = { originalText: '', correctedText: '', explanation: '' }
+export const emptyDraft: EntryDraft = {
+  originalText: '',
+  correctedText: '',
+  explanation: '',
+  tagIds: [],
+}
 
 export const ENTRY_FIELDS: readonly EntryField[] = ['originalText', 'correctedText', 'explanation']
 
@@ -40,7 +46,19 @@ export function toRequest(draft: EntryDraft): RegisterEntryRequest {
     originalText: draft.originalText.trim(),
     correctedText: draft.correctedText.trim(),
     ...(explanation !== '' && { explanation }),
+    ...(draft.tagIds.length > 0 && { tagIds: draft.tagIds }),
   }
+}
+
+export const TAG_GONE_MESSAGE =
+  'Alguna etiqueta ya no existe y se ha quitado. Revisa las etiquetas y vuelve a guardar.'
+
+export function withoutTags(draft: EntryDraft, tagIds: readonly string[]): EntryDraft {
+  return { ...draft, tagIds: draft.tagIds.filter((id) => !tagIds.includes(id)) }
+}
+
+export function sameTagIds(a: readonly string[], b: readonly string[]): boolean {
+  return a.length === b.length && a.every((id) => b.includes(id))
 }
 
 export function sameContent(a: EntryDraft, b: EntryDraft): boolean {
@@ -49,6 +67,7 @@ export function sameContent(a: EntryDraft, b: EntryDraft): boolean {
   return (
     left.originalText === right.originalText &&
     left.correctedText === right.correctedText &&
-    left.explanation === right.explanation
+    left.explanation === right.explanation &&
+    sameTagIds(a.tagIds, b.tagIds)
   )
 }

@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+import { tagNamed } from '@/features/tags'
 import { entry } from '../testing/entriesHandlers'
 import { EntryCard } from './EntryCard'
 
@@ -45,6 +46,47 @@ describe('EntryCard', () => {
 
     expect(screen.getByText('Age goes with the verb to be')).toBeInTheDocument()
     expect(screen.queryByText('Pendiente')).not.toBeInTheDocument()
+  })
+
+  it('shows the explanation and the tag chip, with no Pendiente, when it has both', () => {
+    render(
+      <EntryCard
+        entry={entry({
+          explanation: 'Age goes with the verb to be',
+          tags: [tagNamed('Gramática')],
+          pending: false,
+        })}
+      />,
+    )
+
+    const card = screen.getByRole('article')
+    const tags = within(card).getByRole('list', { name: 'Etiquetas' })
+    expect(within(tags).getByText('Gramática')).toHaveStyle({
+      background: '#e0e7ff',
+      color: '#3730a3',
+    })
+    const explanation = within(card).getByText('Age goes with the verb to be')
+    expect(
+      explanation.compareDocumentPosition(tags) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+    expect(within(card).queryByText('Pendiente')).not.toBeInTheDocument()
+  })
+
+  it('shows every tag of the entry', () => {
+    render(
+      <EntryCard entry={entry({ tags: [tagNamed('Preposiciones'), tagNamed('Gramática')] })} />,
+    )
+
+    expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual([
+      'Preposiciones',
+      'Gramática',
+    ])
+  })
+
+  it('has no list of tags when the entry has none', () => {
+    render(<EntryCard entry={entry()} />)
+
+    expect(screen.queryByRole('list', { name: 'Etiquetas' })).not.toBeInTheDocument()
   })
 
   it('does not mark anything when the corrected phrase has no changes', () => {

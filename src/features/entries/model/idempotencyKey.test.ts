@@ -2,7 +2,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { keyForAttempt, newIdempotencyKey } from './idempotencyKey'
 
 const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
-const draft = { originalText: 'I have 30 years', correctedText: 'I am 30', explanation: '' }
+const draft = {
+  originalText: 'I have 30 years',
+  correctedText: 'I am 30',
+  explanation: '',
+  tagIds: [],
+}
 
 describe('idempotencyKey', () => {
   afterEach(() => {
@@ -23,6 +28,14 @@ describe('idempotencyKey', () => {
     const attempt = { key: 'key-1', content: { ...draft, correctedText: ' I am 30 ' } }
 
     expect(keyForAttempt(draft, attempt)).toBe('key-1')
+  })
+
+  it('reuses the key when the same tags come in another order', () => {
+    const tagged = { ...draft, tagIds: ['a', 'b'] }
+    const attempt = { key: 'key-1', content: { ...tagged, tagIds: ['b', 'a'] } }
+
+    expect(keyForAttempt(tagged, attempt)).toBe('key-1')
+    expect(keyForAttempt({ ...tagged, tagIds: ['a'] }, attempt)).not.toBe('key-1')
   })
 
   it('makes another key when the content changed or there was no attempt', () => {

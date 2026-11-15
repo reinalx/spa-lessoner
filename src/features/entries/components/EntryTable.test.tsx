@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+import { tagNamed } from '@/features/tags'
 import { entry } from '../testing/entriesHandlers'
 import { EntryTable } from './EntryTable'
 
@@ -40,6 +41,22 @@ describe('EntryTable', () => {
     expect(within(row).getByText('I have 30 years.').tagName).toBe('DEL')
     expect(row.querySelector('mark')).toHaveTextContent('am 30 years old')
     expect(within(row).getByText('Pendiente')).toBeInTheDocument()
+  })
+
+  it('shows the chip of each tag in the tags column, and Pendiente after them', () => {
+    const tagged = entry({
+      originalText: 'I have 30 years.',
+      correctedText: 'I am 30 years old.',
+      tags: [tagNamed('Gramática'), tagNamed('Vocabulario')],
+      occurredAt: new Date(2026, 9, 13, 18, 6).toISOString(),
+    })
+    render(<EntryTable entries={[tagged]} />)
+
+    const row = screen.getAllByRole('row')[1]
+    if (!row) throw new Error('The table has no rows')
+    const cell = within(row).getByRole('list', { name: 'Etiquetas' }).closest('td')
+    expect(cell).toHaveTextContent(/^GramáticaVocabularioPendiente/)
+    expect(within(row).getByText('Gramática')).toHaveStyle({ color: '#3730a3' })
   })
 
   it('shows Pendiente only on the entries that need it', () => {

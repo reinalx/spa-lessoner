@@ -7,11 +7,17 @@ export type SaveFailure =
   | { kind: 'offline' }
   | { kind: 'keyReused' }
   | { kind: 'notFound' }
+  | { kind: 'tagNotFound'; tagIds: string[] }
   | { kind: 'sessionEnded' }
   | { kind: 'unexpected' }
 
 function isEntryField(name: string): name is EntryField {
   return (ENTRY_FIELDS as readonly string[]).includes(name)
+}
+
+function missingTagIds({ problem }: ApiError): string[] {
+  const tagIds = problem.details?.tagIds
+  return Array.isArray(tagIds) ? tagIds.filter((id) => typeof id === 'string') : []
 }
 
 export function saveFailure(error: unknown): SaveFailure {
@@ -22,6 +28,9 @@ export function saveFailure(error: unknown): SaveFailure {
       if (fields.length > 0) return { kind: 'invalid', fields }
     }
     if (error.status === 404 && error.code === 'ENTRY_NOT_FOUND') return { kind: 'notFound' }
+    if (error.status === 404 && error.code === 'TAG_NOT_FOUND') {
+      return { kind: 'tagNotFound', tagIds: missingTagIds(error) }
+    }
     if (error.status === 409 && error.code === 'IDEMPOTENCY_KEY_REUSED') {
       return { kind: 'keyReused' }
     }
