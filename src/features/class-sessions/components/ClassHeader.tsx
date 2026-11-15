@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { DESKTOP_QUERY, Icon, Menu, MenuItem, useMediaQuery } from '@/shared/ui'
+import { cx, DESKTOP_QUERY, Icon, Menu, MenuItem, useMediaQuery } from '@/shared/ui'
 import { displayTitle, type ClassSession } from '../model/classSession'
 import { BackButton } from './BackButton'
 import { EditClassSessionSheet } from './EditClassSessionSheet'
@@ -8,7 +8,7 @@ import styles from './ClassHeader.module.css'
 interface ClassHeaderProps {
   session: ClassSession
   details: ReactNode
-  counters: ReactNode
+  counters?: ReactNode
   actions?: ReactNode
   accountMenu?: (close: () => void) => ReactNode
 }
@@ -24,7 +24,7 @@ export function ClassHeader({
   const [editing, setEditing] = useState(false)
 
   return (
-    <header className={styles.header}>
+    <header className={cx(styles.header, !counters && styles.withoutCounters)}>
       <BackButton className={styles.back} />
       <h1 className={styles.title}>{displayTitle(session)}</h1>
       <div className={styles.actions}>
@@ -49,7 +49,7 @@ export function ClassHeader({
         {details}
         {session.note && <ClassHeaderNote>{session.note}</ClassHeaderNote>}
       </div>
-      <div className={styles.counters}>{counters}</div>
+      {counters && <div className={styles.counters}>{counters}</div>}
       <EditClassSessionSheet
         session={session}
         open={editing}

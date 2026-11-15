@@ -7,7 +7,6 @@ import { ClassEntries } from '../components/ClassEntries'
 import { ClassHeader } from '../components/ClassHeader'
 import { ClassLoadFailure, ClassScreen } from '../components/ClassScreen'
 import { ClassSummary } from '../components/ClassSummary'
-import { EntryCounters } from '../components/EntryCounters'
 import { useClassSessionEntries } from '../hooks/useClassSessionEntries'
 import { useClassSessionSummary } from '../hooks/useClassSessionSummary'
 import { formatTimeRange } from '../model/time'
@@ -39,12 +38,6 @@ export function ClassSessionPage({ accountMenu }: ClassSessionPageProps) {
           accountMenu={accountMenu}
           details={
             <span>{formatTimeRange(summary.data.session, summary.data.durationMinutes)}</span>
-          }
-          counters={
-            <EntryCounters
-              errorCount={summary.data.errorCount}
-              improvementCount={summary.data.improvementCount}
-            />
           }
         />
         <ClassSummary summary={summary.data} entries={entries.data.entries} />

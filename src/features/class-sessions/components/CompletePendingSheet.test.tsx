@@ -94,6 +94,9 @@ async function openTheFlow() {
   return { person, sheet }
 }
 
+const MISSING_EXPLANATION = 'Escribe la explicación para completar la entrada.'
+const MISSING_TAGS = 'Elige al menos una etiqueta para completar la entrada.'
+
 const progress = (sheet: HTMLElement) =>
   within(sheet).getByRole('progressbar', { name: 'Pendientes recorridas' })
 
@@ -155,14 +158,35 @@ describe('CompletePendingSheet', () => {
     ])
   })
 
-  it('goes on without sending anything when nothing changes', async () => {
+  it('does not move on, and sends nothing, while nothing is filled in', async () => {
     const edits = serveAClass()
     const { person, sheet } = await openTheFlow()
 
     await person.click(within(sheet).getByRole('button', { name: 'Guardar y siguiente' }))
 
-    expect(await within(sheet).findByText('2 de 2')).toBeInTheDocument()
+    expect(await within(sheet).findByText(MISSING_EXPLANATION)).toBeInTheDocument()
+    expect(within(sheet).getByText(MISSING_TAGS)).toBeInTheDocument()
+    expect(within(sheet).getByText('1 de 2')).toBeInTheDocument()
     expect(edits).toEqual([])
+  })
+
+  it('saves the explanation but stays on the entry until it has a tag too', async () => {
+    const edits = serveAClass()
+    const { person, sheet } = await openTheFlow()
+    await person.type(within(sheet).getByLabelText(/Explicación/), 'Arrive in a city')
+
+    await person.click(within(sheet).getByRole('button', { name: 'Guardar y siguiente' }))
+
+    expect(await within(sheet).findByText(MISSING_TAGS)).toBeInTheDocument()
+    expect(within(sheet).queryByText(MISSING_EXPLANATION)).not.toBeInTheDocument()
+    expect(within(sheet).getByText('1 de 2')).toBeInTheDocument()
+    expect(edits).toHaveLength(1)
+
+    await completeStep(person, sheet)
+    expect(within(sheet).queryByText(MISSING_TAGS)).not.toBeInTheDocument()
+    await person.click(within(sheet).getByRole('button', { name: 'Guardar y siguiente' }))
+
+    expect(await within(sheet).findByText('2 de 2')).toBeInTheDocument()
   })
 
   it('skips an entry without saving it, and it stays pending', async () => {
@@ -171,7 +195,7 @@ describe('CompletePendingSheet', () => {
     await person.type(within(sheet).getByLabelText(/Explicación/), 'Not saved')
 
     await person.click(within(sheet).getByRole('button', { name: 'Saltar' }))
-    await person.click(within(sheet).getByRole('button', { name: 'Guardar y terminar' }))
+    await person.click(within(sheet).getByRole('button', { name: 'Saltar' }))
 
     await waitFor(() => {
       expect(screen.queryByRole('dialog', { name: 'Completar pendientes' })).not.toBeInTheDocument()

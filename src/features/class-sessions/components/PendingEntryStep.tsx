@@ -1,5 +1,12 @@
-import { useEffect, type SubmitEvent } from 'react'
-import { EntryPhrases, ExplanationField, useEntryEditor, type Entry } from '@/features/entries'
+import { useEffect, useState, type SubmitEvent } from 'react'
+import {
+  EntryPhrases,
+  ExplanationField,
+  pendingGaps,
+  useEntryEditor,
+  type Entry,
+  type PendingGaps,
+} from '@/features/entries'
 import { TagPicker } from '@/features/tags'
 import { Button, useToast } from '@/shared/ui'
 import { FailureNotice } from './FailureNotice'
@@ -8,6 +15,11 @@ import styles from './PendingEntryStep.module.css'
 const SAVE_FAILURES = {
   offline: 'Sin conexión. Lo que has escrito sigue aquí; vuelve a intentarlo.',
   unexpected: 'No se ha podido guardar la entrada. Inténtalo de nuevo.',
+}
+
+const GAP_MESSAGES = {
+  explanation: 'Escribe la explicación para completar la entrada.',
+  tags: 'Elige al menos una etiqueta para completar la entrada.',
 }
 
 interface PendingEntryStepProps {
@@ -26,6 +38,7 @@ export function PendingEntryStep({
   onNext,
 }: PendingEntryStepProps) {
   const toast = useToast()
+  const [gaps, setGaps] = useState<PendingGaps | null>(null)
   const editor = useEntryEditor(entry, {
     onSaved,
     onGone: () => {
@@ -40,8 +53,19 @@ export function PendingEntryStep({
 
   const save = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (await editor.submit()) onNext()
+    const saved = await editor.submit()
+    if (!saved) return
+    if (saved.pending) setGaps(pendingGaps(saved))
+    else onNext()
   }
+
+  const explanationError =
+    gaps?.explanation && editor.draft.explanation.trim() === ''
+      ? GAP_MESSAGES.explanation
+      : undefined
+  const tagsError =
+    editor.tagsNotice ??
+    (gaps?.tags && editor.draft.tagIds.length === 0 ? GAP_MESSAGES.tags : undefined)
 
   return (
     <form className={styles.form} onSubmit={(event) => void save(event)} noValidate>
@@ -49,17 +73,14 @@ export function PendingEntryStep({
         <EntryPhrases entry={entry} />
       </div>
       <ExplanationField
+        optional={false}
         value={editor.draft.explanation}
-        error={editor.errors.explanation}
+        error={editor.errors.explanation ?? explanationError}
         onChange={(value) => {
           editor.change('explanation', value)
         }}
       />
-      <TagPicker
-        selectedIds={editor.draft.tagIds}
-        onChange={editor.changeTags}
-        error={editor.tagsNotice ?? undefined}
-      />
+      <TagPicker selectedIds={editor.draft.tagIds} onChange={editor.changeTags} error={tagsError} />
       {editor.notice && (
         <FailureNotice
           failure={editor.notice === 'offline' ? 'offline' : 'unexpected'}

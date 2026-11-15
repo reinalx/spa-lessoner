@@ -18,5 +18,6 @@ export {
   type CapturedRegistration,
 } from './testing/entriesHandlers'
 export { editEntry, type Entry } from './api/entriesApi'
+export { pendingGaps, type PendingGaps } from './model/pendingGaps'
 export { entryKind, type EntryKind } from './model/entryKind'
 export type { ClassFieldProps, ClassFieldSlot } from './model/classFieldSlot'

@@ -1,4 +1,5 @@
 import { useState, type SubmitEvent } from 'react'
+import { useNavigate } from 'react-router'
 import { Button, Sheet, useToast } from '@/shared/ui'
 import type { StartClassSessionRequest } from '../api/classSessionsApi'
 import { useAdoptActiveClassSession } from '../hooks/useActiveClassSession'
@@ -6,6 +7,7 @@ import { useStartClassSession } from '../hooks/useStartClassSession'
 import { defaultTitle, type ClassSession } from '../model/classSession'
 import { toFields } from '../model/fields'
 import { sessionFailure } from '../model/sessionFailure'
+import { ACTIVE_CLASS_SESSION_PATH } from '../paths'
 import { AlreadyActiveDialog } from './AlreadyActiveDialog'
 import { ClassSessionFields } from './ClassSessionFields'
 import { FailureNotice, type FormFailure } from './FailureNotice'
@@ -34,6 +36,7 @@ function StartClassForm({ onClose }: { onClose: () => void }) {
   const start = useStartClassSession()
   const adopt = useAdoptActiveClassSession()
   const toast = useToast()
+  const navigate = useNavigate()
   const [title, setTitle] = useState('')
   const [note, setNote] = useState('')
   const [lastAttempt, setLastAttempt] = useState<StartClassSessionRequest | null>(null)
@@ -47,6 +50,7 @@ function StartClassForm({ onClose }: { onClose: () => void }) {
       await start.mutateAsync(request)
       toast.show({ message: 'Clase empezada. Lo que apuntes irá a ella.', tone: 'success' })
       onClose()
+      void navigate(ACTIVE_CLASS_SESSION_PATH)
     } catch (error) {
       const result = sessionFailure(error)
       if (result.kind === 'alreadyActive') {

@@ -3,8 +3,11 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { renderRoutes } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
+import { ACTIVE_CLASS_SESSION_PATH } from '../paths'
 import { classSession, classSessionHandlers } from '../testing/classSessionHandlers'
 import { ClassSessionIndicator } from './ClassSessionIndicator'
+
+const CLASS_SCREEN = 'Pantalla de la clase en curso'
 
 afterEach(() => {
   vi.useRealTimers()
@@ -12,7 +15,13 @@ afterEach(() => {
 
 async function openSheet() {
   server.use(classSessionHandlers.none())
-  const view = renderRoutes([{ path: '/', element: <ClassSessionIndicator /> }], '/')
+  const view = renderRoutes(
+    [
+      { path: '/', element: <ClassSessionIndicator /> },
+      { path: ACTIVE_CLASS_SESSION_PATH, element: <p>{CLASS_SCREEN}</p> },
+    ],
+    '/',
+  )
   await userEvent.click(await screen.findByRole('button', { name: /Empezar clase/ }))
   const sheet = screen.getByRole('dialog', { name: 'Empezar clase' })
   return { ...view, sheet }
@@ -58,14 +67,15 @@ describe('Start class sheet', () => {
     server.events.removeAllListeners()
   })
 
-  it('starts without anything written, closes and shows the class and the notice', async () => {
+  it('starts without anything written and takes to the class in progress with the notice', async () => {
     const requests: unknown[] = []
     server.use(classSessionHandlers.startAccepted((body) => requests.push(body)))
-    const { sheet } = await openSheet()
+    const { sheet, ...view } = await openSheet()
 
     await userEvent.click(within(sheet).getByRole('button', { name: 'Empezar clase' }))
 
-    expect(await screen.findByText(/^Clase en curso · \d\d:\d\d$/)).toBeInTheDocument()
+    expect(await screen.findByText(CLASS_SCREEN)).toBeInTheDocument()
+    expect(view.router.state.location.pathname).toBe(ACTIVE_CLASS_SESSION_PATH)
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(screen.getByText('Clase empezada. Lo que apuntes irá a ella.')).toBeInTheDocument()
     expect(requests).toEqual([{ title: null, note: null, finishActive: false }])
@@ -83,7 +93,7 @@ describe('Start class sheet', () => {
     await userEvent.type(within(sheet).getByRole('textbox', { name: /Nota/ }), 'Passive voice')
     await userEvent.click(within(sheet).getByRole('button', { name: 'Empezar clase' }))
 
-    await screen.findByText(/^Clase en curso/)
+    await screen.findByText(CLASS_SCREEN)
     expect(requests).toEqual([
       { title: 'Clase con Sarah', note: 'Passive voice', finishActive: false },
     ])
@@ -116,7 +126,7 @@ describe('Start class sheet', () => {
     server.use(classSessionHandlers.startAccepted((body) => requests.push(body)))
     await userEvent.click(within(sheet).getByRole('button', { name: 'Reintentar' }))
 
-    await screen.findByText(/^Clase en curso/)
+    await screen.findByText(CLASS_SCREEN)
     expect(requests).toEqual([{ title: 'Clase con Sarah', note: null, finishActive: false }])
   })
 
@@ -199,7 +209,7 @@ describe('Already active dialog', () => {
       within(dialog).getByRole('button', { name: 'Finalizarla y empezar otra' }),
     )
 
-    expect(await screen.findByText(/^Clase en curso · 00:00$/)).toBeInTheDocument()
+    expect(await screen.findByText(CLASS_SCREEN)).toBeInTheDocument()
     expect(screen.getByText('Clase empezada. Lo que apuntes irá a ella.')).toBeInTheDocument()
     expect(requests).toEqual([{ title: 'Clase con Tom', note: null, finishActive: true }])
   })
@@ -221,7 +231,7 @@ describe('Already active dialog', () => {
     server.use(classSessionHandlers.startAccepted((body) => requests.push(body)))
     await userEvent.click(within(sheet).getByRole('button', { name: 'Reintentar' }))
 
-    await screen.findByText(/^Clase en curso/)
+    await screen.findByText(CLASS_SCREEN)
     expect(requests).toEqual([{ title: 'Clase con Tom', note: null, finishActive: true }])
   })
 })

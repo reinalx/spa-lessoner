@@ -5,22 +5,35 @@
   justify-content: center;
   min-width: var(--touch-target);
   min-height: var(--touch-target);
-  border: 0;
   background: transparent;
-  color: var(--color-improvement);
   cursor: pointer;
 }
 
 .edit {
   margin: -10px;
+  border: 0;
   border-radius: var(--radius-full);
   color: var(--color-ink-soft);
 }
 
 .complete {
-  margin: -10px 0;
-  padding: 0 var(--space-2);
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: underline;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.complete:hover {
+  background: var(--color-paper);
+}
+
+@media (min-width: 900px) {
+  .complete {
+    min-height: 32px;
+    padding: 0 var(--space-3);
+    font-size: 14px;
+  }
 }

@@ -26,6 +26,14 @@ describe('EntryCard', () => {
     expect(card.querySelector('mark')).toHaveTextContent('the problem to me')
   })
 
+  it('says what a pending entry lacks next to its Completar button', () => {
+    render(<EntryCard entry={entry({ explanation: 'Third person' })} />)
+
+    const card = screen.getByRole('article')
+    expect(within(card).getByText('Faltan las etiquetas')).toBeInTheDocument()
+    expect(within(card).getByRole('button', { name: 'Completar' })).toBeInTheDocument()
+  })
+
   it('marks only the corrected word', () => {
     render(
       <EntryCard
