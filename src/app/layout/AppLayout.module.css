@@ -34,6 +34,10 @@
   padding: var(--space-3) var(--space-4) 0;
 }
 
+.session:empty {
+  display: none;
+}
+
 .main {
   grid-area: main;
   min-width: 0;
@@ -119,6 +123,15 @@
 
   .title {
     font-size: 32px;
+  }
+
+  .ownHeader {
+    grid-template-areas:
+      'brand main'
+      'action main'
+      'nav main'
+      'session main'
+      'logout main';
   }
 
   .more {

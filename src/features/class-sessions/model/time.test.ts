@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { describeStart, formatDuration, formatElapsed } from './time'
+import { describeStart, describeStartedLine, formatDuration, formatElapsed } from './time'
 
 const start = (hours: number, minutes = 0, day = 13) =>
   new Date(2026, 9, day, hours, minutes).toISOString()
@@ -47,5 +47,17 @@ describe('formatDuration', () => {
     [26 * 60 + 10, '26 h 10 min'],
   ])('writes %i minutes as %s', (minutes, expected) => {
     expect(formatDuration(minutes * 60_000)).toBe(expected)
+  })
+})
+
+describe('describeStartedLine', () => {
+  const now = new Date(2026, 9, 13, 20, 0).getTime()
+
+  it.each([
+    [start(18), 'Empezó a las 18:00'],
+    [start(18, 0, 12), 'Empezó ayer a las 18:00'],
+    [start(18, 0, 10), 'Empezó el sáb 10 oct a las 18:00'],
+  ])('writes %s as "%s"', (startedAt, expected) => {
+    expect(describeStartedLine(startedAt, now)).toBe(expected)
   })
 })

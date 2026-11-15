@@ -30,12 +30,17 @@ const PRESENTATIONS = {
   },
 } satisfies Record<CaptureNotice, Presentation>
 
-export function EntryNotice({ notice }: { notice: CaptureNotice }) {
+interface EntryNoticeProps {
+  notice: CaptureNotice
+  savedText?: string | null
+}
+
+export function EntryNotice({ notice, savedText }: EntryNoticeProps) {
   const { tone, role, icon, text } = PRESENTATIONS[notice]
   return (
     <div role={role} className={cx(styles.notice, styles[tone], motion.rise)}>
       <Icon name={icon} size={20} />
-      <span>{text}</span>
+      <span>{notice === 'saved' && savedText ? savedText : text}</span>
     </div>
   )
 }

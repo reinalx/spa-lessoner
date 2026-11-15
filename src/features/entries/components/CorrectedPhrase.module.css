@@ -1,0 +1,10 @@
+.phrase {
+  font-family: var(--font-phrase);
+}
+
+.mark {
+  padding: 0 3px;
+  border-radius: 3px;
+  background: var(--color-marker);
+  color: inherit;
+}

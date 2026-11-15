@@ -15,18 +15,31 @@ export interface CapturedRegistration {
 
 type OnRequest = (registration: CapturedRegistration) => void
 
-function entryFrom(body: RegisterEntryRequest): Entry {
+export function entry(overrides: Partial<Entry> = {}): Entry {
   const now = new Date().toISOString()
   return {
     id: crypto.randomUUID(),
+    originalText: 'I have 30 years.',
+    correctedText: 'I am 30 years old.',
+    explanation: null,
+    pending: true,
+    tags: [],
+    classSessionId: null,
+    occurredAt: now,
+    createdAt: now,
+    updatedAt: now,
+    ...overrides,
+  }
+}
+
+function entryFrom(body: RegisterEntryRequest, classSessionId: string | null): Entry {
+  return entry({
     originalText: body.originalText,
     correctedText: body.correctedText,
     explanation: body.explanation ?? null,
     pending: !body.explanation,
-    occurredAt: now,
-    createdAt: now,
-    updatedAt: now,
-  }
+    classSessionId,
+  })
 }
 
 function problem(status: Status, code: string, title: string, extra: Partial<Problem> = {}) {
@@ -45,12 +58,16 @@ function registering(respond: (body: RegisterEntryRequest) => Response, onReques
   })
 }
 
-function answering(status: 200 | 201, onRequest?: OnRequest) {
-  return registering((body) => HttpResponse.json(entryFrom(body), { status }), onRequest)
+function answering(status: 200 | 201, onRequest?: OnRequest, classSessionId: string | null = null) {
+  return registering(
+    (body) => HttpResponse.json(entryFrom(body, classSessionId), { status }),
+    onRequest,
+  )
 }
 
 export const entriesHandlers = {
-  registered: (onRequest?: OnRequest) => answering(201, onRequest),
+  registered: (onRequest?: OnRequest, classSessionId: string | null = null) =>
+    answering(201, onRequest, classSessionId),
 
   replayed: (onRequest?: OnRequest) => answering(200, onRequest),
 

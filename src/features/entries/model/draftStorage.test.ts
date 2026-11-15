@@ -18,6 +18,17 @@ describe('draftStorage', () => {
     expect(loadUnsaved()).toBeNull()
   })
 
+  it('keeps the drafts of different slots apart', () => {
+    storeUnsaved(unsaved, 'class-session')
+
+    expect(loadUnsaved()).toBeNull()
+    expect(loadUnsaved('class-session')).toEqual(unsaved)
+    expect(localStorage.getItem('lessoner.entries.unsavedDraft.class-session')).not.toBeNull()
+
+    clearUnsaved('class-session')
+    expect(loadUnsaved('class-session')).toBeNull()
+  })
+
   it('recovers a draft that has no attempt', () => {
     storeUnsaved({ draft, attempt: null })
 
