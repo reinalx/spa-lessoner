@@ -1,4 +1,5 @@
 import {
+  useCallback,
   useEffect,
   useId,
   useRef,
@@ -8,6 +9,7 @@ import {
   type ReactNode,
 } from 'react'
 import { cx } from './cx'
+import { Popover } from './Popover'
 import styles from './Menu.module.css'
 
 interface MenuProps {
@@ -18,28 +20,16 @@ interface MenuProps {
 
 export function Menu({ label, icon, children }: MenuProps) {
   const [open, setOpen] = useState(false)
-  const containerRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
   const menuId = useId()
 
-  const close = () => {
+  const close = useCallback(() => {
     setOpen(false)
-  }
+  }, [])
 
   useEffect(() => {
-    if (!open) return
-    items(listRef.current)[0]?.focus()
-
-    const closeOnOutsidePress = (event: PointerEvent) => {
-      if (event.target instanceof Node && !containerRef.current?.contains(event.target)) {
-        setOpen(false)
-      }
-    }
-    document.addEventListener('pointerdown', closeOnOutsidePress)
-    return () => {
-      document.removeEventListener('pointerdown', closeOnOutsidePress)
-    }
+    if (open) items(listRef.current)[0]?.focus()
   }, [open])
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -55,44 +45,39 @@ export function Menu({ label, icon, children }: MenuProps) {
     if (event.key in moves) {
       event.preventDefault()
       entries[moves[event.key] ?? 0]?.focus()
-    } else if (event.key === 'Escape') {
-      event.preventDefault()
-      setOpen(false)
-      triggerRef.current?.focus()
-    } else if (event.key === 'Tab') {
-      setOpen(false)
     }
   }
 
   return (
-    <div ref={containerRef} className={styles.container}>
-      <button
-        ref={triggerRef}
-        type="button"
-        className={cx(styles.trigger, open && styles.triggerOpen)}
-        aria-label={label}
-        aria-haspopup="menu"
-        aria-expanded={open}
-        aria-controls={open ? menuId : undefined}
-        onClick={() => {
-          setOpen((current) => !current)
-        }}
-      >
-        {icon}
-      </button>
-      {open && (
-        <div
-          ref={listRef}
-          id={menuId}
-          role="menu"
+    <Popover
+      open={open}
+      onClose={close}
+      returnFocusTo={triggerRef}
+      panelRef={listRef}
+      id={menuId}
+      role="menu"
+      aria-label={label}
+      className={styles.menu}
+      onKeyDown={handleKeyDown}
+      anchor={
+        <button
+          ref={triggerRef}
+          type="button"
+          className={cx(styles.trigger, open && styles.triggerOpen)}
           aria-label={label}
-          className={styles.menu}
-          onKeyDown={handleKeyDown}
+          aria-haspopup="menu"
+          aria-expanded={open}
+          aria-controls={open ? menuId : undefined}
+          onClick={() => {
+            setOpen((current) => !current)
+          }}
         >
-          {children(close)}
-        </div>
-      )}
-    </div>
+          {icon}
+        </button>
+      }
+    >
+      {children(close)}
+    </Popover>
   )
 }
 

@@ -1,17 +1,17 @@
 import { useCallback, useState } from 'react'
 import { Icon } from '@/shared/ui'
 import type { Entry } from '../api/entriesApi'
-import type { EntryDestination } from '../model/entryDestination'
+import type { ClassFieldSlot } from '../model/classFieldSlot'
 import { useNewEntryShortcut } from '../hooks/useNewEntryShortcut'
 import { NewEntrySheet } from './NewEntrySheet'
 import styles from './AddEntryButton.module.css'
 
 interface AddEntryButtonProps {
-  destination?: EntryDestination
+  renderClassField?: ClassFieldSlot
   onSaved?: (entry: Entry) => void
 }
 
-export function AddEntryButton({ destination, onSaved }: AddEntryButtonProps) {
+export function AddEntryButton({ renderClassField, onSaved }: AddEntryButtonProps) {
   const [open, setOpen] = useState(false)
   const openSheet = useCallback(() => {
     setOpen(true)
@@ -40,7 +40,7 @@ export function AddEntryButton({ destination, onSaved }: AddEntryButtonProps) {
       </button>
       <NewEntrySheet
         open={open}
-        destination={destination}
+        renderClassField={renderClassField}
         onSaved={onSaved}
         onClose={() => {
           setOpen(false)

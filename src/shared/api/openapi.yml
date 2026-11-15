@@ -93,7 +93,7 @@ paths:
       operationId: registerEntry
       summary: Register an entry
       description: |
-        Registers what the owner said wrong and how it is said right. The date is the moment of the registration. Repeating the same Idempotency-Key with the same content returns the entry already registered (200) instead of creating another one; with other content it fails with IDEMPOTENCY_KEY_REUSED.
+        Registers what the owner said wrong and how it is said right. The date is the moment of the registration. Repeating the same Idempotency-Key with the same content returns the entry already registered (200) instead of creating another one; with other content (class session included) it fails with IDEMPOTENCY_KEY_REUSED. The entry goes to the class in progress or, without one, to the class session chosen in the request, if any.
       security:
         - sessionCookie: []
           csrfHeader: []
@@ -125,13 +125,19 @@ paths:
         '403':
           $ref: '#/components/responses/Forbidden'
         '404':
-          description: Some of the tags sent do not exist or belong to another user (TAG_NOT_FOUND)
+          description: |
+            Some of the tags sent do not exist or belong to another user (TAG_NOT_FOUND, with details.tagIds), or the class session chosen does not exist or belongs to another user (CLASS_SESSION_NOT_FOUND, without details).
           content:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/TagNotFoundProblem'
         '409':
-          $ref: '#/components/responses/Conflict'
+          description: |
+            The idempotency key was used with other content (IDEMPOTENCY_KEY_REUSED), or the class session chosen is not the one in progress (CLASS_SESSION_ALREADY_ACTIVE, with the class in progress in details.activeSession).
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
         '500':
           $ref: '#/components/responses/InternalServerError'
   /entries/{id}:
@@ -141,7 +147,7 @@ paths:
       operationId: editEntry
       summary: Edit an entry
       description: |
-        Changes the sent fields of an entry of the authenticated owner; the rest keep their value. A blank explanation removes it. The date of the entry is never changed.
+        Changes the sent fields of an entry of the authenticated owner; the rest keep their value. A blank explanation removes it, and classSession moves the entry to a class session or out of any. While a class session is in progress the class session of an entry cannot change. The date of the entry is never changed.
       security:
         - sessionCookie: []
           csrfHeader: []
@@ -168,11 +174,18 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           description: |
-            The entry does not exist or does not belong to the authenticated user (ENTRY_NOT_FOUND), or some of the tags sent do not exist or belong to another user (TAG_NOT_FOUND, with details.tagIds).
+            The entry does not exist or does not belong to the authenticated user (ENTRY_NOT_FOUND), or some of the tags sent do not exist or belong to another user (TAG_NOT_FOUND, with details.tagIds), or the class session chosen does not exist or belongs to another user (CLASS_SESSION_NOT_FOUND).
           content:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Problem'
+        '409':
+          description: |
+            There is a class session in progress and the request changes the class session of the entry (CLASS_SESSION_ALREADY_ACTIVE), which comes in details.activeSession.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ClassSessionAlreadyActiveProblem'
         '500':
           $ref: '#/components/responses/InternalServerError'
   /tags:
@@ -560,6 +573,17 @@ components:
                 - retryAfterSeconds
           required:
             - details
+    ClassSessionAssignment:
+      type: object
+      description: |
+        Class session chosen for the entry; a null id means no class session. Registering, absent means the class in progress, if any, and editing, absent means no change. While a class session is in progress, entries always belong to it and no entry can change its class session (CLASS_SESSION_ALREADY_ACTIVE).
+      properties:
+        id:
+          type: string
+          format: uuid
+          nullable: true
+      required:
+        - id
     RegisterEntryRequest:
       type: object
       description: What the owner said wrong, how it is said right and, optionally, why
@@ -587,6 +611,8 @@ components:
             type: string
             format: uuid
           description: Tags of the entry. Absent, null or empty, the entry has no tags. Repeated ids count once.
+        classSession:
+          $ref: '#/components/schemas/ClassSessionAssignment'
       required:
         - originalText
         - correctedText
@@ -619,6 +645,8 @@ components:
             type: string
             format: uuid
           description: Absent or null keeps the tags, an empty list removes them all and a list replaces them.
+        classSession:
+          $ref: '#/components/schemas/ClassSessionAssignment'
     Entry:
       type: object
       description: A registered entry
@@ -646,7 +674,7 @@ components:
           format: uuid
           nullable: true
           description: |
-            Class session the entry belongs to, or null. On registration the server sets it to the class in progress, if any; the request cannot choose it.
+            Class session the entry belongs to, or null. On registration it is the class chosen in the request or, if none is chosen, the class in progress, if any.
         occurredAt:
           type: string
           format: date-time
@@ -895,6 +923,21 @@ components:
           format: date-time
           nullable: true
           description: Null while the class is in progress
+    ClassSessionAlreadyActiveProblem:
+      description: There is already a class in progress. The code is CLASS_SESSION_ALREADY_ACTIVE.
+      allOf:
+        - $ref: '#/components/schemas/Problem'
+        - type: object
+          required:
+            - details
+          properties:
+            details:
+              type: object
+              required:
+                - activeSession
+              properties:
+                activeSession:
+                  $ref: '#/components/schemas/ClassSession'
     StartClassSessionRequest:
       type: object
       properties:
@@ -911,21 +954,6 @@ components:
           default: false
           description: |
             Finish the class in progress, if any, at the same instant the new one starts. Without it, starting while a class is in progress answers 409 CLASS_SESSION_ALREADY_ACTIVE.
-    ClassSessionAlreadyActiveProblem:
-      description: There is already a class in progress. The code is CLASS_SESSION_ALREADY_ACTIVE.
-      allOf:
-        - $ref: '#/components/schemas/Problem'
-        - type: object
-          required:
-            - details
-          properties:
-            details:
-              type: object
-              required:
-                - activeSession
-              properties:
-                activeSession:
-                  $ref: '#/components/schemas/ClassSession'
     UpdateClassSessionRequest:
       type: object
       description: |
@@ -1099,12 +1127,6 @@ components:
             $ref: '#/components/schemas/Problem'
     InternalServerError:
       description: Unexpected error
-      content:
-        application/problem+json:
-          schema:
-            $ref: '#/components/schemas/Problem'
-    Conflict:
-      description: The request conflicts with the current state of the resource
       content:
         application/problem+json:
           schema:

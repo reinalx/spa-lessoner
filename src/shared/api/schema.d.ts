@@ -75,7 +75,7 @@ export interface paths {
         put?: never;
         /**
          * Register an entry
-         * @description Registers what the owner said wrong and how it is said right. The date is the moment of the registration. Repeating the same Idempotency-Key with the same content returns the entry already registered (200) instead of creating another one; with other content it fails with IDEMPOTENCY_KEY_REUSED.
+         * @description Registers what the owner said wrong and how it is said right. The date is the moment of the registration. Repeating the same Idempotency-Key with the same content returns the entry already registered (200) instead of creating another one; with other content (class session included) it fails with IDEMPOTENCY_KEY_REUSED. The entry goes to the class in progress or, without one, to the class session chosen in the request, if any.
          */
         post: operations["registerEntry"];
         delete?: never;
@@ -99,7 +99,7 @@ export interface paths {
         head?: never;
         /**
          * Edit an entry
-         * @description Changes the sent fields of an entry of the authenticated owner; the rest keep their value. A blank explanation removes it. The date of the entry is never changed.
+         * @description Changes the sent fields of an entry of the authenticated owner; the rest keep their value. A blank explanation removes it, and classSession moves the entry to a class session or out of any. While a class session is in progress the class session of an entry cannot change. The date of the entry is never changed.
          */
         patch: operations["editEntry"];
         trace?: never;
@@ -323,6 +323,11 @@ export interface components {
                 retryAfterSeconds: number;
             };
         };
+        /** @description Class session chosen for the entry; a null id means no class session. Registering, absent means the class in progress, if any, and editing, absent means no change. While a class session is in progress, entries always belong to it and no entry can change its class session (CLASS_SESSION_ALREADY_ACTIVE). */
+        ClassSessionAssignment: {
+            /** Format: uuid */
+            id: string | null;
+        };
         /** @description What the owner said wrong, how it is said right and, optionally, why */
         RegisterEntryRequest: {
             /** @example I have 30 years */
@@ -333,6 +338,7 @@ export interface components {
             explanation?: string | null;
             /** @description Tags of the entry. Absent, null or empty, the entry has no tags. Repeated ids count once. */
             tagIds?: string[];
+            classSession?: components["schemas"]["ClassSessionAssignment"];
         };
         /** @description Changes to apply to the entry. A property that is absent or null keeps its current value. */
         EditEntryRequest: {
@@ -347,6 +353,7 @@ export interface components {
             explanation?: string | null;
             /** @description Absent or null keeps the tags, an empty list removes them all and a list replaces them. */
             tagIds?: string[] | null;
+            classSession?: components["schemas"]["ClassSessionAssignment"];
         };
         /** @description A registered entry */
         Entry: {
@@ -361,7 +368,7 @@ export interface components {
             tags: components["schemas"]["Tag"][];
             /**
              * Format: uuid
-             * @description Class session the entry belongs to, or null. On registration the server sets it to the class in progress, if any; the request cannot choose it.
+             * @description Class session the entry belongs to, or null. On registration it is the class chosen in the request or, if none is chosen, the class in progress, if any.
              */
             classSessionId: string | null;
             /**
@@ -480,6 +487,12 @@ export interface components {
              */
             endedAt: string | null;
         };
+        /** @description There is already a class in progress. The code is CLASS_SESSION_ALREADY_ACTIVE. */
+        ClassSessionAlreadyActiveProblem: components["schemas"]["Problem"] & {
+            details: {
+                activeSession: components["schemas"]["ClassSession"];
+            };
+        };
         StartClassSessionRequest: {
             title?: string | null;
             note?: string | null;
@@ -488,12 +501,6 @@ export interface components {
              * @default false
              */
             finishActive: boolean;
-        };
-        /** @description There is already a class in progress. The code is CLASS_SESSION_ALREADY_ACTIVE. */
-        ClassSessionAlreadyActiveProblem: components["schemas"]["Problem"] & {
-            details: {
-                activeSession: components["schemas"]["ClassSession"];
-            };
         };
         /** @description Title and note the class must have. A missing, null or blank field leaves the class without it. */
         UpdateClassSessionRequest: {
@@ -545,15 +552,6 @@ export interface components {
         };
         /** @description Unexpected error */
         InternalServerError: {
-            headers: {
-                [name: string]: unknown;
-            };
-            content: {
-                "application/problem+json": components["schemas"]["Problem"];
-            };
-        };
-        /** @description The request conflicts with the current state of the resource */
-        Conflict: {
             headers: {
                 [name: string]: unknown;
             };
@@ -702,7 +700,7 @@ export interface operations {
             400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
-            /** @description Some of the tags sent do not exist or belong to another user (TAG_NOT_FOUND) */
+            /** @description Some of the tags sent do not exist or belong to another user (TAG_NOT_FOUND, with details.tagIds), or the class session chosen does not exist or belongs to another user (CLASS_SESSION_NOT_FOUND, without details). */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -711,7 +709,15 @@ export interface operations {
                     "application/problem+json": components["schemas"]["TagNotFoundProblem"];
                 };
             };
-            409: components["responses"]["Conflict"];
+            /** @description The idempotency key was used with other content (IDEMPOTENCY_KEY_REUSED), or the class session chosen is not the one in progress (CLASS_SESSION_ALREADY_ACTIVE, with the class in progress in details.activeSession). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
             500: components["responses"]["InternalServerError"];
         };
     };
@@ -743,13 +749,22 @@ export interface operations {
             400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
-            /** @description The entry does not exist or does not belong to the authenticated user (ENTRY_NOT_FOUND), or some of the tags sent do not exist or belong to another user (TAG_NOT_FOUND, with details.tagIds). */
+            /** @description The entry does not exist or does not belong to the authenticated user (ENTRY_NOT_FOUND), or some of the tags sent do not exist or belong to another user (TAG_NOT_FOUND, with details.tagIds), or the class session chosen does not exist or belongs to another user (CLASS_SESSION_NOT_FOUND). */
             404: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
                     "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description There is a class session in progress and the request changes the class session of the entry (CLASS_SESSION_ALREADY_ACTIVE), which comes in details.activeSession. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ClassSessionAlreadyActiveProblem"];
                 };
             };
             500: components["responses"]["InternalServerError"];

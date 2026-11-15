@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { cx } from './cx'
 import styles from './Badge.module.css'
 
-export type BadgeTone = 'error' | 'improvement' | 'pending' | 'success'
+export type BadgeTone = 'error' | 'improvement' | 'neutral' | 'pending' | 'success'
 
 export function Badge({
   tone,

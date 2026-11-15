@@ -76,7 +76,7 @@ function LoadedClass({
         counters={<EntryCounters errorCount={errorCount} improvementCount={improvementCount} />}
       />
       {desktop && <InlineEntryForm hint="Se guarda en esta clase" onSaved={recordSavedEntry} />}
-      <ClassEntries entries={entries.data.entries} />
+      <ClassEntries entries={entries.data.entries} session={session} />
     </ClassScreen>
   )
 }

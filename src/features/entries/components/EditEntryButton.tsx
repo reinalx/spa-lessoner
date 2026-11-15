@@ -2,15 +2,23 @@ import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Icon } from '@/shared/ui'
 import type { Entry } from '../api/entriesApi'
+import type { ClassFieldSlot } from '../model/classFieldSlot'
 import { EditEntrySheet } from './EditEntrySheet'
 import styles from './EditEntryButton.module.css'
 
 interface EditEntryButtonProps {
   entry: Entry
   variant?: 'edit' | 'complete'
+  renderClassField?: ClassFieldSlot
+  onMoved?: (saved: Entry, movedFrom: string | null) => void
 }
 
-export function EditEntryButton({ entry, variant = 'edit' }: EditEntryButtonProps) {
+export function EditEntryButton({
+  entry,
+  variant = 'edit',
+  renderClassField,
+  onMoved,
+}: EditEntryButtonProps) {
   const [open, setOpen] = useState(false)
   const completing = variant === 'complete'
 
@@ -44,6 +52,8 @@ export function EditEntryButton({ entry, variant = 'edit' }: EditEntryButtonProp
           <EditEntrySheet
             entry={entry}
             mode={completing ? 'complete' : 'edit'}
+            renderClassField={renderClassField}
+            onMoved={onMoved}
             onClose={() => {
               setOpen(false)
             }}

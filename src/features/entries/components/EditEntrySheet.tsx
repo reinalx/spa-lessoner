@@ -2,16 +2,25 @@ import { useEffect, useRef, useState } from 'react'
 import { Sheet, useToast } from '@/shared/ui'
 import type { Entry } from '../api/entriesApi'
 import { useEntryEditor } from '../hooks/useEntryEditor'
+import type { ClassFieldSlot } from '../model/classFieldSlot'
 import { draftFromEntry, missingToComplete } from '../model/entryEdit'
 import { EditEntryForm, type EditEntryFormHandle, type EditMode } from './EditEntryForm'
 
 interface EditEntrySheetProps {
   entry: Entry
   mode?: EditMode
+  renderClassField?: ClassFieldSlot
+  onMoved?: (saved: Entry, movedFrom: string | null) => void
   onClose: () => void
 }
 
-export function EditEntrySheet({ entry, mode = 'edit', onClose }: EditEntrySheetProps) {
+export function EditEntrySheet({
+  entry,
+  mode = 'edit',
+  renderClassField,
+  onMoved,
+  onClose,
+}: EditEntrySheetProps) {
   const toast = useToast()
   const form = useRef<EditEntryFormHandle>(null)
   const completing = mode === 'complete'
@@ -21,7 +30,12 @@ export function EditEntrySheet({ entry, mode = 'edit', onClose }: EditEntrySheet
   const editor = useEntryEditor(entry, {
     onInvalid: (field) => form.current?.focusInvalid(field),
     onUnchanged: onClose,
-    onSaved: (_saved, { completed }) => {
+    onSaved: (saved, { completed, movedFrom }) => {
+      if (movedFrom !== undefined && onMoved) {
+        onClose()
+        onMoved(saved, movedFrom)
+        return
+      }
       toast.show({
         message: completed ? 'Entrada completada.' : 'Cambios guardados.',
         tone: 'success',
@@ -48,7 +62,9 @@ export function EditEntrySheet({ entry, mode = 'edit', onClose }: EditEntrySheet
     <Sheet open onClose={close} title="Editar entrada">
       <EditEntryForm
         ref={form}
+        entry={entry}
         editor={editor}
+        renderClassField={renderClassField}
         explanationOpen={completingExplanation || !!entry.explanation}
         onCancel={close}
       />

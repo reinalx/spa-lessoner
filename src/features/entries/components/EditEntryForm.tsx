@@ -1,6 +1,8 @@
 import { useImperativeHandle, useRef, type Ref, type SubmitEvent } from 'react'
 import { Alert, Badge, Button } from '@/shared/ui'
 import { TagPicker, type TagPickerHandle } from '@/features/tags'
+import type { Entry } from '../api/entriesApi'
+import type { ClassFieldSlot } from '../model/classFieldSlot'
 import type { EntryField } from '../model/entryDraft'
 import { missingToComplete, pendingNotice } from '../model/entryEdit'
 import type { EntryEditor } from '../hooks/useEntryEditor'
@@ -10,6 +12,9 @@ import styles from './EditEntryForm.module.css'
 const NOTICES = {
   offline: 'Sin conexión. Los cambios no se han guardado, pero siguen aquí.',
   unexpected: 'No se han podido guardar los cambios. Inténtalo de nuevo.',
+  classInProgress:
+    'Hay una clase en curso: podrás cambiar la clase de esta entrada cuando termine.',
+  classNotFound: 'Esa clase ya no existe. Elige otra.',
 }
 
 export type EditMode = 'edit' | 'complete'
@@ -22,12 +27,21 @@ export interface EditEntryFormHandle {
 
 interface EditEntryFormProps {
   ref?: Ref<EditEntryFormHandle>
+  entry: Entry
   editor: EntryEditor
+  renderClassField?: ClassFieldSlot
   explanationOpen: boolean
   onCancel: () => void
 }
 
-export function EditEntryForm({ ref, editor, explanationOpen, onCancel }: EditEntryFormProps) {
+export function EditEntryForm({
+  ref,
+  entry,
+  editor,
+  renderClassField,
+  explanationOpen,
+  onCancel,
+}: EditEntryFormProps) {
   const phrases = useRef<EntryPhraseFieldsHandle>(null)
   const tags = useRef<TagPickerHandle>(null)
   const { draft, errors, notice, saving } = editor
@@ -51,6 +65,13 @@ export function EditEntryForm({ ref, editor, explanationOpen, onCancel }: EditEn
           <Badge tone="pending">{pending}</Badge>
         </div>
       )}
+      {renderClassField?.({
+        value: draft.classSessionId,
+        onChange: editor.changeClass,
+        mode: 'edit',
+        entry,
+        disabled: saving,
+      })}
       <EntryPhraseFields
         ref={phrases}
         draft={draft}

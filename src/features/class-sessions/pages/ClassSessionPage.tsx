@@ -53,7 +53,7 @@ export function ClassSessionPage({ accountMenu }: ClassSessionPageProps) {
             <h2 id="class-entries" className={styles.entriesTitle}>
               {`Entradas · ${entries.data.entries.length.toString()}`}
             </h2>
-            <ClassEntries entries={entries.data.entries} />
+            <ClassEntries entries={entries.data.entries} session={summary.data.session} />
           </section>
         )}
       </ClassScreen>

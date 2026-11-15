@@ -17,10 +17,10 @@ import { draftFromEntry, toEditRequest } from '../model/entryEdit'
 import { saveFailure } from '../model/saveFailure'
 import { useEditEntry } from './useEditEntry'
 
-export type EditNotice = 'offline' | 'unexpected'
+export type EditNotice = 'offline' | 'unexpected' | 'classInProgress' | 'classNotFound'
 
 interface EntryEditorOptions {
-  onSaved: (entry: Entry, result: { completed: boolean }) => void
+  onSaved: (entry: Entry, result: { completed: boolean; movedFrom?: string | null }) => void
   onGone: () => void
   onUnchanged?: () => void
   onInvalid?: (field: EntryField) => void
@@ -49,6 +49,11 @@ export function useEntryEditor(
     setTagsNotice(null)
   }, [])
 
+  const changeClass = useCallback((classSessionId: string | null) => {
+    setDraft((current) => ({ ...current, classSessionId }))
+    setNotice((current) => (current === 'classNotFound' ? null : current))
+  }, [])
+
   const reject = (found: FieldErrors) => {
     setErrors(found)
     const field = firstInvalidField(found)
@@ -66,6 +71,10 @@ export function useEntryEditor(
       setDraft((current) => withoutTags(current, failure.tagIds))
       void queryClient.invalidateQueries({ queryKey: tagsQueryKeys.all })
       setTagsNotice(TAG_GONE_MESSAGE)
+    } else if (failure.kind === 'classInProgress' || failure.kind === 'classNotFound') {
+      setDraft((current) => ({ ...current, classSessionId: entry.classSessionId }))
+      invalidateDependentQueries(queryClient, 'entries')
+      setNotice(failure.kind)
     } else if (failure.kind !== 'sessionEnded') {
       setNotice(failure.kind === 'offline' ? 'offline' : 'unexpected')
     }
@@ -91,7 +100,10 @@ export function useEntryEditor(
     try {
       const saved = await editing.mutateAsync({ id: entry.id, request })
       invalidateDependentQueries(queryClient, 'entries')
-      onSaved(saved, { completed: entry.pending && !saved.pending })
+      onSaved(saved, {
+        completed: entry.pending && !saved.pending,
+        ...(request.classSession && { movedFrom: entry.classSessionId }),
+      })
       return saved
     } catch (error) {
       handleFailure(error)
@@ -107,6 +119,7 @@ export function useEntryEditor(
     saving: editing.isPending,
     change,
     changeTags,
+    changeClass,
     submit,
   }
 }

@@ -6,6 +6,7 @@ const draft = {
   correctedText: 'I am 30 years old',
   explanation: '',
   tagIds: [],
+  classSessionId: null,
 }
 
 describe('entryDraft', () => {
@@ -60,5 +61,23 @@ describe('entryDraft', () => {
 
     expect(withoutTags(tagged, ['b', 'z']).tagIds).toEqual(['a', 'c'])
     expect(withoutTags(tagged, [])).toEqual(tagged)
+  })
+
+  it('sends no classSession without class, so the server may pick the one in progress', () => {
+    expect(toRequest(draft)).not.toHaveProperty('classSession')
+  })
+
+  it('sends the class chosen', () => {
+    expect(toRequest({ ...draft, classSessionId: 'class-1' }).classSession).toEqual({
+      id: 'class-1',
+    })
+  })
+
+  it('takes another class as another content', () => {
+    const chosen = { ...draft, classSessionId: 'class-1' }
+
+    expect(sameContent(chosen, { ...chosen })).toBe(true)
+    expect(sameContent(chosen, { ...chosen, classSessionId: 'class-2' })).toBe(false)
+    expect(sameContent(chosen, draft)).toBe(false)
   })
 })

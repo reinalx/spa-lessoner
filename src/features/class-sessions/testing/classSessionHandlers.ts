@@ -135,6 +135,14 @@ export const classSessionHandlers = {
       HttpResponse.json(typeof session === 'function' ? session() : session),
     ),
 
+  activeNow: (read: () => ClassSession | null) =>
+    http.get(ACTIVE_URL, () => {
+      const session = read()
+      return session ? HttpResponse.json(session) : new HttpResponse(null, { status: 204 })
+    }),
+
+  activePending: () => http.get(ACTIVE_URL, () => new Promise<never>(() => undefined)),
+
   activeUnavailable: () =>
     http.get(ACTIVE_URL, () =>
       problem(500 satisfies Status<'getActiveClassSession'>, 'INTERNAL_ERROR', 'Error'),
