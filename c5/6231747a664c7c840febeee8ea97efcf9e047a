@@ -1,0 +1,53 @@
+src/features/tags/api/tagsApi.ts
+  s_48eaf81900e522::t_f0e5f6465793cc 1-8
+src/features/tags/components/TagChip.tsx
+  s_48eaf81900e522::t_eac3f0663763e4 1-7
+src/features/tags/components/TagList.module.css
+  s_48eaf81900e522::t_53822ce7d25ad3 1-8
+src/features/tags/components/TagList.test.tsx
+  s_48eaf81900e522::t_9f0e4097c44db7 1-34
+src/features/tags/components/TagList.tsx
+  s_48eaf81900e522::t_f732b4553c8b74 1-17
+src/features/tags/components/TagPicker.module.css
+  s_48eaf81900e522::t_1ceb401ae03585 1-42
+src/features/tags/components/TagPicker.test.tsx
+  s_48eaf81900e522::t_e02e160936f290 1-195
+src/features/tags/components/TagPicker.tsx
+  s_48eaf81900e522::t_d0a92b627ef2a0 1-165
+src/features/tags/hooks/useTags.test.tsx
+  s_48eaf81900e522::t_d21fd0745e090b 1-63
+src/features/tags/hooks/useTags.ts
+  s_48eaf81900e522::t_8f483026066b61 1-15
+src/features/tags/index.ts
+  s_48eaf81900e522::t_feb75a281f5a0f 1-7
+src/features/tags/model/tag.ts
+  s_48eaf81900e522::t_40d19750fd7c56 1-4
+src/features/tags/model/tagColor.test.ts
+  s_48eaf81900e522::t_45190fdc6e60e1 1-68
+src/features/tags/model/tagColor.ts
+  s_48eaf81900e522::t_548cb0d42ec40b 1-23
+src/features/tags/model/visibleTags.test.ts
+  s_48eaf81900e522::t_46470a51510d1f 1-36
+src/features/tags/model/visibleTags.ts
+  s_48eaf81900e522::t_e5d542a5052510 1-13
+src/features/tags/testing/tagsHandlers.ts
+  s_48eaf81900e522::t_b3250cf927a752 1-64
+src/shared/ui/tagColors.ts
+  s_48eaf81900e522::t_609248f1a7bf70 6-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c56231747a664c7c840febeee8ea97efcf9e047a",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

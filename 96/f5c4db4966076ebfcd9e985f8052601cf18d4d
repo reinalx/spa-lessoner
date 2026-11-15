@@ -1,0 +1,21 @@
+src/features/class-sessions/components/StartClassSheet.test.tsx
+  s_48eaf81900e522::t_86e3d58813f9ab 6,10-11,18-24,70,73,77-78,96,129,212,234
+src/features/class-sessions/components/StartClassSheet.tsx
+  s_48eaf81900e522::t_a5657c4efdd367 2,10,39,53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "96f5c4db4966076ebfcd9e985f8052601cf18d4d",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+openspec/changes/11-anadir-y-refrescar/design.md
+  s_48eaf81900e522::t_632f253c28a052 1-179
+openspec/changes/11-anadir-y-refrescar/proposal.md
+  s_48eaf81900e522::t_121cc5bb98b8f4 1-86
+openspec/changes/11-anadir-y-refrescar/specs/entries/spec.md
+  s_48eaf81900e522::t_3628f7cc8a43d0 1-116
+openspec/changes/11-anadir-y-refrescar/tasks.md
+  s_48eaf81900e522::t_322c089b1792cd 1-66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "de524bc4b0276d30302870dc6d8551bd37201c63",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

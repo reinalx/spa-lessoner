@@ -1,0 +1,19 @@
+openspec/changes/8-listado-clases/tasks.md
+  s_48eaf81900e522::t_0f639f0292963e 3,7,13,16,23,29,31,35,41,48,51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "58a9404b3bb0ca15b9cd6766518a11bb933d95b9",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

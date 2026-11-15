@@ -1,0 +1,19 @@
+openspec/changes/6-entradas-clase-activa/tasks.md
+  s_48eaf81900e522::t_f54fd047e0e2e5 3,7,11,15,22,25,28,31,35,42,45,48,53,57,62,66,72,76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "788299fdc61084c0c4ae67d13efeb7051dbbdcae",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

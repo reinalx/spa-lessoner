@@ -1,0 +1,19 @@
+openspec/changes/12-editar-entrada/tasks.md
+  s_48eaf81900e522::t_b9861ef31515d0 3,10,12,17,25,27,35,43,51,54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fbb5f71da2f98c28dc3cb7b42eb06e936f5845e2",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

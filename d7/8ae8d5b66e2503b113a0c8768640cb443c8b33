@@ -1,0 +1,23 @@
+src/shared/ui/index.ts
+  s_48eaf81900e522::t_e22d1696ffff45 21
+src/shared/ui/useOnVisible.test.tsx
+  s_48eaf81900e522::t_4f97ef2229c37d 1-46
+src/shared/ui/useOnVisible.ts
+  s_48eaf81900e522::t_1c6c810b4bbbb9 1-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d78ae8d5b66e2503b113a0c8768640cb443c8b33",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

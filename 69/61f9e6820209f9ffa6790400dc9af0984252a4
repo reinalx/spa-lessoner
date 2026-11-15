@@ -1,0 +1,25 @@
+openspec/changes/8-listado-clases/design.md
+  s_48eaf81900e522::t_eca49e3e8bb0e7 1-157
+openspec/changes/8-listado-clases/proposal.md
+  s_48eaf81900e522::t_f55150feb83706 1-73
+openspec/changes/8-listado-clases/specs/class-sessions/spec.md
+  s_48eaf81900e522::t_5a433ff41ecb84 1-126
+openspec/changes/8-listado-clases/tasks.md
+  s_48eaf81900e522::t_07f5815f4fe4a5 1-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6961f9e6820209f9ffa6790400dc9af0984252a4",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
