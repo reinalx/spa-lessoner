@@ -1,0 +1,114 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import type { Entry } from '../api/entriesApi'
+import { clearUnsaved, loadUnsaved, storeUnsaved } from '../model/draftStorage'
+import {
+  draftErrors,
+  emptyDraft,
+  firstInvalidField,
+  messageFor,
+  toRequest,
+  type EntryDraft,
+  type EntryField,
+  type FieldErrors,
+} from '../model/entryDraft'
+import { keyForAttempt, type Attempt } from '../model/idempotencyKey'
+import { saveFailure } from '../model/saveFailure'
+import { useRegisterEntry } from './useRegisterEntry'
+
+export type CaptureNotice = 'saved' | 'offline' | 'unexpected'
+
+const SAVED_NOTICE_MS = 4000
+
+interface EntryCaptureOptions {
+  onSaved?: (entry: Entry) => void
+  onInvalid?: (field: EntryField) => void
+}
+
+export function useEntryCapture({ onSaved, onInvalid }: EntryCaptureOptions = {}) {
+  const registration = useRegisterEntry()
+  const [initial] = useState(loadUnsaved)
+  const [draft, setDraft] = useState<EntryDraft>(initial?.draft ?? emptyDraft)
+  const [errors, setErrors] = useState<FieldErrors>({})
+  const [notice, setNotice] = useState<CaptureNotice | null>(null)
+  const lastAttempt = useRef<Attempt | null>(initial?.attempt ?? null)
+  const hasStoredDraft = useRef(initial !== null)
+
+  useEffect(() => {
+    if (notice !== 'saved') return
+    const timer = setTimeout(() => {
+      setNotice(null)
+    }, SAVED_NOTICE_MS)
+    return () => {
+      clearTimeout(timer)
+    }
+  }, [notice])
+
+  useEffect(() => {
+    if (hasStoredDraft.current) storeUnsaved({ draft, attempt: lastAttempt.current })
+  }, [draft])
+
+  const change = useCallback((field: EntryField, value: string) => {
+    setDraft((current) => ({ ...current, [field]: value }))
+    setErrors((current) => ({ ...current, [field]: undefined }))
+    setNotice((current) => (current === 'saved' ? null : current))
+  }, [])
+
+  const reject = (found: FieldErrors) => {
+    setErrors(found)
+    const field = firstInvalidField(found)
+    if (field) onInvalid?.(field)
+  }
+
+  const handleSaved = (entry: Entry) => {
+    clearUnsaved()
+    hasStoredDraft.current = false
+    lastAttempt.current = null
+    setDraft(emptyDraft)
+    setErrors({})
+    setNotice('saved')
+    onSaved?.(entry)
+  }
+
+  const handleFailure = (error: unknown) => {
+    const failure = saveFailure(error)
+    if (failure.kind === 'invalid') {
+      reject(Object.fromEntries(failure.fields.map((field) => [field, messageFor(field)])))
+      return
+    }
+    if (failure.kind === 'keyReused') {
+      lastAttempt.current = null
+      storeUnsaved({ draft, attempt: null })
+    }
+    if (failure.kind === 'sessionEnded') return
+    setNotice(failure.kind === 'offline' ? 'offline' : 'unexpected')
+  }
+
+  const save = () => {
+    if (registration.isPending) return
+
+    const found = draftErrors(draft)
+    if (firstInvalidField(found)) {
+      reject(found)
+      return
+    }
+
+    const attempt: Attempt = { key: keyForAttempt(draft, lastAttempt.current), content: draft }
+    lastAttempt.current = attempt
+    hasStoredDraft.current = true
+    storeUnsaved({ draft, attempt })
+    setNotice(null)
+    registration.mutate(
+      { request: toRequest(draft), idempotencyKey: attempt.key },
+      { onSuccess: handleSaved, onError: handleFailure },
+    )
+  }
+
+  return {
+    draft,
+    errors,
+    notice,
+    saving: registration.isPending,
+    change,
+    save,
+  }
+}
