@@ -1,0 +1,21 @@
+openspec/decisions/adr-0001-guardar-el-borrador-de-la-entrada-y-su-clave-de-id.md
+  s_90cad2f7e464a5::t_adb23850d4f794 1-24
+openspec/decisions/adr-0002-alojar-la-lgica-reutilizable-de-captura-en-el-hook.md
+  s_90cad2f7e464a5::t_f1aa24dce32138 1-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4dccfe3a272b6ff7c05d2986459e2140d18640b1",
+  "prompts": {},
+  "sessions": {
+    "s_90cad2f7e464a5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "601fe4c3-a572-4f7f-b78c-dbe1dfe400cd",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

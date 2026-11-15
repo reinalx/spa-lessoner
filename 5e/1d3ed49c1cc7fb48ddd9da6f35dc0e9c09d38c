@@ -1,0 +1,25 @@
+openspec/changes/9-registro-rapido/design.md
+  s_48eaf81900e522::t_bed7be83ce86fa 1-201
+openspec/changes/9-registro-rapido/proposal.md
+  s_48eaf81900e522::t_1a45860abccebf 1-71
+openspec/changes/9-registro-rapido/specs/entries/spec.md
+  s_48eaf81900e522::t_5d5c1aa734cc59 1-159
+openspec/changes/9-registro-rapido/tasks.md
+  s_48eaf81900e522::t_5ce67d9c780df4 1-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5e1d3ed49c1cc7fb48ddd9da6f35dc0e9c09d38c",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

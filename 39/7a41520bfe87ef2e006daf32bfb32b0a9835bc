@@ -1,0 +1,27 @@
+openspec/changes/15-catalogo-etiquetas/design.md
+  s_48eaf81900e522::t_a66fcbfb723603 1-218
+openspec/changes/15-catalogo-etiquetas/proposal.md
+  s_48eaf81900e522::t_edf2d740a5daac 1-79
+openspec/changes/15-catalogo-etiquetas/specs/entries/spec.md
+  s_48eaf81900e522::t_c9e8f1a5c4c3bc 1-181
+openspec/changes/15-catalogo-etiquetas/specs/tags/spec.md
+  s_48eaf81900e522::t_594b5574d47fce 1-89
+openspec/changes/15-catalogo-etiquetas/tasks.md
+  s_48eaf81900e522::t_5eee4f86e7e410 1-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "397a41520bfe87ef2e006daf32bfb32b0a9835bc",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

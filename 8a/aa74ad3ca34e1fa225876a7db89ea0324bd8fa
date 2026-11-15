@@ -1,0 +1,21 @@
+src/app/entryEditSessionEnded.test.tsx
+  s_48eaf81900e522::t_276f5933d39751 1-38
+src/features/class-sessions/pages/ActiveClassSessionPage.test.tsx
+  s_48eaf81900e522::t_9c95df5ade6b40 268,446-534
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8aaa74ad3ca34e1fa225876a7db89ea0324bd8fa",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+src/features/entries/components/EditEntryButton.module.css
+  s_48eaf81900e522::t_1f7c186a6aeb9c 1-26
+src/features/entries/components/EditEntryButton.test.tsx
+  s_48eaf81900e522::t_b499bc905aef8e 1-349
+src/features/entries/components/EditEntryButton.tsx
+  s_48eaf81900e522::t_2f7eb88f016575 1-55
+src/features/entries/components/EditEntryForm.module.css
+  s_48eaf81900e522::t_df055ebecac789 1-22
+src/features/entries/components/EditEntryForm.tsx
+  s_48eaf81900e522::t_280cb78211bcac 1-67
+src/features/entries/components/EditEntrySheet.tsx
+  s_48eaf81900e522::t_f471c6c89b7b2d 1-52
+src/features/entries/components/EntryCard.tsx
+  s_48eaf81900e522::t_175c35318de7dc 6,23-28,30
+src/features/entries/components/EntryPhraseFields.tsx
+  s_48eaf81900e522::t_65e6f372633ffc 9,11,34,44,51,128,132-133
+src/features/entries/components/EntryTable.module.css
+  s_48eaf81900e522::t_fdaad8a5d569c1 56-67
+src/features/entries/components/EntryTable.test.tsx
+  s_48eaf81900e522::t_018158a590aa22 19,28
+src/features/entries/components/EntryTable.tsx
+  s_48eaf81900e522::t_34654d92524b91 6,26-28,51-61
+src/features/entries/components/ExplanationField.tsx
+  s_48eaf81900e522::t_eba99d8f882c85 1-26
+src/features/entries/index.ts
+  s_48eaf81900e522::t_b080ee33c38ec3 2-3,5,11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f72cfd620cd1de0fab615368d77b13c58702c948",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

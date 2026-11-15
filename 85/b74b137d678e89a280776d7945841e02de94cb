@@ -1,0 +1,21 @@
+src/features/entries/hooks/useEntryCapture.ts
+  s_48eaf81900e522::t_80a2cfb73877fe 1-114
+src/features/entries/hooks/useRegisterEntry.ts
+  s_48eaf81900e522::t_39346ef2131a5a 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "85b74b137d678e89a280776d7945841e02de94cb",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

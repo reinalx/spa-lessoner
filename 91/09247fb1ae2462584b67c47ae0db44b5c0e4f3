@@ -1,0 +1,35 @@
+src/features/entries/components/AddEntryButton.module.css
+  s_48eaf81900e522::t_d410b4b4b7633f 1-38
+src/features/entries/components/AddEntryButton.tsx
+  s_48eaf81900e522::t_fbda06294c6eb2 1-35
+src/features/entries/components/EntryForm.module.css
+  s_48eaf81900e522::t_c3400d4dd25e50 1-10
+src/features/entries/components/EntryForm.tsx
+  s_48eaf81900e522::t_8584e829279e75 1-134
+src/features/entries/components/EntryNotice.module.css
+  s_48eaf81900e522::t_8aebd4cb8d91f8 1-27
+src/features/entries/components/EntryNotice.tsx
+  s_48eaf81900e522::t_e4b51a97d1cbd8 1-41
+src/features/entries/components/NewEntrySheet.test.tsx
+  s_48eaf81900e522::t_b009304e9fbbe9 1-451
+src/features/entries/components/NewEntrySheet.tsx
+  s_48eaf81900e522::t_94d359aa618b7b 1-22
+src/features/entries/index.ts
+  s_48eaf81900e522::t_aaeeb44c3e36eb 1-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9109247fb1ae2462584b67c47ae0db44b5c0e4f3",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

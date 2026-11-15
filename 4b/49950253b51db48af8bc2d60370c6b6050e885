@@ -1,0 +1,55 @@
+src/features/entries/components/AddEntryButton.tsx
+  s_48eaf81900e522::t_40e6452c08d1d2 3-4,9-14,43-44
+src/features/entries/components/ClassDestination.module.css
+  s_48eaf81900e522::t_da554ab8a9b32c 1-63
+src/features/entries/components/ClassDestination.tsx
+  s_48eaf81900e522::t_c7185aa6a3ffa2 1-28
+src/features/entries/components/EntryForm.tsx
+  s_48eaf81900e522::t_2a92d3a9c30782 1,3,5,7,20,23-24,26-27,32-34,46-47
+src/features/entries/components/EntryNotice.tsx
+  s_48eaf81900e522::t_e8c7055746b1ae 33-38,43
+src/features/entries/components/EntryPhraseFields.module.css
+  s_48eaf81900e522::t_61252c677328ee 1-28
+src/features/entries/components/EntryPhraseFields.tsx
+  s_48eaf81900e522::t_a2fba3e9f18101 1-148
+src/features/entries/components/InlineEntryForm.module.css
+  s_48eaf81900e522::t_72e53a7a94ac72 1-60
+src/features/entries/components/InlineEntryForm.test.tsx
+  s_48eaf81900e522::t_4d21b7e5eab288 1-122
+src/features/entries/components/InlineEntryForm.tsx
+  s_48eaf81900e522::t_daa1932ff066d9 1-85
+src/features/entries/components/NewEntrySheet.tsx
+  s_48eaf81900e522::t_7be4308b2f2e22 3-5,11-12,15,24-25
+src/features/entries/components/NewEntrySheetInClass.test.tsx
+  s_48eaf81900e522::t_1bf115607eaba1 1-72
+src/features/entries/hooks/useEntryCapture.ts
+  s_48eaf81900e522::t_66083a5bd6de25 25-26,29-34,36,40,55-56,71,76,89,107,119
+src/features/entries/index.ts
+  s_48eaf81900e522::t_037c450db409f8 5,12
+src/features/entries/model/draftStorage.test.ts
+  s_48eaf81900e522::t_5f2b3f507587cb 21-31
+src/features/entries/model/draftStorage.ts
+  s_48eaf81900e522::t_b0af4c441e8d51 5-8,41,43,53,55,61,63
+src/features/entries/model/entryDestination.ts
+  s_48eaf81900e522::t_6d8d14ba2bccb3 1-3
+src/features/entries/model/entryKind.ts
+  s_48eaf81900e522::t_5529f044f76c00 7
+src/features/entries/model/savedMessage.ts
+  s_48eaf81900e522::t_fce947dc2c3522 1-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4b49950253b51db48af8bc2d60370c6b6050e885",
+  "prompts": {},
+  "sessions": {
+    "s_48eaf81900e522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcae4059-4b5a-449d-a562-5afe16afaf73",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
