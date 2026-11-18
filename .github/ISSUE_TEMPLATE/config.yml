@@ -2,7 +2,7 @@ blank_issues_enabled: true
 contact_links:
   - name: Épicas e historias (mic-lessoner)
     url: https://github.com/reinalx/mic-lessoner/issues/new/choose
-    about: Las épicas, historias y subtareas de diseño se crean en mic-lessoner.
+    about: Las épicas, historias y diseños se crean en mic-lessoner.
   - name: Lessoner Project
     url: https://github.com/users/reinalx/projects/4
     about: Tablero con el backlog completo de ambos repos.
