@@ -38,5 +38,5 @@ body:
     id: dependencias
     attributes:
       label: Dependencias
-      description: Las [FE] están bloqueadas por la [Diseño] de su historia.
+      description: Las [FE] están bloqueadas por el [Diseño] de su historia (que no es sub-issue de ella).
       placeholder: '- Bloqueada por reinalx/mic-lessoner#<nº>'
