@@ -1,0 +1,33 @@
+import type { Entry, EntryListQuery, EntryPage } from '../api/entriesApi'
+import { entriesQueryKeys } from './entriesQueryKeys'
+
+export const ENTRY_PAGE_SIZE = 20
+
+export type EntryListCriteria = Record<string, never>
+
+export function entryListKey(criteria: EntryListCriteria, size: number) {
+  return [...entriesQueryKeys.all, 'list', { criteria, size }] as const
+}
+
+export function entryListQuery(
+  criteria: EntryListCriteria,
+  page: number,
+  size: number,
+): EntryListQuery {
+  return { ...criteria, page, size }
+}
+
+export function nextEntryPage(last: EntryPage): number | undefined {
+  return last.page + 1 < last.totalPages ? last.page + 1 : undefined
+}
+
+export function flattenEntryPages(pages: readonly EntryPage[]): Entry[] {
+  const seen = new Set<string>()
+  const entries: Entry[] = []
+  for (const entry of pages.flatMap((page) => page.items)) {
+    if (seen.has(entry.id)) continue
+    seen.add(entry.id)
+    entries.push(entry)
+  }
+  return entries
+}

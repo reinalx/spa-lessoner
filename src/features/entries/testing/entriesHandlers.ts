@@ -3,13 +3,16 @@ import type { components, operations } from '@/shared/api/schema'
 import { CATALOG } from '@/features/tags'
 
 type Entry = components['schemas']['Entry']
+type EntryPage = components['schemas']['EntryPage']
 type Tag = components['schemas']['Tag']
 type RegisterEntryRequest = components['schemas']['RegisterEntryRequest']
 type EditEntryRequest = components['schemas']['EditEntryRequest']
 type Problem = components['schemas']['Problem']
 type ClassSession = components['schemas']['ClassSession']
 type Status =
-  keyof operations['registerEntry']['responses'] | keyof operations['editEntry']['responses']
+  | keyof operations['registerEntry']['responses']
+  | keyof operations['editEntry']['responses']
+  | keyof operations['listEntries']['responses']
 
 const ENTRIES_URL = '/api/entries'
 const ENTRY_URL = '/api/entries/:id'
@@ -59,6 +62,19 @@ function entryFrom(body: RegisterEntryRequest, classSessionId: string | null): E
     tags,
     classSessionId,
   })
+}
+
+export function entryPage(
+  entries: readonly Entry[],
+  { page, size }: { page: number; size: number },
+): EntryPage {
+  return {
+    items: entries.slice(page * size, (page + 1) * size),
+    page,
+    size,
+    totalElements: entries.length,
+    totalPages: Math.ceil(entries.length / size),
+  }
 }
 
 function problem(status: Status, code: string, title: string, extra: Partial<Problem> = {}) {
@@ -123,6 +139,34 @@ function editing(respond: (body: EditEntryRequest, id: string) => Response, onEd
 }
 
 export const entriesHandlers = {
+  list: (
+    entries: readonly Entry[] | (() => readonly Entry[]),
+    onRequest?: (query: URLSearchParams) => void,
+  ) =>
+    http.get(ENTRIES_URL, ({ request }) => {
+      const query = new URL(request.url).searchParams
+      onRequest?.(query)
+      return HttpResponse.json(
+        entryPage(typeof entries === 'function' ? entries() : entries, {
+          page: Number(query.get('page') ?? 0),
+          size: Number(query.get('size') ?? 20),
+        }),
+      )
+    }),
+
+  listEmpty: () => entriesHandlers.list([]),
+
+  listPending: () => http.get(ENTRIES_URL, () => new Promise<never>(() => undefined)),
+
+  listUnavailable: () => http.get(ENTRIES_URL, () => problem(500, 'INTERNAL_ERROR', 'Error')),
+
+  listPageUnavailable: (page: number) =>
+    http.get(ENTRIES_URL, ({ request }) =>
+      Number(new URL(request.url).searchParams.get('page')) === page
+        ? problem(500, 'INTERNAL_ERROR', 'Error')
+        : undefined,
+    ),
+
   registered: (onRequest?: OnRequest, classSessionId: string | null = null) =>
     answering(201, onRequest, classSessionId),
 

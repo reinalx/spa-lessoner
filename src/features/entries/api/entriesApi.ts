@@ -1,9 +1,11 @@
 import { apiClient } from '@/shared/api/client'
-import type { components } from '@/shared/api/schema'
+import type { components, paths } from '@/shared/api/schema'
 
 export type RegisterEntryRequest = components['schemas']['RegisterEntryRequest']
 export type EditEntryRequest = components['schemas']['EditEntryRequest']
 export type Entry = components['schemas']['Entry']
+export type EntryPage = components['schemas']['EntryPage']
+export type EntryListQuery = NonNullable<paths['/entries']['get']['parameters']['query']>
 
 export async function registerEntry(
   request: RegisterEntryRequest,
@@ -23,5 +25,11 @@ export async function editEntry(id: string, request: EditEntryRequest): Promise<
     body: request,
   })
   if (!data) throw new Error('The entries API answered without an entry')
+  return data
+}
+
+export async function listEntries(query: EntryListQuery): Promise<EntryPage> {
+  const { data } = await apiClient.GET('/entries', { params: { query } })
+  if (!data) throw new Error('The entries API answered without a page')
   return data
 }
