@@ -71,7 +71,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /**
+         * List the entries
+         * @description Every entry of the authenticated owner, from any class session or none, most recent first (occurredAt, then createdAt, then id, all descending). The order is fixed.
+         */
+        get: operations["listEntries"];
         put?: never;
         /**
          * Register an entry
@@ -138,8 +142,8 @@ export interface paths {
         get: operations["listClassSessions"];
         put?: never;
         /**
-         * Start a class session
-         * @description Starts a class session with an optional title and note. Only one class session can be in progress.
+         * Start a class
+         * @description Starts a class of the authenticated user. Title and note are optional and the server sets the start time. There can be only one class in progress: with another one in progress the answer is 409, unless finishActive is true.
          */
         post: operations["startClassSession"];
         delete?: never;
@@ -155,7 +159,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get the class session in progress */
+        /** Get the class in progress */
         get: operations["getActiveClassSession"];
         put?: never;
         post?: never;
@@ -179,7 +183,7 @@ export interface paths {
         options?: never;
         head?: never;
         /**
-         * Change the title and note of a class session
+         * Change the title and the note of a class
          * @description Replaces the title and the note of a class, in progress or finished. The start and end times do not change.
          */
         patch: operations["updateClassSession"];
@@ -362,7 +366,7 @@ export interface components {
             originalText: string;
             correctedText: string;
             explanation: string | null;
-            /** @description True while the entry lacks data to be complete (today, the explanation) */
+            /** @description True while the entry lacks its explanation or its tags */
             pending: boolean;
             /** @description Tags of the entry, ordered by name. Empty when it has none. */
             tags: components["schemas"]["Tag"][];
@@ -380,6 +384,21 @@ export interface components {
             createdAt: string;
             /** Format: date-time */
             updatedAt: string;
+        };
+        EntryPage: {
+            /** @description Entries of the page, most recent first (occurredAt, then createdAt, then id, all descending) */
+            items: components["schemas"]["Entry"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /**
+             * Format: int64
+             * @description Entries of the owner that match the request
+             */
+            totalElements: number;
+            /** Format: int32 */
+            totalPages: number;
         };
         /**
          * @description Key of the tag palette. The SPA maps each key to its background and text colors; the API never sends colors.
@@ -663,6 +682,34 @@ export interface operations {
             500: components["responses"]["InternalServerError"];
         };
     };
+    listEntries: {
+        parameters: {
+            query?: {
+                /** @description Page number, starting at 0 */
+                page?: number;
+                /** @description Entries per page */
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A page of entries */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntryPage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
     registerEntry: {
         parameters: {
             query?: never;
@@ -835,10 +882,10 @@ export interface operations {
             };
         };
         responses: {
-            /** @description The class session started */
+            /** @description Class started */
             201: {
                 headers: {
-                    /** @description /api/class-sessions/{id} */
+                    /** @description URI of the new class */
                     Location?: string;
                     [name: string]: unknown;
                 };
@@ -849,7 +896,7 @@ export interface operations {
             400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
-            /** @description There is already a class session in progress. The code is CLASS_SESSION_ALREADY_ACTIVE. */
+            /** @description There is already a class in progress, which comes in details.activeSession */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -870,7 +917,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description The class session in progress */
+            /** @description The class in progress */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -879,7 +926,7 @@ export interface operations {
                     "application/json": components["schemas"]["ClassSession"];
                 };
             };
-            /** @description There is no class session in progress */
+            /** @description There is no class in progress */
             204: {
                 headers: {
                     [name: string]: unknown;
@@ -905,7 +952,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description The class session with its new title and note */
+            /** @description The updated class */
             200: {
                 headers: {
                     [name: string]: unknown;
