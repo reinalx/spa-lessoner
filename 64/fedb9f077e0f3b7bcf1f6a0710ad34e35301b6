@@ -1,0 +1,19 @@
+openspec/decisions/adr-0003-listado-de-entradas-useinfinitequery-con-criterios.md
+  s_04ed55dd4aa831::t_8391e8483b6bb3 1-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "64fedb9f077e0f3b7bcf1f6a0710ad34e35301b6",
+  "prompts": {},
+  "sessions": {
+    "s_04ed55dd4aa831": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d5b6b2e-716c-4bb4-984a-bead20414915",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
