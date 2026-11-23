@@ -1,0 +1,33 @@
+src/shared/ui/ClampedText.module.css
+  s_04ed55dd4aa831::t_1aa1a5da75733f 1-53
+src/shared/ui/ClampedText.test.tsx
+  s_04ed55dd4aa831::t_996333aef5e346 1-85
+src/shared/ui/ClampedText.tsx
+  s_04ed55dd4aa831::t_6329eadf127c18 1-80
+src/shared/ui/LoadFailure.module.css
+  s_04ed55dd4aa831::t_f5b98e6493e933 1-43
+src/shared/ui/LoadFailure.test.tsx
+  s_04ed55dd4aa831::t_ad89441f0fc8f3 1-19
+src/shared/ui/LoadFailure.tsx
+  s_04ed55dd4aa831::t_1463eb5f7b28c3 1-26
+src/shared/ui/index.ts
+  s_04ed55dd4aa831::t_0f37185edf619d 7,12
+src/shared/ui/tokens.css
+  s_04ed55dd4aa831::t_13fe6e89865c7b 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "03f5b98e18085fd0e78fd26cfcc144d3b64be28c",
+  "prompts": {},
+  "sessions": {
+    "s_04ed55dd4aa831": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d5b6b2e-716c-4bb4-984a-bead20414915",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
