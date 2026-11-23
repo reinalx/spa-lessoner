@@ -1,0 +1,27 @@
+openspec/changes/10-registrar-mejora/design.md
+  s_04ed55dd4aa831::t_62fef79863eaf4 1-189
+openspec/changes/10-registrar-mejora/proposal.md
+  s_04ed55dd4aa831::t_0305680bb0fcd4 1-71
+openspec/changes/10-registrar-mejora/specs/class-sessions/spec.md
+  s_04ed55dd4aa831::t_fda75077699179 1-25
+openspec/changes/10-registrar-mejora/specs/entries/spec.md
+  s_04ed55dd4aa831::t_4cfe54dcae4c29 1-120
+openspec/changes/10-registrar-mejora/tasks.md
+  s_04ed55dd4aa831::t_4676ab08588bb1 1-71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "36f7939ff68d5c248225b7492af6454200467bfa",
+  "prompts": {},
+  "sessions": {
+    "s_04ed55dd4aa831": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d5b6b2e-716c-4bb4-984a-bead20414915",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
