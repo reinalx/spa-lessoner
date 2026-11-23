@@ -1,0 +1,13 @@
+.said,
+.correct {
+  margin: 0;
+  font-family: var(--font-phrase);
+}
+
+.error {
+  color: var(--color-error);
+}
+
+.improvement {
+  color: var(--color-ink-soft);
+}

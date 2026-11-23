@@ -1,4 +1,5 @@
 import { createBrowserRouter, type RouteObject } from 'react-router'
+import { ENTRY_DETAIL_PATH, EntriesPage, EntrySearchButton } from '@/features/entries'
 import { LoginPage, LogoutMenuItem, RequireAuth } from '@/features/auth'
 import {
   ACTIVE_CLASS_SESSION_PATH,
@@ -6,6 +7,7 @@ import {
   ClassSessionIndicator,
   ClassSessionPage,
   ClassSessionsPage,
+  classSessionFieldSlot,
 } from '@/features/class-sessions'
 import { AppLayout } from './layout/AppLayout'
 import { EntryAction } from './layout/EntryAction'
@@ -26,7 +28,20 @@ export const routes: RouteObject[] = [
           <AppLayout primaryAction={<EntryAction />} activeSession={<ClassSessionIndicator />} />
         ),
         children: [
-          { index: true, ...section('Registros'), element: <PlaceholderPage icon="entries" /> },
+          {
+            path: '',
+            handle: {
+              title: 'Registros',
+              headerAction: <EntrySearchButton />,
+            } satisfies RouteHandle,
+            element: (
+              <EntriesPage
+                renderClassField={classSessionFieldSlot}
+                emptyAction={<EntryAction variant="inline" />}
+              />
+            ),
+            children: [{ path: ENTRY_DETAIL_PATH.slice(1), element: null }],
+          },
           { path: 'clases', ...section('Clases'), element: <ClassSessionsPage /> },
           {
             path: ACTIVE_CLASS_SESSION_PATH.slice(1),

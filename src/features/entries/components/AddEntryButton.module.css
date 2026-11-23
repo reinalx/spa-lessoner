@@ -54,3 +54,15 @@
     font-weight: 600;
   }
 }
+
+.inline {
+  min-height: var(--touch-target);
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-ink);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}

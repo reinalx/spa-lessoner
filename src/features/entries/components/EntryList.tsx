@@ -1,0 +1,76 @@
+import { LoadFailure, DESKTOP_QUERY, useMediaQuery, useOnVisible } from '@/shared/ui'
+import type { Entry } from '../api/entriesApi'
+import type { ClassFieldSlot } from '../model/classFieldSlot'
+import { groupByDay } from '../model/entryDates'
+import { EntryLogCard } from './EntryLogCard'
+import { EntryLogCardSkeletons } from './EntryLogSkeletons'
+import { EntryLogTable } from './EntryLogTable'
+import styles from './EntryList.module.css'
+
+interface EntryListProps {
+  entries: readonly Entry[]
+  hasMore: boolean
+  loadingMore: boolean
+  loadMoreFailed: boolean
+  onLoadMore: () => void
+  renderClassField?: ClassFieldSlot
+}
+
+export function EntryList({
+  entries,
+  hasMore,
+  loadingMore,
+  loadMoreFailed,
+  onLoadMore,
+  renderClassField,
+}: EntryListProps) {
+  const desktop = useMediaQuery(DESKTOP_QUERY)
+  const now = new Date()
+
+  return (
+    <div className={styles.list}>
+      {desktop ? (
+        <EntryLogTable
+          entries={entries}
+          now={now}
+          skeletonRows={loadingMore ? 1 : 0}
+          renderClassField={renderClassField}
+        />
+      ) : (
+        groupByDay(entries, now).map((group) => (
+          <section key={group.key} aria-label={group.label} className={styles.group}>
+            <h2 className={styles.day}>{group.label}</h2>
+            <div className={styles.cards}>
+              {group.items.map((entry) => (
+                <EntryLogCard key={entry.id} entry={entry} renderClassField={renderClassField} />
+              ))}
+            </div>
+          </section>
+        ))
+      )}
+      {loadingMore && (
+        <div aria-busy="true">
+          <span className={styles.loadingMore} role="status">
+            Cargando más entradas…
+          </span>
+          {!desktop && <EntryLogCardSkeletons count={1} />}
+        </div>
+      )}
+      {loadMoreFailed && (
+        <LoadFailure
+          variant="inline"
+          message="No se han podido cargar más entradas."
+          onRetry={onLoadMore}
+        />
+      )}
+      {hasMore && !loadingMore && !loadMoreFailed && (
+        <SentinelAtTheEnd key={entries.length} onVisible={onLoadMore} />
+      )}
+    </div>
+  )
+}
+
+function SentinelAtTheEnd({ onVisible }: { onVisible: () => void }) {
+  const ref = useOnVisible(onVisible, { rootMargin: '200px' })
+  return <div ref={ref} aria-hidden="true" />
+}
