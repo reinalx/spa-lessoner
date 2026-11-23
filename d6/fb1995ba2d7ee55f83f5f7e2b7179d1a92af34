@@ -1,0 +1,25 @@
+openspec/changes/13-pendientes-completar/design.md
+  s_04ed55dd4aa831::t_50add6a11dfeaa 1-215
+openspec/changes/13-pendientes-completar/proposal.md
+  s_04ed55dd4aa831::t_dae1f9f510597a 1-91
+openspec/changes/13-pendientes-completar/specs/entries/spec.md
+  s_04ed55dd4aa831::t_bd5950156255bf 1-190
+openspec/changes/13-pendientes-completar/tasks.md
+  s_04ed55dd4aa831::t_6eaa5b03e98e3c 1-82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d6fb1995ba2d7ee55f83f5f7e2b7179d1a92af34",
+  "prompts": {},
+  "sessions": {
+    "s_04ed55dd4aa831": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d5b6b2e-716c-4bb4-984a-bead20414915",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
