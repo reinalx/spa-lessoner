@@ -1,0 +1,69 @@
+src/app/layout/AppLayout.module.css
+  s_04ed55dd4aa831::t_cfab7dd02983c0 13-17
+src/app/layout/AppLayout.tsx
+  s_04ed55dd4aa831::t_aaa3bf768bcc9d 2,5-11,21,23,35-41,48-53,58
+src/app/layout/EntryAction.tsx
+  s_04ed55dd4aa831::t_64e0b6b94b6879 4,7-13
+src/app/layout/navigation.ts
+  s_04ed55dd4aa831::t_e1285bee07eada 1,8,12,17-22
+src/app/layout/routeHandle.ts
+  s_04ed55dd4aa831::t_7450c6dd668357 1,6,16-20
+src/app/router.tsx
+  s_04ed55dd4aa831::t_ad795edaca4b98 2,10,31-44
+src/features/entries/components/AddEntryButton.module.css
+  s_04ed55dd4aa831::t_9044478954cb50 57-68
+src/features/entries/components/AddEntryButton.tsx
+  s_04ed55dd4aa831::t_6b4ae1bd35759d 10,15-19,24-25,29-52
+src/features/entries/components/EntryList.module.css
+  s_04ed55dd4aa831::t_25fd42aa6268a7 1-34
+src/features/entries/components/EntryList.tsx
+  s_04ed55dd4aa831::t_1383954cc997d9 1-76
+src/features/entries/components/EntryLogCard.module.css
+  s_04ed55dd4aa831::t_567dae916ac1b5 1-57
+src/features/entries/components/EntryLogCard.tsx
+  s_04ed55dd4aa831::t_56b697f110e8e5 1-53
+src/features/entries/components/EntryLogSkeletons.module.css
+  s_04ed55dd4aa831::t_c8288c84f31205 1-32
+src/features/entries/components/EntryLogSkeletons.tsx
+  s_04ed55dd4aa831::t_43fbf19d68e6f8 1-53
+src/features/entries/components/EntryLogTable.module.css
+  s_04ed55dd4aa831::t_755c2ee5a37697 1-74
+src/features/entries/components/EntryLogTable.tsx
+  s_04ed55dd4aa831::t_c1afc4c1efe3f7 1-111
+src/features/entries/components/EntryOptions.tsx
+  s_04ed55dd4aa831::t_0870da8188e44e 1-49
+src/features/entries/components/EntrySearchButton.module.css
+  s_04ed55dd4aa831::t_d85e76d4ef5ab1 1-18
+src/features/entries/components/EntrySearchButton.tsx
+  s_04ed55dd4aa831::t_8cb88e82932bf9 1-10
+src/features/entries/components/entryText.module.css
+  s_04ed55dd4aa831::t_ea88f9581147e5 1-13
+src/features/entries/components/useOpenEntryDetail.ts
+  s_04ed55dd4aa831::t_a16652d556d97a 1-16
+src/features/entries/hooks/useNewEntryShortcut.ts
+  s_04ed55dd4aa831::t_2e5940aa95ab8c 4,6,16
+src/features/entries/index.ts
+  s_04ed55dd4aa831::t_faf5addb83b0c2 4-6,20
+src/features/entries/pages/EntriesPage.module.css
+  s_04ed55dd4aa831::t_951d964f039f3b 1-18
+src/features/entries/pages/EntriesPage.test.tsx
+  s_04ed55dd4aa831::t_e2eb3effaf6992 1-277
+src/features/entries/pages/EntriesPage.tsx
+  s_04ed55dd4aa831::t_8006e4d55148a0 1-91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f4f756670abe883b0b1f7f9dd90f309e2a19400e",
+  "prompts": {},
+  "sessions": {
+    "s_04ed55dd4aa831": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d5b6b2e-716c-4bb4-984a-bead20414915",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
