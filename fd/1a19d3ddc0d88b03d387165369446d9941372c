@@ -1,0 +1,31 @@
+openspec/changes/14-eliminar-entrada/tasks.md
+  s_04ed55dd4aa831::t_53fa4ee7551945 3,7
+openspec/decisions/adr-0007-delete-entries-without-optimistic-update-and-undo-.md
+  s_04ed55dd4aa831::t_f7a4d1e1a1bec1 1-24
+src/features/entries/api/entriesApi.test.ts
+  s_04ed55dd4aa831::t_40bebfbb7a8c73 11,89-119
+src/features/entries/api/entriesApi.ts
+  s_04ed55dd4aa831::t_9b8d63f7af6243 36-45
+src/features/entries/testing/entriesHandlers.ts
+  s_04ed55dd4aa831::t_2f356e5756e6eb 16-17,21,227-246
+src/shared/api/openapi.yml
+  s_04ed55dd4aa831::t_153212ab3c812d 227-290
+src/shared/api/schema.d.ts
+  s_04ed55dd4aa831::t_dc5c35fb3cf516 101-105,115-134,795-828,878-913
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fd1a19d3ddc0d88b03d387165369446d9941372c",
+  "prompts": {},
+  "sessions": {
+    "s_04ed55dd4aa831": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d5b6b2e-716c-4bb4-984a-bead20414915",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
