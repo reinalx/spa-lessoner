@@ -1,0 +1,29 @@
+openspec/changes/14-eliminar-entrada/tasks.md
+  s_04ed55dd4aa831::t_b0c46887d8e367 30
+src/features/entries/components/DeleteEntryMenuItem.module.css
+  s_04ed55dd4aa831::t_2d3d81b18a37ec 1-8
+src/features/entries/components/DeleteEntryMenuItem.tsx
+  s_04ed55dd4aa831::t_706e932c6911b8 1-34
+src/features/entries/components/EntryOptions.tsx
+  s_04ed55dd4aa831::t_59df48228932d2 6,32
+src/shared/ui/Menu.module.css
+  s_04ed55dd4aa831::t_ccdc066f85bfb5 42-49
+src/shared/ui/Menu.tsx
+  s_04ed55dd4aa831::t_b5e4accf4edeab 93-94,102-103,112,126
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c200d80dc0f8b8f9a2dae7629e494e1a8e42219c",
+  "prompts": {},
+  "sessions": {
+    "s_04ed55dd4aa831": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d5b6b2e-716c-4bb4-984a-bead20414915",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
