@@ -17,6 +17,27 @@ export function withSavedEntry(data: ClassSessionEntries, entry: Entry): ClassSe
   return { ...data, [field]: data[field] + 1, entries: [entry, ...data.entries] }
 }
 
+interface KindCounts {
+  errorCount: number
+  improvementCount: number
+}
+
+export function withKindChange<T extends KindCounts>(
+  counts: T,
+  previous: Entry | undefined,
+  edited: Entry,
+): T {
+  if (!previous) return counts
+  const from = entryKind(previous)
+  const to = entryKind(edited)
+  if (from === to) return counts
+  return {
+    ...counts,
+    [COUNT_FIELDS[from]]: Math.max(0, counts[COUNT_FIELDS[from]] - 1),
+    [COUNT_FIELDS[to]]: counts[COUNT_FIELDS[to]] + 1,
+  }
+}
+
 const COUNT_LABELS = {
   error: ['error', 'errores'],
   improvement: ['mejora', 'mejoras'],

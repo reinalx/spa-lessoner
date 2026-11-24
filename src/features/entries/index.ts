@@ -9,6 +9,8 @@ export { ExplanationField } from './components/ExplanationField'
 export { CompletePendingSheet } from './components/CompletePendingSheet'
 export { EntryPhrases } from './components/EntryPhrases'
 export { EntryForm, type EntryFormHandle } from './components/EntryForm'
+export { EntryTypeHint } from './components/EntryTypeHint'
+export { EntryTypeSelector } from './components/EntryTypeSelector'
 export { EntryTable } from './components/EntryTable'
 export { InlineEntryForm, type InlineEntryFormHandle } from './components/InlineEntryForm'
 export { NewEntrySheet } from './components/NewEntrySheet'
@@ -23,7 +25,7 @@ export {
   type CapturedEdit,
   type CapturedRegistration,
 } from './testing/entriesHandlers'
-export { editEntry, type Entry } from './api/entriesApi'
+export { editEntry, type Entry, type EntryType } from './api/entriesApi'
 export { pendingGaps, type PendingGaps } from './model/pendingGaps'
 export { entryKind, type EntryKind } from './model/entryKind'
 export type { ClassFieldProps, ClassFieldSlot } from './model/classFieldSlot'

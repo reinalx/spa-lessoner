@@ -7,6 +7,8 @@ import type { EntryField } from '../model/entryDraft'
 import { missingToComplete, pendingNotice } from '../model/entryEdit'
 import type { EntryEditor } from '../hooks/useEntryEditor'
 import { EntryPhraseFields, type EntryPhraseFieldsHandle } from './EntryPhraseFields'
+import { EntryTypeHint } from './EntryTypeHint'
+import { EntryTypeSelector } from './EntryTypeSelector'
 import styles from './EditEntryForm.module.css'
 
 const NOTICES = {
@@ -31,6 +33,7 @@ interface EditEntryFormProps {
   editor: EntryEditor
   renderClassField?: ClassFieldSlot
   explanationOpen: boolean
+  typeInForm: boolean
   onCancel: () => void
   onDelete: () => void
 }
@@ -41,6 +44,7 @@ export function EditEntryForm({
   editor,
   renderClassField,
   explanationOpen,
+  typeInForm,
   onCancel,
   onDelete,
 }: EditEntryFormProps) {
@@ -62,6 +66,17 @@ export function EditEntryForm({
 
   return (
     <form className={styles.form} onSubmit={submit} noValidate>
+      {typeInForm && (
+        <>
+          <EntryTypeSelector
+            value={draft.type}
+            onChange={editor.changeType}
+            size="large"
+            disabled={saving}
+          />
+          {draft.type === 'IMPROVEMENT' && <EntryTypeHint className={styles.hint} />}
+        </>
+      )}
       {pending && (
         <div>
           <Badge tone="pending">{pending}</Badge>

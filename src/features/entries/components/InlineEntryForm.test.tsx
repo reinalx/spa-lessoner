@@ -57,6 +57,7 @@ describe('InlineEntryForm', () => {
 
     expect(await screen.findByText(SAVED)).toBeInTheDocument()
     expect(registrations[0]?.body).toEqual({
+      type: 'ERROR',
       originalText: 'Everybody were happy.',
       correctedText: 'Everybody was happy.',
     })

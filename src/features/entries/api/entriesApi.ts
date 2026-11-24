@@ -3,6 +3,7 @@ import type { components, paths } from '@/shared/api/schema'
 
 export type RegisterEntryRequest = components['schemas']['RegisterEntryRequest']
 export type EditEntryRequest = components['schemas']['EditEntryRequest']
+export type EntryType = components['schemas']['EntryType']
 export type Entry = components['schemas']['Entry']
 export type EntryPage = components['schemas']['EntryPage']
 export type PendingEntryCount = components['schemas']['PendingEntryCount']

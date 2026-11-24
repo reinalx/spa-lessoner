@@ -146,7 +146,11 @@ describe.each([
       expect(screen.getByLabelText('Lo que dije')).toHaveValue('')
       expect(within(dialog).getByText('Clase con Sarah')).toBeInTheDocument()
 
-      await user.click(within(dialog).getByRole('button', { name: 'Cerrar' }))
+      await user.click(
+        within(dialog).getByRole('button', {
+          name: viewport === 'desktop' ? 'Cancelar' : 'Cerrar',
+        }),
+      )
       await user.click(screen.getByRole('button', { name: 'Nueva entrada' }))
 
       expect(within(dialog).getByText('Sin clase')).toBeInTheDocument()

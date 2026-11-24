@@ -33,7 +33,13 @@ export function classSessionEntries(
   entries: ClassSessionEntries['entries'] = [],
   overrides: Partial<ClassSessionEntries> = {},
 ): ClassSessionEntries {
-  return { errorCount: entries.length, improvementCount: 0, entries, ...overrides }
+  const improvementCount = entries.filter(({ type }) => type === 'IMPROVEMENT').length
+  return {
+    errorCount: entries.length - improvementCount,
+    improvementCount,
+    entries,
+    ...overrides,
+  }
 }
 
 export function classSessionSummary(

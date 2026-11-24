@@ -39,7 +39,7 @@ export function EntryPhrases({ entry, trailing, stamp, loggedLate = false }: Ent
         </span>
       </header>
       <p className={cx(styles.said, styles[kind])}>
-        <del>{entry.originalText}</del>
+        {kind === 'error' ? <del>{entry.originalText}</del> : entry.originalText}
       </p>
       <p className={styles.correct}>
         <CorrectedPhrase original={entry.originalText} corrected={entry.correctedText} />

@@ -1,8 +1,12 @@
 import { useEffect, useRef } from 'react'
-import { Sheet } from '@/shared/ui'
+import { DESKTOP_QUERY, Sheet, useMediaQuery } from '@/shared/ui'
 import type { Entry } from '../api/entriesApi'
+import { useEntryCapture } from '../hooks/useEntryCapture'
 import type { ClassFieldSlot } from '../model/classFieldSlot'
+import { savedMessage } from '../model/savedMessage'
 import { EntryForm, type EntryFormHandle } from './EntryForm'
+import { EntryTypeHint } from './EntryTypeHint'
+import { EntryTypeSelector } from './EntryTypeSelector'
 
 interface NewEntrySheetProps {
   open: boolean
@@ -13,15 +17,49 @@ interface NewEntrySheetProps {
 
 export function NewEntrySheet({ open, onClose, renderClassField, onSaved }: NewEntrySheetProps) {
   const form = useRef<EntryFormHandle>(null)
+  const desktop = useMediaQuery(DESKTOP_QUERY)
+
+  const capture = useEntryCapture({
+    onInvalid: (field) => form.current?.focusInvalid(field),
+    savedMessage,
+    onSaved: (entry) => {
+      form.current?.resetAfterSave()
+      onSaved?.(entry)
+    },
+  })
+  const { releaseClass } = capture
 
   useEffect(() => {
     if (open) form.current?.focusFirstField()
-    else form.current?.releaseClass()
-  }, [open])
+    else releaseClass()
+  }, [open, releaseClass])
 
   return (
-    <Sheet open={open} onClose={onClose} title="Nueva entrada">
-      <EntryForm ref={form} onSaved={onSaved} renderClassField={renderClassField} />
+    <Sheet
+      open={open}
+      onClose={onClose}
+      title="Nueva entrada"
+      {...(desktop && {
+        size: 'wide',
+        showClose: false,
+        headerAside: (
+          <EntryTypeSelector
+            value={capture.draft.type}
+            onChange={capture.changeType}
+            size="compact"
+            disabled={capture.saving}
+          />
+        ),
+        headerNote: capture.draft.type === 'IMPROVEMENT' && <EntryTypeHint />,
+      })}
+    >
+      <EntryForm
+        ref={form}
+        capture={capture}
+        layout={desktop ? 'dialog' : 'sheet'}
+        renderClassField={renderClassField}
+        onCancel={onClose}
+      />
     </Sheet>
   )
 }

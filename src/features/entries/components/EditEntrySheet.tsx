@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { Sheet, useToast } from '@/shared/ui'
+import { DESKTOP_QUERY, Sheet, useMediaQuery, useToast } from '@/shared/ui'
 import type { Entry } from '../api/entriesApi'
 import { useDeleteEntry } from '../hooks/useDeleteEntry'
 import { useEntryEditor } from '../hooks/useEntryEditor'
 import type { ClassFieldSlot } from '../model/classFieldSlot'
 import { draftFromEntry, missingToComplete } from '../model/entryEdit'
+import { EntryTypeHint } from './EntryTypeHint'
+import { EntryTypeSelector } from './EntryTypeSelector'
 import { EditEntryForm, type EditEntryFormHandle, type EditMode } from './EditEntryForm'
 
 interface EditEntrySheetProps {
@@ -24,6 +26,7 @@ export function EditEntrySheet({
 }: EditEntrySheetProps) {
   const toast = useToast()
   const deleteEntry = useDeleteEntry()
+  const desktop = useMediaQuery(DESKTOP_QUERY)
   const form = useRef<EditEntryFormHandle>(null)
   const completing = mode === 'complete'
   const [missing] = useState(() => missingToComplete(draftFromEntry(entry)))
@@ -61,13 +64,30 @@ export function EditEntrySheet({
   }
 
   return (
-    <Sheet open onClose={close} title="Editar entrada">
+    <Sheet
+      open
+      onClose={close}
+      title="Editar entrada"
+      {...(desktop && {
+        showClose: false,
+        headerAside: (
+          <EntryTypeSelector
+            value={editor.draft.type}
+            onChange={editor.changeType}
+            size="compact"
+            disabled={editor.saving}
+          />
+        ),
+        headerNote: editor.draft.type === 'IMPROVEMENT' && <EntryTypeHint />,
+      })}
+    >
       <EditEntryForm
         ref={form}
         entry={entry}
         editor={editor}
         renderClassField={renderClassField}
         explanationOpen={completingExplanation || !!entry.explanation}
+        typeInForm={!desktop}
         onCancel={close}
         onDelete={() => {
           onClose()

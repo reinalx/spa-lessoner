@@ -41,6 +41,7 @@ export function entry(overrides: Partial<Entry> = {}): Entry {
     id: crypto.randomUUID(),
     originalText: 'I have 30 years.',
     correctedText: 'I am 30 years old.',
+    type: 'ERROR',
     explanation: null,
     pending: true,
     tags: [],
@@ -59,6 +60,7 @@ function tagsOf(tagIds: readonly string[] | null | undefined): Tag[] {
 function entryFrom(body: RegisterEntryRequest, classSessionId: string | null): Entry {
   const tags = tagsOf(body.tagIds)
   return entry({
+    type: body.type ?? 'ERROR',
     originalText: body.originalText,
     correctedText: body.correctedText,
     explanation: body.explanation ?? null,
@@ -123,6 +125,7 @@ function editedFrom(original: Entry, body: EditEntryRequest): Entry {
   const tags = body.tagIds ? tagsOf(body.tagIds) : original.tags
   return {
     ...original,
+    type: body.type ?? original.type,
     originalText: body.originalText ?? original.originalText,
     correctedText: body.correctedText ?? original.correctedText,
     explanation,

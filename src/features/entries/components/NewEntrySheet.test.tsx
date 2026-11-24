@@ -210,6 +210,7 @@ describe('NewEntrySheet', () => {
       await screen.findByText(SAVED)
       const [registration] = registrations
       expect(registration?.body).toEqual({
+        type: 'ERROR',
         originalText: 'I have 30 years',
         correctedText: 'I am 30 years old',
       })
