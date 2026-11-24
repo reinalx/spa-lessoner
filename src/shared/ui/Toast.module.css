@@ -25,6 +25,12 @@
   pointer-events: auto;
 }
 
+.message {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 .neutral {
   background: var(--color-ink);
   color: #fff;

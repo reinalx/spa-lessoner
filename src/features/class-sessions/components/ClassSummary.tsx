@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import type { Entry } from '@/features/entries'
+import { CompletePendingSheet, type Entry } from '@/features/entries'
 import { Icon } from '@/shared/ui'
 import type { ClassSessionSummary } from '../api/classSessionsApi'
+import { useRecordEditedEntry } from '../hooks/useRecordEditedEntry'
 import { EntryCounters } from './EntryCounters'
-import { CompletePendingSheet } from './CompletePendingSheet'
 import { PendingEntriesCard } from './PendingEntriesCard'
 import { TopTags } from './TopTags'
 import styles from './ClassSummary.module.css'
@@ -47,6 +47,7 @@ interface PendingProps {
 
 function Pending({ classSessionId, pendingCount, entries }: PendingProps) {
   const [completing, setCompleting] = useState(false)
+  const recordEdited = useRecordEditedEntry(classSessionId)
   const [hadPending, setHadPending] = useState(pendingCount > 0)
   if (pendingCount > 0 && !hadPending) setHadPending(true)
 
@@ -68,8 +69,9 @@ function Pending({ classSessionId, pendingCount, entries }: PendingProps) {
       )}
       {completing && (
         <CompletePendingSheet
-          classSessionId={classSessionId}
           entries={entries}
+          onSaved={recordEdited}
+          closeLabel="Cerrar y volver al resumen"
           onClose={() => {
             setCompleting(false)
           }}

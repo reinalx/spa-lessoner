@@ -9,6 +9,7 @@ interface SheetProps {
   title: string
   size?: 'default' | 'full'
   closeLabel?: string
+  compact?: boolean
   children: ReactNode
 }
 
@@ -18,6 +19,7 @@ export function Sheet({
   title,
   size = 'default',
   closeLabel = 'Cerrar',
+  compact = false,
   children,
 }: SheetProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -33,7 +35,7 @@ export function Sheet({
   return (
     <dialog
       ref={dialogRef}
-      className={cx(styles.sheet, size === 'full' && styles.full)}
+      className={cx(styles.sheet, size === 'full' && styles.full, compact && styles.compact)}
       aria-labelledby={titleId}
       onCancel={(event) => {
         event.preventDefault()

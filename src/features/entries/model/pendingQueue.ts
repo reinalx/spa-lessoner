@@ -1,4 +1,4 @@
-import type { Entry } from '@/features/entries'
+import type { Entry } from '../api/entriesApi'
 
 export function pendingQueue(entries: readonly Entry[]): Entry[] {
   return entries

@@ -1,26 +1,30 @@
-import { useEffect, useState } from 'react'
-import type { Entry } from '@/features/entries'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Sheet } from '@/shared/ui'
-import { useRecordEditedEntry } from '../hooks/useRecordEditedEntry'
+import type { Entry } from '../api/entriesApi'
 import { pendingQueue } from '../model/pendingQueue'
 import { PendingEntryStep } from './PendingEntryStep'
 import styles from './CompletePendingSheet.module.css'
 
 interface CompletePendingSheetProps {
-  classSessionId: string
   entries: readonly Entry[]
+  onSaved: (entry: Entry) => void
   onClose: () => void
+  closeLabel: string
+  stamp?: (entry: Entry) => ReactNode
+  variant?: 'pending'
 }
 
 export function CompletePendingSheet({
-  classSessionId,
   entries,
+  onSaved,
   onClose,
+  closeLabel,
+  stamp,
+  variant,
 }: CompletePendingSheetProps) {
   const [queue] = useState(() => pendingQueue(entries))
   const [index, setIndex] = useState(0)
   const [saving, setSaving] = useState(false)
-  const recordEdited = useRecordEditedEntry(classSessionId)
   const current = queue[index]
 
   useEffect(() => {
@@ -41,7 +45,8 @@ export function CompletePendingSheet({
       onClose={close}
       title="Completar pendientes"
       size="full"
-      closeLabel="Cerrar y volver al resumen"
+      closeLabel={closeLabel}
+      compact={variant === 'pending'}
     >
       {current && (
         <>
@@ -66,8 +71,9 @@ export function CompletePendingSheet({
           <PendingEntryStep
             key={current.id}
             entry={current}
+            stamp={stamp?.(current)}
             last={index === queue.length - 1}
-            onSaved={recordEdited}
+            onSaved={onSaved}
             onSavingChange={setSaving}
             onNext={index === queue.length - 1 ? onClose : next}
           />

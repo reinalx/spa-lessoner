@@ -6,6 +6,7 @@ export { EntrySearchButton } from './components/EntrySearchButton'
 export { ENTRY_DETAIL_PATH, entryDetailPath } from './paths'
 export { EntryCard } from './components/EntryCard'
 export { ExplanationField } from './components/ExplanationField'
+export { CompletePendingSheet } from './components/CompletePendingSheet'
 export { EntryPhrases } from './components/EntryPhrases'
 export { EntryForm, type EntryFormHandle } from './components/EntryForm'
 export { EntryTable } from './components/EntryTable'
@@ -25,3 +26,14 @@ export { editEntry, type Entry } from './api/entriesApi'
 export { pendingGaps, type PendingGaps } from './model/pendingGaps'
 export { entryKind, type EntryKind } from './model/entryKind'
 export type { ClassFieldProps, ClassFieldSlot } from './model/classFieldSlot'
+export { usePendingCount } from './hooks/usePendingCount'
+export { usePendingEntries } from './hooks/usePendingEntries'
+export { useRecordCompletedEntry } from './hooks/useRecordCompletedEntry'
+export {
+  missingColumn,
+  missingShort,
+  pendingBanner,
+  pendingChip,
+  pendingSubtitle,
+  pendingTabLabel,
+} from './model/pendingTexts'
