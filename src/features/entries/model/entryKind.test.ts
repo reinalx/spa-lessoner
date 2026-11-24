@@ -3,7 +3,8 @@ import { entry } from '../testing/entriesHandlers'
 import { entryKind } from './entryKind'
 
 describe('entryKind', () => {
-  it('counts every entry as an error while entries have no type', () => {
-    expect(entryKind(entry())).toBe('error')
+  it('reads the type of the entry', () => {
+    expect(entryKind(entry({ type: 'ERROR' }))).toBe('error')
+    expect(entryKind(entry({ type: 'IMPROVEMENT' }))).toBe('improvement')
   })
 })

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { invalidateDependentQueries } from '@/shared/api/dependentQueries'
 import { tagsQueryKeys } from '@/features/tags'
-import type { Entry } from '../api/entriesApi'
+import type { Entry, EntryType } from '../api/entriesApi'
 import { clearUnsaved, loadUnsaved, storeUnsaved } from '../model/draftStorage'
 import {
   draftErrors,
@@ -65,6 +65,11 @@ export function useEntryCapture({
   const change = useCallback((field: EntryField, value: string) => {
     setDraft((current) => ({ ...current, [field]: value }))
     setErrors((current) => ({ ...current, [field]: undefined }))
+    setNotice((current) => (current === 'saved' ? null : current))
+  }, [])
+
+  const changeType = useCallback((type: EntryType) => {
+    setDraft((current) => ({ ...current, type }))
     setNotice((current) => (current === 'saved' ? null : current))
   }, [])
 
@@ -156,6 +161,7 @@ export function useEntryCapture({
     savedText,
     saving: registration.isPending,
     change,
+    changeType,
     changeTags,
     changeClass,
     releaseClass,

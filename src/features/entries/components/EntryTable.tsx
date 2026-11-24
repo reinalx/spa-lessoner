@@ -63,7 +63,7 @@ export function EntryTable({
                   <EntryKindBadge kind={kind} />
                 </td>
                 <td className={cx(styles.phrase, styles[kind])}>
-                  <del>{entry.originalText}</del>
+                  {kind === 'error' ? <del>{entry.originalText}</del> : entry.originalText}
                 </td>
                 <td className={styles.phrase}>
                   <CorrectedPhrase original={entry.originalText} corrected={entry.correctedText} />

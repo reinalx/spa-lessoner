@@ -7,7 +7,10 @@ interface SheetProps {
   open: boolean
   onClose: () => void
   title: string
-  size?: 'default' | 'full'
+  size?: 'default' | 'full' | 'wide'
+  headerAside?: ReactNode
+  headerNote?: ReactNode
+  showClose?: boolean
   closeLabel?: string
   compact?: boolean
   children: ReactNode
@@ -18,6 +21,9 @@ export function Sheet({
   onClose,
   title,
   size = 'default',
+  headerAside,
+  headerNote,
+  showClose = true,
   closeLabel = 'Cerrar',
   compact = false,
   children,
@@ -35,7 +41,12 @@ export function Sheet({
   return (
     <dialog
       ref={dialogRef}
-      className={cx(styles.sheet, size === 'full' && styles.full, compact && styles.compact)}
+      className={cx(
+        styles.sheet,
+        size === 'full' && styles.full,
+        size === 'wide' && styles.wide,
+        compact && styles.compact,
+      )}
       aria-labelledby={titleId}
       onCancel={(event) => {
         event.preventDefault()
@@ -49,12 +60,23 @@ export function Sheet({
       <div className={styles.content}>
         <div className={styles.handle} aria-hidden="true" />
         <header className={styles.header}>
-          <h2 id={titleId} className={styles.title}>
-            {title}
-          </h2>
-          <button type="button" className={styles.close} aria-label={closeLabel} onClick={onClose}>
-            <Icon name="close" />
-          </button>
+          <div className={styles.headerRow}>
+            <h2 id={titleId} className={styles.title}>
+              {title}
+            </h2>
+            {headerAside}
+            {showClose && (
+              <button
+                type="button"
+                className={styles.close}
+                aria-label={closeLabel}
+                onClick={onClose}
+              >
+                <Icon name="close" />
+              </button>
+            )}
+          </div>
+          {headerNote}
         </header>
         {children}
       </div>

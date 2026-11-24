@@ -1,6 +1,7 @@
 import type { Entry } from '@/features/entries'
 import type { ClassSessionEntries, ClassSessionSummary } from '../api/classSessionsApi'
 import { classSessionsKey } from './classSession'
+import { withKindChange } from './classSessionEntries'
 
 export function classSessionSummaryKey(id: string) {
   return [...classSessionsKey, id, 'summary'] as const
@@ -26,8 +27,9 @@ export function topTagBars(topTags: ClassSessionSummary['topTags']): TopTagBar[]
 }
 
 export function withEditedEntry(data: ClassSessionEntries, edited: Entry): ClassSessionEntries {
+  const previous = data.entries.find(({ id }) => id === edited.id)
   return {
-    ...data,
+    ...withKindChange(data, previous, edited),
     entries: data.entries.map((entry) => (entry.id === edited.id ? edited : entry)),
   }
 }
@@ -37,7 +39,8 @@ export function withPendingChange(
   previous: Entry | undefined,
   edited: Entry,
 ): ClassSessionSummary {
-  if (!previous || previous.pending === edited.pending) return summary
+  const counted = withKindChange(summary, previous, edited)
+  if (!previous || previous.pending === edited.pending) return counted
   const delta = edited.pending ? 1 : -1
-  return { ...summary, pendingCount: Math.max(0, summary.pendingCount + delta) }
+  return { ...counted, pendingCount: Math.max(0, counted.pendingCount + delta) }
 }

@@ -1,8 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import type { EntryDraft } from './entryDraft'
 import { keyForAttempt, newIdempotencyKey } from './idempotencyKey'
 
 const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
-const draft = {
+const draft: EntryDraft = {
+  type: 'ERROR',
   originalText: 'I have 30 years',
   correctedText: 'I am 30',
   explanation: '',

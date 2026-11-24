@@ -4,6 +4,8 @@ import { TagPicker, type TagPickerHandle } from '@/features/tags'
 import type { Entry } from '../api/entriesApi'
 import { useEntryCapture } from '../hooks/useEntryCapture'
 import { EntryNotice } from './EntryNotice'
+import { EntryTypeHint } from './EntryTypeHint'
+import { EntryTypeSelector } from './EntryTypeSelector'
 import { EntryPhraseFields, type EntryPhraseFieldsHandle } from './EntryPhraseFields'
 import styles from './InlineEntryForm.module.css'
 
@@ -49,9 +51,17 @@ export function InlineEntryForm({ ref, hint, onSaved }: InlineEntryFormProps) {
   return (
     <form className={styles.form} aria-labelledby={titleId} onSubmit={submit} noValidate>
       <div className={styles.header}>
-        <h2 id={titleId} className={styles.title}>
-          Nueva entrada
-        </h2>
+        <div className={styles.heading}>
+          <h2 id={titleId} className={styles.title}>
+            Nueva entrada
+          </h2>
+          <EntryTypeSelector
+            value={draft.type}
+            onChange={capture.changeType}
+            size="compact"
+            disabled={capture.saving}
+          />
+        </div>
         {notice === 'saved' ? (
           <span role="status" className={styles.saved}>
             <Icon name="check" size={16} strokeWidth={2.5} />
@@ -64,6 +74,7 @@ export function InlineEntryForm({ ref, hint, onSaved }: InlineEntryFormProps) {
           </span>
         )}
       </div>
+      {draft.type === 'IMPROVEMENT' && <EntryTypeHint className={styles.typeHint} />}
       <EntryPhraseFields
         ref={phrases}
         draft={draft}

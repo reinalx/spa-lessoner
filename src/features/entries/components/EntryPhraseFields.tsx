@@ -36,6 +36,7 @@ interface EntryPhraseFieldsProps {
   tags?: ReactNode
   tagsWithExplanation?: boolean
   trailing?: ReactNode
+  beforeActions?: ReactNode
 }
 
 export function EntryPhraseFields({
@@ -48,6 +49,7 @@ export function EntryPhraseFields({
   tags,
   tagsWithExplanation = false,
   trailing,
+  beforeActions,
 }: EntryPhraseFieldsProps) {
   const originalRef = useRef<HTMLInputElement>(null)
   const correctedRef = useRef<HTMLInputElement>(null)
@@ -121,7 +123,7 @@ export function EntryPhraseFields({
         />
         <TextField
           ref={correctedRef}
-          label="Cómo se dice"
+          label={draft.type === 'IMPROVEMENT' ? 'Cómo sonaría más natural' : 'Cómo se dice'}
           name="correctedText"
           phrase
           value={draft.correctedText}
@@ -144,6 +146,7 @@ export function EntryPhraseFields({
         />
       )}
       {(!foldsTags || showExplanation) && tags}
+      {beforeActions}
       {trailing ? (
         <div className={styles.actions}>
           {!showExplanation && addExplanation}

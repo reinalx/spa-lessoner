@@ -35,6 +35,12 @@
 
 .header {
   display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.headerRow {
+  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
@@ -102,5 +108,19 @@
 
   .full.compact {
     width: min(560px, calc(100% - 48px));
+  }
+
+  .wide {
+    width: min(560px, calc(100% - 48px));
+    margin: 72px auto auto;
+  }
+
+  .wide .content {
+    gap: var(--space-4);
+    padding: 24px;
+  }
+
+  .wide .headerRow {
+    gap: 14px;
   }
 }

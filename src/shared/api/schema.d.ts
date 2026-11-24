@@ -79,7 +79,7 @@ export interface paths {
         put?: never;
         /**
          * Register an entry
-         * @description Registers what the owner said wrong and how it is said right. The date is the moment of the registration. Repeating the same Idempotency-Key with the same content returns the entry already registered (200) instead of creating another one; with other content (class session included) it fails with IDEMPOTENCY_KEY_REUSED. The entry goes to the class in progress or, without one, to the class session chosen in the request, if any.
+         * @description Registers what the owner said wrong and how it is said right. The date is the moment of the registration. Repeating the same Idempotency-Key with the same content returns the entry already registered (200) instead of creating another one; with other content (class session included) it fails with IDEMPOTENCY_KEY_REUSED. The entry goes to the class in progress or, without one, to the class session chosen in the request, if any. The type (ERROR by default, or IMPROVEMENT) is part of the content.
          */
         post: operations["registerEntry"];
         delete?: never;
@@ -123,7 +123,7 @@ export interface paths {
         head?: never;
         /**
          * Edit an entry
-         * @description Changes the sent fields of an entry of the authenticated owner; the rest keep their value. A blank explanation removes it, and classSession moves the entry to a class session or out of any. While a class session is in progress the class session of an entry cannot change. The date of the entry is never changed.
+         * @description Changes the sent fields of an entry of the authenticated owner; the rest keep their value. A blank explanation removes it, type switches between ERROR and IMPROVEMENT, and classSession moves the entry to a class session or out of any. While a class session is in progress the class session of an entry cannot change. The date of the entry is never changed.
          */
         patch: operations["editEntry"];
         trace?: never;
@@ -352,7 +352,7 @@ export interface components {
             /** Format: uuid */
             id: string | null;
         };
-        /** @description What the owner said wrong, how it is said right and, optionally, why */
+        /** @description What the owner said wrong (or could say better), how it is said right and, optionally, why. An absent or null type registers an ERROR. */
         RegisterEntryRequest: {
             /** @example I have 30 years */
             originalText: string;
@@ -363,8 +363,9 @@ export interface components {
             /** @description Tags of the entry. Absent, null or empty, the entry has no tags. Repeated ids count once. */
             tagIds?: string[];
             classSession?: components["schemas"]["ClassSessionAssignment"];
+            type?: components["schemas"]["EntryType"];
         };
-        /** @description Changes to apply to the entry. A property that is absent or null keeps its current value. */
+        /** @description Changes to apply to the entry. A property that is absent or null keeps its current value, the type included. */
         EditEntryRequest: {
             /** @example I have 30 years */
             originalText?: string;
@@ -378,6 +379,7 @@ export interface components {
             /** @description Absent or null keeps the tags, an empty list removes them all and a list replaces them. */
             tagIds?: string[] | null;
             classSession?: components["schemas"]["ClassSessionAssignment"];
+            type?: components["schemas"]["EntryType"];
         };
         /** @description A registered entry */
         Entry: {
@@ -386,6 +388,7 @@ export interface components {
             originalText: string;
             correctedText: string;
             explanation: string | null;
+            type: components["schemas"]["EntryType"];
             /** @description True while the entry lacks its explanation or its tags */
             pending: boolean;
             /** @description Tags of the entry, ordered by name. Empty when it has none. */
@@ -457,7 +460,7 @@ export interface components {
             entryCount: number;
             /**
              * Format: int32
-             * @description Same count as listClassSessionEntries. Until entries have a type, every entry counts as a mistake.
+             * @description Same count as listClassSessionEntries.
              */
             errorCount: number;
             /** Format: int32 */
@@ -498,7 +501,7 @@ export interface components {
             entryCount: number;
             /**
              * Format: int32
-             * @description Until entries have a type, every entry counts as a mistake.
+             * @description Entries of type ERROR.
              */
             errorCount: number;
             /** Format: int32 */
@@ -512,6 +515,11 @@ export interface components {
             /** Format: int32 */
             classCount: number;
         };
+        /**
+         * @description ERROR when what was said was wrong; IMPROVEMENT when it was correct but could sound more natural. Both have the same fields and rules.
+         * @enum {string}
+         */
+        EntryType: "ERROR" | "IMPROVEMENT";
         ClassSession: {
             /** Format: uuid */
             id: string;
@@ -556,12 +564,12 @@ export interface components {
         ClassSessionEntries: {
             /**
              * Format: int32
-             * @description Entries that are mistakes. Until entries have a type, every entry counts as a mistake.
+             * @description Entries of type ERROR.
              */
             errorCount: number;
             /**
              * Format: int32
-             * @description Entries that are improvements. Always 0 until entries have a type.
+             * @description Entries of type IMPROVEMENT.
              */
             improvementCount: number;
             /** @description Every entry of the class, most recent first (occurredAt, then createdAt) */

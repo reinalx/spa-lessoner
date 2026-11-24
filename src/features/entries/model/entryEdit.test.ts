@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { tagNamed } from '@/features/tags'
 import { entry } from '../testing/entriesHandlers'
+import type { EntryDraft } from './entryDraft'
 import { draftFromEntry, missingToComplete, pendingNotice, toEditRequest } from './entryEdit'
 
 const grammar = tagNamed('Gramática')
@@ -16,6 +17,7 @@ const saved = entry({
 describe('draftFromEntry', () => {
   it('takes the values of the entry', () => {
     expect(draftFromEntry(saved)).toEqual({
+      type: 'ERROR',
       originalText: 'I have 30 years',
       correctedText: 'I am 30 years old',
       explanation: 'Age goes with to be',
@@ -40,8 +42,16 @@ describe('toEditRequest', () => {
     expect(toEditRequest(saved, draft)).toEqual({ correctedText: 'I am thirty' })
   })
 
+  it('sends the type only when it changed', () => {
+    const draft = draftFromEntry(saved)
+
+    expect(toEditRequest(saved, { ...draft, type: 'IMPROVEMENT' })).toEqual({ type: 'IMPROVEMENT' })
+    expect(toEditRequest(saved, draft)).toBeNull()
+  })
+
   it('has each changed field', () => {
-    const draft = {
+    const draft: EntryDraft = {
+      type: 'ERROR',
       originalText: 'a',
       correctedText: 'b',
       explanation: 'c',

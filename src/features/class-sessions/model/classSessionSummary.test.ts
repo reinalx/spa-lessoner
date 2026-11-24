@@ -53,6 +53,31 @@ describe('withEditedEntry', () => {
   })
 })
 
+describe('counters when the type changes', () => {
+  it('moves one entry from errors to improvements in the entries and the summary', () => {
+    const error = entry()
+    const improvement = { ...error, type: 'IMPROVEMENT' as const }
+    const data = classSessionEntries([error, entry()])
+
+    const edited = withEditedEntry(data, improvement)
+    const summary = withPendingChange(
+      classSessionSummary({ errorCount: 2, improvementCount: 0 }),
+      error,
+      improvement,
+    )
+
+    expect([edited.errorCount, edited.improvementCount]).toEqual([1, 1])
+    expect([summary.errorCount, summary.improvementCount]).toEqual([1, 1])
+  })
+
+  it('leaves the counters alone when the type does not change', () => {
+    const error = entry()
+    const data = classSessionEntries([error])
+
+    expect(withEditedEntry(data, { ...error, explanation: 'Why' }).errorCount).toBe(1)
+  })
+})
+
 describe('withPendingChange', () => {
   const pending = entry({ pending: true })
   const summary = classSessionSummary({ pendingCount: 2 })
