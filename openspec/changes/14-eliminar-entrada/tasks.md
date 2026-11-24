@@ -46,5 +46,5 @@
   `H41-Eliminada-escritorio`: textos literales, rojo de «Eliminar entrada», «Supr», aviso encima de «Añadir» en móvil y
   abajo a la derecha en escritorio, 6 s, y que «Deshacer» devuelve la entrada a su sitio. Revisar también que los
   avisos existentes («Cambios guardados.», «Movida a…», «Clase empezada…») se ven bien en la nueva posición.
-- [ ] 5.2 `npm run lint && npm run typecheck && npm test && npm run build` en verde y checklist de la definición de
+- [x] 5.2 `npm run lint && npm run typecheck && npm test && npm run build` en verde y checklist de la definición de
   hecho de reinalx/spa-lessoner#14 actualizado.
