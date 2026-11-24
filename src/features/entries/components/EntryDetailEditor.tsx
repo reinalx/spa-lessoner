@@ -8,7 +8,6 @@ import { sameContent } from '../model/entryDraft'
 import { draftFromEntry } from '../model/entryEdit'
 import { HeaderButton } from './EntryDetailHeader'
 import { EntryTypeSelector } from './EntryTypeSelector'
-import { entryKind } from '../model/entryKind'
 import { EntryPhraseFields, type EntryPhraseFieldsHandle } from './EntryPhraseFields'
 import styles from './EntryDetail.module.css'
 
