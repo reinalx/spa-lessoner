@@ -1,7 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import type { EntryDraft } from './entryDraft'
 import { clearUnsaved, loadUnsaved, storeUnsaved } from './draftStorage'
 
-const draft = {
+const draft: EntryDraft = {
+  type: 'IMPROVEMENT',
   originalText: 'I have 30 years',
   correctedText: 'I am 30',
   explanation: 'Age',
@@ -53,8 +55,11 @@ describe('draftStorage', () => {
     )
 
     expect(loadUnsaved()).toEqual({
-      draft: { ...before, tagIds: [], classSessionId: null },
-      attempt: { key: 'key-1', content: { ...before, tagIds: [], classSessionId: null } },
+      draft: { ...before, type: 'ERROR', tagIds: [], classSessionId: null },
+      attempt: {
+        key: 'key-1',
+        content: { ...before, type: 'ERROR', tagIds: [], classSessionId: null },
+      },
     })
   })
 
@@ -70,18 +75,37 @@ describe('draftStorage', () => {
       JSON.stringify({ version: 1, draft: before }),
     )
 
-    expect(loadUnsaved()?.draft).toEqual({ ...before, classSessionId: null })
+    expect(loadUnsaved()?.draft).toEqual({ ...before, type: 'ERROR', classSessionId: null })
   })
 
-  it('stores the version 2 with the class', () => {
+  it('stores the version 3 with the class and the type', () => {
     storeUnsaved(unsaved)
 
     expect(JSON.parse(localStorage.getItem('lessoner.entries.unsavedDraft') ?? '{}')).toMatchObject(
       {
-        version: 2,
-        draft: { classSessionId: 'class-1' },
+        version: 3,
+        draft: { classSessionId: 'class-1', type: 'IMPROVEMENT' },
       },
     )
+  })
+
+  it('reads a draft of version 2 as an error', () => {
+    const { type: _type, ...before } = draft
+    localStorage.setItem(
+      'lessoner.entries.unsavedDraft',
+      JSON.stringify({ version: 2, draft: before }),
+    )
+
+    expect(loadUnsaved()?.draft.type).toBe('ERROR')
+  })
+
+  it('discards a draft whose type is unknown', () => {
+    localStorage.setItem(
+      'lessoner.entries.unsavedDraft',
+      JSON.stringify({ version: 3, draft: { ...draft, type: 'TIP' } }),
+    )
+
+    expect(loadUnsaved()).toBeNull()
   })
 
   it('discards a draft whose class is not an id', () => {

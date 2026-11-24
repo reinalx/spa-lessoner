@@ -1,6 +1,7 @@
-import type { RegisterEntryRequest } from '../api/entriesApi'
+import type { EntryType, RegisterEntryRequest } from '../api/entriesApi'
 
 export interface EntryDraft {
+  type: EntryType
   originalText: string
   correctedText: string
   explanation: string
@@ -8,10 +9,11 @@ export interface EntryDraft {
   classSessionId: string | null
 }
 
-export type EntryField = Exclude<keyof EntryDraft, 'tagIds' | 'classSessionId'>
+export type EntryField = Exclude<keyof EntryDraft, 'type' | 'tagIds' | 'classSessionId'>
 export type FieldErrors = Partial<Record<EntryField, string>>
 
 export const emptyDraft: EntryDraft = {
+  type: 'ERROR',
   originalText: '',
   correctedText: '',
   explanation: '',
@@ -45,6 +47,7 @@ export function firstInvalidField(errors: FieldErrors): EntryField | undefined {
 export function toRequest(draft: EntryDraft): RegisterEntryRequest {
   const explanation = draft.explanation.trim()
   return {
+    type: draft.type,
     originalText: draft.originalText.trim(),
     correctedText: draft.correctedText.trim(),
     ...(explanation !== '' && { explanation }),
@@ -68,6 +71,7 @@ export function sameContent(a: EntryDraft, b: EntryDraft): boolean {
   const left = toRequest(a)
   const right = toRequest(b)
   return (
+    a.type === b.type &&
     left.originalText === right.originalText &&
     left.correctedText === right.correctedText &&
     left.explanation === right.explanation &&

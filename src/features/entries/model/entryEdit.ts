@@ -3,6 +3,7 @@ import { sameTagIds, type EntryDraft } from './entryDraft'
 
 export function draftFromEntry(entry: Entry): EntryDraft {
   return {
+    type: entry.type,
     originalText: entry.originalText,
     correctedText: entry.correctedText,
     explanation: entry.explanation ?? '',
@@ -17,6 +18,7 @@ export function toEditRequest(entry: Entry, draft: EntryDraft): EditEntryRequest
   const originalText = draft.originalText.trim()
   const correctedText = draft.correctedText.trim()
   const explanation = draft.explanation.trim()
+  if (draft.type !== current.type) request.type = draft.type
   if (originalText !== current.originalText) request.originalText = originalText
   if (correctedText !== current.correctedText) request.correctedText = correctedText
   if (explanation !== current.explanation.trim()) request.explanation = explanation

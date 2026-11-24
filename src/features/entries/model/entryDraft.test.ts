@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { draftErrors, emptyDraft, sameContent, toRequest, withoutTags } from './entryDraft'
+import {
+  draftErrors,
+  emptyDraft,
+  sameContent,
+  toRequest,
+  withoutTags,
+  type EntryDraft,
+} from './entryDraft'
 
-const draft = {
+const draft: EntryDraft = {
+  type: 'ERROR',
   originalText: '  I have 30 years ',
   correctedText: 'I am 30 years old',
   explanation: '',
@@ -10,8 +18,15 @@ const draft = {
 }
 
 describe('entryDraft', () => {
+  it('sends the type and counts another type as other content', () => {
+    expect(toRequest(draft).type).toBe('ERROR')
+    expect(toRequest({ ...draft, type: 'IMPROVEMENT' }).type).toBe('IMPROVEMENT')
+    expect(sameContent(draft, { ...draft, type: 'IMPROVEMENT' })).toBe(false)
+  })
+
   it('trims the phrases and omits a blank explanation from the request', () => {
     expect(toRequest(draft)).toEqual({
+      type: 'ERROR',
       originalText: 'I have 30 years',
       correctedText: 'I am 30 years old',
     })
