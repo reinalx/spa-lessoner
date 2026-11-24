@@ -16,6 +16,7 @@ type Status =
 
 const ENTRIES_URL = '/api/entries'
 const ENTRY_URL = '/api/entries/:id'
+const PENDING_COUNT_URL = '/api/entries/pending/count'
 
 export interface CapturedRegistration {
   body: RegisterEntryRequest
@@ -146,8 +147,14 @@ export const entriesHandlers = {
     http.get(ENTRIES_URL, ({ request }) => {
       const query = new URL(request.url).searchParams
       onRequest?.(query)
+      const all = typeof entries === 'function' ? entries() : entries
+      const pending = query.get('pending')
+      const matching =
+        pending === null
+          ? all
+          : all.filter((candidate) => candidate.pending === (pending === 'true'))
       return HttpResponse.json(
-        entryPage(typeof entries === 'function' ? entries() : entries, {
+        entryPage(matching, {
           page: Number(query.get('page') ?? 0),
           size: Number(query.get('size') ?? 20),
         }),
@@ -159,6 +166,22 @@ export const entriesHandlers = {
   listPending: () => http.get(ENTRIES_URL, () => new Promise<never>(() => undefined)),
 
   listUnavailable: () => http.get(ENTRIES_URL, () => problem(500, 'INTERNAL_ERROR', 'Error')),
+
+  pendingListUnavailable: () =>
+    http.get(ENTRIES_URL, ({ request }) =>
+      new URL(request.url).searchParams.get('pending') === 'true'
+        ? problem(500, 'INTERNAL_ERROR', 'Error')
+        : undefined,
+    ),
+
+  pendingCount: (count: number | (() => number), onRequest?: () => void) =>
+    http.get(PENDING_COUNT_URL, () => {
+      onRequest?.()
+      return HttpResponse.json({ count: typeof count === 'function' ? count() : count })
+    }),
+
+  pendingCountUnavailable: () =>
+    http.get(PENDING_COUNT_URL, () => problem(500, 'INTERNAL_ERROR', 'Error')),
 
   listPageUnavailable: (page: number) =>
     http.get(ENTRIES_URL, ({ request }) =>
