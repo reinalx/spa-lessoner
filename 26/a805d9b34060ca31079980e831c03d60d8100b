@@ -1,0 +1,29 @@
+openspec/changes/14-eliminar-entrada/tasks.md
+  s_04ed55dd4aa831::t_5d327543abaa40 12
+src/shared/ui/Icon.tsx
+  s_04ed55dd4aa831::t_e42f8f28feed1d 19
+src/shared/ui/Toast.module.css
+  s_04ed55dd4aa831::t_60ebdedaf69e96 5-7,43,45,65-69,72-82
+src/shared/ui/ToastProvider.test.tsx
+  s_04ed55dd4aa831::t_bbdb1667b3734c 4,60-114,116-129
+src/shared/ui/ToastProvider.tsx
+  s_04ed55dd4aa831::t_906bad646d653a 1,16,19-20,24-30,35-44,46-51,63-67
+src/shared/ui/toastContext.ts
+  s_04ed55dd4aa831::t_61cf3c846d4069 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "26a805d9b34060ca31079980e831c03d60d8100b",
+  "prompts": {},
+  "sessions": {
+    "s_04ed55dd4aa831": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d5b6b2e-716c-4bb4-984a-bead20414915",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
