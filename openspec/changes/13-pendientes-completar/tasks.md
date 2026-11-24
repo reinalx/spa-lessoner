@@ -1,35 +1,35 @@
 ## 1. Contrato y mocks (PR 1)
 
-- [ ] 1.1 Rama apilada sobre la de reinalx/spa-lessoner#17. Sincronizar el contrato con `npm run api:sync` contra la
+- [x] 1.1 Rama apilada sobre la de reinalx/spa-lessoner#17. Sincronizar el contrato con `npm run api:sync` contra la
   rama de reinalx/mic-lessoner#40 y commitear `openapi.yml` y `schema.d.ts`. Verificar con `npm run typecheck` que
   `paths['/entries']['get']` tiene `pending` y que existen `paths['/entries/pending/count']` y `PendingEntryCount`
   como en la tabla de design.md (Context). Hasta que exista la rama, trabajar con MSW.
-- [ ] 1.2 Handlers de MSW: el `list` de #17 respeta `pending` (filtra por `entry.pending` y pagina el resultado),
+- [x] 1.2 Handlers de MSW: el `list` de #17 respeta `pending` (filtra por `entry.pending` y pagina el resultado),
   `pendingCount(n)`, `pendingCountUnavailable` y `pendingListUnavailable`. Verificar que `npm test` sigue en verde.
 
 ## 2. Datos y textos (PR 1)
 
-- [ ] 2.1 `countPendingEntries`, `EntryListCriteria.pending` y `model/pendingEntries.ts` (design.md §1). Verificar con
+- [x] 2.1 `countPendingEntries`, `EntryListCriteria.pending` y `model/pendingEntries.ts` (design.md §1). Verificar con
   tests: la clave de la lista incluye `pending: true` y `size` 50; `oldestFirst` devuelve el inverso exacto de dos
   páginas sin repetidos.
-- [ ] 2.2 `usePendingCount` y `usePendingEntries` (design.md §1). Verificar con tests de hooks contra MSW: el recuento
+- [x] 2.2 `usePendingCount` y `usePendingEntries` (design.md §1). Verificar con tests de hooks contra MSW: el recuento
   pide `/entries/pending/count`; la lista pide `pending=true&size=50` página a página hasta `totalPages` y solo está
   `ready` con todas (60 pendientes → 2 peticiones y 60 entradas de la más antigua a la más reciente); un fallo en la
   segunda página da `error` y `retry` la vuelve a pedir; ambos se vuelven a pedir tras
   `invalidateDependentQueries(queryClient, 'entries')`.
-- [ ] 2.3 `model/pendingTexts.ts` (design.md §2). Verificar con tests unitarios cada celda de la tabla de §2 (0, 1 y 3)
+- [x] 2.3 `model/pendingTexts.ts` (design.md §2). Verificar con tests unitarios cada celda de la tabla de §2 (0, 1 y 3)
   y `missingShort`/`missingColumn` en los tres casos, con una explicación en blanco contando como que falta.
 
 ## 3. Flujo compartido y aviso (PR 1)
 
-- [ ] 3.1 `ToastOptions.icon` en `shared/ui` (design.md §8). Verificar con Testing Library que el aviso con
+- [x] 3.1 `ToastOptions.icon` en `shared/ui` (design.md §8). Verificar con Testing Library que el aviso con
   `icon: 'check'` pinta el icono y que los demás avisos no cambian.
-- [ ] 3.2 Mover `CompletePendingSheet`, `PendingEntryStep` y `pendingQueue` (con sus tests y CSS) a
+- [x] 3.2 Mover `CompletePendingSheet`, `PendingEntryStep` y `pendingQueue` (con sus tests y CSS) a
   `features/entries`, con `closeLabel`, `onSaved`, `stamp` y `variant`, y `EntryPhrases.stamp` (design.md §7);
   `ClassSummary` los usa desde `@/features/entries`. Verificar que los tests de #20 (`ClassSummary`,
   `CompletePendingSheet`, `PendingEntryStep`, `ClassSessionPage`) pasan sin cambiar sus aserciones, y con tests nuevos
   que `stamp` sustituye a «Pendiente» + hora y que `variant="pending"` usa el ancho de 560 px en escritorio.
-- [ ] 3.3 `useRecordCompletedEntry` (design.md §8). Verificar con tests de hooks: una entrada guardada completa sale
+- [x] 3.3 `useRecordCompletedEntry` (design.md §8). Verificar con tests de hooks: una entrada guardada completa sale
   de la caché de la lista, el recuento baja de 3 a 2 y sale «Entrada completada» (`success`, `check`); guardada aún
   pendiente no cambia nada ni avisa; el recuento no baja de 0.
 
