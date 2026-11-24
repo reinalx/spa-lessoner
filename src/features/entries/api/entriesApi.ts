@@ -40,3 +40,13 @@ export async function countPendingEntries(): Promise<PendingEntryCount> {
   if (!data) throw new Error('The entries API answered without a count')
   return data
 }
+
+export async function deleteEntry(id: string): Promise<void> {
+  await apiClient.DELETE('/entries/{id}', { params: { path: { id } } })
+}
+
+export async function restoreEntry(id: string): Promise<Entry> {
+  const { data } = await apiClient.POST('/entries/{id}/restore', { params: { path: { id } } })
+  if (!data) throw new Error('The entries API answered without an entry')
+  return data
+}

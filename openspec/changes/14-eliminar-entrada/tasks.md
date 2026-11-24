@@ -1,10 +1,10 @@
 ## 1. Contrato y mocks
 
-- [ ] 1.1 Sincronizar el contrato con `npm run api:sync` contra la rama de reinalx/mic-lessoner#43 y commitear
+- [x] 1.1 Sincronizar el contrato con `npm run api:sync` contra la rama de reinalx/mic-lessoner#43 y commitear
   `openapi.yml` y `schema.d.ts`. Verificar con `npm run typecheck` que existen `paths['/entries/{id}']['delete']` y
   `paths['/entries/{id}/restore']['post']` como en la tabla de design.md (Context). Hasta que exista la rama, trabajar
   con MSW.
-- [ ] 1.2 `deleteEntry` y `restoreEntry` en `entriesApi.ts` y handlers `remove`, `removeGone`, `removeUnavailable`,
+- [x] 1.2 `deleteEntry` y `restoreEntry` en `entriesApi.ts` y handlers `remove`, `removeGone`, `removeUnavailable`,
   `restore` y `restoreUnavailable` (design.md §1). Verificar que `npm test` sigue en verde.
 
 ## 2. Aviso del sistema base
