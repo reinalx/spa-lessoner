@@ -1,0 +1,23 @@
+openspec/decisions/adr-0006-entry-detail-as-child-route-of-registros-with-cont.md
+  s_04ed55dd4aa831::t_5619be366c1776 1-24
+src/shared/api/openapi.yml
+  s_04ed55dd4aa831::t_277b79938d648f 180-207,795-809
+src/shared/api/schema.d.ts
+  s_04ed55dd4aa831::t_7c98b1181f8979 98-102,407-412,781-815
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "007ae2fdb85895bed9fddd8dc64a2115edcc82b3",
+  "prompts": {},
+  "sessions": {
+    "s_04ed55dd4aa831": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d5b6b2e-716c-4bb4-984a-bead20414915",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
