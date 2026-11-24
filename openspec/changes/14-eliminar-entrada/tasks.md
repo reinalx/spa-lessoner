@@ -30,7 +30,7 @@
 - [x] 4.1 Icono `trash`, `tone` y `trailing` en `MenuItem`, y `DeleteEntryMenuItem` en `EntryOptions` (design.md §4;
   mesas `H41-Menu-movil`, `H52-Registros-movil`, `H41-Tabla-escritorio` y `H52-Tabla-escritorio`). Verificar con
   Testing Library los escenarios de «Eliminar desde el menú de una entrada», en móvil y con `setViewport('desktop')`.
-- [ ] 4.2 `Supr` en `EntryLogTable` con `model/deleteShortcut.ts` (design.md §4). Verificar con Testing Library + MSW
+- [x] 4.2 `Supr` en `EntryLogTable` con `model/deleteShortcut.ts` (design.md §4). Verificar con Testing Library + MSW
   los escenarios de «Eliminar con la tecla Supr en escritorio»: foco en el enlace, en ⋮ y en el menú abierto; nada con
   el foco en un campo, con una hoja abierta o fuera de la tabla; y «Detalle abierto en escritorio».
 - [ ] 4.3 «Eliminar entrada» al pie de `EditEntrySheet` (design.md §4; mesa `H41-Editar-movil`). Verificar con Testing

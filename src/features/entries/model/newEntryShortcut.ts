@@ -2,7 +2,7 @@ const EDITABLE_FIELD =
   'input, textarea, select, [contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]'
 const OVERLAY = 'dialog[open], [role="menu"]'
 
-function isTypingInto(target: EventTarget | null): boolean {
+export function isTypingInto(target: EventTarget | null): boolean {
   return target instanceof Element && target.closest(EDITABLE_FIELD) !== null
 }
 

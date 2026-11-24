@@ -2,8 +2,10 @@ import { Link } from 'react-router'
 import { Badge, ClampedText, cx } from '@/shared/ui'
 import { TagList } from '@/features/tags'
 import type { Entry } from '../api/entriesApi'
+import { useDeleteEntry } from '../hooks/useDeleteEntry'
 import type { ClassFieldSlot } from '../model/classFieldSlot'
 import { tableDate } from '../model/entryDates'
+import { isDeleteShortcut } from '../model/deleteShortcut'
 import { entryKind } from '../model/entryKind'
 import { entryDetailPath } from '../paths'
 import { CorrectedPhrase } from './CorrectedPhrase'
@@ -69,9 +71,18 @@ interface EntryLogRowProps {
 function EntryLogRow({ entry, now, renderClassField }: EntryLogRowProps) {
   const kind = entryKind(entry)
   const open = useOpenEntryDetail(entry.id)
+  const deleteEntry = useDeleteEntry()
 
   return (
-    <tr className={styles.row} onClick={open}>
+    <tr
+      className={styles.row}
+      onClick={open}
+      onKeyDown={(event) => {
+        if (!isDeleteShortcut(event)) return
+        event.preventDefault()
+        deleteEntry(entry)
+      }}
+    >
       <td className={styles.date}>
         <time dateTime={entry.occurredAt}>{tableDate(entry.occurredAt, now)}</time>
         {entry.pending && <Badge tone="pending">Pendiente</Badge>}
