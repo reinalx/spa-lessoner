@@ -1,0 +1,49 @@
+openspec/decisions/adr-0005-the-entry-type-lives-in-the-draft-and-entrykind-re.md
+  s_04ed55dd4aa831::t_ca545dc8e59292 1-24
+src/features/entries/api/entriesApi.ts
+  s_04ed55dd4aa831::t_7e7eebc447ceec 6
+src/features/entries/hooks/useEntryCapture.ts
+  s_04ed55dd4aa831::t_fe8b5c2685ccae 5,71-75,164
+src/features/entries/hooks/useEntryEditor.ts
+  s_04ed55dd4aa831::t_0126a1ed3a86b1 5,47-50,125
+src/features/entries/model/draftStorage.test.ts
+  s_04ed55dd4aa831::t_acf9036b21c834 2,5-6,58-62,78,81,86-87,92-110
+src/features/entries/model/draftStorage.ts
+  s_04ed55dd4aa831::t_5db5be21d6ffa4 1,10-11,22-25,30-32,36-43,45-47
+src/features/entries/model/entryDraft.test.ts
+  s_04ed55dd4aa831::t_c60a195c07fc7b 2-9,11-12,21-26,29
+src/features/entries/model/entryDraft.ts
+  s_04ed55dd4aa831::t_185cd3103f5935 1,4,12,16,50,74
+src/features/entries/model/entryEdit.test.ts
+  s_04ed55dd4aa831::t_93c54c841575f9 4,20,45-51,53-54
+src/features/entries/model/entryEdit.ts
+  s_04ed55dd4aa831::t_7927027885634b 6,21
+src/features/entries/model/entryKind.test.ts
+  s_04ed55dd4aa831::t_b1432b4f6d1e02 6-8
+src/features/entries/model/entryKind.ts
+  s_04ed55dd4aa831::t_4080ff74a44173 5-6
+src/features/entries/model/idempotencyKey.test.ts
+  s_04ed55dd4aa831::t_83945bfec9ea3f 2,6-7
+src/features/entries/testing/entriesHandlers.ts
+  s_04ed55dd4aa831::t_41e76fc932dbc7 37,56,108
+src/shared/api/openapi.yml
+  s_04ed55dd4aa831::t_d1ddedac88df32 94,148,215,217,229,232,247,305,308,314,324,345,587-588,615-616,622-623,652-653,668-669,672,698,786,878,901-907,995,1000,1067,1072
+src/shared/api/schema.d.ts
+  s_04ed55dd4aa831::t_25d80e0f330fb4 78,102,141-142,158,182,331,342,344,358,367-368,417,458,472-476,521,526,846,849,860,881,890,916
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "aec12ac655cfa31c6c36f0b0e84e33eb1594aa37",
+  "prompts": {},
+  "sessions": {
+    "s_04ed55dd4aa831": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d5b6b2e-716c-4bb4-984a-bead20414915",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
