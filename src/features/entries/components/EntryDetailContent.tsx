@@ -3,6 +3,7 @@ import { useBlocker, useLocation, useNavigate } from 'react-router'
 import { useQueryClient } from '@tanstack/react-query'
 import { cx, useToast } from '@/shared/ui'
 import type { Entry } from '../api/entriesApi'
+import { useDeleteEntry } from '../hooks/useDeleteEntry'
 import { entriesQueryKeys } from '../model/entriesQueryKeys'
 import type { EntryClassSlot } from '../model/entryClassSlot'
 import type { EntryDetailView as EntryDetailData } from '../model/entryDetail'
@@ -30,6 +31,7 @@ export function EntryDetailContent({ detail, desktop, renderClass }: EntryDetail
   const location = useLocation()
   const queryClient = useQueryClient()
   const toast = useToast()
+  const deleteEntry = useDeleteEntry()
   const list = useEntryListContext()
   const [editing, setEditing] = useState(false)
   const [confirmingCancel, setConfirmingCancel] = useState(false)
@@ -161,6 +163,9 @@ export function EntryDetailContent({ detail, desktop, renderClass }: EntryDetail
             )
           }
           onClose={close}
+          onDelete={() => {
+            deleteEntry(entry)
+          }}
           onEdit={() => {
             setSaved(false)
             setEditing(true)

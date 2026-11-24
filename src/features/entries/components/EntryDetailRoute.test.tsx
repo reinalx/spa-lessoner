@@ -431,6 +431,86 @@ describe('editing in place', () => {
   })
 })
 
+describe('type and deletion', () => {
+  beforeEach(() => {
+    setViewport('desktop')
+  })
+
+  it('turns an error into an improvement from the edit form', async () => {
+    const edits: CapturedEdit[] = []
+    server.use(
+      entriesHandlers.list(entries),
+      entriesHandlers.detail(() => ({ entry: complete, classSession: null })),
+    )
+    server.use(entriesHandlers.edited(complete, (edit) => edits.push(edit)))
+    renderDetail(`/entradas/${complete.id}`)
+    await screen.findByRole('button', { name: 'Editar entrada' })
+    await userEvent.click(screen.getByRole('button', { name: 'Editar entrada' }))
+
+    const types = screen.getByRole('radiogroup', { name: 'Tipo de entrada' })
+    expect(within(types).getByRole('radio', { name: 'Error' })).toBeChecked()
+    expect(screen.getByLabelText('Cómo se dice')).toBeInTheDocument()
+    await userEvent.click(within(types).getByRole('radio', { name: 'Mejora' }))
+    expect(screen.getByLabelText('Cómo sonaría más natural')).toBeInTheDocument()
+
+    await userEvent.keyboard('{Escape}')
+    expect(screen.getByRole('alertdialog', { name: '¿Descartar los cambios?' })).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Seguir editando' }))
+    await userEvent.click(screen.getByRole('button', { name: /Guardar cambios/ }))
+
+    await waitFor(() => {
+      expect(edits[0]?.body).toEqual({ type: 'IMPROVEMENT' })
+    })
+  })
+
+  it('shows an improvement as such', async () => {
+    const improvement = { ...complete, type: 'IMPROVEMENT' as const }
+    server.use(
+      entriesHandlers.list([improvement]),
+      entriesHandlers.detail(() => ({ entry: improvement, classSession: null })),
+    )
+    renderDetail(`/entradas/${improvement.id}`)
+
+    await screen.findByText('Mejora', { selector: 'span' })
+    const panel = screen.getByRole('dialog', { name: 'Detalle de la entrada' })
+    expect(within(panel).getByText('Mejora')).toBeInTheDocument()
+    expect(
+      within(panel).getByRole('heading', { name: 'Cómo sonaría más natural' }),
+    ).toBeInTheDocument()
+    expect(within(panel).getByText('I have 30 years.').tagName).not.toBe('DEL')
+  })
+
+  it('deletes without asking, closes the detail and offers to undo', async () => {
+    const deleted: string[] = []
+    server.use(
+      entriesHandlers.list(entries),
+      entriesHandlers.detail(() => ({ entry: complete, classSession: null })),
+    )
+    server.use(entriesHandlers.remove((id) => deleted.push(id)))
+    const { router } = renderDetail(`/entradas/${complete.id}`)
+    await screen.findByRole('button', { name: 'Eliminar' })
+
+    await userEvent.click(screen.getByRole('button', { name: 'Eliminar' }))
+
+    expect(await screen.findByText('Entrada eliminada')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Deshacer' })).toBeInTheDocument()
+    expect(deleted).toEqual([complete.id])
+    expect(router.state.location.pathname).toBe('/')
+    expect(screen.queryByRole('dialog', { name: 'Detalle de la entrada' })).not.toBeInTheDocument()
+  })
+
+  it('names the delete button in full on mobile', async () => {
+    setViewport('mobile')
+    server.use(
+      entriesHandlers.list(entries),
+      entriesHandlers.detail(() => ({ entry: complete, classSession: null })),
+    )
+    renderDetail(`/entradas/${complete.id}`)
+
+    expect(await screen.findByRole('button', { name: 'Eliminar entrada' })).toBeInTheDocument()
+  })
+})
+
 describe('entry detail on mobile', () => {
   it('opens as a modal sheet and closes with the close button', async () => {
     server.use(entriesHandlers.list(entries))
