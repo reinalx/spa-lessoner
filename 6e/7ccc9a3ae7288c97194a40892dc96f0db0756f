@@ -1,0 +1,23 @@
+openspec/decisions/adr-0004-pending-entries-fetch-all-pages-oldest-first-and-s.md
+  s_04ed55dd4aa831::t_43d9f4949fe352 1-24
+src/shared/api/openapi.yml
+  s_04ed55dd4aa831::t_69938bf4224247 166-171,185-203,792-801
+src/shared/api/schema.d.ts
+  s_04ed55dd4aa831::t_75dd4cbc9e47b3 91-110,423-429,719-720,800-821
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6e7ccc9a3ae7288c97194a40892dc96f0db0756f",
+  "prompts": {},
+  "sessions": {
+    "s_04ed55dd4aa831": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d5b6b2e-716c-4bb4-984a-bead20414915",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
