@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -58,7 +59,7 @@ describe('ToastProvider', () => {
     expect(screen.queryByText('Entrada eliminada')).not.toBeInTheDocument()
   })
 
-  it('replaces the shown toast with the same key and restarts its time', async () => {
+  it('replaces the shown toast with the same key and restarts its time', () => {
     const toast = renderWithToastApi()
 
     act(() => {
@@ -134,14 +135,22 @@ describe('ToastProvider icon', () => {
 
 function renderWithToastApi() {
   const toast: { current: ToastApi | null } = { current: null }
-  function Capture() {
-    toast.current = useToast()
-    return null
-  }
   render(
     <ToastProvider>
-      <Capture />
+      <Capture
+        onApi={(api) => {
+          toast.current = api
+        }}
+      />
     </ToastProvider>,
   )
   return toast
+}
+
+function Capture({ onApi }: { onApi: (api: ToastApi) => void }) {
+  const api = useToast()
+  useEffect(() => {
+    onApi(api)
+  }, [api, onApi])
+  return null
 }
