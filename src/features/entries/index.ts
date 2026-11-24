@@ -1,6 +1,9 @@
 export { AddEntryButton } from './components/AddEntryButton'
 export { EditEntryButton } from './components/EditEntryButton'
 export { EditEntrySheet } from './components/EditEntrySheet'
+export { EntriesPage } from './pages/EntriesPage'
+export { EntrySearchButton } from './components/EntrySearchButton'
+export { ENTRY_DETAIL_PATH, entryDetailPath } from './paths'
 export { EntryCard } from './components/EntryCard'
 export { ExplanationField } from './components/ExplanationField'
 export { EntryPhrases } from './components/EntryPhrases'
@@ -14,6 +17,7 @@ export { entriesQueryKeys } from './model/entriesQueryKeys'
 export {
   entriesHandlers,
   entry,
+  entryPage,
   type CapturedEdit,
   type CapturedRegistration,
 } from './testing/entriesHandlers'

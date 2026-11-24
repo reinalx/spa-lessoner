@@ -18,8 +18,6 @@ tags:
     description: Classify entries with tags
   - name: class-sessions
     description: Start a class and keep its title and note
-  - name: class-sessions
-    description: Start class sessions and follow the one in progress
 paths:
   /auth/login:
     post:
@@ -140,6 +138,44 @@ paths:
                 $ref: '#/components/schemas/Problem'
         '500':
           $ref: '#/components/responses/InternalServerError'
+    get:
+      tags:
+        - entries
+      operationId: listEntries
+      summary: List the entries
+      description: |
+        Every entry of the authenticated owner, from any class session or none, most recent first (occurredAt, then createdAt, then id, all descending). The order is fixed.
+      parameters:
+        - name: page
+          in: query
+          description: Page number, starting at 0
+          schema:
+            type: integer
+            format: int32
+            minimum: 0
+            default: 0
+        - name: size
+          in: query
+          description: Entries per page
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 50
+            default: 20
+      responses:
+        '200':
+          description: A page of entries
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntryPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
   /entries/{id}:
     patch:
       tags:
@@ -214,9 +250,9 @@ paths:
       tags:
         - class-sessions
       operationId: startClassSession
-      summary: Start a class session
+      summary: Start a class
       description: |
-        Starts a class session with an optional title and note. Only one class session can be in progress.
+        Starts a class of the authenticated user. Title and note are optional and the server sets the start time. There can be only one class in progress: with another one in progress the answer is 409, unless finishActive is true.
       security:
         - sessionCookie: []
           csrfHeader: []
@@ -228,10 +264,10 @@ paths:
               $ref: '#/components/schemas/StartClassSessionRequest'
       responses:
         '201':
-          description: The class session started
+          description: Class started
           headers:
             Location:
-              description: /api/class-sessions/{id}
+              description: URI of the new class
               schema:
                 type: string
                 example: /api/class-sessions/0f8fad5b-d9cb-469f-a165-70867728950e
@@ -246,7 +282,7 @@ paths:
         '403':
           $ref: '#/components/responses/Forbidden'
         '409':
-          description: There is already a class session in progress. The code is CLASS_SESSION_ALREADY_ACTIVE.
+          description: There is already a class in progress, which comes in details.activeSession
           content:
             application/problem+json:
               schema:
@@ -304,16 +340,16 @@ paths:
       tags:
         - class-sessions
       operationId: getActiveClassSession
-      summary: Get the class session in progress
+      summary: Get the class in progress
       responses:
         '200':
-          description: The class session in progress
+          description: The class in progress
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ClassSession'
         '204':
-          description: There is no class session in progress
+          description: There is no class in progress
         '401':
           $ref: '#/components/responses/Unauthorized'
         '500':
@@ -323,7 +359,7 @@ paths:
       tags:
         - class-sessions
       operationId: updateClassSession
-      summary: Change the title and note of a class session
+      summary: Change the title and the note of a class
       description: |
         Replaces the title and the note of a class, in progress or finished. The start and end times do not change.
       security:
@@ -344,7 +380,7 @@ paths:
               $ref: '#/components/schemas/UpdateClassSessionRequest'
       responses:
         '200':
-          description: The class session with its new title and note
+          description: The updated class
           content:
             application/json:
               schema:
@@ -663,7 +699,7 @@ components:
           nullable: true
         pending:
           type: boolean
-          description: True while the entry lacks data to be complete (today, the explanation)
+          description: True while the entry lacks its explanation or its tags
         tags:
           type: array
           items:
@@ -696,6 +732,38 @@ components:
         - occurredAt
         - createdAt
         - updatedAt
+    EntryPage:
+      type: object
+      required:
+        - items
+        - page
+        - size
+        - totalElements
+        - totalPages
+      properties:
+        items:
+          type: array
+          description: Entries of the page, most recent first (occurredAt, then createdAt, then id, all descending)
+          items:
+            $ref: '#/components/schemas/Entry'
+        page:
+          type: integer
+          format: int32
+          minimum: 0
+        size:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 50
+        totalElements:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Entries of the owner that match the request
+        totalPages:
+          type: integer
+          format: int32
+          minimum: 0
     TagColor:
       type: string
       description: |
