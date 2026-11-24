@@ -37,6 +37,9 @@ interface EntryPhraseFieldsProps {
   tagsWithExplanation?: boolean
   trailing?: ReactNode
   beforeActions?: ReactNode
+  correctedLabel?: string
+  submitOnEnter?: boolean
+  messages?: Partial<Record<EntryField, string>>
 }
 
 export function EntryPhraseFields({
@@ -50,6 +53,9 @@ export function EntryPhraseFields({
   tagsWithExplanation = false,
   trailing,
   beforeActions,
+  correctedLabel,
+  submitOnEnter = true,
+  messages,
 }: EntryPhraseFieldsProps) {
   const originalRef = useRef<HTMLInputElement>(null)
   const correctedRef = useRef<HTMLInputElement>(null)
@@ -62,7 +68,17 @@ export function EntryPhraseFields({
       correctedText: correctedRef,
       explanation: explanationRef,
     }
-    targets[field].current?.focus()
+    const target = targets[field].current
+    target?.focus()
+    if (field === 'explanation' && target)
+      target.setSelectionRange(target.value.length, target.value.length)
+  }
+
+  const errorOf = (field: EntryField) =>
+    errors[field] ? (messages?.[field] ?? errors[field]) : undefined
+
+  const keepOnCorrected = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'Enter' && !submitOnEnter) event.preventDefault()
   }
 
   useImperativeHandle(ref, () => ({
@@ -113,7 +129,7 @@ export function EntryPhraseFields({
           name="originalText"
           phrase
           value={draft.originalText}
-          error={errors.originalText}
+          error={errorOf('originalText')}
           enterKeyHint="next"
           onKeyDown={moveToCorrected}
           onChange={(event) => {
@@ -123,12 +139,16 @@ export function EntryPhraseFields({
         />
         <TextField
           ref={correctedRef}
-          label={draft.type === 'IMPROVEMENT' ? 'Cómo sonaría más natural' : 'Cómo se dice'}
+          label={
+            correctedLabel ??
+            (draft.type === 'IMPROVEMENT' ? 'Cómo sonaría más natural' : 'Cómo se dice')
+          }
           name="correctedText"
           phrase
           value={draft.correctedText}
-          error={errors.correctedText}
-          enterKeyHint="send"
+          error={errorOf('correctedText')}
+          enterKeyHint={submitOnEnter ? 'send' : 'done'}
+          onKeyDown={keepOnCorrected}
           onChange={(event) => {
             onChange('correctedText', event.target.value)
           }}

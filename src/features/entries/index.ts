@@ -21,6 +21,7 @@ export { entriesQueryKeys } from './model/entriesQueryKeys'
 export {
   entriesHandlers,
   entry,
+  entryDetail,
   entryPage,
   type CapturedEdit,
   type CapturedRegistration,
@@ -44,3 +45,5 @@ export { PendingBanner } from './components/PendingBanner'
 export { PendingNavChip, PendingTabBadge, PendingTabLabel } from './components/PendingNavIndicators'
 export { PendingEntriesPage } from './pages/PendingEntriesPage'
 export { formatEntryDateTime, formatEntryTime } from './model/entryTime'
+export { EntryDetailRoute } from './components/EntryDetailRoute'
+export type { EntryClassProps, EntryClassSlot } from './model/entryClassSlot'

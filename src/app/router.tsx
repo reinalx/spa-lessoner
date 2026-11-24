@@ -2,6 +2,7 @@ import { createBrowserRouter, type RouteObject } from 'react-router'
 import {
   ENTRY_DETAIL_PATH,
   EntriesPage,
+  EntryDetailRoute,
   EntrySearchButton,
   PENDING_ENTRIES_PATH,
   PendingBanner,
@@ -19,6 +20,7 @@ import {
   ClassSessionsPage,
   PendingEntryStamp,
   classSessionFieldSlot,
+  entryClassSlot,
 } from '@/features/class-sessions'
 import { AppLayout } from './layout/AppLayout'
 import { EntryAction } from './layout/EntryAction'
@@ -60,7 +62,12 @@ export const routes: RouteObject[] = [
                 banner={<PendingBanner />}
               />
             ),
-            children: [{ path: ENTRY_DETAIL_PATH.slice(1), element: null }],
+            children: [
+              {
+                path: ENTRY_DETAIL_PATH.slice(1),
+                element: <EntryDetailRoute renderClass={entryClassSlot} />,
+              },
+            ],
           },
           {
             path: PENDING_ENTRIES_PATH.slice(1),
