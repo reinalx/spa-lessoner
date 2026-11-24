@@ -21,6 +21,7 @@ export { entriesQueryKeys } from './model/entriesQueryKeys'
 export {
   entriesHandlers,
   entry,
+  entryDetail,
   entryPage,
   type CapturedEdit,
   type CapturedRegistration,

@@ -9,8 +9,10 @@ type RegisterEntryRequest = components['schemas']['RegisterEntryRequest']
 type EditEntryRequest = components['schemas']['EditEntryRequest']
 type Problem = components['schemas']['Problem']
 type ClassSession = components['schemas']['ClassSession']
+type EntryDetail = components['schemas']['EntryDetail']
 type Status =
   | keyof operations['registerEntry']['responses']
+  | keyof operations['getEntry']['responses']
   | keyof operations['editEntry']['responses']
   | keyof operations['listEntries']['responses']
   | keyof operations['deleteEntry']['responses']
@@ -51,6 +53,13 @@ export function entry(overrides: Partial<Entry> = {}): Entry {
     updatedAt: now,
     ...overrides,
   }
+}
+
+export function entryDetail(
+  overrides: Partial<Entry> = {},
+  classSession: ClassSession | null = null,
+): EntryDetail {
+  return { entry: entry(overrides), classSession }
 }
 
 function tagsOf(tagIds: readonly string[] | null | undefined): Tag[] {
@@ -195,6 +204,18 @@ export const entriesHandlers = {
         ? problem(500, 'INTERNAL_ERROR', 'Error')
         : undefined,
     ),
+
+  detail: (detail: EntryDetail | (() => EntryDetail), onRequest?: (id: string) => void) =>
+    http.get(ENTRY_URL, ({ params }) => {
+      onRequest?.(String(params.id))
+      return HttpResponse.json(typeof detail === 'function' ? detail() : detail)
+    }),
+
+  detailNotFound: () => http.get(ENTRY_URL, () => problem(404, 'ENTRY_NOT_FOUND', 'Not Found')),
+
+  detailUnavailable: () => http.get(ENTRY_URL, () => problem(500, 'INTERNAL_ERROR', 'Error')),
+
+  detailPending: () => http.get(ENTRY_URL, () => new Promise<never>(() => undefined)),
 
   registered: (onRequest?: OnRequest, classSessionId: string | null = null) =>
     answering(201, onRequest, classSessionId),

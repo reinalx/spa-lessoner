@@ -5,6 +5,7 @@ export type RegisterEntryRequest = components['schemas']['RegisterEntryRequest']
 export type EditEntryRequest = components['schemas']['EditEntryRequest']
 export type EntryType = components['schemas']['EntryType']
 export type Entry = components['schemas']['Entry']
+export type EntryDetail = components['schemas']['EntryDetail']
 export type EntryPage = components['schemas']['EntryPage']
 export type PendingEntryCount = components['schemas']['PendingEntryCount']
 export type EntryListQuery = NonNullable<paths['/entries']['get']['parameters']['query']>
@@ -48,6 +49,12 @@ export async function deleteEntry(id: string): Promise<void> {
 
 export async function restoreEntry(id: string): Promise<Entry> {
   const { data } = await apiClient.POST('/entries/{id}/restore', { params: { path: { id } } })
+  if (!data) throw new Error('The entries API answered without an entry')
+  return data
+}
+
+export async function getEntry(id: string): Promise<EntryDetail> {
+  const { data } = await apiClient.GET('/entries/{id}', { params: { path: { id } } })
   if (!data) throw new Error('The entries API answered without an entry')
   return data
 }
