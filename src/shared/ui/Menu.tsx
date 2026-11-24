@@ -90,6 +90,8 @@ interface MenuItemProps extends Omit<ComponentProps<'button'>, 'role' | 'type' |
   label: string
   description?: string
   busy?: boolean
+  tone?: 'danger'
+  trailing?: ReactNode
 }
 
 export function MenuItem({
@@ -97,6 +99,8 @@ export function MenuItem({
   label,
   description,
   busy = false,
+  tone,
+  trailing,
   onClick,
   ...props
 }: MenuItemProps) {
@@ -105,7 +109,7 @@ export function MenuItem({
       {...props}
       type="button"
       role="menuitem"
-      className={styles.item}
+      className={cx(styles.item, tone && styles[tone])}
       aria-disabled={busy || undefined}
       onClick={busy ? undefined : onClick}
     >
@@ -119,6 +123,7 @@ export function MenuItem({
           </>
         )}
       </span>
+      {trailing && <span className={styles.trailing}>{trailing}</span>}
     </button>
   )
 }

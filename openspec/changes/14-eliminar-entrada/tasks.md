@@ -27,7 +27,7 @@
 
 ## 4. Puntos de eliminación
 
-- [ ] 4.1 Icono `trash`, `tone` y `trailing` en `MenuItem`, y `DeleteEntryMenuItem` en `EntryOptions` (design.md §4;
+- [x] 4.1 Icono `trash`, `tone` y `trailing` en `MenuItem`, y `DeleteEntryMenuItem` en `EntryOptions` (design.md §4;
   mesas `H41-Menu-movil`, `H52-Registros-movil`, `H41-Tabla-escritorio` y `H52-Tabla-escritorio`). Verificar con
   Testing Library los escenarios de «Eliminar desde el menú de una entrada», en móvil y con `setViewport('desktop')`.
 - [ ] 4.2 `Supr` en `EntryLogTable` con `model/deleteShortcut.ts` (design.md §4). Verificar con Testing Library + MSW
