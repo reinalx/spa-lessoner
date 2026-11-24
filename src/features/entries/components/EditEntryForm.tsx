@@ -1,5 +1,5 @@
 import { useImperativeHandle, useRef, type Ref, type SubmitEvent } from 'react'
-import { Alert, Badge, Button } from '@/shared/ui'
+import { Alert, Badge, Button, Icon } from '@/shared/ui'
 import { TagPicker, type TagPickerHandle } from '@/features/tags'
 import type { Entry } from '../api/entriesApi'
 import type { ClassFieldSlot } from '../model/classFieldSlot'
@@ -32,6 +32,7 @@ interface EditEntryFormProps {
   renderClassField?: ClassFieldSlot
   explanationOpen: boolean
   onCancel: () => void
+  onDelete: () => void
 }
 
 export function EditEntryForm({
@@ -41,6 +42,7 @@ export function EditEntryForm({
   renderClassField,
   explanationOpen,
   onCancel,
+  onDelete,
 }: EditEntryFormProps) {
   const phrases = useRef<EntryPhraseFieldsHandle>(null)
   const tags = useRef<TagPickerHandle>(null)
@@ -96,6 +98,10 @@ export function EditEntryForm({
           {saving ? 'Guardando…' : notice ? 'Reintentar' : 'Guardar cambios'}
         </Button>
       </div>
+      <button type="button" className={styles.delete} disabled={saving} onClick={onDelete}>
+        <Icon name="trash" size={18} />
+        Eliminar entrada
+      </button>
     </form>
   )
 }

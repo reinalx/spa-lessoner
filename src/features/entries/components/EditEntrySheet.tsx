@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Sheet, useToast } from '@/shared/ui'
 import type { Entry } from '../api/entriesApi'
+import { useDeleteEntry } from '../hooks/useDeleteEntry'
 import { useEntryEditor } from '../hooks/useEntryEditor'
 import type { ClassFieldSlot } from '../model/classFieldSlot'
 import { draftFromEntry, missingToComplete } from '../model/entryEdit'
@@ -22,6 +23,7 @@ export function EditEntrySheet({
   onClose,
 }: EditEntrySheetProps) {
   const toast = useToast()
+  const deleteEntry = useDeleteEntry()
   const form = useRef<EditEntryFormHandle>(null)
   const completing = mode === 'complete'
   const [missing] = useState(() => missingToComplete(draftFromEntry(entry)))
@@ -67,6 +69,10 @@ export function EditEntrySheet({
         renderClassField={renderClassField}
         explanationOpen={completingExplanation || !!entry.explanation}
         onCancel={close}
+        onDelete={() => {
+          onClose()
+          deleteEntry(entry)
+        }}
       />
     </Sheet>
   )

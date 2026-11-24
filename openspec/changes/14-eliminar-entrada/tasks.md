@@ -33,7 +33,7 @@
 - [x] 4.2 `Supr` en `EntryLogTable` con `model/deleteShortcut.ts` (design.md §4). Verificar con Testing Library + MSW
   los escenarios de «Eliminar con la tecla Supr en escritorio»: foco en el enlace, en ⋮ y en el menú abierto; nada con
   el foco en un campo, con una hoja abierta o fuera de la tabla; y «Detalle abierto en escritorio».
-- [ ] 4.3 «Eliminar entrada» al pie de `EditEntrySheet` (design.md §4; mesa `H41-Editar-movil`). Verificar con Testing
+- [x] 4.3 «Eliminar entrada» al pie de `EditEntrySheet` (design.md §4; mesa `H41-Editar-movil`). Verificar con Testing
   Library + MSW los escenarios de «Eliminar desde la hoja "Editar entrada"» (también con `setViewport('desktop')` y en
   modo «Completar») y «Contadores de la clase» (desde el lápiz de la clase en curso), y que el botón no responde
   mientras se guarda.

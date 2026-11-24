@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { delay, http, HttpResponse } from 'msw'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { LogoutMenuItem } from '@/features/auth'
-import { entry } from '@/features/entries'
+import { entriesHandlers, entry } from '@/features/entries'
 import { tagNamed, tagsHandlers } from '@/features/tags'
 import { setViewport } from '@/shared/test/matchMedia'
 import { renderRoutes } from '@/shared/test/render'
@@ -520,6 +520,30 @@ describe('ActiveClassSessionPage editing entries', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(screen.getByText('We arrived to Madrid at night.')).toBeInTheDocument()
     expect(edits).toEqual([])
+  })
+
+  it('drops a deleted entry from the class and its counters', async () => {
+    const other = entry({ occurredAt: at(18, 6), classSessionId: session.id })
+    let stored = [pendingEntry, other]
+    server.use(
+      classSessionHandlers.active(session),
+      classSessionHandlers.entries(session.id, () => classSessionEntries(stored)),
+      entriesHandlers.remove((id) => {
+        stored = stored.filter((kept) => kept.id !== id)
+      }),
+    )
+    renderScreen()
+    const person = user()
+    expect(await screen.findByRole('group', { name: '2 errores' })).toBeInTheDocument()
+
+    await person.click(
+      screen.getAllByRole('button', { name: 'Editar entrada' })[0] ?? document.body,
+    )
+    await person.click(screen.getByRole('button', { name: 'Eliminar entrada' }))
+
+    expect(await screen.findByText('Entrada eliminada')).toBeInTheDocument()
+    expect(await screen.findByRole('group', { name: '1 error' })).toBeInTheDocument()
+    expect(screen.queryByText('We arrived to Madrid at night.')).not.toBeInTheDocument()
   })
 
   it('has an edit button on every row of the desktop table', async () => {
