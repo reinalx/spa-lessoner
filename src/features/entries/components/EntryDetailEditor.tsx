@@ -6,8 +6,8 @@ import { useEntryDetailKeys } from '../hooks/useEntryDetailKeys'
 import { useEntryEditor } from '../hooks/useEntryEditor'
 import { sameContent } from '../model/entryDraft'
 import { draftFromEntry } from '../model/entryEdit'
-import { entryKind } from '../model/entryKind'
 import { HeaderButton } from './EntryDetailHeader'
+import { EntryTypeSelector } from './EntryTypeSelector'
 import { EntryPhraseFields, type EntryPhraseFieldsHandle } from './EntryPhraseFields'
 import styles from './EntryDetail.module.css'
 
@@ -82,6 +82,12 @@ export function EntryDetailEditor({
         />
       </header>
       <div className={cx(styles.body, styles.editBody)}>
+        <EntryTypeSelector
+          value={editor.draft.type}
+          onChange={editor.changeType}
+          size={desktop ? 'compact' : 'large'}
+          disabled={editor.saving}
+        />
         <EntryPhraseFields
           ref={phrases}
           draft={editor.draft}
@@ -89,7 +95,7 @@ export function EntryDetailEditor({
           onChange={editor.change}
           explanationOpen
           correctedLabel={
-            entryKind(entry) === 'error' ? 'Cómo se dice' : 'Cómo sonaría más natural'
+            editor.draft.type === 'ERROR' ? 'Cómo se dice' : 'Cómo sonaría más natural'
           }
           submitOnEnter={false}
           messages={MESSAGES}

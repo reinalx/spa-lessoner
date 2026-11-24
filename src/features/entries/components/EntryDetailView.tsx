@@ -34,6 +34,7 @@ interface EntryDetailViewProps {
   notice?: ReactNode
   onClose: () => void
   onEdit: () => void
+  onDelete: () => void
 }
 
 export function EntryDetailView({
@@ -45,6 +46,7 @@ export function EntryDetailView({
   notice,
   onClose,
   onEdit,
+  onDelete,
 }: EntryDetailViewProps) {
   const { entry, classSession } = detail
   const kind = entryKind(entry)
@@ -133,6 +135,14 @@ export function EntryDetailView({
               E
             </kbd>
           )}
+        </Button>
+        <Button
+          variant="ghost"
+          className={styles.delete}
+          icon={<Icon name="trash" size={18} />}
+          onClick={onDelete}
+        >
+          {desktop ? 'Eliminar' : 'Eliminar entrada'}
         </Button>
       </footer>
       {notice}
