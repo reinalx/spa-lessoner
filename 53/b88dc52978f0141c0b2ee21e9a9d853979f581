@@ -1,0 +1,25 @@
+src/features/class-sessions/components/PendingEntryStamp.tsx
+  s_04ed55dd4aa831::t_1c59fe59ae78b7 1-9
+src/features/class-sessions/index.ts
+  s_04ed55dd4aa831::t_e289c847688aba 5
+src/features/class-sessions/model/pendingStamp.test.ts
+  s_04ed55dd4aa831::t_e294305d288c24 1-24
+src/features/class-sessions/model/pendingStamp.ts
+  s_04ed55dd4aa831::t_12e26ce45bb018 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "53b88dc52978f0141c0b2ee21e9a9d853979f581",
+  "prompts": {},
+  "sessions": {
+    "s_04ed55dd4aa831": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d5b6b2e-716c-4bb4-984a-bead20414915",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
