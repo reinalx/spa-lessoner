@@ -54,6 +54,30 @@ describe('Sheet', () => {
     expect(screen.getByRole('dialog').className).toMatch(/full/)
   })
 
+  it('puts content in the header, can drop the close button and still closes with Escape', () => {
+    const onClose = vi.fn()
+    render(
+      <Sheet
+        open
+        onClose={onClose}
+        title="Nueva entrada"
+        size="wide"
+        showClose={false}
+        headerAside={<span>Aparte</span>}
+        headerNote={<p>Nota</p>}
+      >
+        <p>Contenido</p>
+      </Sheet>,
+    )
+
+    expect(screen.getByText('Aparte')).toBeInTheDocument()
+    expect(screen.getByText('Nota')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Cerrar' })).not.toBeInTheDocument()
+    expect(screen.getByRole('dialog').className).toMatch(/wide/)
+    fireEvent(screen.getByRole('dialog'), new Event('cancel', { cancelable: true }))
+    expect(onClose).toHaveBeenCalledOnce()
+  })
+
   it('names the close button as asked', async () => {
     const onClose = vi.fn()
     render(
