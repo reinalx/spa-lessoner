@@ -69,8 +69,22 @@
   box-shadow: 0 -1px 0 var(--color-line);
 }
 
+.navItem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.navItem > a:not(.navLink) {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+}
+
 .navLink {
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: center;
   gap: var(--space-1);
@@ -83,6 +97,7 @@
 }
 
 .navIcon {
+  position: relative;
   display: inline-flex;
   padding: 2px 14px;
   border-radius: var(--radius-full);
@@ -95,6 +110,12 @@
 
 .navLink[aria-current='page'] .navIcon {
   background: var(--color-marker);
+}
+
+@media (max-width: 899px) {
+  [data-mobile-chrome='hidden'] .main {
+    padding-bottom: var(--space-2);
+  }
 }
 
 @media (min-width: 900px) {
@@ -159,6 +180,10 @@
     padding: var(--space-5) var(--space-4);
     background: none;
     box-shadow: none;
+  }
+
+  .withChip .navLink {
+    padding-right: 120px;
   }
 
   .navLink {

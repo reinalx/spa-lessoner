@@ -1,5 +1,15 @@
 import { createBrowserRouter, type RouteObject } from 'react-router'
-import { ENTRY_DETAIL_PATH, EntriesPage, EntrySearchButton } from '@/features/entries'
+import {
+  ENTRY_DETAIL_PATH,
+  EntriesPage,
+  EntrySearchButton,
+  PENDING_ENTRIES_PATH,
+  PendingBanner,
+  PendingEntriesPage,
+  PendingNavChip,
+  PendingTabBadge,
+  PendingTabLabel,
+} from '@/features/entries'
 import { LoginPage, LogoutMenuItem, RequireAuth } from '@/features/auth'
 import {
   ACTIVE_CLASS_SESSION_PATH,
@@ -7,6 +17,7 @@ import {
   ClassSessionIndicator,
   ClassSessionPage,
   ClassSessionsPage,
+  PendingEntryStamp,
   classSessionFieldSlot,
 } from '@/features/class-sessions'
 import { AppLayout } from './layout/AppLayout'
@@ -25,7 +36,15 @@ export const routes: RouteObject[] = [
     children: [
       {
         element: (
-          <AppLayout primaryAction={<EntryAction />} activeSession={<ClassSessionIndicator />} />
+          <AppLayout
+            primaryAction={<EntryAction />}
+            activeSession={<ClassSessionIndicator />}
+            pendingIndicator={{
+              badge: <PendingTabBadge />,
+              label: <PendingTabLabel />,
+              chip: <PendingNavChip />,
+            }}
+          />
         ),
         children: [
           {
@@ -38,9 +57,21 @@ export const routes: RouteObject[] = [
               <EntriesPage
                 renderClassField={classSessionFieldSlot}
                 emptyAction={<EntryAction variant="inline" />}
+                banner={<PendingBanner />}
               />
             ),
             children: [{ path: ENTRY_DETAIL_PATH.slice(1), element: null }],
+          },
+          {
+            path: PENDING_ENTRIES_PATH.slice(1),
+            handle: {
+              title: 'Pendientes',
+              ownHeader: true,
+              mobileChrome: 'hidden',
+            } satisfies RouteHandle,
+            element: (
+              <PendingEntriesPage renderStamp={(entry) => <PendingEntryStamp entry={entry} />} />
+            ),
           },
           { path: 'clases', ...section('Clases'), element: <ClassSessionsPage /> },
           {
