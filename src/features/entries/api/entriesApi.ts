@@ -5,6 +5,7 @@ export type RegisterEntryRequest = components['schemas']['RegisterEntryRequest']
 export type EditEntryRequest = components['schemas']['EditEntryRequest']
 export type Entry = components['schemas']['Entry']
 export type EntryPage = components['schemas']['EntryPage']
+export type PendingEntryCount = components['schemas']['PendingEntryCount']
 export type EntryListQuery = NonNullable<paths['/entries']['get']['parameters']['query']>
 
 export async function registerEntry(
@@ -31,5 +32,11 @@ export async function editEntry(id: string, request: EditEntryRequest): Promise<
 export async function listEntries(query: EntryListQuery): Promise<EntryPage> {
   const { data } = await apiClient.GET('/entries', { params: { query } })
   if (!data) throw new Error('The entries API answered without a page')
+  return data
+}
+
+export async function countPendingEntries(): Promise<PendingEntryCount> {
+  const { data } = await apiClient.GET('/entries/pending/count')
+  if (!data) throw new Error('The entries API answered without a count')
   return data
 }

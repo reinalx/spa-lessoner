@@ -58,3 +58,21 @@ describe('ToastProvider', () => {
     expect(screen.queryByText('Entrada eliminada')).not.toBeInTheDocument()
   })
 })
+
+describe('ToastProvider icon', () => {
+  it('draws the icon before the message only when one is given', async () => {
+    renderWithToasts({ message: 'Entrada completada', tone: 'success', icon: 'check' })
+
+    await userEvent.click(screen.getByRole('button', { name: 'Avisar' }))
+
+    expect(screen.getByRole('status').querySelector('svg')).toBeInTheDocument()
+  })
+
+  it('draws no icon by default', async () => {
+    renderWithToasts({ message: 'Guardado' })
+
+    await userEvent.click(screen.getByRole('button', { name: 'Avisar' }))
+
+    expect(screen.getByRole('status').querySelector('svg')).not.toBeInTheDocument()
+  })
+})

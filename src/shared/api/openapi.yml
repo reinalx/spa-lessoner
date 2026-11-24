@@ -163,6 +163,12 @@ paths:
             minimum: 1
             maximum: 50
             default: 20
+        - name: pending
+          in: query
+          description: |
+            true lists only the pending entries (without explanation or without tags), false only the complete ones. Without it, every entry. The order is the same.
+          schema:
+            type: boolean
       responses:
         '200':
           description: A page of entries
@@ -172,6 +178,25 @@ paths:
                 $ref: '#/components/schemas/EntryPage'
         '400':
           $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /entries/pending/count:
+    get:
+      tags:
+        - entries
+      operationId: countPendingEntries
+      summary: Count the pending entries
+      description: |
+        Number of entries of the authenticated owner, from any class session or none, that lack their explanation or their tags. The same entries that listEntries returns with pending=true.
+      responses:
+        '200':
+          description: The number of pending entries
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PendingEntryCount'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '500':
@@ -764,6 +789,16 @@ components:
           type: integer
           format: int32
           minimum: 0
+    PendingEntryCount:
+      type: object
+      required:
+        - count
+      properties:
+        count:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Pending entries of the owner
     TagColor:
       type: string
       description: |

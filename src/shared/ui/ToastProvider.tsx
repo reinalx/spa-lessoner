@@ -37,9 +37,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     <ToastContext.Provider value={api}>
       {children}
       <div className={styles.region} role="status" aria-live="polite">
-        {toasts.map(({ id, message, tone = 'neutral', action }) => (
+        {toasts.map(({ id, message, tone = 'neutral', icon, action }) => (
           <div key={id} className={cx(styles.toast, styles[tone])}>
-            <span>{message}</span>
+            <span className={styles.message}>
+              {icon && <Icon name={icon} size={18} strokeWidth={2.4} />}
+              {message}
+            </span>
             {action && (
               <button
                 type="button"

@@ -3,7 +3,9 @@ import { entriesQueryKeys } from './entriesQueryKeys'
 
 export const ENTRY_PAGE_SIZE = 20
 
-export type EntryListCriteria = Record<string, never>
+export interface EntryListCriteria {
+  pending?: boolean
+}
 
 export function entryListKey(criteria: EntryListCriteria, size: number) {
   return [...entriesQueryKeys.all, 'list', { criteria, size }] as const

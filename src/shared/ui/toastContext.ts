@@ -1,10 +1,12 @@
 import { createContext, useContext } from 'react'
+import type { IconName } from './Icon'
 
 export type ToastTone = 'neutral' | 'success' | 'error'
 
 export interface ToastOptions {
   message: string
   tone?: ToastTone
+  icon?: IconName
   action?: { label: string; onClick: () => void }
   duration?: number
   persistent?: boolean

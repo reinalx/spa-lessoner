@@ -99,4 +99,8 @@
     min-height: 0;
     max-height: 92dvh;
   }
+
+  .full.compact {
+    width: min(560px, calc(100% - 48px));
+  }
 }

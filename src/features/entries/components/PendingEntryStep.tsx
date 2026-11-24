@@ -1,15 +1,11 @@
-import { useEffect, useState, type SubmitEvent } from 'react'
-import {
-  EntryPhrases,
-  ExplanationField,
-  pendingGaps,
-  useEntryEditor,
-  type Entry,
-  type PendingGaps,
-} from '@/features/entries'
+import { useEffect, useState, type ReactNode, type SubmitEvent } from 'react'
 import { TagPicker } from '@/features/tags'
-import { Button, useToast } from '@/shared/ui'
-import { FailureNotice } from './FailureNotice'
+import { Alert, Button, useToast } from '@/shared/ui'
+import type { Entry } from '../api/entriesApi'
+import { useEntryEditor } from '../hooks/useEntryEditor'
+import { pendingGaps, type PendingGaps } from '../model/pendingGaps'
+import { EntryPhrases } from './EntryPhrases'
+import { ExplanationField } from './ExplanationField'
 import styles from './PendingEntryStep.module.css'
 
 const SAVE_FAILURES = {
@@ -24,6 +20,7 @@ const GAP_MESSAGES = {
 
 interface PendingEntryStepProps {
   entry: Entry
+  stamp?: ReactNode
   last: boolean
   onSaved: (entry: Entry) => void
   onSavingChange: (saving: boolean) => void
@@ -32,6 +29,7 @@ interface PendingEntryStepProps {
 
 export function PendingEntryStep({
   entry,
+  stamp,
   last,
   onSaved,
   onSavingChange,
@@ -70,7 +68,7 @@ export function PendingEntryStep({
   return (
     <form className={styles.form} onSubmit={(event) => void save(event)} noValidate>
       <div className={styles.phrases}>
-        <EntryPhrases entry={entry} />
+        <EntryPhrases entry={entry} stamp={stamp} />
       </div>
       <ExplanationField
         optional={false}
@@ -82,10 +80,9 @@ export function PendingEntryStep({
       />
       <TagPicker selectedIds={editor.draft.tagIds} onChange={editor.changeTags} error={tagsError} />
       {editor.notice && (
-        <FailureNotice
-          failure={editor.notice === 'offline' ? 'offline' : 'unexpected'}
-          messages={SAVE_FAILURES}
-        />
+        <Alert icon={editor.notice === 'offline' ? 'offline' : 'alert'}>
+          {SAVE_FAILURES[editor.notice === 'offline' ? 'offline' : 'unexpected']}
+        </Alert>
       )}
       <div className={styles.actions}>
         <Button variant="secondary" size="large" disabled={editor.saving} onClick={onNext}>

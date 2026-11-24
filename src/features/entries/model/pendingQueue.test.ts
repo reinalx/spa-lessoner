@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { entry } from '@/features/entries'
+import { entry } from '../testing/entriesHandlers'
 import { pendingQueue } from './pendingQueue'
 
 describe('pendingQueue', () => {
