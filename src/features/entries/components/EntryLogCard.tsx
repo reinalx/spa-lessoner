@@ -20,7 +20,7 @@ interface EntryLogCardProps {
 
 export function EntryLogCard({ entry, renderClassField }: EntryLogCardProps) {
   const kind = entryKind(entry)
-  const open = useOpenEntryDetail(entry.id)
+  const { open, replace } = useOpenEntryDetail(entry.id)
 
   return (
     <article className={styles.card} onClick={open}>
@@ -36,6 +36,7 @@ export function EntryLogCard({ entry, renderClassField }: EntryLogCardProps) {
       </header>
       <Link
         to={entryDetailPath(entry.id)}
+        replace={replace}
         className={styles.body}
         aria-label={`Ver el detalle: ${entry.correctedText}`}
       >

@@ -1,0 +1,175 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useBlocker, useLocation, useNavigate } from 'react-router'
+import { useQueryClient } from '@tanstack/react-query'
+import { cx, useToast } from '@/shared/ui'
+import type { Entry } from '../api/entriesApi'
+import { entriesQueryKeys } from '../model/entriesQueryKeys'
+import type { EntryClassSlot } from '../model/entryClassSlot'
+import type { EntryDetailView as EntryDetailData } from '../model/entryDetail'
+import { useEntryListContext } from '../model/entryListContext'
+import { flattenEntryPages } from '../model/entryList'
+import { neighbours } from '../model/entryNeighbours'
+import { entryDetailPath } from '../paths'
+import { DiscardDialog } from './DiscardDialog'
+import { EntryDetailEditor } from './EntryDetailEditor'
+import { EntryDetailFrame } from './EntryDetailFrame'
+import { EntryDetailView } from './EntryDetailView'
+import styles from './EntryDetail.module.css'
+
+const SAVED_NOTICE_MS = 5000
+
+interface EntryDetailContentProps {
+  detail: EntryDetailData
+  desktop: boolean
+  renderClass?: EntryClassSlot
+}
+
+export function EntryDetailContent({ detail, desktop, renderClass }: EntryDetailContentProps) {
+  const { entry } = detail
+  const navigate = useNavigate()
+  const location = useLocation()
+  const queryClient = useQueryClient()
+  const toast = useToast()
+  const list = useEntryListContext()
+  const [editing, setEditing] = useState(false)
+  const [confirmingCancel, setConfirmingCancel] = useState(false)
+  const [saved, setSaved] = useState(false)
+  const [loadingNext, setLoadingNext] = useState(false)
+  const dirty = useRef(false)
+  const blocker = useBlocker(
+    ({ currentLocation, nextLocation }) =>
+      dirty.current && currentLocation.pathname !== nextLocation.pathname,
+  )
+  const discarding = confirmingCancel || blocker.state === 'blocked'
+  const around = neighbours(list.entries, entry.id)
+  const loadsMore = around.isLast && list.hasNextPage
+
+  useEffect(() => {
+    if (!saved) return
+    const timer = setTimeout(() => {
+      setSaved(false)
+    }, SAVED_NOTICE_MS)
+    return () => {
+      clearTimeout(timer)
+    }
+  }, [saved])
+
+  const setDirty = useCallback((value: boolean) => {
+    dirty.current = value
+  }, [])
+
+  const close = () => {
+    void navigate({ pathname: '/', search: location.search })
+  }
+
+  const closeGone = () => {
+    dirty.current = false
+    toast.show({ message: 'Esta entrada ya no existe.' })
+    void navigate({ pathname: '/', search: location.search }, { replace: true })
+  }
+
+  const open = (id: string) => {
+    void navigate(entryDetailPath(id), { replace: true })
+  }
+
+  const goNext = async () => {
+    if (around.next) {
+      open(around.next)
+      return
+    }
+    if (!loadsMore) return
+    setLoadingNext(true)
+    try {
+      const result = await list.fetchNextPage()
+      const all = flattenEntryPages(result.data?.pages ?? [])
+      const next = all[all.findIndex((item) => item.id === entry.id) + 1]
+      if (next) open(next.id)
+    } finally {
+      setLoadingNext(false)
+    }
+  }
+
+  const finishEditing = (savedEntry?: Entry) => {
+    if (savedEntry) {
+      queryClient.setQueryData<EntryDetailData>(entriesQueryKeys.detail(entry.id), (old) => ({
+        classSession: old?.classSession ?? detail.classSession,
+        entry: savedEntry,
+      }))
+      setSaved(true)
+    }
+    setEditing(false)
+  }
+
+  const cancelEditing = () => {
+    if (dirty.current) setConfirmingCancel(true)
+    else setEditing(false)
+  }
+
+  const keepEditing = () => {
+    setConfirmingCancel(false)
+    if (blocker.state === 'blocked') blocker.reset()
+  }
+
+  const discard = () => {
+    if (confirmingCancel) {
+      setConfirmingCancel(false)
+      setEditing(false)
+    } else if (blocker.state === 'blocked') {
+      blocker.proceed()
+    }
+  }
+
+  return (
+    <EntryDetailFrame
+      desktop={desktop}
+      entryId={entry.id}
+      label={editing ? 'Editar entrada' : 'Detalle de la entrada'}
+      onClose={editing ? cancelEditing : close}
+    >
+      {editing ? (
+        <EntryDetailEditor
+          entry={entry}
+          desktop={desktop}
+          paused={discarding}
+          onCancel={cancelEditing}
+          onSaved={finishEditing}
+          onUnchanged={() => {
+            finishEditing()
+          }}
+          onGone={closeGone}
+          onDirtyChange={setDirty}
+        />
+      ) : (
+        <EntryDetailView
+          detail={detail}
+          desktop={desktop}
+          renderClass={renderClass}
+          paused={discarding}
+          navigation={{
+            canGoPrevious: around.previous !== undefined,
+            canGoNext: (around.next !== undefined || loadsMore) && !loadingNext,
+            onPrevious: () => {
+              if (around.previous) open(around.previous)
+            },
+            onNext: () => void goNext(),
+          }}
+          notice={
+            saved && (
+              <p role="status" className={cx(styles.notice, styles.saved)}>
+                Cambios guardados
+              </p>
+            )
+          }
+          onClose={close}
+          onEdit={() => {
+            setSaved(false)
+            setEditing(true)
+          }}
+        />
+      )}
+      {discarding && (
+        <DiscardDialog insidePanel={desktop} onKeepEditing={keepEditing} onDiscard={discard} />
+      )}
+    </EntryDetailFrame>
+  )
+}

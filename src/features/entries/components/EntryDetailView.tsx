@@ -1,0 +1,141 @@
+import type { ReactNode } from 'react'
+import { Button, cx, Icon } from '@/shared/ui'
+import { TagList } from '@/features/tags'
+import { useEntryDetailKeys } from '../hooks/useEntryDetailKeys'
+import type { EntryDetailView as EntryDetailData } from '../model/entryDetail'
+import { dayLabel } from '../model/entryDates'
+import { entryKind, type EntryKind } from '../model/entryKind'
+import { formatEntryTime } from '../model/entryTime'
+import type { EntryClassSlot } from '../model/entryClassSlot'
+import { CorrectedPhrase } from './CorrectedPhrase'
+import { HeaderButton } from './EntryDetailHeader'
+import { EntryKindBadge } from './EntryKindBadge'
+import text from './entryText.module.css'
+import styles from './EntryDetail.module.css'
+
+const CORRECTED_TITLES = {
+  error: 'Cómo se dice',
+  improvement: 'Cómo sonaría más natural',
+} satisfies Record<EntryKind, string>
+
+export interface EntryDetailNavigation {
+  canGoPrevious: boolean
+  canGoNext: boolean
+  onPrevious: () => void
+  onNext: () => void
+}
+
+interface EntryDetailViewProps {
+  detail: EntryDetailData
+  desktop: boolean
+  navigation: EntryDetailNavigation
+  renderClass?: EntryClassSlot
+  paused: boolean
+  notice?: ReactNode
+  onClose: () => void
+  onEdit: () => void
+}
+
+export function EntryDetailView({
+  detail,
+  desktop,
+  navigation,
+  renderClass,
+  paused,
+  notice,
+  onClose,
+  onEdit,
+}: EntryDetailViewProps) {
+  const { entry, classSession } = detail
+  const kind = entryKind(entry)
+
+  useEntryDetailKeys({
+    enabled: !paused,
+    desktop,
+    onEscape: onClose,
+    onEdit,
+    onPrevious: navigation.canGoPrevious ? navigation.onPrevious : undefined,
+    onNext: navigation.canGoNext ? navigation.onNext : undefined,
+  })
+
+  return (
+    <>
+      <header className={styles.header} data-swipe-area="">
+        <div className={styles.meta}>
+          <EntryKindBadge kind={kind} />
+          <time className={styles.date} dateTime={entry.occurredAt}>
+            {dayLabel(entry.occurredAt, new Date())} · {formatEntryTime(entry.occurredAt)}
+          </time>
+        </div>
+        <div className={styles.nav}>
+          <HeaderButton
+            icon="back"
+            label="Entrada anterior"
+            shortcut={desktop ? '←' : undefined}
+            disabled={!navigation.canGoPrevious}
+            onClick={navigation.onPrevious}
+          />
+          <HeaderButton
+            icon="chevron"
+            label="Entrada siguiente"
+            shortcut={desktop ? '→' : undefined}
+            disabled={!navigation.canGoNext}
+            onClick={navigation.onNext}
+          />
+          <HeaderButton
+            icon="close"
+            label="Cerrar"
+            shortcut={desktop ? 'Esc' : undefined}
+            onClick={onClose}
+          />
+        </div>
+      </header>
+      <div className={styles.body}>
+        <section className={styles.block}>
+          <h3 className={styles.title}>Lo que dije</h3>
+          <p className={cx(text.said, styles.phrase, text[kind])}>
+            {kind === 'error' ? <del>{entry.originalText}</del> : entry.originalText}
+          </p>
+        </section>
+        <section className={styles.block}>
+          <h3 className={styles.title}>{CORRECTED_TITLES[kind]}</h3>
+          <p className={cx(text.correct, styles.phrase)}>
+            <CorrectedPhrase original={entry.originalText} corrected={entry.correctedText} />
+          </p>
+        </section>
+        <section className={styles.block}>
+          <h3 className={styles.title}>Explicación</h3>
+          {entry.explanation ? (
+            <p className={styles.explanation}>{entry.explanation}</p>
+          ) : (
+            <p className={styles.missing}>Sin explicación todavía</p>
+          )}
+        </section>
+        <section className={cx(styles.block, styles.blockTags)}>
+          <h3 className={styles.title}>Etiquetas</h3>
+          {entry.tags.length > 0 ? (
+            <TagList tags={entry.tags} />
+          ) : (
+            <p className={styles.missing}>Sin etiquetas todavía</p>
+          )}
+        </section>
+        {renderClass?.({ classSession })}
+      </div>
+      <footer className={styles.footer}>
+        <Button
+          className={styles.primary}
+          icon={<Icon name="edit" size={desktop ? 18 : 20} />}
+          onClick={onEdit}
+        >
+          Editar entrada
+          {desktop && (
+            <kbd className={styles.kbd} aria-hidden="true">
+              E
+            </kbd>
+          )}
+        </Button>
+      </footer>
+      {notice}
+    </>
+  )
+}

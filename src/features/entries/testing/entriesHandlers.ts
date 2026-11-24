@@ -205,10 +205,11 @@ export const entriesHandlers = {
         : undefined,
     ),
 
-  detail: (detail: EntryDetail | (() => EntryDetail), onRequest?: (id: string) => void) =>
+  detail: (detail: EntryDetail | ((id: string) => EntryDetail), onRequest?: (id: string) => void) =>
     http.get(ENTRY_URL, ({ params }) => {
-      onRequest?.(String(params.id))
-      return HttpResponse.json(typeof detail === 'function' ? detail() : detail)
+      const id = String(params.id)
+      onRequest?.(id)
+      return HttpResponse.json(typeof detail === 'function' ? detail(id) : detail)
     }),
 
   detailNotFound: () => http.get(ENTRY_URL, () => problem(404, 'ENTRY_NOT_FOUND', 'Not Found')),

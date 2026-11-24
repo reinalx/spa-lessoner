@@ -13,6 +13,7 @@ interface EntryListProps {
   loadingMore: boolean
   loadMoreFailed: boolean
   onLoadMore: () => void
+  selectedId?: string
   renderClassField?: ClassFieldSlot
 }
 
@@ -22,6 +23,7 @@ export function EntryList({
   loadingMore,
   loadMoreFailed,
   onLoadMore,
+  selectedId,
   renderClassField,
 }: EntryListProps) {
   const desktop = useMediaQuery(DESKTOP_QUERY)
@@ -34,6 +36,7 @@ export function EntryList({
           entries={entries}
           now={now}
           skeletonRows={loadingMore ? 1 : 0}
+          selectedId={selectedId}
           renderClassField={renderClassField}
         />
       ) : (

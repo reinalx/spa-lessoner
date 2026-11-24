@@ -36,6 +36,10 @@
   background: var(--color-row-active);
 }
 
+.row.selected {
+  background: var(--color-marker-soft);
+}
+
 .date {
   display: flex;
   flex-direction: column;

@@ -20,6 +20,7 @@ interface EntryLogTableProps {
   entries: readonly Entry[]
   now: Date
   skeletonRows?: number
+  selectedId?: string
   renderClassField?: ClassFieldSlot
 }
 
@@ -27,6 +28,7 @@ export function EntryLogTable({
   entries,
   now,
   skeletonRows = 0,
+  selectedId,
   renderClassField,
 }: EntryLogTableProps) {
   return (
@@ -50,6 +52,7 @@ export function EntryLogTable({
               key={entry.id}
               entry={entry}
               now={now}
+              selected={entry.id === selectedId}
               renderClassField={renderClassField}
             />
           ))}
@@ -65,17 +68,18 @@ export function EntryLogTable({
 interface EntryLogRowProps {
   entry: Entry
   now: Date
+  selected: boolean
   renderClassField?: ClassFieldSlot
 }
 
-function EntryLogRow({ entry, now, renderClassField }: EntryLogRowProps) {
+function EntryLogRow({ entry, now, selected, renderClassField }: EntryLogRowProps) {
   const kind = entryKind(entry)
-  const open = useOpenEntryDetail(entry.id)
+  const { open, replace } = useOpenEntryDetail(entry.id)
   const deleteEntry = useDeleteEntry()
 
   return (
     <tr
-      className={styles.row}
+      className={cx(styles.row, selected && styles.selected)}
       onClick={open}
       onKeyDown={(event) => {
         if (!isDeleteShortcut(event)) return
@@ -98,6 +102,7 @@ function EntryLogRow({ entry, now, renderClassField }: EntryLogRowProps) {
       <td className={cx(text.correct, styles.phrase)}>
         <Link
           to={entryDetailPath(entry.id)}
+          replace={replace}
           className={styles.link}
           aria-label={`Ver el detalle: ${entry.correctedText}`}
         >

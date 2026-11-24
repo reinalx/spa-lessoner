@@ -26,7 +26,7 @@ function renderDetail(id: string, cached: readonly (typeof listed)[] = []) {
 }
 
 describe('useEntryDetail', () => {
-  it('shows the entry cached by the list at once and waits only for the class session', async () => {
+  it('shows the entry cached by the list at once and waits only for the class session', () => {
     server.use(entriesHandlers.detailPending())
 
     const { result } = renderDetail(listed.id, [listed])
@@ -34,7 +34,7 @@ describe('useEntryDetail', () => {
     expect(result.current.data).toEqual({ entry: listed, classSession: undefined })
   })
 
-  it('has nothing to show before the response when the entry is not in the list', async () => {
+  it('has nothing to show before the response when the entry is not in the list', () => {
     server.use(entriesHandlers.detailPending())
 
     const { result } = renderDetail(listed.id)
