@@ -9,7 +9,7 @@
 
 ## 2. Aviso del sistema base
 
-- [ ] 2.1 `key` en `ToastOptions`, `role="alert"` y estilo del tono `error`, y nueva posición de la región (design.md
+- [x] 2.1 `key` en `ToastOptions`, `role="alert"` y estilo del tono `error`, y nueva posición de la región (design.md
   §3; mesas `H41-Eliminada-movil`, `H41-ErrorEliminar-movil` y `H41-Eliminada-escritorio`). Verificar con Testing
   Library: un aviso con la misma `key` sustituye al visible y reinicia su tiempo (con temporizadores falsos); un aviso
   de error se anuncia como alerta; los avisos sin `key` se siguen apilando.
