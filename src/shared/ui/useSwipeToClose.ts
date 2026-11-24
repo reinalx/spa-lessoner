@@ -1,4 +1,4 @@
-import { useRef, type PointerEvent } from 'react'
+import { useRef, type PointerEvent, type RefObject } from 'react'
 
 const CLOSE_DISTANCE = 96
 const CLOSE_SPEED = 0.5
@@ -12,8 +12,7 @@ interface Gesture {
   offset: number
 }
 
-export function useSwipeToClose(onClose: () => void) {
-  const ref = useRef<HTMLElement>(null)
+export function useSwipeToClose(ref: RefObject<HTMLElement | null>, onClose: () => void) {
   const gesture = useRef<Gesture | null>(null)
 
   const move = (offset: number, animated: boolean) => {
@@ -28,7 +27,7 @@ export function useSwipeToClose(onClose: () => void) {
     const target = event.target as Element
     if (!target.closest(SWIPE_AREA) || target.closest(OWN_ACTIONS)) return
     gesture.current = { startY: event.clientY, startAt: event.timeStamp, offset: 0 }
-    event.currentTarget.setPointerCapture?.(event.pointerId)
+    event.currentTarget.setPointerCapture(event.pointerId)
   }
 
   const onPointerMove = (event: PointerEvent<HTMLElement>) => {
@@ -49,8 +48,5 @@ export function useSwipeToClose(onClose: () => void) {
     if (current.offset > 0 && (farEnough || fastEnough)) onClose()
   }
 
-  return {
-    ref,
-    handlers: { onPointerDown, onPointerMove, onPointerUp: finish, onPointerCancel: finish },
-  }
+  return { onPointerDown, onPointerMove, onPointerUp: finish, onPointerCancel: finish }
 }

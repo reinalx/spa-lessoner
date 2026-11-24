@@ -18,6 +18,9 @@ if (!('showModal' in HTMLDialogElement.prototype)) {
   })
 }
 
+// jsdom has no pointer capture: the swipe gestures only need it not to fail.
+Object.assign(HTMLElement.prototype, { setPointerCapture: () => undefined })
+
 // jsdom has no matchMedia. Width queries follow setViewport (mobile by default); any other query matches, so
 // tests run as if the user asked for reduced motion and the splash does not hold the screen for its animation.
 installMatchMedia()

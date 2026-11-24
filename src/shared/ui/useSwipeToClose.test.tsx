@@ -1,11 +1,13 @@
+import { useRef } from 'react'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { useSwipeToClose } from './useSwipeToClose'
 
 function Sheet({ onClose }: { onClose: () => void }) {
-  const swipe = useSwipeToClose(onClose)
+  const ref = useRef<HTMLElement>(null)
+  const swipe = useSwipeToClose(ref, onClose)
   return (
-    <section ref={swipe.ref} data-testid="sheet" {...swipe.handlers} style={{ height: '800px' }}>
+    <section ref={ref} data-testid="sheet" {...swipe} style={{ height: '800px' }}>
       <header data-swipe-area="">
         <span>Cabecera</span>
         <button type="button">Cerrar</button>
