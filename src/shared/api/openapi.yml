@@ -202,6 +202,34 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
   /entries/{id}:
+    get:
+      tags:
+        - entries
+      operationId: getEntry
+      summary: Get an entry
+      description: |
+        An entry of the authenticated owner with its tags and the class session it belongs to, if any.
+      parameters:
+        - $ref: '#/components/parameters/EntryId'
+      responses:
+        '200':
+          description: The entry
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntryDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: The entry does not exist or does not belong to the authenticated user (ENTRY_NOT_FOUND)
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
     patch:
       tags:
         - entries
@@ -872,6 +900,21 @@ components:
           format: int64
           minimum: 0
           description: Pending entries of the owner
+    EntryDetail:
+      type: object
+      description: An entry with the class session it belongs to
+      required:
+        - entry
+        - classSession
+      properties:
+        entry:
+          $ref: '#/components/schemas/Entry'
+        classSession:
+          description: Class session of the entry (the one in entry.classSessionId), or null when it has none
+          type: object
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/ClassSession'
     TagColor:
       type: string
       description: |

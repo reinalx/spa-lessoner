@@ -115,7 +115,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /**
+         * Get an entry
+         * @description An entry of the authenticated owner with its tags and the class session it belongs to, if any.
+         */
+        get: operations["getEntry"];
         put?: never;
         post?: never;
         /**
@@ -453,6 +457,12 @@ export interface components {
              * @description Pending entries of the owner
              */
             count: number;
+        };
+        /** @description An entry with the class session it belongs to */
+        EntryDetail: {
+            entry: components["schemas"]["Entry"];
+            /** @description Class session of the entry (the one in entry.classSessionId), or null when it has none */
+            classSession: components["schemas"]["ClassSession"] | null;
         };
         /**
          * @description Key of the tag palette. The SPA maps each key to its background and text colors; the API never sends colors.
@@ -848,6 +858,41 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    getEntry: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifier of the entry */
+                id: components["parameters"]["EntryId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The entry */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntryDetail"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            /** @description The entry does not exist or does not belong to the authenticated user (ENTRY_NOT_FOUND) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
             500: components["responses"]["InternalServerError"];
         };
     };
