@@ -88,6 +88,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/entries/pending/count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Count the pending entries
+         * @description Number of entries of the authenticated owner, from any class session or none, that lack their explanation or their tags. The same entries that listEntries returns with pending=true.
+         */
+        get: operations["countPendingEntries"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/entries/{id}": {
         parameters: {
             query?: never;
@@ -400,6 +420,13 @@ export interface components {
             /** Format: int32 */
             totalPages: number;
         };
+        PendingEntryCount: {
+            /**
+             * Format: int64
+             * @description Pending entries of the owner
+             */
+            count: number;
+        };
         /**
          * @description Key of the tag palette. The SPA maps each key to its background and text colors; the API never sends colors.
          * @enum {string}
@@ -689,6 +716,8 @@ export interface operations {
                 page?: number;
                 /** @description Entries per page */
                 size?: number;
+                /** @description true lists only the pending entries (without explanation or without tags), false only the complete ones. Without it, every entry. The order is the same. */
+                pending?: boolean;
             };
             header?: never;
             path?: never;
@@ -765,6 +794,28 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    countPendingEntries: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The number of pending entries */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PendingEntryCount"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
             500: components["responses"]["InternalServerError"];
         };
     };
