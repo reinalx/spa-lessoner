@@ -16,9 +16,9 @@
 
 ## 3. Acción de eliminar
 
-- [ ] 3.1 `model/entryRemoval.ts` (`withoutEntry`). Verificar con tests unitarios: quita la entrada de su página, resta
+- [x] 3.1 `model/entryRemoval.ts` (`withoutEntry`). Verificar con tests unitarios: quita la entrada de su página, resta
   uno a `totalElements` y no toca las demás páginas.
-- [ ] 3.2 `useDeleteEntry` (design.md §2), exportado en `index.ts`. Verificar con tests de hooks + MSW: la entrada
+- [x] 3.2 `useDeleteEntry` (design.md §2), exportado en `index.ts`. Verificar con tests de hooks + MSW: la entrada
   sigue en la caché hasta el `204` y después desaparece; se invalida lo que depende de `entries`; aviso «Entrada
   eliminada» con «Deshacer» de 6 s; «Deshacer» llama a `restore` e invalida; eliminar otra sustituye el aviso; error →
   «No se ha podido eliminar. La entrada sigue ahí.» con «Reintentar» y la entrada sigue en la caché; `404` → «Esta

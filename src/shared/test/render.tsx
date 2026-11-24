@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render } from '@testing-library/react'
 import type { ReactNode } from 'react'
-import { createMemoryRouter, type RouteObject } from 'react-router'
+import { createMemoryRouter, MemoryRouter, type RouteObject } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { ToastProvider } from '@/shared/ui'
 
@@ -15,7 +15,11 @@ export function createTestQueryClient(): QueryClient {
   })
 }
 
-export function renderWithProviders(
+export function renderWithProviders(ui: ReactNode, options: RenderOptions = {}) {
+  return renderWithClient(<MemoryRouter>{ui}</MemoryRouter>, options)
+}
+
+function renderWithClient(
   ui: ReactNode,
   { queryClient = createTestQueryClient() }: RenderOptions = {},
 ) {
@@ -29,6 +33,6 @@ export function renderWithProviders(
 
 export function renderRoutes(routes: RouteObject[], path: string, options: RenderOptions = {}) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
-  const { queryClient } = renderWithProviders(<RouterProvider router={router} />, options)
+  const { queryClient } = renderWithClient(<RouterProvider router={router} />, options)
   return { router, queryClient }
 }

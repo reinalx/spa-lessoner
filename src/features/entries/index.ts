@@ -14,6 +14,7 @@ export { InlineEntryForm, type InlineEntryFormHandle } from './components/Inline
 export { NewEntrySheet } from './components/NewEntrySheet'
 export { useEntryCapture } from './hooks/useEntryCapture'
 export { useEntryEditor } from './hooks/useEntryEditor'
+export { useDeleteEntry } from './hooks/useDeleteEntry'
 export { entriesQueryKeys } from './model/entriesQueryKeys'
 export {
   entriesHandlers,
