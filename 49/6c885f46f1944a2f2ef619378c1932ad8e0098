@@ -1,0 +1,63 @@
+openspec/changes/13-pendientes-completar/tasks.md
+  s_04ed55dd4aa831::t_4b85b5f9561bd0 38,44,50,53,58,62,65,81
+src/app/layout/AppLayout.module.css
+  s_04ed55dd4aa831::t_502e7884858afb 72-84,87,100,115-120,185-188
+src/app/layout/AppLayout.tsx
+  s_04ed55dd4aa831::t_36313334c04af4 4,9,18,21,27-29,32-35,53-77
+src/app/layout/navigation.ts
+  s_04ed55dd4aa831::t_9d8bbd339ccd7b 12
+src/app/layout/routeHandle.ts
+  s_04ed55dd4aa831::t_ada4e3648c62b3 9,31-36
+src/app/pendingEntries.test.tsx
+  s_04ed55dd4aa831::t_826c942384b742 1-316
+src/app/router.tsx
+  s_04ed55dd4aa831::t_e8eeda2aca7a92 2-12,20,39-47,60,65-75
+src/features/entries/components/AllCaughtUp.module.css
+  s_04ed55dd4aa831::t_36c48bb3d2967e 1-50
+src/features/entries/components/AllCaughtUp.tsx
+  s_04ed55dd4aa831::t_65bb8b31e4b823 1-18
+src/features/entries/components/PendingBanner.module.css
+  s_04ed55dd4aa831::t_90fd61a0ad781a 1-47
+src/features/entries/components/PendingBanner.tsx
+  s_04ed55dd4aa831::t_3551181cd952dc 1-26
+src/features/entries/components/PendingCardSkeletons.tsx
+  s_04ed55dd4aa831::t_62f171cd997fdd 1-19
+src/features/entries/components/PendingEntryCard.module.css
+  s_04ed55dd4aa831::t_f1512d271d723f 1-42
+src/features/entries/components/PendingEntryCard.tsx
+  s_04ed55dd4aa831::t_94156a15c6007f 1-38
+src/features/entries/components/PendingEntryTable.module.css
+  s_04ed55dd4aa831::t_c5f98bddf777df 1-56
+src/features/entries/components/PendingEntryTable.tsx
+  s_04ed55dd4aa831::t_2b0acf2042b40f 1-105
+src/features/entries/components/PendingNavIndicators.module.css
+  s_04ed55dd4aa831::t_5cd38fac31b717 1-44
+src/features/entries/components/PendingNavIndicators.tsx
+  s_04ed55dd4aa831::t_2e62f2a0ae82af 1-35
+src/features/entries/index.ts
+  s_04ed55dd4aa831::t_68467b5a81a8a3 6,40-43
+src/features/entries/pages/PendingEntriesPage.module.css
+  s_04ed55dd4aa831::t_6f214075866509 1-127
+src/features/entries/pages/PendingEntriesPage.tsx
+  s_04ed55dd4aa831::t_df432ca8b53dc6 1-144
+src/features/entries/paths.ts
+  s_04ed55dd4aa831::t_cbd2c59633b9b1 6-7
+src/shared/ui/Toast.module.css
+  s_04ed55dd4aa831::t_ca017300dc931d 68-73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "496c885f46f1944a2f2ef619378c1932ad8e0098",
+  "prompts": {},
+  "sessions": {
+    "s_04ed55dd4aa831": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d5b6b2e-716c-4bb4-984a-bead20414915",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
