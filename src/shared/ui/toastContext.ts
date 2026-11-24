@@ -4,6 +4,7 @@ import type { IconName } from './Icon'
 export type ToastTone = 'neutral' | 'success' | 'error'
 
 export interface ToastOptions {
+  key?: string
   message: string
   tone?: ToastTone
   icon?: IconName

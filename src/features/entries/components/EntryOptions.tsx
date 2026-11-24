@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { DESKTOP_QUERY, Icon, Menu, MenuItem, useMediaQuery } from '@/shared/ui'
 import type { Entry } from '../api/entriesApi'
 import type { ClassFieldSlot } from '../model/classFieldSlot'
+import { DeleteEntryMenuItem } from './DeleteEntryMenuItem'
 import { EditEntrySheet } from './EditEntrySheet'
 
 interface EntryOptionsProps {
@@ -28,6 +29,7 @@ export function EntryOptions({ entry, renderClassField, children }: EntryOptions
                 setEditing(true)
               }}
             />
+            <DeleteEntryMenuItem entry={entry} desktop={desktop} close={close} />
             {children?.(close)}
           </>
         )}

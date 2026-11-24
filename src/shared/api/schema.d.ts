@@ -118,7 +118,11 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete?: never;
+        /**
+         * Delete an entry
+         * @description Deletes an entry of the authenticated owner. Until the owner deletes another entry it can be restored with POST /entries/{id}/restore; deleting another one deletes it for good. Deleting an entry that is already deleted and still restorable answers 204 again.
+         */
+        delete: operations["deleteEntry"];
         options?: never;
         head?: never;
         /**
@@ -126,6 +130,26 @@ export interface paths {
          * @description Changes the sent fields of an entry of the authenticated owner; the rest keep their value. A blank explanation removes it, type switches between ERROR and IMPROVEMENT, and classSession moves the entry to a class session or out of any. While a class session is in progress the class session of an entry cannot change. The date of the entry is never changed.
          */
         patch: operations["editEntry"];
+        trace?: never;
+    };
+    "/entries/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Restore a deleted entry
+         * @description Undoes the deletion of an entry of the authenticated owner and returns it exactly as it was. Only the last deleted entry can be restored. Restoring an entry that is not deleted returns it unchanged.
+         */
+        post: operations["restoreEntry"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/tags": {
@@ -827,6 +851,40 @@ export interface operations {
             500: components["responses"]["InternalServerError"];
         };
     };
+    deleteEntry: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifier of the entry */
+                id: components["parameters"]["EntryId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The entry is deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            /** @description The entry does not exist, belongs to another user or can no longer be restored (ENTRY_NOT_FOUND). */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            500: components["responses"]["InternalServerError"];
+        };
+    };
     editEntry: {
         parameters: {
             query?: never;
@@ -871,6 +929,42 @@ export interface operations {
                 };
                 content: {
                     "application/problem+json": components["schemas"]["ClassSessionAlreadyActiveProblem"];
+                };
+            };
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    restoreEntry: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifier of the entry */
+                id: components["parameters"]["EntryId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The restored entry */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Entry"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            /** @description The entry does not exist, belongs to another user or can no longer be restored (ENTRY_NOT_FOUND). */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
                 };
             };
             500: components["responses"]["InternalServerError"];

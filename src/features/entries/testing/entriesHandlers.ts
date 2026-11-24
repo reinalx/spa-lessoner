@@ -13,10 +13,13 @@ type Status =
   | keyof operations['registerEntry']['responses']
   | keyof operations['editEntry']['responses']
   | keyof operations['listEntries']['responses']
+  | keyof operations['deleteEntry']['responses']
+  | keyof operations['restoreEntry']['responses']
 
 const ENTRIES_URL = '/api/entries'
 const ENTRY_URL = '/api/entries/:id'
 const PENDING_COUNT_URL = '/api/entries/pending/count'
+const RESTORE_URL = '/api/entries/:id/restore'
 
 export interface CapturedRegistration {
   body: RegisterEntryRequest
@@ -247,4 +250,24 @@ export const entriesHandlers = {
     editing(() => problem(500, 'INTERNAL_ERROR', 'Error'), onEdit),
 
   editSessionExpired: () => editing(() => problem(401, 'SESSION_EXPIRED', 'Unauthorized')),
+
+  remove: (onDelete?: (id: string) => void) =>
+    http.delete(ENTRY_URL, ({ params }) => {
+      onDelete?.(String(params.id))
+      return new HttpResponse(null, { status: 204 })
+    }),
+
+  removeGone: () => http.delete(ENTRY_URL, () => problem(404, 'ENTRY_NOT_FOUND', 'Not Found')),
+
+  removeUnavailable: () => http.delete(ENTRY_URL, () => HttpResponse.error()),
+
+  restore: (restored: Entry, onRestore?: (id: string) => void) =>
+    http.post(RESTORE_URL, ({ params }) => {
+      onRestore?.(String(params.id))
+      return HttpResponse.json(restored)
+    }),
+
+  restoreGone: () => http.post(RESTORE_URL, () => problem(404, 'ENTRY_NOT_FOUND', 'Not Found')),
+
+  restoreUnavailable: () => http.post(RESTORE_URL, () => HttpResponse.error()),
 }

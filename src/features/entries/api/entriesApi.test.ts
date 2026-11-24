@@ -8,7 +8,7 @@ import {
   type CapturedEdit,
   type CapturedRegistration,
 } from '../testing/entriesHandlers'
-import { editEntry, registerEntry } from './entriesApi'
+import { deleteEntry, editEntry, registerEntry, restoreEntry } from './entriesApi'
 
 const request = { originalText: 'I have 30 years', correctedText: 'I am 30 years old' }
 
@@ -84,5 +84,36 @@ describe('editEntry', () => {
     server.use(http.patch('/api/entries/:id', () => new HttpResponse(null, { status: 200 })))
 
     await expect(editEntry('an-id', { correctedText: 'x' })).rejects.toThrow()
+  })
+})
+
+describe('deleteEntry', () => {
+  it('deletes the entry by its id', async () => {
+    let deleted: string | undefined
+    server.use(entriesHandlers.remove((id) => (deleted = id)))
+
+    await deleteEntry('an-id')
+
+    expect(deleted).toBe('an-id')
+  })
+
+  it('fails with ENTRY_NOT_FOUND when the entry is gone', async () => {
+    server.use(entriesHandlers.removeGone())
+
+    await expect(deleteEntry('an-id')).rejects.toMatchObject({
+      status: 404,
+      code: 'ENTRY_NOT_FOUND',
+    })
+  })
+})
+
+describe('restoreEntry', () => {
+  it('restores the entry and returns it', async () => {
+    const deleted = anEntry()
+    let restored: string | undefined
+    server.use(entriesHandlers.restore(deleted, (id) => (restored = id)))
+
+    await expect(restoreEntry(deleted.id)).resolves.toEqual(deleted)
+    expect(restored).toBe(deleted.id)
   })
 })

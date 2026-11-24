@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { DESKTOP_QUERY, Sheet, useMediaQuery, useToast } from '@/shared/ui'
 import type { Entry } from '../api/entriesApi'
+import { useDeleteEntry } from '../hooks/useDeleteEntry'
 import { useEntryEditor } from '../hooks/useEntryEditor'
 import type { ClassFieldSlot } from '../model/classFieldSlot'
 import { draftFromEntry, missingToComplete } from '../model/entryEdit'
@@ -24,6 +25,7 @@ export function EditEntrySheet({
   onClose,
 }: EditEntrySheetProps) {
   const toast = useToast()
+  const deleteEntry = useDeleteEntry()
   const desktop = useMediaQuery(DESKTOP_QUERY)
   const form = useRef<EditEntryFormHandle>(null)
   const completing = mode === 'complete'
@@ -87,6 +89,10 @@ export function EditEntrySheet({
         explanationOpen={completingExplanation || !!entry.explanation}
         typeInForm={!desktop}
         onCancel={close}
+        onDelete={() => {
+          onClose()
+          deleteEntry(entry)
+        }}
       />
     </Sheet>
   )
