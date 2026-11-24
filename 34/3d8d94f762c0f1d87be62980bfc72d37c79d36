@@ -1,0 +1,35 @@
+src/features/entries/api/entriesApi.ts
+  s_04ed55dd4aa831::t_1029b631870413 8,39,56-60
+src/features/entries/hooks/useEntryDetail.test.tsx
+  s_04ed55dd4aa831::t_6674e0d9abd3e7 1-16,18-81
+src/features/entries/hooks/useEntryDetail.ts
+  s_04ed55dd4aa831::t_ed80b735b287e6 1-15,17-22
+src/features/entries/index.ts
+  s_04ed55dd4aa831::t_3cd9bb7f0210bc 24
+src/features/entries/model/entriesQueryKeys.ts
+  s_04ed55dd4aa831::t_dace1462e53418 4
+src/features/entries/model/entryDetail.ts
+  s_04ed55dd4aa831::t_8667ac2f44aac7 1-18
+src/features/entries/model/entryNeighbours.test.ts
+  s_04ed55dd4aa831::t_7f1097201a7fe4 1-32
+src/features/entries/model/entryNeighbours.ts
+  s_04ed55dd4aa831::t_cf05fd7bb70521 1-17
+src/features/entries/testing/entriesHandlers.ts
+  s_04ed55dd4aa831::t_5647fe443e1dce 12,15,58-64,208-219
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "343d8d94f762c0f1d87be62980bfc72d37c79d36",
+  "prompts": {},
+  "sessions": {
+    "s_04ed55dd4aa831": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d5b6b2e-716c-4bb4-984a-bead20414915",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
