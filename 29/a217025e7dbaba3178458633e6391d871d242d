@@ -1,0 +1,19 @@
+src/shared/ui/ToastProvider.test.tsx
+  s_04ed55dd4aa831::t_093cd1987e0941 1,62,122-126,131-138
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "29a217025e7dbaba3178458633e6391d871d242d",
+  "prompts": {},
+  "sessions": {
+    "s_04ed55dd4aa831": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d5b6b2e-716c-4bb4-984a-bead20414915",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
