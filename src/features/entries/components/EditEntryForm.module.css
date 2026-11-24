@@ -20,3 +20,7 @@
     justify-content: flex-end;
   }
 }
+
+.hint {
+  margin: -6px 4px 0;
+}

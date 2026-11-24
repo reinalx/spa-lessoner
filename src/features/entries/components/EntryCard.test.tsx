@@ -26,6 +26,19 @@ describe('EntryCard', () => {
     expect(card.querySelector('mark')).toHaveTextContent('the problem to me')
   })
 
+  it('shows an improvement with its badge and what was said in grey, not struck out', () => {
+    render(
+      <EntryCard
+        entry={entry({ type: 'IMPROVEMENT', originalText: 'It is expected that the guys come.' })}
+      />,
+    )
+
+    const card = screen.getByRole('article')
+    expect(within(card).getByText('Mejora')).toBeInTheDocument()
+    expect(within(card).getByText('It is expected that the guys come.').tagName).toBe('P')
+    expect(card.querySelector('del')).toBeNull()
+  })
+
   it('says what a pending entry lacks next to its Completar button', () => {
     render(<EntryCard entry={entry({ explanation: 'Third person' })} />)
 

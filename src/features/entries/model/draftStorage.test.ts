@@ -90,7 +90,7 @@ describe('draftStorage', () => {
   })
 
   it('reads a draft of version 2 as an error', () => {
-    const { type: _type, ...before } = draft
+    const before = { ...draft, type: undefined }
     localStorage.setItem(
       'lessoner.entries.unsavedDraft',
       JSON.stringify({ version: 2, draft: before }),
