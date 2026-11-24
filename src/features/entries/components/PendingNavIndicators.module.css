@@ -1,0 +1,44 @@
+.badge {
+  position: absolute;
+  top: -6px;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  box-shadow: 0 0 0 2px var(--color-surface);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+.chip {
+  display: none;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--color-pending-bg);
+  color: var(--color-pending);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.clear {
+  background: var(--color-line);
+  color: var(--color-ink-soft);
+}
+
+@media (min-width: 900px) {
+  .badge {
+    display: none;
+  }
+
+  .chip {
+    display: inline-flex;
+  }
+}

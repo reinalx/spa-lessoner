@@ -6,6 +6,7 @@ export interface RouteHandle {
   headerAction?: ReactNode
   ownHeader?: boolean
   sessionIndicator?: 'desktop'
+  mobileChrome?: 'hidden'
 }
 
 export function useSectionTitle(): string | undefined {
@@ -25,5 +26,11 @@ export function useOwnHeader(): boolean {
 export function useDesktopOnlySessionIndicator(): boolean {
   return useMatches().some(
     (match) => (match.handle as RouteHandle | undefined)?.sessionIndicator === 'desktop',
+  )
+}
+
+export function useMobileChromeHidden(): boolean {
+  return useMatches().some(
+    (match) => (match.handle as RouteHandle | undefined)?.mobileChrome === 'hidden',
   )
 }

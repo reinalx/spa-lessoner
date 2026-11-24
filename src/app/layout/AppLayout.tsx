@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react'
 import { Link, Outlet, useLocation } from 'react-router'
 import { LogoutButton, LogoutMenuItem } from '@/features/auth'
-import { BrandMark, cx, Icon, Menu, motion } from '@/shared/ui'
+import { BrandMark, cx, DESKTOP_QUERY, Icon, Menu, motion, useMediaQuery } from '@/shared/ui'
 import { isActive, NAVIGATION } from './navigation'
 import {
   useDesktopOnlySessionIndicator,
   useHeaderAction,
+  useMobileChromeHidden,
   useOwnHeader,
   useSectionTitle,
 } from './routeHandle'
@@ -14,17 +15,24 @@ import styles from './AppLayout.module.css'
 interface AppLayoutProps {
   primaryAction?: ReactNode
   activeSession?: ReactNode
+  pendingIndicator?: { badge: ReactNode; label: ReactNode; chip: ReactNode }
 }
 
-export function AppLayout({ primaryAction, activeSession }: AppLayoutProps) {
+export function AppLayout({ primaryAction, activeSession, pendingIndicator }: AppLayoutProps) {
   const title = useSectionTitle()
   const { pathname } = useLocation()
   const ownHeader = useOwnHeader()
   const headerAction = useHeaderAction()
   const desktopOnlySession = useDesktopOnlySessionIndicator()
+  const mobileChromeHidden = useMobileChromeHidden()
+  const desktop = useMediaQuery(DESKTOP_QUERY)
+  const showChrome = desktop || !mobileChromeHidden
 
   return (
-    <div className={cx(styles.layout, ownHeader && styles.ownHeader, motion.fadeIn)}>
+    <div
+      className={cx(styles.layout, ownHeader && styles.ownHeader, motion.fadeIn)}
+      data-mobile-chrome={mobileChromeHidden ? 'hidden' : undefined}
+    >
       <div className={styles.sidebar} aria-hidden="true" />
       <div className={styles.brand}>
         <BrandMark />
@@ -42,22 +50,31 @@ export function AppLayout({ primaryAction, activeSession }: AppLayoutProps) {
           </div>
         </header>
       )}
-      {primaryAction && <div className={styles.action}>{primaryAction}</div>}
-      <nav className={styles.nav} aria-label="Principal">
-        {NAVIGATION.map((item) => (
-          <Link
-            key={item.to}
-            to={item.to}
-            className={styles.navLink}
-            aria-current={isActive(item, pathname) ? 'page' : undefined}
-          >
-            <span className={styles.navIcon}>
-              <Icon name={item.icon} />
-            </span>
-            {item.label}
-          </Link>
-        ))}
-      </nav>
+      {primaryAction && showChrome && <div className={styles.action}>{primaryAction}</div>}
+      {showChrome && (
+        <nav className={styles.nav} aria-label="Principal">
+          {NAVIGATION.map((item) => {
+            const indicator = item.to === '/' ? pendingIndicator : undefined
+            return (
+              <div key={item.to} className={cx(styles.navItem, indicator && styles.withChip)}>
+                <Link
+                  to={item.to}
+                  className={styles.navLink}
+                  aria-current={isActive(item, pathname) ? 'page' : undefined}
+                >
+                  <span className={styles.navIcon}>
+                    <Icon name={item.icon} />
+                    {indicator?.badge}
+                  </span>
+                  {item.label}
+                  {indicator?.label}
+                </Link>
+                {indicator?.chip}
+              </div>
+            )
+          })}
+        </nav>
+      )}
       {activeSession && (
         <div className={cx(styles.session, desktopOnlySession && styles.desktopOnly)}>
           {activeSession}
