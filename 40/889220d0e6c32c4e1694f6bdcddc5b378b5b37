@@ -1,0 +1,117 @@
+openspec/changes/17-ver-entradas-tabla/design.md
+  s_04ed55dd4aa831::t_093f030323821d 1-181
+openspec/changes/17-ver-entradas-tabla/proposal.md
+  s_04ed55dd4aa831::t_e67e6c6ad46bdf 1-86
+openspec/changes/17-ver-entradas-tabla/specs/entries/spec.md
+  s_04ed55dd4aa831::t_08cec6b15303a8 1-176
+openspec/changes/17-ver-entradas-tabla/tasks.md
+  s_04ed55dd4aa831::t_86451c820d0757 1-67
+src/shared/api/openapi.yml
+  s_04ed55dd4aa831::t_2a182b4fc4de52 141-165,172-184,278,280,292,295,310,368,371,377,387,408,727,760-791
+src/shared/api/schema.d.ts
+  s_04ed55dd4aa831::t_98d4e1185160ef 74-78,165-166,182,206,389,408-422,712-718,721-741,936,939,950,971,980,1006
+src/features/entries/api/entriesApi.ts
+  s_04ed55dd4aa831::t_2dca16bfb1843a 2,7,9,31-36
+src/features/entries/hooks/useEntryList.test.tsx
+  s_04ed55dd4aa831::t_0f29b672cb3bf3 1-58
+src/features/entries/hooks/useEntryList.ts
+  s_04ed55dd4aa831::t_5d169b31087f14 1-21
+src/features/entries/model/entryDates.test.ts
+  s_04ed55dd4aa831::t_3ca93c38cb62f6 1-41
+src/features/entries/model/entryDates.ts
+  s_04ed55dd4aa831::t_42ca8b972d793f 1-55
+src/features/entries/model/entryList.test.ts
+  s_04ed55dd4aa831::t_844bc8a1f97caa 1-30
+src/features/entries/model/entryList.ts
+  s_04ed55dd4aa831::t_c3c6159bd04262 1-5,9-35
+src/features/entries/paths.ts
+  s_04ed55dd4aa831::t_fde8fe2915a9ab 1-5
+src/features/entries/testing/entriesHandlers.ts
+  s_04ed55dd4aa831::t_fbf8b42614d172 6,13-15,68-80,143-149,156,158-169,186-192
+src/shared/ui/ClampedText.module.css
+  s_04ed55dd4aa831::t_1aa1a5da75733f 1-53
+src/shared/ui/ClampedText.test.tsx
+  s_04ed55dd4aa831::t_996333aef5e346 1-85
+src/shared/ui/ClampedText.tsx
+  s_04ed55dd4aa831::t_6329eadf127c18 1-80
+src/shared/ui/LoadFailure.module.css
+  s_04ed55dd4aa831::t_f5b98e6493e933 1-43
+src/shared/ui/LoadFailure.test.tsx
+  s_04ed55dd4aa831::t_ad89441f0fc8f3 1-19
+src/shared/ui/LoadFailure.tsx
+  s_04ed55dd4aa831::t_1463eb5f7b28c3 1-26
+src/shared/ui/index.ts
+  s_04ed55dd4aa831::t_0f37185edf619d 7,12
+src/shared/ui/tokens.css
+  s_04ed55dd4aa831::t_13fe6e89865c7b 11
+src/app/layout/AppLayout.module.css
+  s_04ed55dd4aa831::t_cfab7dd02983c0 13-17
+src/app/layout/AppLayout.tsx
+  s_04ed55dd4aa831::t_aaa3bf768bcc9d 2,5-8,10-12,23,25,43-49
+src/app/layout/EntryAction.tsx
+  s_04ed55dd4aa831::t_64e0b6b94b6879 4,7-13
+src/app/layout/navigation.ts
+  s_04ed55dd4aa831::t_e1285bee07eada 1,8,17-22
+src/app/layout/routeHandle.ts
+  s_04ed55dd4aa831::t_7450c6dd668357 1,6,17-21
+src/app/router.tsx
+  s_04ed55dd4aa831::t_ad795edaca4b98 21,50-59,61-64
+src/features/entries/components/AddEntryButton.module.css
+  s_04ed55dd4aa831::t_9044478954cb50 57-68
+src/features/entries/components/AddEntryButton.tsx
+  s_04ed55dd4aa831::t_6b4ae1bd35759d 10,15-19,24-25,29-52
+src/features/entries/components/EntryList.module.css
+  s_04ed55dd4aa831::t_25fd42aa6268a7 1-34
+src/features/entries/components/EntryList.tsx
+  s_04ed55dd4aa831::t_1383954cc997d9 1-76
+src/features/entries/components/EntryLogCard.module.css
+  s_04ed55dd4aa831::t_567dae916ac1b5 1-57
+src/features/entries/components/EntryLogCard.tsx
+  s_04ed55dd4aa831::t_56b697f110e8e5 1-53
+src/features/entries/components/EntryLogSkeletons.module.css
+  s_04ed55dd4aa831::t_c8288c84f31205 1-32
+src/features/entries/components/EntryLogSkeletons.tsx
+  s_04ed55dd4aa831::t_43fbf19d68e6f8 1-53
+src/features/entries/components/EntryLogTable.module.css
+  s_04ed55dd4aa831::t_755c2ee5a37697 1-74
+src/features/entries/components/EntryLogTable.tsx
+  s_04ed55dd4aa831::t_c1afc4c1efe3f7 1-111
+src/features/entries/components/EntryOptions.tsx
+  s_04ed55dd4aa831::t_0870da8188e44e 1-49
+src/features/entries/components/EntrySearchButton.module.css
+  s_04ed55dd4aa831::t_d85e76d4ef5ab1 1-18
+src/features/entries/components/EntrySearchButton.tsx
+  s_04ed55dd4aa831::t_8cb88e82932bf9 1-10
+src/features/entries/components/entryText.module.css
+  s_04ed55dd4aa831::t_ea88f9581147e5 1-13
+src/features/entries/components/useOpenEntryDetail.ts
+  s_04ed55dd4aa831::t_a16652d556d97a 1-16
+src/features/entries/hooks/useNewEntryShortcut.ts
+  s_04ed55dd4aa831::t_2e5940aa95ab8c 4,6,16
+src/features/entries/index.ts
+  s_04ed55dd4aa831::t_faf5addb83b0c2 4-5,21
+src/features/entries/pages/EntriesPage.module.css
+  s_04ed55dd4aa831::t_951d964f039f3b 1-18
+src/features/entries/pages/EntriesPage.test.tsx
+  s_04ed55dd4aa831::t_e2eb3effaf6992 1-277
+src/features/entries/pages/EntriesPage.tsx
+  s_04ed55dd4aa831::t_8006e4d55148a0 1-91
+openspec/decisions/adr-0003-listado-de-entradas-useinfinitequery-con-criterios.md
+  s_04ed55dd4aa831::t_8391e8483b6bb3 1-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "40889220d0e6c32c4e1694f6bdcddc5b378b5b37",
+  "prompts": {},
+  "sessions": {
+    "s_04ed55dd4aa831": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d5b6b2e-716c-4bb4-984a-bead20414915",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

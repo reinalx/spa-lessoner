@@ -1,0 +1,61 @@
+src/app/router.tsx
+  s_04ed55dd4aa831::t_60da1c3245fc5c 2-6,13,23,65-70
+src/features/entries/components/DiscardDialog.tsx
+  s_04ed55dd4aa831::t_c9d444120af638 1-78
+src/features/entries/components/EntryDetail.module.css
+  s_04ed55dd4aa831::t_c8fc66a72ad1f4 1-382
+src/features/entries/components/EntryDetailContent.tsx
+  s_04ed55dd4aa831::t_c5953676bf0c96 1-175
+src/features/entries/components/EntryDetailEditor.tsx
+  s_04ed55dd4aa831::t_c5411fca110e56 1-137
+src/features/entries/components/EntryDetailFrame.tsx
+  s_04ed55dd4aa831::t_26104795c6d1de 1-85
+src/features/entries/components/EntryDetailHeader.tsx
+  s_04ed55dd4aa831::t_dad3d8c6bc6f0b 1-35
+src/features/entries/components/EntryDetailRoute.test.tsx
+  s_04ed55dd4aa831::t_c243690573d7a4 1-475
+src/features/entries/components/EntryDetailRoute.tsx
+  s_04ed55dd4aa831::t_8e64f56ab2aad2 1-63
+src/features/entries/components/EntryDetailSkeleton.tsx
+  s_04ed55dd4aa831::t_9f6d8cd2e1628c 1-43
+src/features/entries/components/EntryDetailView.tsx
+  s_04ed55dd4aa831::t_d1974eebe3beb0 1-141
+src/features/entries/components/EntryList.tsx
+  s_04ed55dd4aa831::t_25575d10efc237 16,26,39
+src/features/entries/components/EntryLogCard.tsx
+  s_04ed55dd4aa831::t_3ceffeb756259f 23,39
+src/features/entries/components/EntryLogTable.module.css
+  s_04ed55dd4aa831::t_0838b178c13056 39-42
+src/features/entries/components/EntryLogTable.tsx
+  s_04ed55dd4aa831::t_dc6809cbad3ffe 21,29,53,69,73,75,78,94
+src/features/entries/components/useOpenEntryDetail.ts
+  s_04ed55dd4aa831::t_98de92258f5f6b 2-3,9,11,15,17-18
+src/features/entries/hooks/useEntryDetail.test.tsx
+  s_04ed55dd4aa831::t_1655514e039e4e 29,37
+src/features/entries/hooks/useEntryDetailKeys.ts
+  s_04ed55dd4aa831::t_3917cac298893f 1-69
+src/features/entries/index.ts
+  s_04ed55dd4aa831::t_205066b022dd8c 45-46
+src/features/entries/model/entryListContext.ts
+  s_04ed55dd4aa831::t_6d8511a5c8612e 1-19
+src/features/entries/pages/EntriesPage.tsx
+  s_04ed55dd4aa831::t_f4970506f282dd 2,7,10,12,22-29,33-39,44-49,51,80-81
+src/features/entries/testing/entriesHandlers.ts
+  s_04ed55dd4aa831::t_dd038a48f46b04 202,204-206
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "55e217985068ab909492b838c11062b8b784acc8",
+  "prompts": {},
+  "sessions": {
+    "s_04ed55dd4aa831": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d5b6b2e-716c-4bb4-984a-bead20414915",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
