@@ -1,0 +1,21 @@
+.bar {
+  grid-area: topbar;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px 8px 4px;
+}
+
+.back {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+}

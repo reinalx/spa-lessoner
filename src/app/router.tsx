@@ -1,6 +1,7 @@
 import { createBrowserRouter, type RouteObject } from 'react-router'
 import {
   ENTRY_DETAIL_PATH,
+  EntriesHeader,
   EntriesPage,
   EntryDetailRoute,
   EntryFiltersButton,
@@ -60,6 +61,12 @@ export const routes: RouteObject[] = [
                   <EntrySearchButton />
                   <EntryFiltersButton classFilter={classSessionFilterSlot} />
                 </>
+              ),
+              renderHeader: (header) => (
+                <EntriesHeader
+                  fallback={header}
+                  filtersAction={<EntryFiltersButton classFilter={classSessionFilterSlot} />}
+                />
               ),
             } satisfies RouteHandle,
             element: (

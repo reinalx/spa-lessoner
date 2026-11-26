@@ -6,6 +6,7 @@ import { isActive, NAVIGATION } from './navigation'
 import {
   useDesktopOnlySessionIndicator,
   useHeaderAction,
+  useHeaderRenderer,
   useMobileChromeHidden,
   useOwnHeader,
   useSectionTitle,
@@ -23,10 +24,24 @@ export function AppLayout({ primaryAction, activeSession, pendingIndicator }: Ap
   const { pathname } = useLocation()
   const ownHeader = useOwnHeader()
   const headerAction = useHeaderAction()
+  const renderHeader = useHeaderRenderer()
   const desktopOnlySession = useDesktopOnlySessionIndicator()
   const mobileChromeHidden = useMobileChromeHidden()
   const desktop = useMediaQuery(DESKTOP_QUERY)
   const showChrome = desktop || !mobileChromeHidden
+  const header = (
+    <header className={styles.topbar}>
+      <h1 className={styles.title}>{title}</h1>
+      <div className={styles.actions}>
+        {headerAction}
+        <div className={styles.more}>
+          <Menu label="Más opciones" icon={<Icon name="more" strokeWidth={3} />}>
+            {(close) => <LogoutMenuItem onFailure={close} />}
+          </Menu>
+        </div>
+      </div>
+    </header>
+  )
 
   return (
     <div
@@ -37,19 +52,7 @@ export function AppLayout({ primaryAction, activeSession, pendingIndicator }: Ap
       <div className={styles.brand}>
         <BrandMark />
       </div>
-      {!ownHeader && (
-        <header className={styles.topbar}>
-          <h1 className={styles.title}>{title}</h1>
-          <div className={styles.actions}>
-            {headerAction}
-            <div className={styles.more}>
-              <Menu label="Más opciones" icon={<Icon name="more" strokeWidth={3} />}>
-                {(close) => <LogoutMenuItem onFailure={close} />}
-              </Menu>
-            </div>
-          </div>
-        </header>
-      )}
+      {!ownHeader && (renderHeader?.(header) ?? header)}
       {primaryAction && showChrome && <div className={styles.action}>{primaryAction}</div>}
       {showChrome && (
         <nav className={styles.nav} aria-label="Principal">
