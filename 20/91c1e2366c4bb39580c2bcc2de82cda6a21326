@@ -1,0 +1,53 @@
+src/features/entries/components/EntryList.tsx
+  s_497de1884ff544::t_2c3875beb2de21 2,18,29,43,51-56
+src/features/entries/components/EntryLogCard.tsx
+  s_497de1884ff544::t_c2bd149767899c 2,4,6,11,21,24,47,50-54,56-61
+src/features/entries/components/EntryLogTable.tsx
+  s_497de1884ff544::t_d68bc172cc4af0 2,4,9,13,27,36,61,78,81,105,116-120,125,130
+src/features/entries/components/OriginalText.tsx
+  s_497de1884ff544::t_ae8f5422e78da4 1-13
+src/features/entries/components/searchHighlights.test.tsx
+  s_497de1884ff544::t_57186cced8578f 1-120
+src/shared/ui/HighlightedText.test.tsx
+  s_497de1884ff544::t_dd918b2cd9d2c3 1-63
+src/shared/ui/HighlightedText.tsx
+  s_497de1884ff544::t_10a5b02974739f 1-39
+src/shared/ui/index.ts
+  s_497de1884ff544::t_072c165fe71dcb 11-12,28
+src/shared/ui/textRanges.ts
+  s_497de1884ff544::t_011777bd9b32ba 1-8
+src/features/entries/components/CorrectedPhrase.tsx
+  s_507ad13b65df4d::t_bd0ad1d07f6799 1,5-11,13-14,18-24
+src/features/tags/components/TagChip.tsx
+  s_507ad13b65df4d::t_c284baf4cda59b 1,5-12
+src/features/tags/components/TagList.tsx
+  s_507ad13b65df4d::t_37ad71358a0753 1,6-11,18
+src/shared/ui/Chip.tsx
+  s_507ad13b65df4d::t_bbdb7e52c3b5b5 1,11
+src/shared/ui/HighlightedText.module.css
+  s_507ad13b65df4d::t_84258349624b04 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2091c1e2366c4bb39580c2bcc2de82cda6a21326",
+  "prompts": {},
+  "sessions": {
+    "s_497de1884ff544": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_de8dc8c04ffepGnOsuwG1EpIf6",
+        "model": "gemini-4-carbon"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    },
+    "s_507ad13b65df4d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_507ad13b65df4d",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
