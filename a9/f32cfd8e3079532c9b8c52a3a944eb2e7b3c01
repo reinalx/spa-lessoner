@@ -1,0 +1,25 @@
+src/features/entries/model/entryFilterLabels.ts
+  s_ba1d322841315f::t_3cad2c41651131 28,45,49,54,59
+src/features/entries/model/entryFilters.ts
+  s_ba1d322841315f::t_a16072d98880b9 66
+src/features/entries/model/entryList.test.ts
+  s_ba1d322841315f::t_cf4fe621d6ef0d 39
+src/features/entries/model/entryList.ts
+  s_ba1d322841315f::t_9101c75214da92 21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a9f32cfd8e3079532c9b8c52a3a944eb2e7b3c01",
+  "prompts": {},
+  "sessions": {
+    "s_ba1d322841315f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_ba1d322841315f",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
