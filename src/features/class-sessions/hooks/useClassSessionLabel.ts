@@ -1,4 +1,5 @@
 import { useQueryClient, type InfiniteData, type QueryClient } from '@tanstack/react-query'
+import { ApiError } from '@/shared/api/ApiError'
 import type { ClassSessionPage, ClassSessionSummary } from '../api/classSessionsApi'
 import { activeClassSessionKey, classSessionsKey, type ClassSession } from '../model/classSession'
 import { classSessionSummaryKey } from '../model/classSessionSummary'
@@ -27,5 +28,6 @@ export function useClassSessionLabel(id: string | null) {
     session: cached ?? summary.data?.session,
     loading: summary.isLoading,
     failed: summary.isError,
+    missing: summary.error instanceof ApiError && summary.error.status === 404,
   }
 }

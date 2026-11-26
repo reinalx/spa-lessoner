@@ -7,11 +7,18 @@ import { deviceTimeZone } from '../model/time'
 import styles from './ClassSessionOptions.module.css'
 
 interface ClassSessionOptionsProps {
-  value: string | null
+  value: string | null | undefined
   onSelect: (classSessionId: string | null) => void
+  label?: string
+  allOption?: { selected: boolean; onSelect: () => void }
 }
 
-export function ClassSessionOptions({ value, onSelect }: ClassSessionOptionsProps) {
+export function ClassSessionOptions({
+  value,
+  onSelect,
+  label = '¿De qué clase es?',
+  allOption,
+}: ClassSessionOptionsProps) {
   const list = useClassSessionList()
   const listbox = useRef<HTMLDivElement>(null)
   const groups = useMemo(
@@ -48,10 +55,15 @@ export function ClassSessionOptions({ value, onSelect }: ClassSessionOptionsProp
       <div
         ref={listbox}
         role="listbox"
-        aria-label="¿De qué clase es?"
+        aria-label={label}
         className={styles.listbox}
         onKeyDown={handleKeyDown}
       >
+        {allOption && (
+          <Option selected={allOption.selected} onSelect={allOption.onSelect}>
+            <span className={styles.name}>Todas las clases</span>
+          </Option>
+        )}
         <Option
           selected={value === null}
           onSelect={() => {

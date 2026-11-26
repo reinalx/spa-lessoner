@@ -30,6 +30,12 @@ export { editEntry, type Entry, type EntryType } from './api/entriesApi'
 export { pendingGaps, type PendingGaps } from './model/pendingGaps'
 export { entryKind, type EntryKind } from './model/entryKind'
 export type { ClassFieldProps, ClassFieldSlot } from './model/classFieldSlot'
+export type {
+  ClassFilterProps,
+  ClassFilterSlot,
+  ClassFilterValueProps,
+} from './model/classFilterSlot'
+export { NO_CLASS_SESSION } from './model/entryFilters'
 export { usePendingCount } from './hooks/usePendingCount'
 export { usePendingEntries } from './hooks/usePendingEntries'
 export { useRecordCompletedEntry } from './hooks/useRecordCompletedEntry'
