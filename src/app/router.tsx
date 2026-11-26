@@ -3,6 +3,7 @@ import {
   ENTRY_DETAIL_PATH,
   EntriesPage,
   EntryDetailRoute,
+  EntryFiltersButton,
   EntrySearchButton,
   PENDING_ENTRIES_PATH,
   PendingBanner,
@@ -20,6 +21,7 @@ import {
   ClassSessionsPage,
   PendingEntryStamp,
   classSessionFieldSlot,
+  classSessionFilterSlot,
   entryClassSlot,
 } from '@/features/class-sessions'
 import { AppLayout } from './layout/AppLayout'
@@ -53,11 +55,17 @@ export const routes: RouteObject[] = [
             path: '',
             handle: {
               title: 'Registros',
-              headerAction: <EntrySearchButton />,
+              headerAction: (
+                <>
+                  <EntrySearchButton />
+                  <EntryFiltersButton classFilter={classSessionFilterSlot} />
+                </>
+              ),
             } satisfies RouteHandle,
             element: (
               <EntriesPage
                 renderClassField={classSessionFieldSlot}
+                classFilter={classSessionFilterSlot}
                 emptyAction={<EntryAction variant="inline" />}
                 banner={<PendingBanner />}
               />
