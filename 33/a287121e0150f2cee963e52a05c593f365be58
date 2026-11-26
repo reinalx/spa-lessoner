@@ -1,0 +1,33 @@
+src/app/router.tsx
+  s_497de1884ff544::t_5d815ca80e91c8 6,24,58-63,68
+src/features/entries/index.ts
+  s_497de1884ff544::t_2e655d62886494 6
+src/app/filterEntries.test.tsx
+  s_732e44452a9798::t_f9b5194870d4d8 1-376
+src/features/entries/pages/EntriesPage.tsx
+  s_732e44452a9798::t_95396550b48f52 4-5,10,12-14,16-18,26,31-44,54-70,76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "33a287121e0150f2cee963e52a05c593f365be58",
+  "prompts": {},
+  "sessions": {
+    "s_497de1884ff544": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_de8dc8c04ffepGnOsuwG1EpIf6",
+        "model": "gemini-4-carbon"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    },
+    "s_732e44452a9798": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_732e44452a9798",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
