@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { cx } from './cx'
 import { Icon, type IconName } from './Icon'
 import styles from './EmptyState.module.css'
 
@@ -7,12 +8,21 @@ interface EmptyStateProps {
   title: string
   description: string
   action?: ReactNode
+  tone?: 'marker' | 'neutral'
+  className?: string
 }
 
-export function EmptyState({ icon, title, description, action }: EmptyStateProps) {
+export function EmptyState({
+  icon,
+  title,
+  description,
+  action,
+  tone = 'marker',
+  className,
+}: EmptyStateProps) {
   return (
-    <div className={styles.empty}>
-      <div className={styles.icon}>
+    <div className={cx(styles.empty, className)}>
+      <div className={cx(styles.icon, tone === 'neutral' && styles.neutral)}>
         <Icon name={icon} size={30} />
       </div>
       <h2 className={styles.title}>{title}</h2>
