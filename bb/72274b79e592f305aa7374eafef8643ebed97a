@@ -1,0 +1,25 @@
+openspec/changes/19-buscar-entradas/design.md
+  s_b1848323fb8238::t_ed5a76bbdabf7e 1-177
+openspec/changes/19-buscar-entradas/proposal.md
+  s_b1848323fb8238::t_2fd1465cf38a45 1-66
+openspec/changes/19-buscar-entradas/specs/entries/spec.md
+  s_b1848323fb8238::t_965af69a2b4c48 1-123
+openspec/changes/19-buscar-entradas/tasks.md
+  s_b1848323fb8238::t_ff2a5a0438c665 1-63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "bb72274b79e592f305aa7374eafef8643ebed97a",
+  "prompts": {},
+  "sessions": {
+    "s_b1848323fb8238": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_b1848323fb8238",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
