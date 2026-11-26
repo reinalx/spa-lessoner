@@ -1,0 +1,53 @@
+src/shared/ui/Chip.module.css
+  s_497de1884ff544::t_3b37918a8f53e1 27-38
+src/shared/ui/Chip.test.tsx
+  s_497de1884ff544::t_07b9f721fdfc1e 18-26
+src/shared/ui/Chip.tsx
+  s_497de1884ff544::t_0f847eedb06f42 24,32,40,47
+src/shared/ui/EmptyState.module.css
+  s_497de1884ff544::t_241c936861825c 23-27
+src/shared/ui/EmptyState.tsx
+  s_497de1884ff544::t_027dbad1316d9f 2,11-12,15-22,24-25
+src/shared/ui/SegmentedControl.module.css
+  s_497de1884ff544::t_3f6cdc30cb713f 1-38
+src/shared/ui/SegmentedControl.test.tsx
+  s_497de1884ff544::t_268b6e7c337b9f 1-67
+src/shared/ui/Sheet.module.css
+  s_497de1884ff544::t_091b7f4dd160d3 81-116
+src/shared/ui/Sheet.test.tsx
+  s_497de1884ff544::t_8a58fccfc1bbf1 93-106
+src/shared/ui/Sheet.tsx
+  s_497de1884ff544::t_7d39e07836a18a 10,16,30,50,63,86
+src/shared/ui/Switch.module.css
+  s_497de1884ff544::t_1e1d15a3019fab 1-32
+src/shared/ui/Switch.tsx
+  s_497de1884ff544::t_fb383891a226b6 1-25
+src/shared/ui/index.ts
+  s_497de1884ff544::t_b1e37ffa11b7d2 17,21
+src/shared/ui/SegmentedControl.tsx
+  s_2f7615e2685b89::t_b3e4fa6c1382bb 1-75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "8fea1141043033a0fc63431a2e6c9a919883b04a",
+  "prompts": {},
+  "sessions": {
+    "s_2f7615e2685b89": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_2f7615e2685b89",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    },
+    "s_497de1884ff544": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_de8dc8c04ffepGnOsuwG1EpIf6",
+        "model": "gemini-4-carbon"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
