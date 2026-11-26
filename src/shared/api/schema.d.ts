@@ -456,6 +456,29 @@ export interface components {
             totalElements: number;
             /** Format: int32 */
             totalPages: number;
+            /** @description Only when q is sent: one element per entry in items, in the same order, with the ranges that match the search. */
+            highlights?: components["schemas"]["EntryHighlight"][];
+        };
+        EntryHighlight: {
+            /** Format: uuid */
+            entryId: string;
+            originalText: components["schemas"]["TextRange"][];
+            correctedText: components["schemas"]["TextRange"][];
+            explanation: components["schemas"]["TextRange"][];
+            /** @description Only the tags whose name matches */
+            tags: components["schemas"]["TagHighlight"][];
+        };
+        TagHighlight: {
+            /** Format: uuid */
+            tagId: string;
+            ranges: components["schemas"]["TextRange"][];
+        };
+        /** @description UTF-16 code unit offsets in the text as returned; start inclusive, end exclusive */
+        TextRange: {
+            /** Format: int32 */
+            start: number;
+            /** Format: int32 */
+            end: number;
         };
         PendingEntryCount: {
             /**
@@ -772,6 +795,8 @@ export interface operations {
                 tagId?: string[];
                 /** @description Only entries of this class session, or none for the entries without a class session. Unknown class sessions match nothing. */
                 classSession?: string;
+                /** @description Text to search in the original sentence, the correct form, the explanation, the tag names and the class session title. Case and accent insensitive, tolerant to small typos. Trimmed and with inner spaces collapsed; it must then have between 2 and 100 characters. */
+                q?: string;
             };
             header?: never;
             path?: never;
