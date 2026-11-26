@@ -73,7 +73,7 @@ export interface paths {
         };
         /**
          * List the entries
-         * @description Every entry of the authenticated owner, from any class session or none, most recent first (occurredAt, then createdAt, then id, all descending). The order is fixed.
+         * @description Every entry of the authenticated owner, from any class session or none, most recent first (occurredAt, then createdAt, then id, all descending). The order is fixed. Every filter is optional and they combine: an entry is listed only when it matches all the filters sent.
          */
         get: operations["listEntries"];
         put?: never;
@@ -436,6 +436,12 @@ export interface components {
             /** Format: date-time */
             updatedAt: string;
         };
+        /** @description An entry with the class session it belongs to */
+        EntryDetail: {
+            entry: components["schemas"]["Entry"];
+            /** @description Class session of the entry (the one in entry.classSessionId), or null when it has none */
+            classSession: components["schemas"]["ClassSession"] | null;
+        };
         EntryPage: {
             /** @description Entries of the page, most recent first (occurredAt, then createdAt, then id, all descending) */
             items: components["schemas"]["Entry"][];
@@ -445,7 +451,7 @@ export interface components {
             size: number;
             /**
              * Format: int64
-             * @description Entries of the owner that match the request
+             * @description Entries of the owner that match all the filters of the request
              */
             totalElements: number;
             /** Format: int32 */
@@ -457,12 +463,6 @@ export interface components {
              * @description Pending entries of the owner
              */
             count: number;
-        };
-        /** @description An entry with the class session it belongs to */
-        EntryDetail: {
-            entry: components["schemas"]["Entry"];
-            /** @description Class session of the entry (the one in entry.classSessionId), or null when it has none */
-            classSession: components["schemas"]["ClassSession"] | null;
         };
         /**
          * @description Key of the tag palette. The SPA maps each key to its background and text colors; the API never sends colors.
@@ -760,6 +760,18 @@ export interface operations {
                 size?: number;
                 /** @description true lists only the pending entries (without explanation or without tags), false only the complete ones. Without it, every entry. The order is the same. */
                 pending?: boolean;
+                /** @description Only entries that happened on this day or later, in timeZone. Requires timeZone. Together with occurredTo it cannot be later than it. */
+                occurredFrom?: string;
+                /** @description Only entries that happened on this day or earlier, in timeZone. Requires timeZone. */
+                occurredTo?: string;
+                /** @description IANA region time zone of the client, used to read occurredFrom and occurredTo. Ignored without them. */
+                timeZone?: string;
+                /** @description Only entries of this type. */
+                type?: components["schemas"]["EntryType"];
+                /** @description Only entries that have at least one of these tags. Unknown tags match nothing. */
+                tagId?: string[];
+                /** @description Only entries of this class session, or none for the entries without a class session. Unknown class sessions match nothing. */
+                classSession?: string;
             };
             header?: never;
             path?: never;
