@@ -16,3 +16,10 @@
     padding-top: var(--space-7);
   }
 }
+
+.count {
+  margin: 0;
+  padding: 0 4px;
+  color: var(--color-ink-soft);
+  font-size: 14px;
+}
