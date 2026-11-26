@@ -1,0 +1,53 @@
+src/app/layout/AppLayout.tsx
+  s_497de1884ff544::t_e160ea8351d0cc 9,27,32-44,55
+src/app/layout/routeHandle.ts
+  s_497de1884ff544::t_dc349804c8dab2 7,23-27
+src/app/router.tsx
+  s_497de1884ff544::t_9a56eea6efb40d 4,65-70
+src/features/entries/components/EntriesHeader.tsx
+  s_497de1884ff544::t_b71bf1879cb298 1-17
+src/features/entries/components/EntrySearchBar.module.css
+  s_497de1884ff544::t_dd02de1e7b50ae 1-21
+src/features/entries/components/EntrySearchBar.tsx
+  s_497de1884ff544::t_6bdec47ebe6cb8 1-25
+src/features/entries/components/EntrySearchButton.tsx
+  s_497de1884ff544::t_05a9af339c40ac 1-4,8-19,21-27
+src/features/entries/components/EntrySearchField.tsx
+  s_497de1884ff544::t_ad70d592ca4002 1-12
+src/features/entries/components/SearchField.test.tsx
+  s_497de1884ff544::t_6288246e50c969 1-51
+src/features/entries/components/SearchField.tsx
+  s_497de1884ff544::t_275c57a1b36d51 1-62
+src/features/entries/hooks/useSearchShortcut.ts
+  s_497de1884ff544::t_31a65d043cf1a5 1-16
+src/features/entries/index.ts
+  s_497de1884ff544::t_7580c14ca3bbcb 5
+src/features/entries/model/searchShortcut.ts
+  s_497de1884ff544::t_66122f6c1ea51b 1-11
+src/features/entries/components/SearchField.module.css
+  s_c0eaba1f671253::t_afd39810ccefa8 1-87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5f8122ce6fce514021780d16eef59be163979c62",
+  "prompts": {},
+  "sessions": {
+    "s_497de1884ff544": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_de8dc8c04ffepGnOsuwG1EpIf6",
+        "model": "gemini-4-carbon"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    },
+    "s_c0eaba1f671253": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_c0eaba1f671253",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
