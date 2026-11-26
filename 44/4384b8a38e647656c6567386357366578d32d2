@@ -1,0 +1,21 @@
+src/features/entries/api/entriesApi.test.ts
+  s_ac4ca7cb64a1ce::t_3c572767849f6d 11,120-160
+src/features/entries/testing/entriesHandlers.ts
+  s_ac4ca7cb64a1ce::t_a02285ce678747 95-117,189
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "444384b8a38e647656c6567386357366578d32d2",
+  "prompts": {},
+  "sessions": {
+    "s_ac4ca7cb64a1ce": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_ac4ca7cb64a1ce",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
