@@ -1,14 +1,16 @@
 import { Link } from 'react-router'
-import { Badge, ClampedText, cx } from '@/shared/ui'
+import { Badge, ClampedText, HighlightedText, cx } from '@/shared/ui'
 import { TagList } from '@/features/tags'
-import type { Entry } from '../api/entriesApi'
+import type { Entry, EntryHighlight } from '../api/entriesApi'
 import { useDeleteEntry } from '../hooks/useDeleteEntry'
 import type { ClassFieldSlot } from '../model/classFieldSlot'
 import { tableDate } from '../model/entryDates'
 import { isDeleteShortcut } from '../model/deleteShortcut'
+import { tagHighlights } from '../model/entryHighlights'
 import { entryKind } from '../model/entryKind'
 import { entryDetailPath } from '../paths'
 import { CorrectedPhrase } from './CorrectedPhrase'
+import { OriginalText } from './OriginalText'
 import { EntryKindBadge } from './EntryKindBadge'
 import { EntryLogRowSkeleton } from './EntryLogSkeletons'
 import { EntryOptions } from './EntryOptions'
@@ -22,6 +24,7 @@ interface EntryLogTableProps {
   skeletonRows?: number
   selectedId?: string
   renderClassField?: ClassFieldSlot
+  highlights?: ReadonlyMap<string, EntryHighlight>
 }
 
 export function EntryLogTable({
@@ -30,6 +33,7 @@ export function EntryLogTable({
   skeletonRows = 0,
   selectedId,
   renderClassField,
+  highlights,
 }: EntryLogTableProps) {
   return (
     <div className={styles.scroll} role="region" aria-label="Entradas" tabIndex={0}>
@@ -54,6 +58,7 @@ export function EntryLogTable({
               now={now}
               selected={entry.id === selectedId}
               renderClassField={renderClassField}
+              highlight={highlights?.get(entry.id)}
             />
           ))}
           {Array.from({ length: skeletonRows }, (_, index) => (
@@ -70,9 +75,10 @@ interface EntryLogRowProps {
   now: Date
   selected: boolean
   renderClassField?: ClassFieldSlot
+  highlight?: EntryHighlight
 }
 
-function EntryLogRow({ entry, now, selected, renderClassField }: EntryLogRowProps) {
+function EntryLogRow({ entry, now, selected, renderClassField, highlight }: EntryLogRowProps) {
   const kind = entryKind(entry)
   const { open, replace } = useOpenEntryDetail(entry.id)
   const deleteEntry = useDeleteEntry()
@@ -96,7 +102,7 @@ function EntryLogRow({ entry, now, selected, renderClassField }: EntryLogRowProp
       </td>
       <td className={cx(text.said, styles.phrase, text[kind])}>
         <ClampedText lines={3} tooltip={entry.originalText}>
-          {kind === 'error' ? <del>{entry.originalText}</del> : entry.originalText}
+          <OriginalText entry={entry} highlight={highlight} />
         </ClampedText>
       </td>
       <td className={cx(text.correct, styles.phrase)}>
@@ -107,17 +113,21 @@ function EntryLogRow({ entry, now, selected, renderClassField }: EntryLogRowProp
           aria-label={`Ver el detalle: ${entry.correctedText}`}
         >
           <ClampedText lines={3} tooltip={entry.correctedText} focusable={false}>
-            <CorrectedPhrase original={entry.originalText} corrected={entry.correctedText} />
+            <CorrectedPhrase
+              original={entry.originalText}
+              corrected={entry.correctedText}
+              ranges={highlight?.correctedText}
+            />
           </ClampedText>
         </Link>
         {entry.explanation && (
           <ClampedText lines={3} tooltip={entry.explanation} className={styles.explanation}>
-            {entry.explanation}
+            <HighlightedText text={entry.explanation} ranges={highlight?.explanation} />
           </ClampedText>
         )}
       </td>
       <td className={styles.tags}>
-        <TagList tags={entry.tags} />
+        <TagList tags={entry.tags} highlights={tagHighlights(highlight)} />
       </td>
       <td className={styles.actions}>
         <EntryOptions entry={entry} renderClassField={renderClassField} />

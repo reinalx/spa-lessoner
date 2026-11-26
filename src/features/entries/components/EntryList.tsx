@@ -1,5 +1,5 @@
 import { LoadFailure, DESKTOP_QUERY, useMediaQuery, useOnVisible } from '@/shared/ui'
-import type { Entry } from '../api/entriesApi'
+import type { Entry, EntryHighlight } from '../api/entriesApi'
 import type { ClassFieldSlot } from '../model/classFieldSlot'
 import { groupByDay } from '../model/entryDates'
 import { EntryLogCard } from './EntryLogCard'
@@ -15,6 +15,7 @@ interface EntryListProps {
   onLoadMore: () => void
   selectedId?: string
   renderClassField?: ClassFieldSlot
+  highlights?: ReadonlyMap<string, EntryHighlight>
 }
 
 export function EntryList({
@@ -25,6 +26,7 @@ export function EntryList({
   onLoadMore,
   selectedId,
   renderClassField,
+  highlights,
 }: EntryListProps) {
   const desktop = useMediaQuery(DESKTOP_QUERY)
   const now = new Date()
@@ -38,6 +40,7 @@ export function EntryList({
           skeletonRows={loadingMore ? 1 : 0}
           selectedId={selectedId}
           renderClassField={renderClassField}
+          highlights={highlights}
         />
       ) : (
         groupByDay(entries, now).map((group) => (
@@ -45,7 +48,12 @@ export function EntryList({
             <h2 className={styles.day}>{group.label}</h2>
             <div className={styles.cards}>
               {group.items.map((entry) => (
-                <EntryLogCard key={entry.id} entry={entry} renderClassField={renderClassField} />
+                <EntryLogCard
+                  key={entry.id}
+                  entry={entry}
+                  renderClassField={renderClassField}
+                  highlight={highlights?.get(entry.id)}
+                />
               ))}
             </div>
           </section>
