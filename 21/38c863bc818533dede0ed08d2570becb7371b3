@@ -1,0 +1,23 @@
+src/features/entries/hooks/entryFilterHooks.test.tsx
+  s_9eeaaf18d2881f::t_3fc84017788804 1-89
+src/features/entries/hooks/useEntryCount.ts
+  s_9eeaaf18d2881f::t_5086e3928a2e02 1-20
+src/features/entries/hooks/usePruneMissingFilters.ts
+  s_9eeaaf18d2881f::t_d107d0cdf8d72c 1-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2138c863bc818533dede0ed08d2570becb7371b3",
+  "prompts": {},
+  "sessions": {
+    "s_9eeaaf18d2881f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_9eeaaf18d2881f",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
