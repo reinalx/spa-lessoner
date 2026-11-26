@@ -1,0 +1,19 @@
+openspec/changes/18-filtrar-entradas/tasks.md
+  s_cf32497ca8dc78::t_f058f05294d923 3,7,12,14,20,23,29,36,40,44,49,57,73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "bfc399a7356c63e6d184e5e9734089b7a6cc63d5",
+  "prompts": {},
+  "sessions": {
+    "s_cf32497ca8dc78": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_cf32497ca8dc78",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
