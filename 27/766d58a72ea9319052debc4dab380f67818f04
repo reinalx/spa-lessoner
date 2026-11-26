@@ -1,0 +1,19 @@
+src/features/entries/testing/entriesHandlers.ts
+  s_497de1884ff544::t_708dceefb56c9c 7-8,120-196,263-280,283,285
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "27766d58a72ea9319052debc4dab380f67818f04",
+  "prompts": {},
+  "sessions": {
+    "s_497de1884ff544": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_de8dc8c04ffepGnOsuwG1EpIf6",
+        "model": "gemini-4-carbon"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
