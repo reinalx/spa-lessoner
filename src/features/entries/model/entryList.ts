@@ -18,7 +18,7 @@ export function entryListQuery(
   size: number,
 ): EntryListQuery {
   const given = Object.entries(criteria).filter(
-    ([, value]) => value !== undefined && !(Array.isArray(value) && value.length === 0),
+    ([, value]) => !(Array.isArray(value) && !value.length),
   )
   return { ...Object.fromEntries(given), page, size }
 }

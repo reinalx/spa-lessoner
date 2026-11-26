@@ -63,7 +63,7 @@ interface Day {
 }
 
 function today(now: Date, timeZone: string): Day {
-  const [year, month, day] = new Intl.DateTimeFormat('en-CA', { timeZone })
+  const [year = 0, month = 1, day = 1] = new Intl.DateTimeFormat('en-CA', { timeZone })
     .format(now)
     .split('-')
     .map(Number)

@@ -25,8 +25,7 @@ export const PENDING_LABEL = 'Pendientes'
 export const TAGS_HELP = 'Salen las que tengan cualquiera de las elegidas.'
 
 function calendarDay(isoDay: string): Date {
-  const [year, month, day] = isoDay.split('-').map(Number)
-  return new Date(year, month - 1, day)
+  return new Date(`${isoDay}T00:00:00`)
 }
 
 export function periodLabel(period: PeriodFilter): string {
@@ -43,19 +42,19 @@ export function tagsLabel(
 ): string {
   const first = catalog.find(({ id }) => tagIds.includes(id))
   if (!first) return FILTER_NAMES.tags
-  return tagIds.length > 1 ? `${first.name} +${tagIds.length - 1}` : first.name
+  return tagIds.length > 1 ? `${first.name} +${String(tagIds.length - 1)}` : first.name
 }
 
 export function entryCountLabel(count: number): string {
-  return count === 1 ? '1 entrada' : `${count} entradas`
+  return count === 1 ? '1 entrada' : `${String(count)} entradas`
 }
 
 export function seeEntriesLabel(count: number): string {
   if (count === 0) return 'Ninguna entrada'
-  return count === 1 ? 'Ver 1 entrada' : `Ver ${count} entradas`
+  return count === 1 ? 'Ver 1 entrada' : `Ver ${String(count)} entradas`
 }
 
 export function filtersButtonLabel(active: number): string {
   if (active === 0) return 'Filtros'
-  return active === 1 ? 'Filtros, 1 activo' : `Filtros, ${active} activos`
+  return active === 1 ? 'Filtros, 1 activo' : `Filtros, ${String(active)} activos`
 }

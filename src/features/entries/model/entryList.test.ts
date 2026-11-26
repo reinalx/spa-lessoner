@@ -36,7 +36,7 @@ describe('entry list', () => {
 
   it('asks without filters exactly as the unfiltered list does', () => {
     expect(entryListQuery({}, 0, 20)).toEqual({ page: 0, size: 20 })
-    expect(entryListQuery({ tagId: [], type: undefined }, 1, 20)).toEqual({ page: 1, size: 20 })
+    expect(entryListQuery({ tagId: [] }, 1, 20)).toEqual({ page: 1, size: 20 })
   })
 
   it('sends every filter given with the names of the contract', () => {
