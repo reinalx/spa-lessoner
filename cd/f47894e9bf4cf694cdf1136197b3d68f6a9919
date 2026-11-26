@@ -1,0 +1,21 @@
+src/features/entries/hooks/useEntryList.test.tsx
+  s_c63a55b7ce4f4d::t_baabac8c7034ad 2,5,11-13,18,21-26,28,30,32,34-37,40-43,45,47,49-51,53-56
+src/features/entries/hooks/useEntryListSearch.test.tsx
+  s_c63a55b7ce4f4d::t_a1acfa57a6e430 1-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "cdf47894e9bf4cf694cdf1136197b3d68f6a9919",
+  "prompts": {},
+  "sessions": {
+    "s_c63a55b7ce4f4d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_c63a55b7ce4f4d",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
