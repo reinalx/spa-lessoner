@@ -1,0 +1,19 @@
+src/features/entries/hooks/useEntryList.test.tsx
+  s_30765db0880559::t_55181199601d25 2,7,11,16-19,22-25,27,29,31,33-34,37-39,41,43,45,47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7f78134f28385e7f5c007bccc777acbe4232df30",
+  "prompts": {},
+  "sessions": {
+    "s_30765db0880559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_30765db0880559",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
