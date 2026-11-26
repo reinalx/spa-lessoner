@@ -1,0 +1,33 @@
+src/features/entries/components/NoSearchMatches.tsx
+  s_497de1884ff544::t_76d55eeb08661e 1-26
+src/features/entries/pages/EntriesPage.module.css
+  s_497de1884ff544::t_13184c8ac77c37 19-25
+src/features/entries/pages/EntriesPage.tsx
+  s_497de1884ff544::t_4d9d35187f2e1d 1,9,11-12,18,20,43-46,50-51,53,68-76,82,92-97,101,104,141
+src/app/searchEntries.test.tsx
+  s_7b86903f253e52::t_2496bbedc7a190 1-300
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "53c2ddc871c1995f3016a95992ada4745f9f4495",
+  "prompts": {},
+  "sessions": {
+    "s_497de1884ff544": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_de8dc8c04ffepGnOsuwG1EpIf6",
+        "model": "gemini-4-carbon"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    },
+    "s_7b86903f253e52": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_7b86903f253e52",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
