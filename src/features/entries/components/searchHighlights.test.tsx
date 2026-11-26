@@ -26,8 +26,11 @@ const highlight: EntryHighlight = {
   tags: [{ tagId: prepositions.id, ranges: [{ start: 0, end: 5 }] }],
 }
 
-function marks(container: HTMLElement) {
-  return Array.from(container.querySelectorAll('mark[class*="match"]'), (mark) => mark.textContent)
+function marks(container: Element | undefined) {
+  return Array.from(
+    container?.querySelectorAll('mark[class*="match"]') ?? [],
+    (mark) => mark.textContent,
+  )
 }
 
 describe('CorrectedPhrase with ranges', () => {
@@ -114,7 +117,7 @@ describe('EntryLogTable with highlights', () => {
     )
     const [, first, second] = screen.getAllByRole('row')
 
-    expect(marks(first as HTMLElement)).toEqual(['expected', 'expected', 'expected', 'Prepo'])
-    expect(marks(second as HTMLElement)).toEqual([])
+    expect(marks(first)).toEqual(['expected', 'expected', 'expected', 'Prepo'])
+    expect(marks(second)).toEqual([])
   })
 })
