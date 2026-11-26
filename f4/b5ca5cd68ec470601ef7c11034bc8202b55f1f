@@ -1,0 +1,25 @@
+src/features/entries/model/entryList.test.ts
+  s_978c2f25ab5495::t_ebd10d42ec8c97 3-9,36-68
+src/features/entries/model/entryList.ts
+  s_978c2f25ab5495::t_542c6b28296c44 6-9,20-23
+src/shared/format/dayMonth.test.ts
+  s_978c2f25ab5495::t_ba533e03519695 1-9
+src/shared/format/dayMonth.ts
+  s_978c2f25ab5495::t_414baed9874956 1-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f4b5ca5cd68ec470601ef7c11034bc8202b55f1f",
+  "prompts": {},
+  "sessions": {
+    "s_978c2f25ab5495": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_978c2f25ab5495",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
