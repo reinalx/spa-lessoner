@@ -1,0 +1,25 @@
+src/features/entries/hooks/useEntryFilters.test.tsx
+  s_dc6b2cf0c97282::t_f245871b50889a 1-45
+src/features/entries/model/entryFiltersStore.ts
+  s_dc6b2cf0c97282::t_39b58c8e8e9b6d 1-41
+src/features/entries/testing/setup.ts
+  s_dc6b2cf0c97282::t_ac2ecd44473fd0 1-6
+vite.config.ts
+  s_dc6b2cf0c97282::t_4a64f108b1d188 45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "87eb575a674bf742af9898d8b9cdb9c747b526d4",
+  "prompts": {},
+  "sessions": {
+    "s_dc6b2cf0c97282": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_dc6b2cf0c97282",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
