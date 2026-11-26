@@ -1,0 +1,61 @@
+src/features/entries/components/NoMatchingEntries.module.css
+  s_497de1884ff544::t_a20f5f1c27ab4e 1-24
+src/features/entries/components/NoMatchingEntries.tsx
+  s_497de1884ff544::t_c860fe78e09787 1-19
+src/features/entries/hooks/useEntryCount.ts
+  s_497de1884ff544::t_4fb6479c7f7dac 5,16
+src/features/entries/hooks/useLastDefined.ts
+  s_497de1884ff544::t_ca7e36cfede6c6 1-7
+src/features/entries/components/ActiveFilters.module.css
+  s_5329f5d1d7d5b2::t_0dc05baa9a9e5b 1-68
+src/features/entries/components/ActiveFilters.tsx
+  s_5329f5d1d7d5b2::t_344ec109ff6ac5 1-69
+src/features/entries/components/CustomRange.module.css
+  s_5329f5d1d7d5b2::t_15263b635b472a 1-45
+src/features/entries/components/CustomRange.tsx
+  s_5329f5d1d7d5b2::t_474fa718aeb35a 1-49
+src/features/entries/components/EntryFilterBar.module.css
+  s_5329f5d1d7d5b2::t_2bf6b5673e13b7 1-102
+src/features/entries/components/EntryFilterBar.tsx
+  s_5329f5d1d7d5b2::t_b83fccd04dc18e 1-249
+src/features/entries/components/EntryFiltersButton.module.css
+  s_5329f5d1d7d5b2::t_0114e9891404e3 1-37
+src/features/entries/components/EntryFiltersButton.tsx
+  s_5329f5d1d7d5b2::t_7e86b819505ff0 1-43
+src/features/entries/components/EntryFiltersSheet.module.css
+  s_5329f5d1d7d5b2::t_161d3581c5eec0 1-103
+src/features/entries/components/EntryFiltersSheet.tsx
+  s_5329f5d1d7d5b2::t_5e3c7c0285aeb4 1-235
+src/features/entries/components/FilterValue.tsx
+  s_5329f5d1d7d5b2::t_81731ce4c5cb79 1-42
+src/features/entries/hooks/useFilterCriteria.ts
+  s_5329f5d1d7d5b2::t_297126e6867c08 1-8
+src/features/entries/model/entryFilterLabels.ts
+  s_5329f5d1d7d5b2::t_397d6476f7f97b 3,11-15
+src/features/entries/model/entryFilters.ts
+  s_5329f5d1d7d5b2::t_7504131e19528d 8-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d24a65e282f2b12b096643685277bcb82cdb267c",
+  "prompts": {},
+  "sessions": {
+    "s_497de1884ff544": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_de8dc8c04ffepGnOsuwG1EpIf6",
+        "model": "gemini-4-carbon"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    },
+    "s_5329f5d1d7d5b2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_5329f5d1d7d5b2",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
