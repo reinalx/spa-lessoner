@@ -5,6 +5,13 @@ export type PeriodPreset = 'week' | 'month' | 'threeMonths'
 export type PeriodFilter =
   { preset: PeriodPreset } | { preset: 'custom'; from: string | null; to: string | null }
 
+export const PERIOD_CHOICES = ['week', 'month', 'threeMonths', 'custom'] as const
+export type PeriodChoice = (typeof PERIOD_CHOICES)[number]
+
+export function periodFor(choice: PeriodChoice): PeriodFilter {
+  return choice === 'custom' ? { preset: 'custom', from: null, to: null } : { preset: choice }
+}
+
 export const NO_CLASS_SESSION = 'none'
 
 export interface EntryFilters {

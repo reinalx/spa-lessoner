@@ -1,11 +1,16 @@
 import { dayMonth } from '@/shared/format/dayMonth'
 import type { EntryType } from '../api/entriesApi'
-import type { PeriodFilter, PeriodPreset } from './entryFilters'
+import type { PeriodChoice, PeriodFilter, PeriodPreset } from './entryFilters'
 
 export const PERIOD_PRESET_LABELS: Record<PeriodPreset, string> = {
   week: 'Esta semana',
   month: 'Este mes',
   threeMonths: 'Últimos 3 meses',
+}
+
+export const PERIOD_CHOICE_LABELS: Record<PeriodChoice, string> = {
+  ...PERIOD_PRESET_LABELS,
+  custom: 'Personalizado',
 }
 
 export const ENTRY_TYPE_LABELS: Record<EntryType, string> = {

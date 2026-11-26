@@ -1,8 +1,8 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import { useState } from 'react'
 import { listEntries } from '../api/entriesApi'
 import { entriesQueryKeys } from '../model/entriesQueryKeys'
 import { entryListQuery, type EntryListCriteria } from '../model/entryList'
+import { useLastDefined } from './useLastDefined'
 
 export function useEntryCount(criteria: EntryListCriteria, known?: number): number | undefined {
   const query = useQuery({
@@ -13,8 +13,5 @@ export function useEntryCount(criteria: EntryListCriteria, known?: number): numb
     enabled: known === undefined,
     staleTime: 30_000,
   })
-  const current = known ?? query.data
-  const [last, setLast] = useState(current)
-  if (current !== undefined && current !== last) setLast(current)
-  return current ?? last
+  return useLastDefined(known ?? query.data)
 }
