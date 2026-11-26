@@ -5,7 +5,7 @@ export const ENTRY_PAGE_SIZE = 20
 
 export type EntryListCriteria = Pick<
   EntryListQuery,
-  'pending' | 'occurredFrom' | 'occurredTo' | 'timeZone' | 'type' | 'tagId' | 'classSession'
+  'pending' | 'occurredFrom' | 'occurredTo' | 'timeZone' | 'type' | 'tagId' | 'classSession' | 'q'
 >
 
 export function entryListKey(criteria: EntryListCriteria, size: number) {
@@ -21,6 +21,10 @@ export function entryListQuery(
     ([, value]) => !(Array.isArray(value) && !value.length),
   )
   return { ...Object.fromEntries(given), page, size }
+}
+
+export function differOnlyInSearch(a: EntryListCriteria, b: EntryListCriteria): boolean {
+  return a.q !== b.q && JSON.stringify({ ...a, q: null }) === JSON.stringify({ ...b, q: null })
 }
 
 export function nextEntryPage(last: EntryPage): number | undefined {

@@ -7,6 +7,8 @@ export type EntryType = components['schemas']['EntryType']
 export type Entry = components['schemas']['Entry']
 export type EntryDetail = components['schemas']['EntryDetail']
 export type EntryPage = components['schemas']['EntryPage']
+export type EntryHighlight = components['schemas']['EntryHighlight']
+export type TextRange = components['schemas']['TextRange']
 export type PendingEntryCount = components['schemas']['PendingEntryCount']
 export type EntryListQuery = NonNullable<paths['/entries']['get']['parameters']['query']>
 
