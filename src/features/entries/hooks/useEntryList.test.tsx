@@ -1,49 +1,58 @@
 import { QueryClientProvider } from '@tanstack/react-query'
-import { renderHook, waitFor } from '@testing-library/react'
+import { act, renderHook, waitFor } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import { describe, expect, it } from 'vitest'
+import { invalidateDependentQueries } from '@/shared/api/dependentQueries'
 import { createTestQueryClient } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
-import type { EntryListCriteria } from '../model/entryList'
 import { entriesHandlers, entry } from '../testing/entriesHandlers'
 import { useEntryList } from './useEntryList'
 
-function renderList(criteria: EntryListCriteria) {
+const entries = (count: number) => Array.from({ length: count }, () => entry())
+
+function renderList() {
   const queryClient = createTestQueryClient()
   const wrapper = ({ children }: { children: ReactNode }) => (
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   )
-  return renderHook((props: EntryListCriteria) => useEntryList(props), {
-    wrapper,
-    initialProps: criteria,
-  })
+  return { queryClient, ...renderHook(() => ({ ...useEntryList() }), { wrapper }) }
 }
 
-describe('useEntryList while searching', () => {
-  it('keeps the previous results while a new search arrives', async () => {
-    server.use(entriesHandlers.list([entry()]))
-    const { result, rerender } = renderList({})
+describe('useEntryList', () => {
+  it('asks for pages of 20, one after another, and no more once the last one arrives', async () => {
+    const pages: string[] = []
+    server.use(entriesHandlers.list(entries(25), (query) => pages.push(query.toString())))
+
+    const { result } = renderList()
     await waitFor(() => {
-      expect(result.current.data).toBeDefined()
+      expect(result.current.data?.pages).toHaveLength(1)
     })
-    server.use(entriesHandlers.listPending())
+    expect(result.current.hasNextPage).toBe(true)
 
-    rerender({ q: 'expectd' })
+    await act(() => result.current.fetchNextPage())
 
-    expect(result.current.isPlaceholderData).toBe(true)
-    expect(result.current.data?.pages[0]?.totalElements).toBe(1)
+    await waitFor(() => {
+      expect(result.current.hasNextPage).toBe(false)
+    })
+    expect(pages).toEqual(['page=0&size=20', 'page=1&size=20'])
   })
 
-  it('shows the skeletons again when a filter changes', async () => {
-    server.use(entriesHandlers.list([entry()]))
-    const { result, rerender } = renderList({ q: 'expectd' })
+  it('asks again for every loaded page after an entry is registered or edited', async () => {
+    let requests = 0
+    server.use(entriesHandlers.list(entries(25), () => requests++))
+    const { result, queryClient } = renderList()
     await waitFor(() => {
-      expect(result.current.data).toBeDefined()
+      expect(result.current.data?.pages).toHaveLength(1)
     })
-    server.use(entriesHandlers.listPending())
+    await act(() => result.current.fetchNextPage())
 
-    rerender({ q: 'expectd', type: 'ERROR' })
+    act(() => {
+      invalidateDependentQueries(queryClient, 'entries')
+    })
 
-    expect(result.current.data).toBeUndefined()
+    await waitFor(() => {
+      expect(requests).toBe(4)
+    })
+    expect(result.current.data?.pages).toHaveLength(2)
   })
 })
