@@ -1,0 +1,43 @@
+src/features/class-sessions/components/ClassSessionFilter.module.css
+  s_497de1884ff544::t_5bcb050385a175 1-46
+src/features/class-sessions/components/ClassSessionOptions.tsx
+  s_497de1884ff544::t_62e079b1f81379 10,12-13,16-21,58,62-66
+src/features/class-sessions/hooks/useClassSessionLabel.ts
+  s_497de1884ff544::t_b230bf8c30acc4 2,31
+src/features/class-sessions/index.ts
+  s_497de1884ff544::t_65dca362f52cf1 9
+src/features/entries/index.ts
+  s_497de1884ff544::t_5c8da3041bdc3f 33-38
+src/features/entries/model/classFilterSlot.ts
+  s_497de1884ff544::t_47e8081278c20a 1-17
+src/features/class-sessions/components/ClassSessionFilter.test.tsx
+  s_14a7b6acaf1c49::t_01b0cf18e1f7e2 1-103
+src/features/class-sessions/components/ClassSessionFilter.tsx
+  s_14a7b6acaf1c49::t_56084e08dbf5d3 1-91
+src/features/class-sessions/components/classSessionFilterSlot.tsx
+  s_14a7b6acaf1c49::t_5c74a1892e5ac1 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f122fe163e4637ef9b85f366fe5fae1ebd7efad3",
+  "prompts": {},
+  "sessions": {
+    "s_14a7b6acaf1c49": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_14a7b6acaf1c49",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    },
+    "s_497de1884ff544": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_de8dc8c04ffepGnOsuwG1EpIf6",
+        "model": "gemini-4-carbon"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
