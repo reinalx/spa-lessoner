@@ -3,9 +3,10 @@ import { entriesQueryKeys } from './entriesQueryKeys'
 
 export const ENTRY_PAGE_SIZE = 20
 
-export interface EntryListCriteria {
-  pending?: boolean
-}
+export type EntryListCriteria = Pick<
+  EntryListQuery,
+  'pending' | 'occurredFrom' | 'occurredTo' | 'timeZone' | 'type' | 'tagId' | 'classSession'
+>
 
 export function entryListKey(criteria: EntryListCriteria, size: number) {
   return [...entriesQueryKeys.all, 'list', { criteria, size }] as const
@@ -16,7 +17,10 @@ export function entryListQuery(
   page: number,
   size: number,
 ): EntryListQuery {
-  return { ...criteria, page, size }
+  const given = Object.entries(criteria).filter(
+    ([, value]) => !(Array.isArray(value) && !value.length),
+  )
+  return { ...Object.fromEntries(given), page, size }
 }
 
 export function nextEntryPage(last: EntryPage): number | undefined {

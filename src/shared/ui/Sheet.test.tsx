@@ -90,4 +90,18 @@ describe('Sheet', () => {
 
     expect(onClose).toHaveBeenCalledOnce()
   })
+
+  it('is tall with a fixed footer outside the scrolling content', () => {
+    render(
+      <Sheet open onClose={vi.fn()} title="Filtros" size="tall" footer={<button>Ver</button>}>
+        <p>Contenido</p>
+      </Sheet>,
+    )
+
+    const dialog = screen.getByRole('dialog', { name: 'Filtros' })
+    expect(dialog.className).toMatch(/tall/)
+    expect(screen.getByRole('button', { name: 'Ver' }).closest('footer')?.parentElement).toBe(
+      dialog,
+    )
+  })
 })

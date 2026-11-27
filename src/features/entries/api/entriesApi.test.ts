@@ -8,7 +8,7 @@ import {
   type CapturedEdit,
   type CapturedRegistration,
 } from '../testing/entriesHandlers'
-import { deleteEntry, editEntry, registerEntry, restoreEntry } from './entriesApi'
+import { deleteEntry, editEntry, listEntries, registerEntry, restoreEntry } from './entriesApi'
 
 const request = { originalText: 'I have 30 years', correctedText: 'I am 30 years old' }
 
@@ -115,5 +115,46 @@ describe('restoreEntry', () => {
 
     await expect(restoreEntry(deleted.id)).resolves.toEqual(deleted)
     expect(restored).toBe(deleted.id)
+  })
+})
+
+describe('listEntries', () => {
+  const grammar = tagNamed('Gramática')
+  const tenses = tagNamed('Tiempos verbales')
+  const classId = crypto.randomUUID()
+  const entries = [
+    anEntry({ occurredAt: '2026-10-01T08:00:00Z', tags: [grammar], classSessionId: classId }),
+    anEntry({ occurredAt: '2026-10-15T08:00:00Z', tags: [tenses], type: 'IMPROVEMENT' }),
+    anEntry({ occurredAt: '2026-09-30T22:30:00Z', tags: [] }),
+  ]
+
+  it('repeats tagId and the mock lists the entries that have any of them', async () => {
+    let query: URLSearchParams | undefined
+    server.use(entriesHandlers.list(entries, (sent) => (query = sent)))
+
+    const page = await listEntries({ tagId: [grammar.id, tenses.id], page: 0, size: 20 })
+
+    expect(query?.getAll('tagId')).toEqual([grammar.id, tenses.id])
+    expect(page.totalElements).toBe(2)
+  })
+
+  it('the mock reads the period in the time zone and combines the filters', async () => {
+    server.use(entriesHandlers.list(entries))
+
+    const october = await listEntries({
+      occurredFrom: '2026-10-01',
+      occurredTo: '2026-10-31',
+      timeZone: 'Europe/Madrid',
+      page: 0,
+      size: 20,
+    })
+    const improvements = await listEntries({ type: 'IMPROVEMENT', page: 0, size: 1 })
+    const withoutClass = await listEntries({ classSession: 'none', page: 0, size: 20 })
+    const ofTheClass = await listEntries({ classSession: classId, page: 0, size: 20 })
+
+    expect(october.totalElements).toBe(3)
+    expect(improvements.totalElements).toBe(1)
+    expect(withoutClass.totalElements).toBe(2)
+    expect(ofTheClass.items).toEqual([entries[0]])
   })
 })

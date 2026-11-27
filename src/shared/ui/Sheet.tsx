@@ -7,12 +7,13 @@ interface SheetProps {
   open: boolean
   onClose: () => void
   title: string
-  size?: 'default' | 'full' | 'wide'
+  size?: 'default' | 'full' | 'wide' | 'tall'
   headerAside?: ReactNode
   headerNote?: ReactNode
   showClose?: boolean
   closeLabel?: string
   compact?: boolean
+  footer?: ReactNode
   children: ReactNode
 }
 
@@ -26,6 +27,7 @@ export function Sheet({
   showClose = true,
   closeLabel = 'Cerrar',
   compact = false,
+  footer,
   children,
 }: SheetProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -45,6 +47,7 @@ export function Sheet({
         styles.sheet,
         size === 'full' && styles.full,
         size === 'wide' && styles.wide,
+        size === 'tall' && styles.tall,
         compact && styles.compact,
       )}
       aria-labelledby={titleId}
@@ -57,7 +60,7 @@ export function Sheet({
         if (event.target === event.currentTarget) onClose()
       }}
     >
-      <div className={styles.content}>
+      <div className={cx(styles.content, footer !== undefined && styles.scrolling)}>
         <div className={styles.handle} aria-hidden="true" />
         <header className={styles.header}>
           <div className={styles.headerRow}>
@@ -80,6 +83,7 @@ export function Sheet({
         </header>
         {children}
       </div>
+      {footer !== undefined && <footer className={styles.footer}>{footer}</footer>}
     </dialog>
   )
 }

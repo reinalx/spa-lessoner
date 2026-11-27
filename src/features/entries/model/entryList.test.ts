@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { entry, entryPage } from '../testing/entriesHandlers'
-import { ENTRY_PAGE_SIZE, entryListKey, flattenEntryPages, nextEntryPage } from './entryList'
+import {
+  ENTRY_PAGE_SIZE,
+  entryListKey,
+  entryListQuery,
+  flattenEntryPages,
+  nextEntryPage,
+} from './entryList'
 
 describe('entry list', () => {
   const entries = Array.from({ length: 45 }, () => entry())
@@ -26,5 +32,38 @@ describe('entry list', () => {
       'list',
       { criteria: {}, size: 20 },
     ])
+  })
+
+  it('asks without filters exactly as the unfiltered list does', () => {
+    expect(entryListQuery({}, 0, 20)).toEqual({ page: 0, size: 20 })
+    expect(entryListQuery({ tagId: [] }, 1, 20)).toEqual({ page: 1, size: 20 })
+  })
+
+  it('sends every filter given with the names of the contract', () => {
+    expect(
+      entryListQuery(
+        {
+          occurredFrom: '2026-10-01',
+          occurredTo: '2026-10-31',
+          timeZone: 'Europe/Madrid',
+          type: 'ERROR',
+          tagId: ['a', 'b'],
+          classSession: 'none',
+          pending: true,
+        },
+        0,
+        20,
+      ),
+    ).toEqual({
+      occurredFrom: '2026-10-01',
+      occurredTo: '2026-10-31',
+      timeZone: 'Europe/Madrid',
+      type: 'ERROR',
+      tagId: ['a', 'b'],
+      classSession: 'none',
+      pending: true,
+      page: 0,
+      size: 20,
+    })
   })
 })

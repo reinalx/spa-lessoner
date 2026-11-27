@@ -1,12 +1,21 @@
 import type { ReactNode } from 'react'
 import { Outlet, useMatch } from 'react-router'
 import { DESKTOP_QUERY, EmptyState, LoadFailure, Skeleton, useMediaQuery } from '@/shared/ui'
+import { ActiveFilters } from '../components/ActiveFilters'
+import { EntryFilterBar } from '../components/EntryFilterBar'
 import { EntryList } from '../components/EntryList'
 import { EntryLogCardSkeletons } from '../components/EntryLogSkeletons'
 import { EntryLogTable } from '../components/EntryLogTable'
 import type { Entry } from '../api/entriesApi'
+import { NoMatchingEntries } from '../components/NoMatchingEntries'
 import { useEntryList } from '../hooks/useEntryList'
+import { useFilterCriteria } from '../hooks/useFilterCriteria'
+import { useLastDefined } from '../hooks/useLastDefined'
+import { usePruneMissingFilters } from '../hooks/usePruneMissingFilters'
 import type { ClassFieldSlot } from '../model/classFieldSlot'
+import type { ClassFilterSlot } from '../model/classFilterSlot'
+import { activeFilters } from '../model/entryFilters'
+import { useEntryFilters } from '../model/entryFiltersStore'
 import type { EntryListContext } from '../model/entryListContext'
 import { flattenEntryPages } from '../model/entryList'
 import { ENTRY_DETAIL_PATH } from '../paths'
@@ -14,12 +23,25 @@ import styles from './EntriesPage.module.css'
 
 interface EntriesPageProps {
   renderClassField?: ClassFieldSlot
+  classFilter?: ClassFilterSlot
   emptyAction?: ReactNode
   banner?: ReactNode
 }
 
-export function EntriesPage({ renderClassField, emptyAction, banner }: EntriesPageProps) {
-  const list = useEntryList()
+export function EntriesPage({
+  renderClassField,
+  classFilter,
+  emptyAction,
+  banner,
+}: EntriesPageProps) {
+  const desktop = useMediaQuery(DESKTOP_QUERY)
+  const { filters, clear } = useEntryFilters()
+  usePruneMissingFilters()
+  const list = useEntryList(useFilterCriteria(filters))
+  const filtered = activeFilters(filters).length > 0
+  const total = list.data?.pages[0]?.totalElements
+  const count = useLastDefined(total)
+  const noMatching = filtered && total === 0
   const entries = list.data ? flattenEntryPages(list.data.pages) : []
   const context: EntryListContext = {
     entries,
@@ -29,19 +51,29 @@ export function EntriesPage({ renderClassField, emptyAction, banner }: EntriesPa
 
   return (
     <div className={styles.page}>
-      {banner}
-      <Entries
-        list={list}
-        entries={entries}
-        renderClassField={renderClassField}
-        emptyAction={emptyAction}
-      />
+      {classFilter &&
+        (desktop ? (
+          <EntryFilterBar classFilter={classFilter} count={count} />
+        ) : (
+          <ActiveFilters classFilter={classFilter} count={count} />
+        ))}
+      {!noMatching && banner}
+      {noMatching ? (
+        <NoMatchingEntries onClear={clear} />
+      ) : (
+        <Entries
+          list={list}
+          entries={entries}
+          renderClassField={renderClassField}
+          emptyAction={emptyAction}
+        />
+      )}
       <Outlet context={context} />
     </div>
   )
 }
 
-interface EntriesProps extends Omit<EntriesPageProps, 'banner'> {
+interface EntriesProps extends Omit<EntriesPageProps, 'banner' | 'classFilter'> {
   list: ReturnType<typeof useEntryList>
   entries: readonly Entry[]
 }

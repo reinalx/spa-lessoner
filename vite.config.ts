@@ -42,7 +42,7 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
-    setupFiles: ['./src/shared/test/setup.ts'],
+    setupFiles: ['./src/shared/test/setup.ts', './src/features/entries/testing/setup.ts'],
     restoreMocks: true,
     // Node would load react-router and react-router/dom from different builds (CommonJS and ESM): two routers.
     alias: [

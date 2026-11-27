@@ -1,0 +1,24 @@
+.noMatching {
+  margin-top: 24px;
+  padding: 32px 24px;
+}
+
+.clear {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-ink);
+  color: var(--color-surface);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (min-width: 900px) {
+  .noMatching {
+    max-width: 520px;
+    margin: 32px auto 0;
+    padding: 40px 32px;
+  }
+}

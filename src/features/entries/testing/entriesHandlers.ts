@@ -92,6 +92,29 @@ export function entryPage(
   }
 }
 
+function localDay(instant: string, timeZone: string): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone }).format(new Date(instant))
+}
+
+function matchesListQuery(candidate: Entry, query: URLSearchParams): boolean {
+  const pending = query.get('pending')
+  const from = query.get('occurredFrom')
+  const to = query.get('occurredTo')
+  const day = localDay(candidate.occurredAt, query.get('timeZone') ?? 'UTC')
+  const type = query.get('type')
+  const tagIds = query.getAll('tagId')
+  const classSession = query.get('classSession')
+  return (
+    (pending === null || candidate.pending === (pending === 'true')) &&
+    (from === null || day >= from) &&
+    (to === null || day <= to) &&
+    (type === null || candidate.type === type) &&
+    (tagIds.length === 0 || candidate.tags.some(({ id }) => tagIds.includes(id))) &&
+    (classSession === null ||
+      candidate.classSessionId === (classSession === 'none' ? null : classSession))
+  )
+}
+
 function problem(status: Status, code: string, title: string, extra: Partial<Problem> = {}) {
   const body: Problem = { type: 'about:blank', title, status, code, ...extra }
   return HttpResponse.json(body, {
@@ -163,11 +186,7 @@ export const entriesHandlers = {
       const query = new URL(request.url).searchParams
       onRequest?.(query)
       const all = typeof entries === 'function' ? entries() : entries
-      const pending = query.get('pending')
-      const matching =
-        pending === null
-          ? all
-          : all.filter((candidate) => candidate.pending === (pending === 'true'))
+      const matching = all.filter((candidate) => matchesListQuery(candidate, query))
       return HttpResponse.json(
         entryPage(matching, {
           page: Number(query.get('page') ?? 0),

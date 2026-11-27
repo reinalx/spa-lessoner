@@ -21,6 +21,7 @@ interface ChipToggleProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 
   selected: boolean
   onChange: (selected: boolean) => void
   tagColor?: TagColor
+  variant?: 'tag' | 'filter'
 }
 
 export function ChipToggle({
@@ -28,6 +29,7 @@ export function ChipToggle({
   selected,
   onChange,
   tagColor,
+  variant = 'tag',
   className,
   ...props
 }: ChipToggleProps) {
@@ -35,14 +37,14 @@ export function ChipToggle({
     <button
       type="button"
       aria-pressed={selected}
-      className={cx(styles.chip, styles.toggle, className)}
+      className={cx(styles.chip, styles.toggle, variant === 'filter' && styles.filter, className)}
       style={selected ? colorStyle(tagColor) : undefined}
       onClick={() => {
         onChange(!selected)
       }}
       {...props}
     >
-      {selected && <Icon name="check" size={16} strokeWidth={2.5} />}
+      {selected && <Icon name="check" size={variant === 'filter' ? 14 : 16} strokeWidth={2.5} />}
       {label}
     </button>
   )

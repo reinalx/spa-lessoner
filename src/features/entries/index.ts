@@ -3,6 +3,7 @@ export { EditEntryButton } from './components/EditEntryButton'
 export { EditEntrySheet } from './components/EditEntrySheet'
 export { EntriesPage } from './pages/EntriesPage'
 export { EntrySearchButton } from './components/EntrySearchButton'
+export { EntryFiltersButton } from './components/EntryFiltersButton'
 export { ENTRY_DETAIL_PATH, PENDING_ENTRIES_PATH, entryDetailPath } from './paths'
 export { EntryCard } from './components/EntryCard'
 export { ExplanationField } from './components/ExplanationField'
@@ -30,6 +31,12 @@ export { editEntry, type Entry, type EntryType } from './api/entriesApi'
 export { pendingGaps, type PendingGaps } from './model/pendingGaps'
 export { entryKind, type EntryKind } from './model/entryKind'
 export type { ClassFieldProps, ClassFieldSlot } from './model/classFieldSlot'
+export type {
+  ClassFilterProps,
+  ClassFilterSlot,
+  ClassFilterValueProps,
+} from './model/classFilterSlot'
+export { NO_CLASS_SESSION } from './model/entryFilters'
 export { usePendingCount } from './hooks/usePendingCount'
 export { usePendingEntries } from './hooks/usePendingEntries'
 export { useRecordCompletedEntry } from './hooks/useRecordCompletedEntry'
