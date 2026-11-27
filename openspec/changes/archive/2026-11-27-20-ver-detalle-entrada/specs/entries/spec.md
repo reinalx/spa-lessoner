@@ -1,33 +1,5 @@
 ## ADDED Requirements
 
-### Requirement: Abrir el detalle de una entrada
-Al navegar a `/entradas/<id>` desde «Registros» (tocando una tarjeta o haciendo clic en una fila), la SPA SHALL mostrar
-el detalle de esa entrada sin desmontar el listado:
-- por debajo de 900 px, como una hoja inferior sobre «Registros», con velo oscuro, asa y su borde superior a 48 px del
-  borde de la pantalla; la hoja SHALL cerrarse con ✕ («Cerrar») o deslizándola hacia abajo;
-- desde 900 px, como un panel de 440 px pegado al borde derecho, sin velo, de forma que la tabla siga visible y se
-  pueda usar; la fila de la entrada abierta SHALL resaltarse con fondo amarillo claro; un clic en otra fila SHALL
-  cambiar el panel a esa entrada; `Esc` y ✕ («Cerrar (Esc)») SHALL cerrarlo.
-
-El detalle se anuncia como diálogo «Detalle de la entrada» (modal en móvil, no modal en escritorio). Cerrarlo SHALL
-dejar la URL en `/`, con las entradas cargadas y la posición del listado como estaban. Volver atrás SHALL cerrarlo.
-
-#### Scenario: Tocar una tarjeta en el móvil
-- **WHEN** a 390 px se toca la tarjeta de «The guys are expected to come.»
-- **THEN** se abre la hoja con su detalle sobre «Registros», con el velo y el asa
-
-#### Scenario: Cambiar de entrada desde la tabla
-- **WHEN** en escritorio, con el panel abierto, se hace clic en otra fila
-- **THEN** el panel muestra esa entrada y la fila resaltada pasa a ser la nueva
-
-#### Scenario: Cerrar con Esc
-- **WHEN** en escritorio, con el panel en lectura, se pulsa `Esc`
-- **THEN** el panel se cierra, la URL vuelve a `/` y ninguna fila queda resaltada
-
-#### Scenario: Deslizar la hoja
-- **WHEN** en el móvil se arrastra la hoja hacia abajo desde el asa o la cabecera y se suelta pasado el umbral
-- **THEN** la hoja se cierra; si se suelta antes, vuelve a su sitio
-
 ### Requirement: Lectura del detalle
 En lectura, el detalle SHALL mostrar, de arriba abajo:
 - en la cabecera, a la izquierda, el distintivo «Error» o «Mejora» y la fecha con el formato «Hoy · 18:20», «Ayer ·
@@ -209,3 +181,48 @@ izquierda del pie en escritorio. Pulsarlo SHALL eliminar la entrada sin confirma
 #### Scenario: Eliminar
 - **WHEN** se pulsa «Eliminar entrada» en el detalle
 - **THEN** el detalle se cierra, la entrada desaparece de «Registros» y aparece «Entrada eliminada» con «Deshacer»
+
+## MODIFIED Requirements
+
+### Requirement: Abrir el detalle de una entrada
+Al navegar a `/entradas/<id>` desde «Registros» (tocando una tarjeta o haciendo clic en una fila), la SPA SHALL mostrar
+el detalle de esa entrada sin desmontar el listado:
+- por debajo de 900 px, como una hoja inferior sobre «Registros», con velo oscuro, asa y su borde superior a 48 px del
+  borde de la pantalla; la hoja SHALL cerrarse con ✕ («Cerrar») o deslizándola hacia abajo;
+- desde 900 px, como un panel de 440 px pegado al borde derecho, sin velo, de forma que la tabla siga visible y se
+  pueda usar; la fila de la entrada abierta SHALL resaltarse con fondo amarillo claro; un clic en otra fila SHALL
+  cambiar el panel a esa entrada; `Esc` y ✕ («Cerrar (Esc)») SHALL cerrarlo.
+
+El detalle se anuncia como diálogo «Detalle de la entrada» (modal en móvil, no modal en escritorio). Cerrarlo SHALL
+dejar la URL en `/`, con las entradas cargadas y la posición del listado como estaban. Volver atrás SHALL cerrarlo.
+
+Cada tarjeta y cada fila SHALL tener un enlace accesible «Ver el detalle: <forma correcta>»: en la tarjeta, su
+cuerpo; en la fila, la celda «Cómo se dice». Tocar ⋮ o su menú MUST NOT abrir el detalle.
+
+#### Scenario: Tocar una tarjeta
+- **WHEN** se toca el cuerpo de la tarjeta de «Everybody was happy.»
+- **THEN** la URL pasa a `/entradas/<id>` y el listado sigue visible con las mismas entradas
+
+#### Scenario: Clic en cualquier parte de la fila
+- **WHEN** se hace clic en la celda «Fecha» de una fila
+- **THEN** la URL pasa a `/entradas/<id>` de esa entrada
+
+#### Scenario: El menú no abre el detalle
+- **WHEN** se pulsa ⋮ en una tarjeta o fila
+- **THEN** se abre el menú y la URL sigue en `/`
+
+#### Scenario: Tocar una tarjeta en el móvil
+- **WHEN** a 390 px se toca la tarjeta de «The guys are expected to come.»
+- **THEN** se abre la hoja con su detalle sobre «Registros», con el velo y el asa
+
+#### Scenario: Cambiar de entrada desde la tabla
+- **WHEN** en escritorio, con el panel abierto, se hace clic en otra fila
+- **THEN** el panel muestra esa entrada y la fila resaltada pasa a ser la nueva
+
+#### Scenario: Cerrar con Esc
+- **WHEN** en escritorio, con el panel en lectura, se pulsa `Esc`
+- **THEN** el panel se cierra, la URL vuelve a `/` y ninguna fila queda resaltada
+
+#### Scenario: Deslizar la hoja
+- **WHEN** en el móvil se arrastra la hoja hacia abajo desde el asa o la cabecera y se suelta pasado el umbral
+- **THEN** la hoja se cierra; si se suelta antes, vuelve a su sitio
