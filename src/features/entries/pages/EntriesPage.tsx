@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Outlet, useMatch } from 'react-router'
 import { DESKTOP_QUERY, EmptyState, LoadFailure, Skeleton, useMediaQuery } from '@/shared/ui'
 import { ActiveFilters } from '../components/ActiveFilters'
@@ -6,15 +6,18 @@ import { EntryFilterBar } from '../components/EntryFilterBar'
 import { EntryList } from '../components/EntryList'
 import { EntryLogCardSkeletons } from '../components/EntryLogSkeletons'
 import { EntryLogTable } from '../components/EntryLogTable'
-import type { Entry } from '../api/entriesApi'
+import type { Entry, EntryHighlight } from '../api/entriesApi'
 import { NoMatchingEntries } from '../components/NoMatchingEntries'
+import { NoSearchMatches } from '../components/NoSearchMatches'
+import { useEntryCriteria } from '../hooks/useEntryCriteria'
 import { useEntryList } from '../hooks/useEntryList'
-import { useFilterCriteria } from '../hooks/useFilterCriteria'
 import { useLastDefined } from '../hooks/useLastDefined'
 import { usePruneMissingFilters } from '../hooks/usePruneMissingFilters'
 import type { ClassFieldSlot } from '../model/classFieldSlot'
 import type { ClassFilterSlot } from '../model/classFilterSlot'
+import { entryCountLabel } from '../model/entryFilterLabels'
 import { activeFilters } from '../model/entryFilters'
+import { highlightsByEntry } from '../model/entryHighlights'
 import { useEntryFilters } from '../model/entryFiltersStore'
 import type { EntryListContext } from '../model/entryListContext'
 import { flattenEntryPages } from '../model/entryList'
@@ -37,12 +40,17 @@ export function EntriesPage({
   const desktop = useMediaQuery(DESKTOP_QUERY)
   const { filters, clear } = useEntryFilters()
   usePruneMissingFilters()
-  const list = useEntryList(useFilterCriteria(filters))
+  const criteria = useEntryCriteria(filters)
+  const list = useEntryList(criteria)
+  const shownQuery = useShownValue(criteria.q, !list.isPlaceholderData)
+  const searching = shownQuery !== undefined
   const filtered = activeFilters(filters).length > 0
   const total = list.data?.pages[0]?.totalElements
   const count = useLastDefined(total)
-  const noMatching = filtered && total === 0
+  const noSearchMatches = searching && total === 0
+  const noMatching = !searching && filtered && total === 0
   const entries = list.data ? flattenEntryPages(list.data.pages) : []
+  const highlights = list.data ? highlightsByEntry(list.data.pages) : undefined
   const context: EntryListContext = {
     entries,
     hasNextPage: list.hasNextPage,
@@ -57,13 +65,21 @@ export function EntriesPage({
         ) : (
           <ActiveFilters classFilter={classFilter} count={count} />
         ))}
-      {!noMatching && banner}
-      {noMatching ? (
+      {searching && !filtered && !desktop && count !== undefined && total !== 0 && (
+        <p role="status" className={styles.count}>
+          {entryCountLabel(count)}
+        </p>
+      )}
+      {!searching && !noMatching && banner}
+      {noSearchMatches ? (
+        <NoSearchMatches query={shownQuery} onClearFilters={filtered ? clear : undefined} />
+      ) : noMatching ? (
         <NoMatchingEntries onClear={clear} />
       ) : (
         <Entries
           list={list}
           entries={entries}
+          highlights={highlights}
           renderClassField={renderClassField}
           emptyAction={emptyAction}
         />
@@ -73,12 +89,19 @@ export function EntriesPage({
   )
 }
 
+function useShownValue<T>(value: T, settled: boolean): T {
+  const [shown, setShown] = useState(value)
+  if (settled && shown !== value) setShown(value)
+  return settled ? value : shown
+}
+
 interface EntriesProps extends Omit<EntriesPageProps, 'banner' | 'classFilter'> {
   list: ReturnType<typeof useEntryList>
   entries: readonly Entry[]
+  highlights?: ReadonlyMap<string, EntryHighlight>
 }
 
-function Entries({ list, entries, renderClassField, emptyAction }: EntriesProps) {
+function Entries({ list, entries, highlights, renderClassField, emptyAction }: EntriesProps) {
   const { data } = list
   const selectedId = useMatch(ENTRY_DETAIL_PATH)?.params.id
 
@@ -115,6 +138,7 @@ function Entries({ list, entries, renderClassField, emptyAction }: EntriesProps)
       loadingMore={list.isFetchingNextPage}
       loadMoreFailed={list.isFetchNextPageError}
       renderClassField={renderClassField}
+      highlights={highlights}
       onLoadMore={() => {
         if (list.hasNextPage && !list.isFetchingNextPage) void list.fetchNextPage()
       }}

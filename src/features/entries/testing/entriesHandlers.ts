@@ -4,6 +4,8 @@ import { CATALOG } from '@/features/tags'
 
 type Entry = components['schemas']['Entry']
 type EntryPage = components['schemas']['EntryPage']
+type EntryHighlight = components['schemas']['EntryHighlight']
+type TextRange = components['schemas']['TextRange']
 type Tag = components['schemas']['Tag']
 type RegisterEntryRequest = components['schemas']['RegisterEntryRequest']
 type EditEntryRequest = components['schemas']['EditEntryRequest']
@@ -115,6 +117,83 @@ function matchesListQuery(candidate: Entry, query: URLSearchParams): boolean {
   )
 }
 
+function folded(text: string): string {
+  return Array.from(text, (char) =>
+    char.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().charAt(0),
+  ).join('')
+}
+
+function rangesOf(text: string | null, term: string): TextRange[] {
+  if (!text) return []
+  const haystack = folded(text)
+  const needle = folded(term)
+  const ranges: TextRange[] = []
+  for (
+    let start = haystack.indexOf(needle);
+    start >= 0;
+    start = haystack.indexOf(needle, start + 1)
+  ) {
+    ranges.push({ start, end: start + needle.length })
+  }
+  return ranges
+}
+
+function highlightOf(candidate: Entry, term: string): EntryHighlight {
+  return {
+    entryId: candidate.id,
+    originalText: rangesOf(candidate.originalText, term),
+    correctedText: rangesOf(candidate.correctedText, term),
+    explanation: rangesOf(candidate.explanation, term),
+    tags: candidate.tags
+      .map((tag) => ({ tagId: tag.id, ranges: rangesOf(tag.name, term) }))
+      .filter(({ ranges }) => ranges.length > 0),
+  }
+}
+
+function hasMatch({ originalText, correctedText, explanation, tags }: EntryHighlight): boolean {
+  return (
+    [originalText, correctedText, explanation].some((ranges) => ranges.length > 0) ||
+    tags.length > 0
+  )
+}
+
+type SearchTerms = Readonly<Record<string, string>>
+
+function listing(
+  entries: readonly Entry[] | (() => readonly Entry[]),
+  onRequest?: (query: URLSearchParams) => void,
+  terms: SearchTerms = {},
+) {
+  return http.get(ENTRIES_URL, ({ request }) => {
+    const query = new URL(request.url).searchParams
+    onRequest?.(query)
+    const all = typeof entries === 'function' ? entries() : entries
+    const filtered = all.filter((candidate) => matchesListQuery(candidate, query))
+    const pageable = {
+      page: Number(query.get('page') ?? 0),
+      size: Number(query.get('size') ?? 20),
+    }
+    const q = query.get('q')
+    if (q === null) return HttpResponse.json(entryPage(filtered, pageable))
+
+    const term = terms[q] ?? q
+    const found = filtered
+      .map((candidate) => ({ candidate, highlight: highlightOf(candidate, term) }))
+      .filter(({ highlight }) => hasMatch(highlight))
+    const page = entryPage(
+      found.map(({ candidate }) => candidate),
+      pageable,
+    )
+    const shown = new Set(page.items.map(({ id }) => id))
+    return HttpResponse.json({
+      ...page,
+      highlights: found
+        .filter(({ candidate }) => shown.has(candidate.id))
+        .map(({ highlight }) => highlight),
+    })
+  })
+}
+
 function problem(status: Status, code: string, title: string, extra: Partial<Problem> = {}) {
   const body: Problem = { type: 'about:blank', title, status, code, ...extra }
   return HttpResponse.json(body, {
@@ -181,18 +260,29 @@ export const entriesHandlers = {
   list: (
     entries: readonly Entry[] | (() => readonly Entry[]),
     onRequest?: (query: URLSearchParams) => void,
-  ) =>
+  ) => listing(entries, onRequest),
+
+  searchExpectd: (
+    entries: readonly Entry[] | (() => readonly Entry[]),
+    onRequest?: (query: URLSearchParams) => void,
+  ) => listing(entries, onRequest, { expectd: 'expected' }),
+
+  searchNoMatches: () =>
     http.get(ENTRIES_URL, ({ request }) => {
       const query = new URL(request.url).searchParams
+      if (query.get('q') === null) return undefined
+      return HttpResponse.json({
+        ...entryPage([], { page: 0, size: Number(query.get('size') ?? 20) }),
+        highlights: [],
+      })
+    }),
+
+  searchUnavailable: (onRequest?: (query: URLSearchParams) => void) =>
+    http.get(ENTRIES_URL, ({ request }) => {
+      const query = new URL(request.url).searchParams
+      if (query.get('q') === null) return undefined
       onRequest?.(query)
-      const all = typeof entries === 'function' ? entries() : entries
-      const matching = all.filter((candidate) => matchesListQuery(candidate, query))
-      return HttpResponse.json(
-        entryPage(matching, {
-          page: Number(query.get('page') ?? 0),
-          size: Number(query.get('size') ?? 20),
-        }),
-      )
+      return problem(500, 'INTERNAL_ERROR', 'Error')
     }),
 
   listEmpty: () => entriesHandlers.list([]),

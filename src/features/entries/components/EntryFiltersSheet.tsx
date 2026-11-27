@@ -3,7 +3,7 @@ import { useTags } from '@/features/tags'
 import { ChipToggle, SegmentedControl, Sheet, Switch } from '@/shared/ui'
 import { useEntryCount } from '../hooks/useEntryCount'
 import { useEntryList } from '../hooks/useEntryList'
-import { useFilterCriteria } from '../hooks/useFilterCriteria'
+import { useEntryCriteria } from '../hooks/useEntryCriteria'
 import type { EntryType } from '../api/entriesApi'
 import type { ClassFilterSlot } from '../model/classFilterSlot'
 import {
@@ -122,8 +122,8 @@ function sameFilters(a: EntryFilters, b: EntryFilters): boolean {
 }
 
 function useDraftCount(applied: EntryFilters, draft: EntryFilters) {
-  const appliedCriteria = useFilterCriteria(applied)
-  const draftCriteria = useFilterCriteria(draft)
+  const appliedCriteria = useEntryCriteria(applied)
+  const draftCriteria = useEntryCriteria(draft)
   const appliedTotal = useEntryList(appliedCriteria).data?.pages[0]?.totalElements
   const known = sameFilters(applied, draft) ? appliedTotal : undefined
   return useEntryCount(draftCriteria, known)

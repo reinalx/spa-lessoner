@@ -1,12 +1,14 @@
 import { Link } from 'react-router'
-import { Badge, cx } from '@/shared/ui'
+import { Badge, HighlightedText, cx } from '@/shared/ui'
 import { TagList } from '@/features/tags'
-import type { Entry } from '../api/entriesApi'
+import type { Entry, EntryHighlight } from '../api/entriesApi'
 import type { ClassFieldSlot } from '../model/classFieldSlot'
+import { tagHighlights } from '../model/entryHighlights'
 import { entryKind } from '../model/entryKind'
 import { formatEntryTime } from '../model/entryTime'
 import { entryDetailPath } from '../paths'
 import { CorrectedPhrase } from './CorrectedPhrase'
+import { OriginalText } from './OriginalText'
 import { EntryKindBadge } from './EntryKindBadge'
 import { EntryOptions } from './EntryOptions'
 import { useOpenEntryDetail } from './useOpenEntryDetail'
@@ -16,9 +18,10 @@ import styles from './EntryLogCard.module.css'
 interface EntryLogCardProps {
   entry: Entry
   renderClassField?: ClassFieldSlot
+  highlight?: EntryHighlight
 }
 
-export function EntryLogCard({ entry, renderClassField }: EntryLogCardProps) {
+export function EntryLogCard({ entry, renderClassField, highlight }: EntryLogCardProps) {
   const kind = entryKind(entry)
   const { open, replace } = useOpenEntryDetail(entry.id)
 
@@ -41,13 +44,21 @@ export function EntryLogCard({ entry, renderClassField }: EntryLogCardProps) {
         aria-label={`Ver el detalle: ${entry.correctedText}`}
       >
         <p className={cx(text.said, styles.phrase, text[kind])}>
-          {kind === 'error' ? <del>{entry.originalText}</del> : entry.originalText}
+          <OriginalText entry={entry} highlight={highlight} />
         </p>
         <p className={cx(text.correct, styles.phrase)}>
-          <CorrectedPhrase original={entry.originalText} corrected={entry.correctedText} />
+          <CorrectedPhrase
+            original={entry.originalText}
+            corrected={entry.correctedText}
+            ranges={highlight?.correctedText}
+          />
         </p>
-        {entry.explanation && <p className={styles.explanation}>{entry.explanation}</p>}
-        <TagList tags={entry.tags} />
+        {entry.explanation && (
+          <p className={styles.explanation}>
+            <HighlightedText text={entry.explanation} ranges={highlight?.explanation} />
+          </p>
+        )}
+        <TagList tags={entry.tags} highlights={tagHighlights(highlight)} />
       </Link>
     </article>
   )

@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, CSSProperties } from 'react'
+import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react'
 import { cx } from './cx'
 import { Icon } from './Icon'
 import type { TagColor } from './tagColors'
@@ -8,7 +8,7 @@ function colorStyle(color: TagColor | undefined): CSSProperties | undefined {
   return color && { background: color.background, color: color.foreground }
 }
 
-export function Chip({ label, tagColor }: { label: string; tagColor?: TagColor }) {
+export function Chip({ label, tagColor }: { label: ReactNode; tagColor?: TagColor }) {
   return (
     <span className={styles.chip} style={colorStyle(tagColor)}>
       {label}
