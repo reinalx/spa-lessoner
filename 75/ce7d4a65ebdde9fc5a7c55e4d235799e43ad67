@@ -1,0 +1,25 @@
+openspec/changes/archive/2026-11-27-20-ver-detalle-entrada/specs/entries/spec.md
+  s_4fbf10d38811e8::t_4081644bd5bb0d 184-228
+openspec/specs/class-sessions/spec.md
+  s_4fbf10d38811e8::t_e5d37be390d3b7 1-796
+openspec/specs/entries/spec.md
+  s_4fbf10d38811e8::t_f82b9f4ab81af2 1-1759
+openspec/specs/tags/spec.md
+  s_4fbf10d38811e8::t_4bab1d829d239a 1-90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "75ce7d4a65ebdde9fc5a7c55e4d235799e43ad67",
+  "prompts": {},
+  "sessions": {
+    "s_4fbf10d38811e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_4fbf10d38811e8",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
