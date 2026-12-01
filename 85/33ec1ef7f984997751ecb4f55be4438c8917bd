@@ -1,0 +1,53 @@
+src/features/entries/components/AddEntryButton.test.tsx
+  s_0a63d1293a58b9::t_6308a5d7155963 24-36
+src/features/entries/components/AddEntryButton.tsx
+  s_0a63d1293a58b9::t_21e4c654badb21 21-27,31,61
+src/features/entries/components/NewEntrySheet.tsx
+  s_0a63d1293a58b9::t_17655ee66cbeea 13,19-25,47
+src/shared/test/matchMedia.ts
+  s_0a63d1293a58b9::t_38b51e206504aa 3,9,12,16,34,40-49,54
+src/shared/test/setup.ts
+  s_0a63d1293a58b9::t_ad85afd1ebf596 24-25
+src/shared/ui/Dialog.module.css
+  s_0a63d1293a58b9::t_ef860e1edb9606 10-12,17-39
+src/shared/ui/Dialog.tsx
+  s_0a63d1293a58b9::t_28de9af1ce3880 2-3,21-22,24,34
+src/shared/ui/Sheet.module.css
+  s_0a63d1293a58b9::t_1dc06ea32f7acf 12,17-37,145-177
+src/shared/ui/Sheet.test.tsx
+  s_0a63d1293a58b9::t_dde9f2bad345ed 1,3,5,109-170
+src/shared/ui/Sheet.tsx
+  s_0a63d1293a58b9::t_a5e5b19f1494e5 1,4-5,18,33,40-43,56-57,88
+src/shared/ui/index.ts
+  s_0a63d1293a58b9::t_054dad4c2b9219 16,30
+src/shared/ui/motion.module.css
+  s_0a63d1293a58b9::t_a7398b624180d3 21-74
+src/shared/ui/motion.ts
+  s_0a63d1293a58b9::t_40f37c22812ff5 2-16
+src/shared/ui/tokens.css
+  s_0a63d1293a58b9::t_5ada389b7d0596 53-57,59-60
+src/shared/ui/useModalDialog.ts
+  s_0a63d1293a58b9::t_b1619186eef6de 1-45
+src/shared/ui/usePresence.test.tsx
+  s_0a63d1293a58b9::t_2528e19d88c690 1-62
+src/shared/ui/usePresence.ts
+  s_0a63d1293a58b9::t_d7eeee77358877 1-26
+src/shared/ui/useSwipeToClose.ts
+  s_0a63d1293a58b9::t_682aa9f3daf17a 2,21-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "8533ec1ef7f984997751ecb4f55be4438c8917bd",
+  "prompts": {},
+  "sessions": {
+    "s_0a63d1293a58b9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_0a63d1293a58b9",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
