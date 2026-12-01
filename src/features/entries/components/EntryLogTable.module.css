@@ -12,6 +12,10 @@
   font-size: 15px;
 }
 
+.compact {
+  min-width: 0;
+}
+
 .table th {
   padding: var(--space-3) var(--space-4);
   color: var(--color-ink-soft);

@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react'
-import { useSwipeToClose } from '@/shared/ui'
+import { useMediaQuery, useSwipeToClose } from '@/shared/ui'
+import { SPLIT_VIEW_QUERY } from '../model/splitView'
 import styles from './EntryDetail.module.css'
 
 interface EntryDetailFrameProps {
@@ -51,10 +52,12 @@ function EntryDetailSheet({ label, onClose, children }: Omit<EntryDetailFramePro
 function EntryDetailPanel({
   label,
   entryId,
+  onClose,
   children,
-}: Omit<EntryDetailFrameProps, 'desktop' | 'onClose'>) {
+}: Omit<EntryDetailFrameProps, 'desktop'>) {
   const panel = useRef<HTMLElement>(null)
   const lastEntryId = useRef(entryId)
+  const split = useMediaQuery(SPLIT_VIEW_QUERY)
 
   useEffect(() => {
     lastEntryId.current = entryId
@@ -71,15 +74,18 @@ function EntryDetailPanel({
   }, [])
 
   return (
-    <aside
-      ref={panel}
-      role="dialog"
-      aria-modal="false"
-      aria-label={label}
-      tabIndex={-1}
-      className={styles.panel}
-    >
-      <div className={styles.frame}>{children}</div>
-    </aside>
+    <>
+      {!split && <div className={styles.scrim} aria-hidden="true" onClick={onClose} />}
+      <aside
+        ref={panel}
+        role="dialog"
+        aria-modal={!split}
+        aria-label={label}
+        tabIndex={-1}
+        className={styles.panel}
+      >
+        <div className={styles.frame}>{children}</div>
+      </aside>
+    </>
   )
 }

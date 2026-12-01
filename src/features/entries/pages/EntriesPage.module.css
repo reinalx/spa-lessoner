@@ -23,3 +23,12 @@
   color: var(--color-ink-soft);
   font-size: 14px;
 }
+
+.split {
+  max-width: calc(1120px + var(--detail-panel-width));
+  padding-right: var(--detail-panel-width);
+}
+
+.detail {
+  display: contents;
+}

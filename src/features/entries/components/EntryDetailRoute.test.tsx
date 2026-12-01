@@ -87,6 +87,9 @@ function serveEntries() {
   )
 }
 
+const columns = () =>
+  screen.getAllByRole('columnheader').map((header) => header.textContent)
+
 beforeEach(() => {
   server.use(tagsHandlers.list())
 })
@@ -205,6 +208,23 @@ describe('entry detail on desktop', () => {
     expect(router.state.location.pathname).toBe('/')
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(screen.getAllByRole('row').some((row) => row.className.includes('selected'))).toBe(false)
+    expect(columns()).toEqual(['Fecha', 'Tipo', 'Lo que dije', 'Cómo se dice', 'Etiquetas', 'Acciones'])
+  })
+
+  it('splits the screen: the table keeps three columns beside the panel', async () => {
+    server.use(entriesHandlers.list(entries))
+    serveDetail(complete.id)
+    renderDetail('/')
+    expect(await screen.findByRole('columnheader', { name: 'Etiquetas' })).toBeInTheDocument()
+
+    await userEvent.click(await screen.findByText('Use «to be» for age.'))
+
+    const panel = await screen.findByRole('dialog', { name: 'Detalle de la entrada' })
+    expect(columns()).toEqual(['Fecha', 'Lo que dije', 'Cómo se dice'])
+    const row = screen.getByRole('link', { name: /I am 30 years old/ }).closest('tr')
+    expect(within(row ?? document.body).getByText('Error')).toBeInTheDocument()
+    expect(document.querySelector('[class*="scrim"]')).not.toBeInTheDocument()
+    expect(panel).toHaveAttribute('aria-modal', 'false')
   })
 
   it('asks for a new request when the entry no longer exists and closes', async () => {
@@ -213,6 +233,29 @@ describe('entry detail on desktop', () => {
 
     await waitFor(() => {
       expect(router.state.location.pathname).toBe('/')
+    })
+  })
+})
+
+describe('entry detail on a medium screen', () => {
+  beforeEach(() => {
+    setViewport('medium')
+  })
+
+  it('opens over the dimmed table and closes from the scrim', async () => {
+    server.use(entriesHandlers.list(entries))
+    serveDetail(complete.id)
+    const { router } = renderDetail(`/entradas/${complete.id}`)
+
+    const panel = await screen.findByRole('dialog', { name: 'Detalle de la entrada' })
+    expect(panel).toHaveAttribute('aria-modal', 'true')
+    expect(columns()).toContain('Etiquetas')
+
+    fireEvent.click(document.querySelector('[class*="scrim"]') ?? document.body)
+
+    expect(router.state.location.pathname).toBe('/')
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     })
   })
 })

@@ -178,9 +178,10 @@ describe('EntriesPage on desktop', () => {
 
     await router.navigate('/')
     await user.click(
-      within(screen.getByText('Hoy 18:43').closest('tr') ?? document.body).getByRole('button', {
-        name: 'Opciones de la entrada',
-      }),
+      await within(screen.getByText('Hoy 18:43').closest('tr') ?? document.body).findByRole(
+        'button',
+        { name: 'Opciones de la entrada' },
+      ),
     )
     expect(router.state.location.pathname).toBe('/')
   })

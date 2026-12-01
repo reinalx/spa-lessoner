@@ -28,15 +28,17 @@ export function EntryLogCardSkeletons({ count }: { count: number }) {
   )
 }
 
-export function EntryLogRowSkeleton() {
+export function EntryLogRowSkeleton({ compact = false }: { compact?: boolean }) {
   return (
     <tr aria-hidden="true">
       <td>
         <Skeleton width="72px" height="14px" radius="6px" />
       </td>
-      <td>
-        <Skeleton width="52px" height="22px" radius="6px" />
-      </td>
+      {!compact && (
+        <td>
+          <Skeleton width="52px" height="22px" radius="6px" />
+        </td>
+      )}
       <td>
         <Skeleton width="90%" height="16px" radius="6px" />
       </td>
@@ -44,10 +46,14 @@ export function EntryLogRowSkeleton() {
         <Skeleton width="85%" height="16px" radius="6px" />
         <Skeleton width="60%" height="12px" radius="6px" />
       </td>
-      <td>
-        <Skeleton width="88px" height="22px" radius="999px" />
-      </td>
-      <td />
+      {!compact && (
+        <>
+          <td>
+            <Skeleton width="88px" height="22px" radius="999px" />
+          </td>
+          <td />
+        </>
+      )}
     </tr>
   )
 }
