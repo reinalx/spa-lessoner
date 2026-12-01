@@ -27,7 +27,7 @@ export const FILTER_NAMES = {
 } as const
 
 export const PENDING_LABEL = 'Pendientes'
-export const TAGS_HELP = 'Salen las que tengan cualquiera de las elegidas.'
+export const TAGS_HELP = 'Con cualquiera de ellas'
 
 function calendarDay(isoDay: string): Date {
   return new Date(`${isoDay}T00:00:00`)
@@ -48,6 +48,14 @@ export function tagsLabel(
   const first = catalog.find(({ id }) => tagIds.includes(id))
   if (!first) return FILTER_NAMES.tags
   return tagIds.length > 1 ? `${first.name} +${String(tagIds.length - 1)}` : first.name
+}
+
+export function desktopTagsLabel(
+  tagIds: readonly string[],
+  catalog: readonly { id: string; name: string }[],
+): string {
+  if (tagIds.length !== 1) return String(tagIds.length)
+  return catalog.find(({ id }) => id === tagIds[0])?.name ?? '1'
 }
 
 export function entryCountLabel(count: number): string {

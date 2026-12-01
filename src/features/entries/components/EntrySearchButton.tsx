@@ -1,12 +1,11 @@
 import { useEffect, useRef } from 'react'
 import { DESKTOP_QUERY, Icon, useMediaQuery } from '@/shared/ui'
 import { takeFocusRequest, useEntrySearch } from '../model/entrySearchStore'
-import { EntrySearchField } from './EntrySearchField'
 import styles from './EntrySearchButton.module.css'
 
 export function EntrySearchButton() {
   const desktop = useMediaQuery(DESKTOP_QUERY)
-  return desktop ? <EntrySearchField /> : <OpenSearchButton />
+  return desktop ? null : <OpenSearchButton />
 }
 
 function OpenSearchButton() {

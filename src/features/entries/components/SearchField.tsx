@@ -20,7 +20,7 @@ export function SearchField({ variant, value, onChange, autoFocus, inputRef }: S
   return (
     <div className={cx(styles.field, desktop ? styles.desktop : styles.mobile)}>
       <span className={styles.icon} aria-hidden="true">
-        <Icon name="search" size={18} />
+        <Icon name="search" size={desktop ? 16 : 18} />
       </span>
       <label htmlFor={id} className="visually-hidden">
         Buscar en mis entradas
@@ -30,7 +30,8 @@ export function SearchField({ variant, value, onChange, autoFocus, inputRef }: S
         id={id}
         type="search"
         className={styles.input}
-        placeholder="Buscar en frases y explicaciones"
+        placeholder={desktop ? 'Buscar frases y explicaciones' : 'Buscar en frases y explicaciones'}
+        title={desktop ? 'Buscar (/)' : undefined}
         autoComplete="off"
         maxLength={SEARCH_MAX_LENGTH}
         autoFocus={autoFocus}
@@ -49,13 +50,8 @@ export function SearchField({ variant, value, onChange, autoFocus, inputRef }: S
             ref.current?.focus()
           }}
         >
-          <Icon name="close" size={desktop ? 16 : 18} strokeWidth={2.5} />
+          <Icon name="close" size={desktop ? 14 : 18} strokeWidth={2.5} />
         </button>
-      )}
-      {desktop && (
-        <kbd className={styles.hint} aria-hidden="true">
-          /
-        </kbd>
       )}
     </div>
   )

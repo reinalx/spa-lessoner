@@ -204,7 +204,7 @@ describe('Search on desktop', () => {
     setViewport('desktop')
   })
 
-  it('shows the field next to the title instead of the Buscar button', async () => {
+  it('shows the field first in the filter bar instead of the Buscar button', async () => {
     serve()
     renderRoutes(routes, '/')
 
@@ -212,9 +212,13 @@ describe('Search on desktop', () => {
 
     const header = screen.getByRole('banner')
     expect(within(header).getByRole('heading', { name: 'Registros' })).toBeInTheDocument()
-    expect(header).toContainElement(field)
+    expect(header).not.toContainElement(field)
+    const bar = screen.getByRole('group', { name: 'Filtros' })
+    expect(bar).toContainElement(field)
+    expect(bar.querySelector('input, button')).toBe(field)
     expect(screen.queryByRole('button', { name: 'Buscar' })).not.toBeInTheDocument()
-    expect(header.querySelector('kbd')).toHaveTextContent('/')
+    expect(field).toHaveAttribute('title', 'Buscar (/)')
+    expect(bar.querySelector('kbd')).toBeNull()
   })
 
   it('focuses the field with / without typing it', async () => {

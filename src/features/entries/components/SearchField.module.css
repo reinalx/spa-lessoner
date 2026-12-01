@@ -61,27 +61,19 @@
 }
 
 .desktop {
-  flex: 0 1 360px;
-  min-height: 44px;
+  flex: 0 1 260px;
+  min-width: 200px;
+  min-height: 40px;
   padding: 0 6px 0 12px;
+  border-radius: var(--radius-full);
 }
 
 .desktop .input {
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .desktop .clear {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-}
-
-.hint {
-  flex: none;
-  padding: 2px 6px;
-  border-radius: 6px;
-  background: var(--color-paper);
-  color: var(--color-ink-soft);
-  font-family: inherit;
-  font-size: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
 }

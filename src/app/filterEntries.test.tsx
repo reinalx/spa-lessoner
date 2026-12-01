@@ -87,9 +87,8 @@ describe('Filters on mobile', () => {
     expect(within(panel).getByRole('radio', { name: 'Todos' })).toBeChecked()
     expect(within(panel).getByRole('button', { name: 'Cerrar sin aplicar' })).toBeInTheDocument()
     expect(within(panel).getByRole('combobox', { name: 'Clase: Todas las clases' })).toBeVisible()
-    expect(
-      within(panel).getByText('Salen las que tengan cualquiera de las elegidas.'),
-    ).toBeInTheDocument()
+    expect(within(panel).getByText('Con cualquiera de ellas')).toBeInTheDocument()
+    expect(within(panel).queryByRole('button', { name: 'Quitar filtros' })).not.toBeInTheDocument()
     expect(within(panel).getByRole('switch', { name: 'Pendientes' })).toHaveAttribute(
       'aria-checked',
       'false',
@@ -180,6 +179,17 @@ describe('Filters on mobile', () => {
     expect(within(panel).getByLabelText('Hasta')).toHaveAttribute('min', '2026-10-15')
   })
 
+  it('offers Quitar filtros only with something marked in the panel', async () => {
+    serve()
+    renderRoutes(routes, '/')
+    const panel = await openPanel()
+    expect(within(panel).queryByRole('button', { name: 'Quitar filtros' })).not.toBeInTheDocument()
+
+    await userEvent.click(within(panel).getByRole('radio', { name: 'Este mes' }))
+
+    expect(within(panel).getByRole('button', { name: 'Quitar filtros' })).toBeVisible()
+  })
+
   it('says Ninguna entrada and clears the panel without applying', async () => {
     serve()
     renderRoutes(routes, '/')
@@ -213,20 +223,22 @@ describe('Filters on desktop', () => {
 
     await userEvent.click(within(bar).getByRole('button', { name: 'Etiquetas' }))
     const menu = screen.getByRole('dialog', { name: 'Etiquetas' })
-    await userEvent.click(await within(menu).findByRole('button', { name: 'Gramática' }))
-    await userEvent.click(within(menu).getByRole('button', { name: 'Tiempos verbales' }))
+    await userEvent.click(await within(menu).findByRole('checkbox', { name: 'Gramática' }))
+    await userEvent.click(within(menu).getByRole('checkbox', { name: 'Tiempos verbales' }))
 
     expect(screen.getByRole('dialog', { name: 'Etiquetas' })).toBeInTheDocument()
-    expect(within(bar).getByRole('button', { name: 'Etiquetas: Gramática +1' })).toBeInTheDocument()
+    expect(within(bar).getByRole('button', { name: 'Etiquetas · 2' })).toBeInTheDocument()
     expect(await within(bar).findByText('4 entradas')).toBeInTheDocument()
 
     await userEvent.keyboard('{Escape}')
     expect(screen.queryByRole('dialog', { name: 'Etiquetas' })).not.toBeInTheDocument()
-    expect(within(bar).getByRole('button', { name: /^Etiquetas/ })).toHaveFocus()
+    expect(within(bar).getByRole('button', { name: 'Etiquetas · 2' })).toHaveFocus()
 
     await userEvent.click(within(bar).getByRole('button', { name: 'Tipo' }))
     await userEvent.click(
-      within(screen.getByRole('dialog', { name: 'Tipo' })).getByRole('button', { name: 'Mejora' }),
+      within(screen.getByRole('dialog', { name: 'Tipo' })).getByRole('menuitemradio', {
+        name: 'Mejora',
+      }),
     )
     expect(screen.queryByRole('dialog', { name: 'Tipo' })).not.toBeInTheDocument()
     expect(await within(bar).findByText('1 entrada')).toBeInTheDocument()
@@ -245,11 +257,78 @@ describe('Filters on desktop', () => {
 
     await userEvent.click(within(bar).getByRole('button', { name: 'Periodo' }))
     const menu = screen.getByRole('dialog', { name: 'Periodo' })
-    await userEvent.click(within(menu).getByRole('button', { name: 'Personalizado' }))
+    await userEvent.click(within(menu).getByRole('menuitemradio', { name: 'Personalizado' }))
     await userEvent.type(within(menu).getByLabelText('Desde'), '2026-10-01')
     await userEvent.type(within(menu).getByLabelText('Hasta'), '2026-10-31')
 
-    expect(within(bar).getByRole('button', { name: 'Periodo: 1 oct – 31 oct' })).toBeInTheDocument()
+    expect(screen.getByRole('dialog', { name: 'Periodo' })).toBeInTheDocument()
+    expect(
+      within(bar).getByRole('button', { name: 'Periodo · 1 oct – 31 oct' }),
+    ).toBeInTheDocument()
+  })
+
+  it('closes a single choice menu on choosing and names the chip with its value', async () => {
+    serve()
+    renderRoutes(routes, '/')
+    const bar = await screen.findByRole('group', { name: 'Filtros' })
+
+    await userEvent.click(within(bar).getByRole('button', { name: 'Tipo' }))
+    const error = within(screen.getByRole('dialog', { name: 'Tipo' })).getByRole('menuitemradio', {
+      name: 'Error',
+    })
+    await userEvent.click(error)
+
+    expect(screen.queryByRole('dialog', { name: 'Tipo' })).not.toBeInTheDocument()
+    const chip = within(bar).getByRole('button', { name: 'Tipo · Error' })
+    expect(chip).toHaveFocus()
+
+    await userEvent.click(chip)
+    expect(
+      within(screen.getByRole('dialog', { name: 'Tipo' })).getByRole('menuitemradio', {
+        name: 'Error',
+      }),
+    ).toHaveAttribute('aria-checked', 'true')
+  })
+
+  it('names one tag, keeps the menu open while checking and clears them all', async () => {
+    serve()
+    renderRoutes(routes, '/')
+    const bar = await screen.findByRole('group', { name: 'Filtros' })
+    await userEvent.click(within(bar).getByRole('button', { name: 'Etiquetas' }))
+    const menu = screen.getByRole('dialog', { name: 'Etiquetas' })
+
+    const grammarBox = await within(menu).findByRole('checkbox', { name: 'Gramática' })
+    await userEvent.click(grammarBox)
+    expect(within(bar).getByRole('button', { name: 'Etiquetas · Gramática' })).toBeInTheDocument()
+
+    await userEvent.tab()
+    expect(within(menu).getByRole('checkbox', { name: 'Orden de palabras' })).toHaveFocus()
+    await userEvent.keyboard(' ')
+    expect(menu).toBeInTheDocument()
+    expect(within(bar).getByRole('button', { name: 'Etiquetas · 2' })).toBeInTheDocument()
+    expect(within(menu).getByText('Con cualquiera de ellas')).toBeInTheDocument()
+
+    await userEvent.click(within(menu).getByRole('button', { name: 'Limpiar' }))
+
+    expect(within(menu).getByRole('checkbox', { name: 'Gramática' })).not.toBeChecked()
+    expect(within(menu).getByRole('checkbox', { name: 'Orden de palabras' })).not.toBeChecked()
+    expect(within(bar).getByRole('button', { name: 'Etiquetas' })).toBeInTheDocument()
+  })
+
+  it('names the chosen class on its chip', async () => {
+    serve()
+    renderRoutes(routes, '/')
+    const bar = await screen.findByRole('group', { name: 'Filtros' })
+
+    await userEvent.click(within(bar).getByRole('button', { name: 'Clase' }))
+    await userEvent.click(
+      await within(screen.getByRole('dialog', { name: 'Clase' })).findByRole('option', {
+        name: 'Sin clase',
+      }),
+    )
+
+    expect(screen.queryByRole('dialog', { name: 'Clase' })).not.toBeInTheDocument()
+    expect(within(bar).getByRole('button', { name: 'Clase · Sin clase' })).toHaveFocus()
   })
 
   it('shows no matching entries and clears every filter', async () => {
@@ -258,17 +337,19 @@ describe('Filters on desktop', () => {
     const bar = await screen.findByRole('group', { name: 'Filtros' })
     await userEvent.click(within(bar).getByRole('button', { name: 'Periodo' }))
     await userEvent.click(
-      within(screen.getByRole('dialog', { name: 'Periodo' })).getByRole('button', {
+      within(screen.getByRole('dialog', { name: 'Periodo' })).getByRole('menuitemradio', {
         name: 'Esta semana',
       }),
     )
     await userEvent.click(within(bar).getByRole('button', { name: 'Tipo' }))
     await userEvent.click(
-      within(screen.getByRole('dialog', { name: 'Tipo' })).getByRole('button', { name: 'Mejora' }),
+      within(screen.getByRole('dialog', { name: 'Tipo' })).getByRole('menuitemradio', {
+        name: 'Mejora',
+      }),
     )
     await userEvent.click(within(bar).getByRole('button', { name: 'Etiquetas' }))
     await userEvent.click(
-      await within(screen.getByRole('dialog', { name: 'Etiquetas' })).findByRole('button', {
+      await within(screen.getByRole('dialog', { name: 'Etiquetas' })).findByRole('checkbox', {
         name: 'Gramática',
       }),
     )
@@ -356,7 +437,7 @@ describe('Rest of Registros with filters', () => {
     const bar = await screen.findByRole('group', { name: 'Filtros' })
     await userEvent.click(within(bar).getByRole('button', { name: 'Etiquetas' }))
     await userEvent.click(
-      await within(screen.getByRole('dialog', { name: 'Etiquetas' })).findByRole('button', {
+      await within(screen.getByRole('dialog', { name: 'Etiquetas' })).findByRole('checkbox', {
         name: 'Gramática',
       }),
     )
