@@ -1,0 +1,25 @@
+src/shared/ui/Menu.tsx
+  s_b8f91ba54fb008::t_f616f66e368e37 55
+src/shared/ui/Popover.module.css
+  s_b8f91ba54fb008::t_be763523997c66 14-16,19-26,31-39
+src/shared/ui/Popover.test.tsx
+  s_b8f91ba54fb008::t_b49315bda2d841 1,4-5,87-105
+src/shared/ui/Popover.tsx
+  s_b8f91ba54fb008::t_6a619a7943662e 11-12,19,31,41,70,74-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "092ac862454bbf53773d6d995973adb7cf4b0169",
+  "prompts": {},
+  "sessions": {
+    "s_b8f91ba54fb008": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_b8f91ba54fb008",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
