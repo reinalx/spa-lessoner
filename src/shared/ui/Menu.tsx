@@ -52,6 +52,7 @@ export function Menu({ label, icon, children }: MenuProps) {
     <Popover
       open={open}
       onClose={close}
+      align="end"
       returnFocusTo={triggerRef}
       panelRef={listRef}
       id={menuId}

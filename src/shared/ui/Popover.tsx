@@ -8,12 +8,15 @@ import {
   type RefObject,
 } from 'react'
 import { cx } from './cx'
+import { EXIT_MS } from './motion'
+import { usePresence } from './usePresence'
 import styles from './Popover.module.css'
 
 interface PopoverProps extends Omit<ComponentProps<'div'>, 'ref' | 'children' | 'onKeyDown'> {
   open: boolean
   onClose: () => void
   anchor: ReactNode
+  align?: 'start' | 'end'
   returnFocusTo?: RefObject<HTMLElement | null>
   panelRef?: Ref<HTMLDivElement>
   containerClassName?: string
@@ -25,6 +28,7 @@ export function Popover({
   open,
   onClose,
   anchor,
+  align = 'start',
   returnFocusTo,
   panelRef,
   containerClassName,
@@ -34,6 +38,7 @@ export function Popover({
   ...panelProps
 }: PopoverProps) {
   const containerRef = useRef<HTMLDivElement>(null)
+  const mounted = usePresence(open, EXIT_MS.popover)
 
   useEffect(() => {
     if (!open) return
@@ -62,11 +67,13 @@ export function Popover({
   return (
     <div ref={containerRef} className={cx(styles.container, containerClassName)}>
       {anchor}
-      {open && (
+      {mounted && (
         <div
           {...panelProps}
           ref={panelRef}
-          className={cx(styles.panel, className)}
+          className={cx(styles.panel, styles[align], className)}
+          data-state={open ? 'open' : 'closed'}
+          inert={!open}
           onKeyDown={handleKeyDown}
         >
           {children}

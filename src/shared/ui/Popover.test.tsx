@@ -1,7 +1,8 @@
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useRef, useState } from 'react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+import { setReducedMotion } from '@/shared/test/matchMedia'
 import { Popover } from './Popover'
 
 function Example() {
@@ -82,5 +83,24 @@ describe('Popover', () => {
     await user.tab()
 
     expect(panel()).not.toBeInTheDocument()
+  })
+
+  it('leaves in 120 ms without taking focus or clicks', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    setReducedMotion(false)
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime.bind(vi) })
+    render(<Example />)
+    await user.click(screen.getByRole('button', { name: 'Abrir' }))
+
+    await user.click(screen.getByRole('button', { name: 'Fuera' }))
+
+    const leaving = screen.getByText('Dentro').parentElement
+    expect(leaving).toHaveAttribute('data-state', 'closed')
+    expect(leaving).toHaveAttribute('inert')
+    act(() => {
+      vi.advanceTimersByTime(120)
+    })
+    expect(screen.queryByText('Dentro')).not.toBeInTheDocument()
+    vi.useRealTimers()
   })
 })
