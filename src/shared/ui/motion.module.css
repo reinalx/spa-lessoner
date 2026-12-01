@@ -18,3 +18,57 @@
     transform: translateY(-4px);
   }
 }
+
+.unfold {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--motion-base) var(--ease-out);
+}
+
+@starting-style {
+  .unfold {
+    grid-template-rows: 0fr;
+  }
+}
+
+/* The negative margin keeps focus rings inside the clipped box while it grows. */
+.unfold > * {
+  min-height: 0;
+  margin: -6px;
+  padding: 6px;
+  overflow: hidden;
+}
+
+.pendingPulse {
+  position: relative;
+}
+
+.pendingPulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  opacity: 0;
+  pointer-events: none;
+  animation: pending-pulse 4s var(--ease-out) infinite;
+}
+
+@keyframes pending-pulse {
+  0% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+
+  35%,
+  100% {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pendingPulse::after {
+    display: none;
+  }
+}

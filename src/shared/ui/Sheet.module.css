@@ -9,10 +9,32 @@
   background: var(--color-surface);
   color: var(--color-ink);
   box-shadow: var(--shadow-sheet);
+  transition: transform var(--motion-sheet) var(--ease-drawer);
 }
 
 .sheet::backdrop {
   background: var(--color-scrim);
+  transition: opacity var(--motion-sheet) var(--ease-drawer);
+}
+
+.sheet[data-closing] {
+  transform: translateY(100%);
+  transition-duration: var(--motion-base);
+}
+
+.sheet[data-closing]::backdrop {
+  opacity: 0;
+  transition-duration: var(--motion-base);
+}
+
+@starting-style {
+  .sheet[open] {
+    transform: translateY(100%);
+  }
+
+  .sheet[open]::backdrop {
+    opacity: 0;
+  }
 }
 
 .content {
@@ -120,6 +142,39 @@
     margin: auto;
     border-radius: 16px;
     box-shadow: 0 16px 40px rgb(22 24 29 / 0.24);
+    transition:
+      transform var(--motion-dialog) var(--ease-out),
+      opacity var(--motion-dialog) var(--ease-out);
+  }
+
+  .sheet::backdrop {
+    transition: opacity var(--motion-dialog) var(--ease-out);
+  }
+
+  .sheet[data-closing] {
+    opacity: 0;
+    transform: scale(0.97);
+    transition-duration: var(--motion-fast);
+  }
+
+  .sheet[data-closing]::backdrop {
+    transition-duration: var(--motion-fast);
+  }
+
+  .sheet[data-instant]:not([data-closing]),
+  .sheet[data-instant]:not([data-closing])::backdrop {
+    transition: opacity var(--motion-press) var(--ease-out);
+  }
+
+  @starting-style {
+    .sheet[open] {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+
+    .sheet[data-instant][open] {
+      transform: none;
+    }
   }
 
   .handle {

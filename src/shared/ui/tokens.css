@@ -50,9 +50,14 @@
   --shadow-raised: 0 8px 24px rgb(22 24 29 / 0.24);
   --shadow-sheet: 0 -8px 32px rgb(22 24 29 / 0.18);
 
-  --motion-fast: 120ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --motion-press: 120ms;
+  --motion-fast: 150ms;
+  --motion-dialog: 180ms;
   --motion-base: 200ms;
-  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --motion-panel: 220ms;
+  --motion-sheet: 300ms;
 
   --touch-target: 44px;
   --bottom-nav-height: 72px;

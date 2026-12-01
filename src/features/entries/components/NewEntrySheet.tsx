@@ -10,12 +10,19 @@ import { EntryTypeSelector } from './EntryTypeSelector'
 
 interface NewEntrySheetProps {
   open: boolean
+  instant?: boolean
   onClose: () => void
   renderClassField?: ClassFieldSlot
   onSaved?: (entry: Entry) => void
 }
 
-export function NewEntrySheet({ open, onClose, renderClassField, onSaved }: NewEntrySheetProps) {
+export function NewEntrySheet({
+  open,
+  instant,
+  onClose,
+  renderClassField,
+  onSaved,
+}: NewEntrySheetProps) {
   const form = useRef<EntryFormHandle>(null)
   const desktop = useMediaQuery(DESKTOP_QUERY)
 
@@ -37,6 +44,7 @@ export function NewEntrySheet({ open, onClose, renderClassField, onSaved }: NewE
   return (
     <Sheet
       open={open}
+      instant={instant}
       onClose={onClose}
       title="Nueva entrada"
       {...(desktop && {
