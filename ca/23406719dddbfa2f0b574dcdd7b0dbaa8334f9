@@ -1,0 +1,31 @@
+openspec/changes/68-rasgos-plantilla/design.md
+  s_b0cd091b76b121::t_e07eb959c50523 1-48
+openspec/changes/68-rasgos-plantilla/proposal.md
+  s_b0cd091b76b121::t_f892d389f761d0 1-65
+openspec/changes/68-rasgos-plantilla/specs/class-sessions/spec.md
+  s_b0cd091b76b121::t_ad9f9bb7544a7b 1-111
+openspec/changes/68-rasgos-plantilla/specs/entries/spec.md
+  s_b0cd091b76b121::t_02a42726267a0e 1-229
+openspec/changes/68-rasgos-plantilla/specs/layout/spec.md
+  s_b0cd091b76b121::t_3fc833e285269b 1-17
+openspec/changes/68-rasgos-plantilla/specs/tags/spec.md
+  s_b0cd091b76b121::t_691ff4ab85c6d0 1-44
+openspec/changes/68-rasgos-plantilla/tasks.md
+  s_b0cd091b76b121::t_0a2c782c07449e 1-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ca23406719dddbfa2f0b574dcdd7b0dbaa8334f9",
+  "prompts": {},
+  "sessions": {
+    "s_b0cd091b76b121": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ad7223c88d7675776",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
