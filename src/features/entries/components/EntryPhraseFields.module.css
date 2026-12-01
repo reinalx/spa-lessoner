@@ -26,3 +26,18 @@
 .actions > :last-child {
   margin-left: auto;
 }
+
+.unfolding,
+.unfolding > div {
+  gap: inherit;
+}
+
+.unfolding > div {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Starts at the height of the button it replaces, so nothing below jumps up first. */
+.inPlaceOfButton {
+  min-height: var(--touch-target);
+}
