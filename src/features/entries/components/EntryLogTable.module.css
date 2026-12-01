@@ -30,6 +30,19 @@
 
 .row {
   cursor: pointer;
+  transition:
+    transform var(--motion-press) var(--ease-out),
+    background-color var(--motion-press) var(--ease-out);
+}
+
+.row:active:not(:has(button:active)) {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .row:not(.selected):hover {
+    background: var(--color-row-active);
+  }
 }
 
 .row:has([aria-expanded='true']) {

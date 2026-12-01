@@ -9,7 +9,13 @@
   background: transparent;
   color: var(--color-ink);
   cursor: pointer;
-  transition: background-color var(--motion-fast);
+  transition:
+    transform var(--motion-press) var(--ease-out),
+    background-color var(--motion-press) var(--ease-out);
+}
+
+.trigger:active {
+  transform: scale(0.97);
 }
 
 .triggerOpen {
@@ -35,6 +41,7 @@
   color: var(--color-ink);
   text-align: left;
   cursor: pointer;
+  transition: background-color var(--motion-press) var(--ease-out);
 }
 
 .danger {
@@ -45,9 +52,15 @@
   margin-left: auto;
 }
 
-.item:hover,
 .item:focus-visible {
   background: var(--color-paper);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trigger:not(.triggerOpen):hover,
+  .item:hover {
+    background: var(--color-paper);
+  }
 }
 
 .item[aria-disabled='true'] {

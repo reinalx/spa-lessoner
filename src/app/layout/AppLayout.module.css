@@ -231,3 +231,19 @@
     padding: var(--space-5) var(--space-6) var(--space-6);
   }
 }
+
+.navLink {
+  transition:
+    transform var(--motion-press) var(--ease-out),
+    background-color var(--motion-press) var(--ease-out);
+}
+
+.navLink:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .navLink:not([aria-current='page']):hover {
+    background: var(--color-paper);
+  }
+}

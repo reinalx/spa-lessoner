@@ -11,6 +11,13 @@
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
+  transition:
+    transform var(--motion-press) var(--ease-out),
+    background-color var(--motion-press) var(--ease-out);
+}
+
+.button:active:not(:disabled, [aria-busy='true']) {
+  transform: scale(0.97);
 }
 
 .large {
@@ -55,6 +62,24 @@
 
 .button[aria-busy='true'] {
   cursor: progress;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-ink) 85%, #fff);
+  }
+
+  .secondary:hover:not(:disabled) {
+    background: var(--color-paper);
+  }
+
+  .ghost:hover:not(:disabled) {
+    background: var(--color-improvement-bg);
+  }
+
+  .danger:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-danger) 88%, #000);
+  }
 }
 
 .spinner {

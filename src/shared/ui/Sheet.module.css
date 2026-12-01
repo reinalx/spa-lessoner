@@ -83,6 +83,19 @@
   border-radius: var(--radius-md);
   background: transparent;
   cursor: pointer;
+  transition:
+    transform var(--motion-press) var(--ease-out),
+    background-color var(--motion-press) var(--ease-out);
+}
+
+.close:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .close:hover {
+    background: var(--color-paper);
+  }
 }
 
 .full {
