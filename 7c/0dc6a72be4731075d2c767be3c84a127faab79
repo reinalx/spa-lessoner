@@ -1,0 +1,27 @@
+openspec/changes/67-animaciones/design.md
+  s_77f92f5a92093a::t_d1a5d4ad374ea9 1-42
+openspec/changes/67-animaciones/proposal.md
+  s_77f92f5a92093a::t_21a5a6bac13f94 1-44
+openspec/changes/67-animaciones/specs/entries/spec.md
+  s_77f92f5a92093a::t_7f12936f2c5dfa 1-60
+openspec/changes/67-animaciones/specs/motion/spec.md
+  s_77f92f5a92093a::t_4ad5bc510ea735 1-91
+openspec/changes/67-animaciones/tasks.md
+  s_77f92f5a92093a::t_fc5e274753e66e 1-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7c0dc6a72be4731075d2c767be3c84a127faab79",
+  "prompts": {},
+  "sessions": {
+    "s_77f92f5a92093a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_77f92f5a92093a",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
