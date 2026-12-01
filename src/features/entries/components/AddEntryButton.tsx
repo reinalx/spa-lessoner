@@ -18,11 +18,17 @@ export function AddEntryButton({
   onSaved,
 }: AddEntryButtonProps) {
   const [open, setOpen] = useState(false)
-  const openSheet = useCallback(() => {
+  const [openedWithKey, setOpenedWithKey] = useState(false)
+  const openSheet = () => {
+    setOpenedWithKey(false)
+    setOpen(true)
+  }
+  const openWithKey = useCallback(() => {
+    setOpenedWithKey(true)
     setOpen(true)
   }, [])
   const floating = variant === 'floating'
-  useNewEntryShortcut(openSheet, floating)
+  useNewEntryShortcut(openWithKey, floating)
 
   return (
     <>
@@ -52,6 +58,7 @@ export function AddEntryButton({
       )}
       <NewEntrySheet
         open={open}
+        instant={openedWithKey}
         renderClassField={renderClassField}
         onSaved={onSaved}
         onClose={() => {

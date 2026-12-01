@@ -1,8 +1,8 @@
 import { useRef, type PointerEvent, type RefObject } from 'react'
+import { EXIT_MS, prefersReducedMotion } from './motion'
 
 const CLOSE_DISTANCE = 96
 const CLOSE_SPEED = 0.5
-const RETURN_MS = 200
 const SWIPE_AREA = '[data-swipe-area]'
 const OWN_ACTIONS = 'button, a, input, textarea, select'
 
@@ -18,8 +18,10 @@ export function useSwipeToClose(ref: RefObject<HTMLElement | null>, onClose: () 
   const move = (offset: number, animated: boolean) => {
     const element = ref.current
     if (!element) return
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    element.style.transition = animated && !reduced ? `transform ${RETURN_MS.toString()}ms` : 'none'
+    element.style.transition =
+      animated && !prefersReducedMotion()
+        ? `transform ${EXIT_MS.sheet.toString()}ms var(--ease-drawer)`
+        : 'none'
     element.style.transform = offset > 0 ? `translateY(${offset.toString()}px)` : ''
   }
 

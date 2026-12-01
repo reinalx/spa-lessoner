@@ -1,6 +1,8 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import type { ReactNode } from 'react'
 import { describe, expect, it, vi } from 'vitest'
+import { setReducedMotion } from '@/shared/test/matchMedia'
 import { Sheet } from './Sheet'
 
 function renderSheet(open: boolean, onClose = vi.fn()) {
@@ -103,5 +105,67 @@ describe('Sheet', () => {
     expect(screen.getByRole('button', { name: 'Ver' }).closest('footer')?.parentElement).toBe(
       dialog,
     )
+  })
+
+  describe('when it closes', () => {
+    function closeSheet(content: (open: boolean) => ReactNode = () => <p>Contenido</p>) {
+      const onClose = vi.fn()
+      const { rerender } = render(
+        <Sheet open onClose={onClose} title="Nueva entrada">
+          {content(true)}
+        </Sheet>,
+      )
+      const dialog = screen.getByRole('dialog', { hidden: true })
+      rerender(
+        <Sheet open={false} onClose={onClose} title="Nueva entrada">
+          {content(false)}
+        </Sheet>,
+      )
+      return dialog
+    }
+
+    it('slides out before closing the dialog', () => {
+      vi.useFakeTimers()
+      setReducedMotion(false)
+      const dialog = closeSheet()
+
+      expect(dialog).toHaveAttribute('open')
+      expect(dialog).toHaveAttribute('data-closing')
+
+      act(() => {
+        vi.advanceTimersByTime(250)
+      })
+
+      expect(dialog).not.toHaveAttribute('open')
+      expect(dialog).not.toHaveAttribute('data-closing')
+      vi.useRealTimers()
+    })
+
+    it('closes as soon as its exit transition ends', () => {
+      setReducedMotion(false)
+      const dialog = closeSheet()
+
+      fireEvent.transitionEnd(dialog)
+
+      expect(dialog).not.toHaveAttribute('open')
+    })
+
+    it('keeps showing its content while it leaves', () => {
+      setReducedMotion(false)
+      const dialog = closeSheet((open) => open && <p>Formulario</p>)
+
+      expect(screen.getByText('Formulario')).toBeInTheDocument()
+
+      fireEvent.transitionEnd(dialog)
+
+      expect(screen.queryByText('Formulario')).not.toBeInTheDocument()
+    })
+
+    it('closes at once with reduced motion', () => {
+      const dialog = closeSheet()
+
+      expect(dialog).not.toHaveAttribute('open')
+      expect(dialog).not.toHaveAttribute('data-closing')
+    })
   })
 })

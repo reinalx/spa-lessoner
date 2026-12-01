@@ -11,12 +11,29 @@
   box-shadow:
     0 0 0 1px var(--color-line),
     0 8px 24px rgb(22 24 29 / 0.14);
-  animation: popover-in var(--motion-fast) var(--ease-out);
+  transition:
+    opacity var(--motion-fast) var(--ease-out),
+    transform var(--motion-fast) var(--ease-out);
 }
 
-@keyframes popover-in {
-  from {
+.panel[data-state='closed'] {
+  opacity: 0;
+  transform: scale(0.96);
+  transition-duration: var(--motion-press);
+}
+
+@starting-style {
+  .panel {
     opacity: 0;
     transform: scale(0.96);
   }
+}
+
+.start {
+  transform-origin: top left;
+}
+
+.end {
+  right: 0;
+  transform-origin: top right;
 }

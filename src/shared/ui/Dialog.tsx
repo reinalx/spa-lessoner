@@ -1,4 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { EXIT_MS } from './motion'
+import { useModalDialog } from './useModalDialog'
 import styles from './Dialog.module.css'
 
 interface DialogProps {
@@ -16,14 +18,10 @@ export function Dialog({ open, onCancel, title, description, notice, children }:
   const titleId = useId()
   const descriptionId = useId()
 
+  const closing = useModalDialog(dialogRef, open, EXIT_MS.dialog)
+
   useEffect(() => {
-    const dialog = dialogRef.current
-    if (!dialog) return
-    if (open && !dialog.open) {
-      dialog.showModal()
-      actionsRef.current?.querySelector('button')?.focus()
-    }
-    if (!open && dialog.open) dialog.close()
+    if (open) actionsRef.current?.querySelector('button')?.focus()
   }, [open])
 
   return (
@@ -33,6 +31,7 @@ export function Dialog({ open, onCancel, title, description, notice, children }:
       className={styles.dialog}
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
+      data-closing={closing || undefined}
       onCancel={(event) => {
         event.preventDefault()
         onCancel()

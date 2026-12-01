@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
-import { Outlet, useMatch } from 'react-router'
-import { DESKTOP_QUERY, EmptyState, LoadFailure, Skeleton, useMediaQuery } from '@/shared/ui'
+import { useMatch, useOutlet } from 'react-router'
+import { cx, DESKTOP_QUERY, EmptyState, LoadFailure, Skeleton, useMediaQuery } from '@/shared/ui'
 import { ActiveFilters } from '../components/ActiveFilters'
 import { EntryFilterBar } from '../components/EntryFilterBar'
 import { EntryList } from '../components/EntryList'
@@ -10,6 +10,7 @@ import type { Entry, EntryHighlight } from '../api/entriesApi'
 import { NoMatchingEntries } from '../components/NoMatchingEntries'
 import { NoSearchMatches } from '../components/NoSearchMatches'
 import { useEntryCriteria } from '../hooks/useEntryCriteria'
+import { useDetailPresence } from '../hooks/useDetailPresence'
 import { useEntryList } from '../hooks/useEntryList'
 import { useLastDefined } from '../hooks/useLastDefined'
 import { usePruneMissingFilters } from '../hooks/usePruneMissingFilters'
@@ -21,6 +22,7 @@ import { highlightsByEntry } from '../model/entryHighlights'
 import { useEntryFilters } from '../model/entryFiltersStore'
 import type { EntryListContext } from '../model/entryListContext'
 import { flattenEntryPages } from '../model/entryList'
+import { SPLIT_VIEW_QUERY } from '../model/splitView'
 import { ENTRY_DETAIL_PATH } from '../paths'
 import styles from './EntriesPage.module.css'
 
@@ -56,9 +58,12 @@ export function EntriesPage({
     hasNextPage: list.hasNextPage,
     fetchNextPage: () => list.fetchNextPage(),
   }
+  const selectedId = useMatch(ENTRY_DETAIL_PATH)?.params.id
+  const split = useMediaQuery(SPLIT_VIEW_QUERY) && selectedId !== undefined
+  const detail = useDetailPresence(useOutlet(context))
 
   return (
-    <div className={styles.page}>
+    <div className={cx(styles.page, split && styles.split)}>
       {classFilter &&
         (desktop ? (
           <EntryFilterBar classFilter={classFilter} count={count} />
@@ -80,11 +85,15 @@ export function EntriesPage({
           list={list}
           entries={entries}
           highlights={highlights}
+          selectedId={selectedId}
+          compact={split}
           renderClassField={renderClassField}
           emptyAction={emptyAction}
         />
       )}
-      <Outlet context={context} />
+      <div className={styles.detail} data-detail={detail.state} inert={detail.state === 'closing'}>
+        {detail.element}
+      </div>
     </div>
   )
 }
@@ -99,11 +108,20 @@ interface EntriesProps extends Omit<EntriesPageProps, 'banner' | 'classFilter'> 
   list: ReturnType<typeof useEntryList>
   entries: readonly Entry[]
   highlights?: ReadonlyMap<string, EntryHighlight>
+  selectedId?: string
+  compact: boolean
 }
 
-function Entries({ list, entries, highlights, renderClassField, emptyAction }: EntriesProps) {
+function Entries({
+  list,
+  entries,
+  highlights,
+  selectedId,
+  compact,
+  renderClassField,
+  emptyAction,
+}: EntriesProps) {
   const { data } = list
-  const selectedId = useMatch(ENTRY_DETAIL_PATH)?.params.id
 
   if (!data) {
     return list.isError ? (
@@ -134,6 +152,7 @@ function Entries({ list, entries, highlights, renderClassField, emptyAction }: E
     <EntryList
       entries={entries}
       selectedId={selectedId}
+      compact={compact}
       hasMore={list.hasNextPage}
       loadingMore={list.isFetchingNextPage}
       loadMoreFailed={list.isFetchNextPageError}

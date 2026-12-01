@@ -1,6 +1,8 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { useId, useRef, useState, type ReactNode } from 'react'
 import { cx } from './cx'
 import { Icon } from './Icon'
+import { EXIT_MS } from './motion'
+import { useModalDialog } from './useModalDialog'
 import styles from './Sheet.module.css'
 
 interface SheetProps {
@@ -13,6 +15,7 @@ interface SheetProps {
   showClose?: boolean
   closeLabel?: string
   compact?: boolean
+  instant?: boolean
   footer?: ReactNode
   children: ReactNode
 }
@@ -27,18 +30,17 @@ export function Sheet({
   showClose = true,
   closeLabel = 'Cerrar',
   compact = false,
+  instant = false,
   footer,
   children,
 }: SheetProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
 
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (!dialog) return
-    if (open && !dialog.open) dialog.showModal()
-    if (!open && dialog.open) dialog.close()
-  }, [open])
+  const closing = useModalDialog(dialogRef, open, EXIT_MS.sheet)
+  // Some parents render the content only while open: what was shown stays while the sheet leaves.
+  const [openChildren, setOpenChildren] = useState(children)
+  if (open && openChildren !== children) setOpenChildren(children)
 
   return (
     <dialog
@@ -51,6 +53,8 @@ export function Sheet({
         compact && styles.compact,
       )}
       aria-labelledby={titleId}
+      data-closing={closing || undefined}
+      data-instant={instant || undefined}
       onCancel={(event) => {
         event.preventDefault()
         onClose()
@@ -81,7 +85,7 @@ export function Sheet({
           </div>
           {headerNote}
         </header>
-        {children}
+        {closing ? openChildren : children}
       </div>
       {footer !== undefined && <footer className={styles.footer}>{footer}</footer>}
     </dialog>

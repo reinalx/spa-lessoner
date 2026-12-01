@@ -6,7 +6,7 @@ import {
   type ReactNode,
   type Ref,
 } from 'react'
-import { Button, cx, TextField } from '@/shared/ui'
+import { Button, cx, motion, TextField } from '@/shared/ui'
 import type { EntryDraft, EntryField, FieldErrors } from '../model/entryDraft'
 import { ExplanationField } from './ExplanationField'
 import styles from './EntryPhraseFields.module.css'
@@ -61,6 +61,7 @@ export function EntryPhraseFields({
   const correctedRef = useRef<HTMLInputElement>(null)
   const explanationRef = useRef<HTMLTextAreaElement>(null)
   const [explanationOpened, setExplanationOpened] = useState(explanationOpen)
+  const [unfolding, setUnfolding] = useState(false)
 
   const focusField = (field: EntryField) => {
     const targets = {
@@ -108,11 +109,23 @@ export function EntryPhraseFields({
   }
 
   const openExplanation = () => {
+    setUnfolding(true)
     setExplanationOpened(true)
     queueMicrotask(() => {
       focusField('explanation')
     })
   }
+
+  const explanation = (
+    <ExplanationField
+      ref={explanationRef}
+      value={draft.explanation}
+      error={errors.explanation}
+      onChange={(value) => {
+        onChange('explanation', value)
+      }}
+    />
+  )
 
   const addExplanation = (
     <Button variant="ghost" className={styles.addExplanation} onClick={openExplanation}>
@@ -155,17 +168,17 @@ export function EntryPhraseFields({
           {...PHRASE_ATTRIBUTES}
         />
       </div>
-      {showExplanation && (
-        <ExplanationField
-          ref={explanationRef}
-          value={draft.explanation}
-          error={errors.explanation}
-          onChange={(value) => {
-            onChange('explanation', value)
-          }}
-        />
+      {showExplanation && unfolding ? (
+        <div className={cx(motion.unfold, styles.unfolding, !trailing && styles.inPlaceOfButton)}>
+          <div>
+            {explanation}
+            {foldsTags && tags}
+          </div>
+        </div>
+      ) : (
+        showExplanation && explanation
       )}
-      {(!foldsTags || showExplanation) && tags}
+      {(!foldsTags || (showExplanation && !unfolding)) && tags}
       {beforeActions}
       {trailing ? (
         <div className={styles.actions}>

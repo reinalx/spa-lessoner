@@ -12,6 +12,10 @@
   font-size: 15px;
 }
 
+.compact {
+  min-width: 0;
+}
+
 .table th {
   padding: var(--space-3) var(--space-4);
   color: var(--color-ink-soft);
@@ -30,6 +34,30 @@
 
 .row {
   cursor: pointer;
+  transition:
+    transform var(--motion-press) var(--ease-out),
+    background-color var(--motion-press) var(--ease-out),
+    opacity var(--motion-base) var(--ease-out);
+}
+
+@starting-style {
+  .row {
+    opacity: 0;
+  }
+}
+
+.row[data-leaving] {
+  opacity: 0;
+}
+
+.row:active:not(:has(button:active)) {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .row:not(.selected):hover {
+    background: var(--color-row-active);
+  }
 }
 
 .row:has([aria-expanded='true']) {

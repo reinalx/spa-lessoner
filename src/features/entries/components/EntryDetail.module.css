@@ -14,6 +14,7 @@
 
 .dialog::backdrop {
   background: var(--color-scrim);
+  transition: opacity var(--motion-sheet) var(--ease-drawer);
 }
 
 .sheet {
@@ -25,6 +26,27 @@
   background: var(--color-surface);
   box-shadow: var(--shadow-sheet);
   color: var(--color-ink);
+  transition: transform var(--motion-sheet) var(--ease-drawer);
+}
+
+[data-detail='closing'] .sheet {
+  transform: translateY(100%);
+  transition-duration: var(--motion-base);
+}
+
+[data-detail='closing'] .dialog::backdrop {
+  opacity: 0;
+  transition-duration: var(--motion-base);
+}
+
+@starting-style {
+  [data-detail='opening'] .sheet {
+    transform: translateY(100%);
+  }
+
+  [data-detail='opening'] .dialog::backdrop {
+    opacity: 0;
+  }
 }
 
 .handleArea {
@@ -49,13 +71,52 @@
   bottom: 0;
   display: flex;
   flex-direction: column;
-  width: 440px;
+  width: var(--detail-panel-width);
   max-width: 100%;
   background: var(--color-surface);
   box-shadow:
     -1px 0 0 var(--color-line),
     -16px 0 40px rgb(22 24 29 / 0.12);
   color: var(--color-ink);
+  transition:
+    transform var(--motion-panel) var(--ease-out),
+    opacity var(--motion-panel) var(--ease-out);
+}
+
+.scrim {
+  position: fixed;
+  z-index: 19;
+  inset: 0;
+  background: var(--color-scrim);
+  transition: opacity var(--motion-panel) var(--ease-out);
+}
+
+[data-detail='closing'] .panel {
+  opacity: 0;
+  transform: translateX(var(--space-6));
+  transition-duration: var(--motion-fast);
+}
+
+[data-detail='closing'] .scrim {
+  opacity: 0;
+  transition-duration: var(--motion-fast);
+}
+
+@starting-style {
+  [data-detail='opening'] .panel {
+    opacity: 0;
+    transform: translateX(var(--space-6));
+  }
+
+  [data-detail='opening'] .scrim {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  .panel {
+    box-shadow: -1px 0 0 var(--color-line);
+  }
 }
 
 .panel:focus-visible {

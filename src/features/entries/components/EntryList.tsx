@@ -14,6 +14,7 @@ interface EntryListProps {
   loadMoreFailed: boolean
   onLoadMore: () => void
   selectedId?: string
+  compact?: boolean
   renderClassField?: ClassFieldSlot
   highlights?: ReadonlyMap<string, EntryHighlight>
 }
@@ -25,6 +26,7 @@ export function EntryList({
   loadMoreFailed,
   onLoadMore,
   selectedId,
+  compact = false,
   renderClassField,
   highlights,
 }: EntryListProps) {
@@ -39,6 +41,7 @@ export function EntryList({
           now={now}
           skeletonRows={loadingMore ? 1 : 0}
           selectedId={selectedId}
+          compact={compact}
           renderClassField={renderClassField}
           highlights={highlights}
         />

@@ -21,6 +21,19 @@ describe('AddEntryButton shortcut', () => {
     expect(screen.getByLabelText('Lo que dije')).toHaveFocus()
   })
 
+  it('opens without the scale animation with N and with it from the button', async () => {
+    renderWithProviders(<AddEntryButton />)
+
+    await userEvent.keyboard('n')
+    expect(screen.getByRole('dialog', { name: 'Nueva entrada' })).toHaveAttribute('data-instant')
+
+    await userEvent.click(screen.getByRole('button', { name: 'Cerrar' }))
+    await userEvent.click(button())
+    expect(screen.getByRole('dialog', { name: 'Nueva entrada' })).not.toHaveAttribute(
+      'data-instant',
+    )
+  })
+
   it('writes the letter in a text field instead of opening the form', async () => {
     renderWithProviders(
       <>

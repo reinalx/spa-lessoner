@@ -3,10 +3,11 @@ import { useCallback } from 'react'
 import { matchPath, useLocation, useNavigate } from 'react-router'
 import { ApiError } from '@/shared/api/ApiError'
 import { invalidateDependentQueries } from '@/shared/api/dependentQueries'
-import { useToast } from '@/shared/ui'
+import { EXIT_MS, prefersReducedMotion, useToast } from '@/shared/ui'
 import { deleteEntry, restoreEntry, type Entry, type EntryPage } from '../api/entriesApi'
 import { entriesQueryKeys } from '../model/entriesQueryKeys'
 import { withoutEntry } from '../model/entryRemoval'
+import { markLeaving, unmarkLeaving } from '../model/leavingEntries'
 import { ENTRY_DETAIL_PATH } from '../paths'
 
 const NOTICE_KEY = 'entry-deletion'
@@ -27,8 +28,11 @@ export function useDeleteEntry() {
     (entry: Entry) => {
       const detailOpen = matchPath(ENTRY_DETAIL_PATH, pathname)?.params.id === entry.id
 
+      let leavingTimer: ReturnType<typeof setTimeout> | undefined
+      let forgotten = false
+
       const forget = () => {
-        if (detailOpen) void navigate('/', { replace: true })
+        forgotten = true
         queryClient.setQueriesData<InfiniteData<EntryPage>>(
           { queryKey: entriesQueryKeys.lists },
           (data) => data && withoutEntry(data, entry.id),
@@ -37,12 +41,32 @@ export function useDeleteEntry() {
         invalidateDependentQueries(queryClient, 'entries')
       }
 
+      const leave = () => {
+        if (detailOpen) void navigate('/', { replace: true })
+        if (prefersReducedMotion()) {
+          forget()
+          return
+        }
+        markLeaving(entry.id)
+        leavingTimer = setTimeout(() => {
+          forget()
+          unmarkLeaving(entry.id)
+        }, EXIT_MS.collapse)
+      }
+
+      const stay = () => {
+        clearTimeout(leavingTimer)
+        unmarkLeaving(entry.id)
+      }
+
       const undo = () => {
+        stay()
         restoreEntry(entry.id).then(
           () => {
             invalidateDependentQueries(queryClient, 'entries')
           },
           (error: unknown) => {
+            if (!forgotten) forget()
             toast.show(
               isGone(error)
                 ? { key: NOTICE_KEY, message: GONE }
@@ -60,7 +84,7 @@ export function useDeleteEntry() {
       const remove = () => {
         deleteEntry(entry.id).then(
           () => {
-            forget()
+            leave()
             toast.show({
               key: NOTICE_KEY,
               message: 'Entrada eliminada',
@@ -70,7 +94,7 @@ export function useDeleteEntry() {
           },
           (error: unknown) => {
             if (isGone(error)) {
-              forget()
+              leave()
               toast.show({ message: GONE })
               return
             }
