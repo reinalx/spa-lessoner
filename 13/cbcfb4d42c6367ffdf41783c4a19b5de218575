@@ -1,0 +1,23 @@
+src/features/entries/components/SearchField.module.css
+  s_16cd84ce13fac2::t_dd3ca740ea1c03 64-66,68,72,76-78
+src/features/entries/components/SearchField.test.tsx
+  s_16cd84ce13fac2::t_07056f6aa9b822 19-29,44,46-47,50
+src/features/entries/components/SearchField.tsx
+  s_16cd84ce13fac2::t_3a23edccdaec5b 23,33-34,53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "13cbcfb4d42c6367ffdf41783c4a19b5de218575",
+  "prompts": {},
+  "sessions": {
+    "s_16cd84ce13fac2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_16cd84ce13fac2",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
