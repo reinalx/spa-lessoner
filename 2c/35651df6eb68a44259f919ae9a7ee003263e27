@@ -1,0 +1,25 @@
+openspec/changes/65-barra-filtros/design.md
+  s_5421f47cfac78e::t_cb36dbd49fd1ca 1-33
+openspec/changes/65-barra-filtros/proposal.md
+  s_5421f47cfac78e::t_9f12580b2a5554 1-37
+openspec/changes/65-barra-filtros/specs/entries/spec.md
+  s_5421f47cfac78e::t_13876a2c86e5d9 1-92
+openspec/changes/65-barra-filtros/tasks.md
+  s_5421f47cfac78e::t_05024d4a5c3a4f 1-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2c35651df6eb68a44259f919ae9a7ee003263e27",
+  "prompts": {},
+  "sessions": {
+    "s_5421f47cfac78e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_5421f47cfac78e",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
