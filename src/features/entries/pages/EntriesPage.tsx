@@ -91,11 +91,7 @@ export function EntriesPage({
           emptyAction={emptyAction}
         />
       )}
-      <div
-        className={styles.detail}
-        data-detail={detail.state}
-        inert={detail.state === 'closing'}
-      >
+      <div className={styles.detail} data-detail={detail.state} inert={detail.state === 'closing'}>
         {detail.element}
       </div>
     </div>

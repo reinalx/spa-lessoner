@@ -87,8 +87,7 @@ function serveEntries() {
   )
 }
 
-const columns = () =>
-  screen.getAllByRole('columnheader').map((header) => header.textContent)
+const columns = () => screen.getAllByRole('columnheader').map((header) => header.textContent)
 
 beforeEach(() => {
   server.use(tagsHandlers.list())
@@ -208,7 +207,14 @@ describe('entry detail on desktop', () => {
     expect(router.state.location.pathname).toBe('/')
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(screen.getAllByRole('row').some((row) => row.className.includes('selected'))).toBe(false)
-    expect(columns()).toEqual(['Fecha', 'Tipo', 'Lo que dije', 'Cómo se dice', 'Etiquetas', 'Acciones'])
+    expect(columns()).toEqual([
+      'Fecha',
+      'Tipo',
+      'Lo que dije',
+      'Cómo se dice',
+      'Etiquetas',
+      'Acciones',
+    ])
   })
 
   it('splits the screen: the table keeps three columns beside the panel', async () => {
