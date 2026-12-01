@@ -1,0 +1,25 @@
+openspec/changes/66-campos-frase/design.md
+  s_c42506c7401df6::t_0fe9d04c15019a 1-36
+openspec/changes/66-campos-frase/proposal.md
+  s_c42506c7401df6::t_8dee920fc0265a 1-46
+openspec/changes/66-campos-frase/specs/entries/spec.md
+  s_c42506c7401df6::t_0b70c5ef16cf24 1-222
+openspec/changes/66-campos-frase/tasks.md
+  s_c42506c7401df6::t_25a0fdb1e8e418 1-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e1ec7a0300b3dc34228380f642386a7e6269b7b6",
+  "prompts": {},
+  "sessions": {
+    "s_c42506c7401df6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_c42506c7401df6",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
