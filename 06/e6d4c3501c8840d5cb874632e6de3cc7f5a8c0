@@ -1,0 +1,31 @@
+src/app/layout/AppLayout.module.css
+  s_b0cd091b76b121::t_96eda2c8bd4304 234-249
+src/features/entries/components/EntryLogCard.module.css
+  s_b0cd091b76b121::t_8af46d4e351419 10-22
+src/features/entries/components/EntryLogTable.module.css
+  s_b0cd091b76b121::t_ddee972032ae0a 33-45
+src/shared/ui/Button.module.css
+  s_b0cd091b76b121::t_f047a790ed0e9d 14-20,67-84
+src/shared/ui/Chip.module.css
+  s_b0cd091b76b121::t_653fb2bbf80ac3 22-34
+src/shared/ui/Menu.module.css
+  s_b0cd091b76b121::t_c4a7eb373d737e 12-18,44,59-65
+src/shared/ui/Sheet.module.css
+  s_b0cd091b76b121::t_623bcf9c8124b8 86-98
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "06e6d4c3501c8840d5cb874632e6de3cc7f5a8c0",
+  "prompts": {},
+  "sessions": {
+    "s_b0cd091b76b121": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ad7223c88d7675776",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
