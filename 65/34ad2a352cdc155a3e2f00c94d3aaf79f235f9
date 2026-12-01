@@ -1,0 +1,31 @@
+src/features/entries/components/EntryLogCard.module.css
+  s_b0cd091b76b121::t_5195733d41ea66 1-30
+src/features/entries/components/EntryLogCard.tsx
+  s_b0cd091b76b121::t_837d5e8a5b7f48 8,28,31-40,42-50,52-67
+src/features/entries/components/EntryLogTable.module.css
+  s_b0cd091b76b121::t_d0037deb6e8bbd 35-46
+src/features/entries/components/EntryLogTable.tsx
+  s_b0cd091b76b121::t_0c4c9a5de6f340 11,86,91-92
+src/features/entries/hooks/useDeleteEntry.test.tsx
+  s_b0cd091b76b121::t_2b9295984bda5d 6,259-306
+src/features/entries/hooks/useDeleteEntry.ts
+  s_b0cd091b76b121::t_11428cd55d9990 6,10,31-33,35,44-61,63,69,87,97
+src/features/entries/model/leavingEntries.ts
+  s_b0cd091b76b121::t_99c1feb3a8547e 1-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6534ad2a352cdc155a3e2f00c94d3aaf79f235f9",
+  "prompts": {},
+  "sessions": {
+    "s_b0cd091b76b121": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ad7223c88d7675776",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
