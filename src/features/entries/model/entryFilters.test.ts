@@ -8,6 +8,7 @@ import {
   type EntryFilters,
 } from './entryFilters'
 import {
+  desktopTagsLabel,
   entryCountLabel,
   filtersButtonLabel,
   periodLabel,
@@ -129,6 +130,15 @@ describe('filter labels', () => {
 
     expect(tagsLabel([tenses.id, grammar.id], catalog)).toBe('Gramática +1')
     expect(tagsLabel([tenses.id], catalog)).toBe('Tiempos verbales')
+  })
+
+  it('names one tag on the desktop chip and counts several', () => {
+    const grammar = tagNamed('Gramática')
+    const tenses = tagNamed('Tiempos verbales')
+    const catalog = [grammar, tenses]
+
+    expect(desktopTagsLabel([grammar.id], catalog)).toBe('Gramática')
+    expect(desktopTagsLabel([tenses.id, grammar.id], catalog)).toBe('2')
   })
 
   it('counts the entries', () => {

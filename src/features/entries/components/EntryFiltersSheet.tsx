@@ -15,6 +15,7 @@ import {
 import {
   NO_FILTERS,
   PERIOD_CHOICES,
+  activeFilters,
   periodFor,
   type EntryFilters,
   type PeriodFilter,
@@ -52,15 +53,17 @@ export function EntryFiltersSheet({ classFilter, onClose }: EntryFiltersSheetPro
       closeLabel="Cerrar sin aplicar"
       onClose={onClose}
       headerAside={
-        <button
-          type="button"
-          className={styles.clear}
-          onClick={() => {
-            setDraft(NO_FILTERS)
-          }}
-        >
-          Quitar filtros
-        </button>
+        activeFilters(draft).length > 0 && (
+          <button
+            type="button"
+            className={styles.clear}
+            onClick={() => {
+              setDraft(NO_FILTERS)
+            }}
+          >
+            Quitar filtros
+          </button>
+        )
       }
       footer={
         <button
@@ -186,7 +189,6 @@ function TagsSection({
 
   return (
     <Section title="Etiquetas">
-      <p className={styles.help}>{TAGS_HELP}</p>
       <div className={styles.tags}>
         {catalog.map((tag) => (
           <ChipToggle
@@ -200,6 +202,7 @@ function TagsSection({
           />
         ))}
       </div>
+      <p className={styles.help}>{TAGS_HELP}</p>
     </Section>
   )
 }
