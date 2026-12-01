@@ -1,3 +1,33 @@
+.item {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows var(--motion-base) var(--ease-out),
+    margin-top var(--motion-base) var(--ease-out),
+    opacity var(--motion-base) var(--ease-out);
+}
+
+@starting-style {
+  .item {
+    opacity: 0;
+  }
+}
+
+/* The negative margin folds the list gap above the card together with the card. */
+.item[data-leaving] {
+  grid-template-rows: 0fr;
+  margin-top: calc(-1 * var(--space-3));
+  opacity: 0;
+}
+
+.item > * {
+  min-height: 0;
+}
+
+.item[data-leaving] > * {
+  overflow: hidden;
+}
+
 .card {
   display: flex;
   flex-direction: column;

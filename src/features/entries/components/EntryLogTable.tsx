@@ -8,6 +8,7 @@ import { tableDate } from '../model/entryDates'
 import { isDeleteShortcut } from '../model/deleteShortcut'
 import { tagHighlights } from '../model/entryHighlights'
 import { entryKind } from '../model/entryKind'
+import { useLeaving } from '../model/leavingEntries'
 import { entryDetailPath } from '../paths'
 import { CorrectedPhrase } from './CorrectedPhrase'
 import { OriginalText } from './OriginalText'
@@ -82,10 +83,13 @@ function EntryLogRow({ entry, now, selected, renderClassField, highlight }: Entr
   const kind = entryKind(entry)
   const { open, replace } = useOpenEntryDetail(entry.id)
   const deleteEntry = useDeleteEntry()
+  const leaving = useLeaving(entry.id)
 
   return (
     <tr
       className={cx(styles.row, selected && styles.selected)}
+      data-leaving={leaving || undefined}
+      inert={leaving}
       onClick={open}
       onKeyDown={(event) => {
         if (!isDeleteShortcut(event)) return

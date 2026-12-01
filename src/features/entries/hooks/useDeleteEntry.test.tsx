@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { Outlet } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { setReducedMotion } from '@/shared/test/matchMedia'
 import { renderRoutes } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
 import type { Entry } from '../api/entriesApi'
@@ -254,5 +255,53 @@ describe('useDeleteEntry', () => {
     await screen.findByText('Entrada eliminada')
 
     expect(router.state.location.pathname).toBe(`/entradas/${second.id}`)
+  })
+
+  describe('with motion', () => {
+    beforeEach(() => {
+      setReducedMotion(false)
+    })
+
+    it('keeps the entry on screen while it leaves for 200 ms', async () => {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime.bind(vi) })
+      renderList()
+
+      await remove(user, first.correctedText)
+      await screen.findByText('Entrada eliminada')
+
+      expect(shown()).toHaveTextContent(first.correctedText)
+      act(() => {
+        vi.advanceTimersByTime(200)
+      })
+      expect(shown()).not.toHaveTextContent(first.correctedText)
+    })
+
+    it('keeps the entry when it is undone while it leaves', async () => {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime.bind(vi) })
+      renderList()
+
+      await remove(user, first.correctedText)
+      await user.click(await screen.findByRole('button', { name: 'Deshacer' }))
+      act(() => {
+        vi.advanceTimersByTime(200)
+      })
+
+      expect(shown()).toHaveTextContent(first.correctedText)
+      await waitFor(() => {
+        expect(restored).toEqual([first.id])
+      })
+    })
+
+    it('drops the entry when an early undo fails', async () => {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime.bind(vi) })
+      renderList()
+
+      await remove(user, first.correctedText)
+      server.use(entriesHandlers.restoreUnavailable())
+      await user.click(await screen.findByRole('button', { name: 'Deshacer' }))
+
+      expect(await screen.findByRole('alert')).toHaveTextContent('La entrada sigue eliminada.')
+      expect(shown()).not.toHaveTextContent(first.correctedText)
+    })
   })
 })

@@ -32,7 +32,18 @@
   cursor: pointer;
   transition:
     transform var(--motion-press) var(--ease-out),
-    background-color var(--motion-press) var(--ease-out);
+    background-color var(--motion-press) var(--ease-out),
+    opacity var(--motion-base) var(--ease-out);
+}
+
+@starting-style {
+  .row {
+    opacity: 0;
+  }
+}
+
+.row[data-leaving] {
+  opacity: 0;
 }
 
 .row:active:not(:has(button:active)) {
