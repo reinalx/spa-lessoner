@@ -1,0 +1,21 @@
+src/features/entries/components/EntryDetailRoute.test.tsx
+  s_b0cd091b76b121::t_6d71290247eb83 90,210-217
+src/features/entries/pages/EntriesPage.tsx
+  s_b0cd091b76b121::t_9f8fb8cc31d017 94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0560f004402fd4c1d613502dbf94336c13ed737f",
+  "prompts": {},
+  "sessions": {
+    "s_b0cd091b76b121": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ad7223c88d7675776",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
