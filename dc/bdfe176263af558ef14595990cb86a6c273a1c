@@ -1,0 +1,21 @@
+src/features/entries/components/EntryPhraseFields.module.css
+  s_b0cd091b76b121::t_8c3b35173ae3ca 29-43
+src/features/entries/components/EntryPhraseFields.tsx
+  s_b0cd091b76b121::t_aa3d35bb17af56 9,64,112,119-129,171-179,181
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "dcbdfe176263af558ef14595990cb86a6c273a1c",
+  "prompts": {},
+  "sessions": {
+    "s_b0cd091b76b121": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ad7223c88d7675776",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
