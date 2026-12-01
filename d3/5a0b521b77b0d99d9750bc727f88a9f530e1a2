@@ -1,0 +1,41 @@
+src/app/searchEntries.test.tsx
+  s_ac0ccdecbf6403::t_3f133cbeb7bb22 207,215-218,220-221
+src/features/entries/components/EntryFilterBar.tsx
+  s_ac0ccdecbf6403::t_83afff1d507ad0 1,10,22,42,48,71-82,114-115,123,128-129,131-132,162-172,187-197,201-207,220-228,231,233-292,295-313
+src/app/filterEntries.test.tsx
+  s_b0cd091b76b121::t_ebbae795b06096 90-91,182-192,226-227,230,235,239-241,260,264-331,340,346-348,352,440
+src/features/entries/components/EntryFilterBar.module.css
+  s_b0cd091b76b121::t_60560ae7b54cda 5,12-14,26-29,31-36,45,49,52,55,59-77,81,98-101,108-123,128-136,147,149-151
+src/features/entries/components/EntryFiltersSheet.tsx
+  s_b0cd091b76b121::t_4b68569725b19f 18,56-66,205
+src/features/entries/components/EntrySearchButton.tsx
+  s_b0cd091b76b121::t_10f00f9cb49ed1 8
+src/features/entries/model/entryFilterLabels.ts
+  s_b0cd091b76b121::t_dc87fdf6999804 30,53-60
+src/features/entries/model/entryFilters.test.ts
+  s_b0cd091b76b121::t_e39c7462c8b8db 11,135-143
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d35a0b521b77b0d99d9750bc727f88a9f530e1a2",
+  "prompts": {},
+  "sessions": {
+    "s_ac0ccdecbf6403": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dd3267647ffebJ6uOOkBuB99eG",
+        "model": "gemini-4-neon"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    },
+    "s_b0cd091b76b121": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ad7223c88d7675776",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
