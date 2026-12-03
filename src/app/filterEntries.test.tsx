@@ -210,7 +210,7 @@ describe('Filters on desktop', () => {
     setViewport('desktop')
   })
 
-  it('shows the five chips and applies each menu at once', async () => {
+  it('shows the five chips, then Recargar, and applies each menu at once', async () => {
     serve()
     renderRoutes(routes, '/')
     const bar = await screen.findByRole('group', { name: 'Filtros' })
@@ -218,8 +218,8 @@ describe('Filters on desktop', () => {
     expect(
       within(bar)
         .getAllByRole('button')
-        .map((chip) => chip.textContent),
-    ).toEqual(['Periodo', 'Tipo', 'Etiquetas', 'Clase', 'Pendientes'])
+        .map((button) => button.getAttribute('aria-label') ?? button.textContent),
+    ).toEqual(['Periodo', 'Tipo', 'Etiquetas', 'Clase', 'Pendientes', 'Recargar'])
 
     await userEvent.click(within(bar).getByRole('button', { name: 'Etiquetas' }))
     const menu = screen.getByRole('dialog', { name: 'Etiquetas' })

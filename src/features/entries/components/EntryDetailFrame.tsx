@@ -17,8 +17,7 @@ export function EntryDetailFrame({ desktop, ...props }: EntryDetailFrameProps) {
 
 function EntryDetailSheet({ label, onClose, children }: Omit<EntryDetailFrameProps, 'desktop'>) {
   const dialog = useRef<HTMLDialogElement>(null)
-  const sheet = useRef<HTMLDivElement>(null)
-  const swipe = useSwipeToClose(sheet, onClose)
+  const swipe = useSwipeToClose(dialog, onClose)
 
   useEffect(() => {
     const element = dialog.current
@@ -38,13 +37,12 @@ function EntryDetailSheet({ label, onClose, children }: Omit<EntryDetailFramePro
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}
+      {...swipe}
     >
-      <div ref={sheet} className={styles.sheet} {...swipe}>
-        <div className={styles.handleArea} data-swipe-area="">
-          <div className={styles.handle} aria-hidden="true" />
-        </div>
-        <div className={styles.frame}>{children}</div>
+      <div className={styles.handleArea} data-swipe-area="">
+        <div className={styles.handle} aria-hidden="true" />
       </div>
+      <div className={styles.frame}>{children}</div>
     </dialog>
   )
 }

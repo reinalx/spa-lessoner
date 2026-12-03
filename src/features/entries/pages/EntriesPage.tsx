@@ -1,6 +1,16 @@
 import { useState, type ReactNode } from 'react'
 import { useMatch, useOutlet } from 'react-router'
-import { cx, DESKTOP_QUERY, EmptyState, LoadFailure, Skeleton, useMediaQuery } from '@/shared/ui'
+import {
+  cx,
+  DESKTOP_QUERY,
+  EmptyState,
+  LoadFailure,
+  PullToRefresh,
+  RefreshButton,
+  Skeleton,
+  useMediaQuery,
+  useRefresh,
+} from '@/shared/ui'
 import { ActiveFilters } from '../components/ActiveFilters'
 import { EntryFilterBar } from '../components/EntryFilterBar'
 import { EntryList } from '../components/EntryList'
@@ -61,12 +71,18 @@ export function EntriesPage({
   const selectedId = useMatch(ENTRY_DETAIL_PATH)?.params.id
   const split = useMediaQuery(SPLIT_VIEW_QUERY) && selectedId !== undefined
   const detail = useDetailPresence(useOutlet(context))
+  const { refresh, refreshing } = useRefresh(list.refetch)
 
-  return (
-    <div className={cx(styles.page, split && styles.split)}>
+  const content = (
+    <>
       {classFilter &&
         (desktop ? (
-          <EntryFilterBar classFilter={classFilter} count={count} filtering={filtering} />
+          <EntryFilterBar
+            classFilter={classFilter}
+            count={count}
+            filtering={filtering}
+            refresh={<RefreshButton refreshing={refreshing} onRefresh={refresh} />}
+          />
         ) : (
           <ActiveFilters classFilter={classFilter} count={count} filtering={filtering} />
         ))}
@@ -92,6 +108,12 @@ export function EntriesPage({
           emptyAction={emptyAction}
         />
       )}
+    </>
+  )
+
+  return (
+    <div className={cx(styles.page, split && styles.split)}>
+      {desktop ? content : <PullToRefresh onRefresh={refresh}>{content}</PullToRefresh>}
       <div className={styles.detail} data-detail={detail.state} inert={detail.state === 'closing'}>
         {detail.element}
       </div>

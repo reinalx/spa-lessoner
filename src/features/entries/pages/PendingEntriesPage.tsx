@@ -1,6 +1,16 @@
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
-import { DESKTOP_QUERY, EXIT_MS, Icon, LoadFailure, useMediaQuery, usePresence } from '@/shared/ui'
+import {
+  DESKTOP_QUERY,
+  EXIT_MS,
+  Icon,
+  LoadFailure,
+  PullToRefresh,
+  RefreshButton,
+  useMediaQuery,
+  usePresence,
+  useRefresh,
+} from '@/shared/ui'
 import type { Entry } from '../api/entriesApi'
 import { AllCaughtUp } from '../components/AllCaughtUp'
 import { CompletePendingSheet } from '../components/CompletePendingSheet'
@@ -25,6 +35,7 @@ export function PendingEntriesPage({ renderStamp }: PendingEntriesPageProps) {
   const shownCompleting = useLastDefined(completing ?? undefined)
   const sheetShown = usePresence(completing !== null, EXIT_MS.sheet)
   const { status, entries } = pending
+  const { refresh, refreshing } = useRefresh(pending.refresh)
   const ready = status === 'ready' && entries.length > 0
   const subtitle = ready ? pendingSubtitle(entries.length) : null
   const completeAll = ready ? (
@@ -38,6 +49,52 @@ export function PendingEntriesPage({ renderStamp }: PendingEntriesPageProps) {
       Completarlas todas
     </button>
   ) : null
+
+  const body = (
+    <div className={styles.body}>
+      {!desktop && completeAll}
+      {status === 'error' && (
+        <LoadFailure
+          variant="block"
+          message="No se han podido cargar tus pendientes."
+          onRetry={pending.retry}
+        />
+      )}
+      {status === 'loading' && <Loading desktop={desktop} />}
+      {status === 'ready' && entries.length === 0 && (
+        <AllCaughtUp
+          action={
+            desktop ? undefined : (
+              <Link to="/" className={styles.backToList}>
+                Volver a Registros
+              </Link>
+            )
+          }
+        />
+      )}
+      {ready &&
+        (desktop ? (
+          <PendingEntryTable
+            entries={entries}
+            onComplete={(entry) => {
+              setCompleting([entry])
+            }}
+          />
+        ) : (
+          <ul className={styles.cards}>
+            {entries.map((entry) => (
+              <PendingEntryCard
+                key={entry.id}
+                entry={entry}
+                onComplete={() => {
+                  setCompleting([entry])
+                }}
+              />
+            ))}
+          </ul>
+        ))}
+    </div>
+  )
 
   return (
     <div className={styles.page}>
@@ -54,7 +111,10 @@ export function PendingEntriesPage({ renderStamp }: PendingEntriesPageProps) {
                 {subtitle}
               </p>
             </div>
-            {completeAll}
+            <div className={styles.titleActions}>
+              {completeAll}
+              <RefreshButton refreshing={refreshing} onRefresh={refresh} />
+            </div>
           </div>
         </header>
       ) : (
@@ -70,49 +130,7 @@ export function PendingEntriesPage({ renderStamp }: PendingEntriesPageProps) {
           </p>
         </header>
       )}
-      <div className={styles.body}>
-        {!desktop && completeAll}
-        {status === 'error' && (
-          <LoadFailure
-            variant="block"
-            message="No se han podido cargar tus pendientes."
-            onRetry={pending.retry}
-          />
-        )}
-        {status === 'loading' && <Loading desktop={desktop} />}
-        {status === 'ready' && entries.length === 0 && (
-          <AllCaughtUp
-            action={
-              desktop ? undefined : (
-                <Link to="/" className={styles.backToList}>
-                  Volver a Registros
-                </Link>
-              )
-            }
-          />
-        )}
-        {ready &&
-          (desktop ? (
-            <PendingEntryTable
-              entries={entries}
-              onComplete={(entry) => {
-                setCompleting([entry])
-              }}
-            />
-          ) : (
-            <ul className={styles.cards}>
-              {entries.map((entry) => (
-                <PendingEntryCard
-                  key={entry.id}
-                  entry={entry}
-                  onComplete={() => {
-                    setCompleting([entry])
-                  }}
-                />
-              ))}
-            </ul>
-          ))}
-      </div>
+      {desktop ? body : <PullToRefresh onRefresh={refresh}>{body}</PullToRefresh>}
       {sheetShown && shownCompleting && (
         <CompletePendingSheet
           open={completing !== null}

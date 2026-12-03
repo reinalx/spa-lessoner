@@ -20,6 +20,7 @@ import {
   ClassSessionIndicator,
   ClassSessionPage,
   ClassSessionsPage,
+  ClassSessionsRefresh,
   PendingEntryStamp,
   StartClassButton,
   classSessionFieldSlot,
@@ -101,7 +102,14 @@ export const routes: RouteObject[] = [
               <PendingEntriesPage renderStamp={(entry) => <PendingEntryStamp entry={entry} />} />
             ),
           },
-          { path: 'clases', ...section('Clases'), element: <ClassSessionsPage /> },
+          {
+            path: 'clases',
+            handle: {
+              title: 'Clases',
+              headerAction: <ClassSessionsRefresh />,
+            } satisfies RouteHandle,
+            element: <ClassSessionsPage />,
+          },
           {
             path: ACTIVE_CLASS_SESSION_PATH.slice(1),
             handle: { title: 'Clase en curso', ownHeader: true } satisfies RouteHandle,
