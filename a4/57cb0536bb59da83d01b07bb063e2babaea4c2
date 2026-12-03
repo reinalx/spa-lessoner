@@ -1,0 +1,59 @@
+openspec/decisions/adr-0008-animate-native-dialogs-with-css-transitions-and-ho.md
+  s_075218117d36b1::t_c6761b960c22c3 1-24
+src/app/filterEntries.test.tsx
+  s_075218117d36b1::t_9bbcbd257dbc71 8,458-476
+src/app/finishClass.test.tsx
+  s_075218117d36b1::t_ec988db86ffd2a 15,97-118
+src/app/pendingEntries.test.tsx
+  s_075218117d36b1::t_b81f825d9b975c 1,9,317-338
+src/features/class-sessions/components/ClassSummary.tsx
+  s_075218117d36b1::t_c092a1bddf0a3e 3,50,71,73
+src/features/class-sessions/components/CompletePendingSheet.test.tsx
+  s_075218117d36b1::t_5fb21ee2657c7f 7,284-298
+src/features/class-sessions/components/FinishClassSessionButton.tsx
+  s_075218117d36b1::t_1f2296c500a4c9 2,8,20,22
+src/features/class-sessions/components/FinishClassSessionDialog.tsx
+  s_075218117d36b1::t_ff8f30c481a7af 19,24-28,46
+src/features/entries/components/CompletePendingSheet.tsx
+  s_075218117d36b1::t_0bee8c87d31722 9,19,46
+src/features/entries/components/DiscardDialog.tsx
+  s_075218117d36b1::t_8c5acfd27c69a5 9,15,29,34,37,59
+src/features/entries/components/EditEntryButton.test.tsx
+  s_075218117d36b1::t_7a062ec672b2e7 5,362-373
+src/features/entries/components/EditEntryButton.tsx
+  s_075218117d36b1::t_c292b450a4cf93 3,23,51,54
+src/features/entries/components/EditEntrySheet.tsx
+  s_075218117d36b1::t_aa20e0edcafd15 13,22,70
+src/features/entries/components/EntryDetail.module.css
+  s_075218117d36b1::t_f75c214dfbd926 372-377,389-408
+src/features/entries/components/EntryDetailContent.tsx
+  s_075218117d36b1::t_dcae3caf0f6f41 4,46,176-182
+src/features/entries/components/EntryDetailRoute.test.tsx
+  s_075218117d36b1::t_778d0deab261ff 5,605-698
+src/features/entries/components/EntryFiltersButton.tsx
+  s_075218117d36b1::t_d01125b609caa4 2,13,34,36
+src/features/entries/components/EntryFiltersSheet.tsx
+  s_075218117d36b1::t_3d5079211c4239 36,41,51
+src/features/entries/components/EntryOptions.tsx
+  s_075218117d36b1::t_95524592fd77f4 3-11,25,47,50
+src/features/entries/pages/EntriesPage.test.tsx
+  s_075218117d36b1::t_86c37ab2cd2701 6,279-297
+src/features/entries/pages/PendingEntriesPage.tsx
+  s_075218117d36b1::t_076dfe37a940d1 3,10,25-26,116,118-119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a457cb0536bb59da83d01b07bb063e2babaea4c2",
+  "prompts": {},
+  "sessions": {
+    "s_075218117d36b1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_075218117d36b1",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
