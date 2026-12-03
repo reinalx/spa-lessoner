@@ -1,0 +1,65 @@
+openspec/changes/66-campos-frase/tasks.md
+  s_b0cd091b76b121::t_db59ff5031b147 3-4,8-11,15-16,20,24
+openspec/decisions/adr-0008-sheets-with-a-footer-keep-the-header-and-footer-fi.md
+  s_b0cd091b76b121::t_108dac4b1d5299 1-24
+openspec/specs/entries/spec.md
+  s_b0cd091b76b121::t_17b805f4e89afe 1760-1773
+src/features/entries/components/EditEntrySheet.tsx
+  s_b0cd091b76b121::t_358e5b1232a139 65,72
+src/features/entries/components/EntryType.test.tsx
+  s_b0cd091b76b121::t_8c83bf01356516 14,34-51,53,67-89,160-161,164-169,171-175,177-184,186-188,289,293-295,297
+src/features/entries/components/EditEntryForm.tsx
+  s_b0cd091b76b121::t_5dfcd456873359 10,35,46,79-93
+src/features/entries/components/EntryForm.module.css
+  s_b0cd091b76b121::t_c7876516db65d6 9,13-14,18-19,22-23
+src/features/entries/components/EntryForm.tsx
+  s_b0cd091b76b121::t_dae033e1a09a20 9,12-14,23-25,29,54,60-73,83,89-125
+src/features/entries/components/EntryPhraseFields.test.tsx
+  s_b0cd091b76b121::t_fb131ea0f75400 3,5,10-29,94-136
+src/features/entries/components/EntryPhraseFields.tsx
+  s_b0cd091b76b121::t_2bb35f9afffe9d 9-10,35,51,60-61,80-83,106,127-128,138,142,153,155,160
+src/features/entries/components/InlineEntryForm.tsx
+  s_b0cd091b76b121::t_b5e45e630a7dfb 93
+src/features/entries/components/NewEntrySheet.tsx
+  s_b0cd091b76b121::t_92f73d686e05e9 1,7,18,20,42-45,49,51
+src/features/entries/components/TypeAndClassRow.module.css
+  s_b0cd091b76b121::t_a9cff5ee6c164e 1-24
+src/features/entries/components/TypeAndClassRow.tsx
+  s_b0cd091b76b121::t_55f84aeaa0e730 1-51
+src/features/entries/model/entryDraft.test.ts
+  s_b0cd091b76b121::t_bf027f3a9cbaa3 36-46
+src/features/entries/model/entryDraft.ts
+  s_b0cd091b76b121::t_db8a75f2b5ff23 47-50,55-56
+src/features/entries/model/entryEdit.test.ts
+  s_b0cd091b76b121::t_3d39a60d1de5a5 45-50
+src/features/entries/model/entryEdit.ts
+  s_b0cd091b76b121::t_5dfc0212acfbd2 2,18-19
+src/shared/ui/Sheet.module.css
+  s_b0cd091b76b121::t_24fd4079ae29ad 2-3,26,30-33,72-102,145-146,153-154,166,186-188,192-196,199-200
+src/shared/ui/Sheet.tsx
+  s_b0cd091b76b121::t_e3664bbce7bc48 15,30,54,66,79,88
+src/shared/ui/TextField.module.css
+  s_b0cd091b76b121::t_659e14f3ed1935 40-42,45-46
+src/shared/ui/TextField.test.tsx
+  s_b0cd091b76b121::t_e6d3a8c7bcb71f 1-2,31-89
+src/shared/ui/TextField.tsx
+  s_b0cd091b76b121::t_183549f12be30a 1,4,14,21,28-31,33,40,42-44,49-52,68-72
+src/shared/ui/useAutoGrow.ts
+  s_b0cd091b76b121::t_9824d9f2692608 1-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1a0d8408dfca9c364638cb87b84c32e6878c21da",
+  "prompts": {},
+  "sessions": {
+    "s_b0cd091b76b121": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ad7223c88d7675776",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
