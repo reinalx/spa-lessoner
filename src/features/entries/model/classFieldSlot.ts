@@ -1,5 +1,10 @@
 import type { ReactNode } from 'react'
 import type { Entry } from '../api/entriesApi'
+import type { EntryDraft } from './entryDraft'
+
+export const NEW_CLASS_SESSION = 'new-class-session'
+
+export type PrepareClass = (draft: EntryDraft) => Promise<EntryDraft>
 
 export interface ClassFieldProps {
   value: string | null

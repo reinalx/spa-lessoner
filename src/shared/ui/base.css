@@ -36,7 +36,8 @@ select {
 }
 
 a {
-  color: var(--color-improvement);
+  color: var(--color-ink);
+  text-underline-offset: 3px;
 }
 
 :focus-visible {

@@ -16,7 +16,7 @@ describe('ChipToggle', () => {
     expect(onChange).toHaveBeenCalledWith(true)
   })
 
-  it('has a filter variant with a check, whatever the tag color', () => {
+  it('has a filter variant with a check', () => {
     render(<ChipToggle label="Gramática" selected variant="filter" onChange={vi.fn()} />)
 
     const chip = screen.getByRole('button', { name: 'Gramática' })

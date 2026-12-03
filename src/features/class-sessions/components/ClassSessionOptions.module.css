@@ -19,10 +19,8 @@
 .month {
   padding: var(--space-3) var(--space-3) var(--space-1);
   color: var(--color-ink-soft);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .option {
@@ -60,6 +58,18 @@
   white-space: nowrap;
 }
 
+.newClass {
+  margin-bottom: 6px;
+  background: var(--color-paper);
+}
+
+.newClass .name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-weight: 700;
+}
+
 .slot {
   color: var(--color-ink-soft);
   font-size: 13px;
@@ -80,6 +90,13 @@
   background: var(--color-ink);
   box-shadow: none;
   color: var(--color-surface);
+}
+
+.more {
+  align-self: flex-start;
+  padding: 0 var(--space-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .loading {

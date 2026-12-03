@@ -1,6 +1,6 @@
 import { act, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { isValidElement, type ReactElement } from 'react'
+import { Children, isValidElement, type ReactElement, type ReactNode } from 'react'
 import type { RouteObject } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import { authHandlers, RequireAuth } from '@/features/auth'
@@ -66,7 +66,12 @@ describe('routes', () => {
       for (const layout of guard.children ?? []) {
         expect(isElementOf(layout, AppLayout)).toBe(true)
         const { primaryAction } = (layout.element as ReactElement<{ primaryAction: unknown }>).props
-        expect(isValidElement(primaryAction) && primaryAction.type === EntryAction).toBe(true)
+        const actions = isValidElement<{ children?: ReactNode }>(primaryAction)
+          ? Children.toArray(primaryAction.props.children)
+          : []
+        expect(
+          actions.some((action) => isValidElement(action) && action.type === EntryAction),
+        ).toBe(true)
       }
     }
   })

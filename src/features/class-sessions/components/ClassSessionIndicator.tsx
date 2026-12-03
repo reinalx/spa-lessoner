@@ -3,7 +3,6 @@ import { Skeleton } from '@/shared/ui'
 import { useActiveClassSession } from '../hooks/useActiveClassSession'
 import { ACTIVE_CLASS_SESSION_PATH } from '../paths'
 import { ActiveClassSession } from './ActiveClassSession'
-import { StartClassPrompt } from './StartClassPrompt'
 import styles from './ClassSessionIndicator.module.css'
 
 export function ClassSessionIndicator() {
@@ -19,6 +18,5 @@ export function ClassSessionIndicator() {
       </div>
     )
   }
-  if (session) return <ActiveClassSession key={session.id} session={session} />
-  return <StartClassPrompt />
+  return session ? <ActiveClassSession key={session.id} session={session} /> : null
 }

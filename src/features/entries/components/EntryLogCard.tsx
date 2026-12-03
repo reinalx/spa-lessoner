@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { Badge, HighlightedText, cx } from '@/shared/ui'
+import { HighlightedText, cx } from '@/shared/ui'
 import { TagList } from '@/features/tags'
 import type { Entry, EntryHighlight } from '../api/entriesApi'
 import type { ClassFieldSlot } from '../model/classFieldSlot'
@@ -10,6 +10,7 @@ import { formatEntryTime } from '../model/entryTime'
 import { entryDetailPath } from '../paths'
 import { CorrectedPhrase } from './CorrectedPhrase'
 import { OriginalText } from './OriginalText'
+import { PendingDot } from './PendingDot'
 import { EntryKindBadge } from './EntryKindBadge'
 import { EntryOptions } from './EntryOptions'
 import { useOpenEntryDetail } from './useOpenEntryDetail'
@@ -33,7 +34,7 @@ export function EntryLogCard({ entry, renderClassField, highlight }: EntryLogCar
         <header className={styles.header}>
           <EntryKindBadge kind={kind} />
           <span className={styles.meta}>
-            {entry.pending && <Badge tone="pending">Pendiente</Badge>}
+            {entry.pending && <PendingDot />}
             <time dateTime={entry.occurredAt}>{formatEntryTime(entry.occurredAt)}</time>
             <span className={styles.options}>
               <EntryOptions entry={entry} renderClassField={renderClassField} />

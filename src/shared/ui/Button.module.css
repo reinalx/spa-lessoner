@@ -29,7 +29,7 @@
 
 .primary {
   background: var(--color-ink);
-  color: #fff;
+  color: var(--color-surface);
 }
 
 .secondary {
@@ -41,12 +41,12 @@
 .ghost {
   padding: 0 var(--space-4);
   background: transparent;
-  color: var(--color-improvement);
+  color: var(--color-ink);
 }
 
 .danger {
   background: var(--color-danger);
-  color: #fff;
+  color: var(--color-surface);
 }
 
 .fullWidth {

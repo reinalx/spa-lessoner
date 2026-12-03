@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react'
+import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { renderRoutes } from '@/shared/test/render'
 import { classSession, classSessionOverview } from '../testing/classSessionHandlers'
@@ -24,12 +24,8 @@ describe('ClassSessionCard', () => {
 
     expect(screen.getByRole('heading', { name: 'Clase con Sarah' })).toBeInTheDocument()
     expect(screen.getByText('jue 8 oct · 18:00 · 1 h 05 min')).toBeInTheDocument()
-    const badges = screen.getByRole('list')
-    expect(
-      within(badges)
-        .getAllByRole('listitem')
-        .map((item) => item.textContent),
-    ).toEqual(['5 errores', '2 pendientes'])
+    expect(screen.getByText('5 errores · 2 pendientes')).toBeInTheDocument()
+    expect(screen.queryByRole('list')).not.toBeInTheDocument()
     expect(screen.queryByText(/mejora/)).not.toBeInTheDocument()
     expect(screen.queryByText('Sin errores')).not.toBeInTheDocument()
   })
@@ -43,16 +39,13 @@ describe('ClassSessionCard', () => {
   it('shows only "Sin errores" for a class without entries', () => {
     renderCard({ entryCount: 0 }, 'Clase con Sarah')
 
-    expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual(['Sin errores'])
+    expect(screen.getByText(/^Sin errores$/)).toBeInTheDocument()
   })
 
   it('shows the improvements of the class when it has them', () => {
     renderCard({ entryCount: 3, errorCount: 2, improvementCount: 1 }, 'Clase con Sarah')
 
-    expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual([
-      '2 errores',
-      '1 mejora',
-    ])
+    expect(screen.getByText('2 errores · 1 mejora')).toBeInTheDocument()
   })
 
   it('links the whole card to the class, named after its title', () => {

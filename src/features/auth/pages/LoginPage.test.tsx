@@ -50,6 +50,7 @@ describe('LoginPage', () => {
       expect(password()).toHaveAttribute('autocomplete', 'current-password')
       expect(password()).toHaveAttribute('type', 'password')
       expect(screen.getByRole('button', { name: 'Entrar' })).toBeEnabled()
+      expect(screen.queryByText(/30 días/)).not.toBeInTheDocument()
     })
 
     it('enters the entries section with the right credentials', async () => {
@@ -248,6 +249,7 @@ describe('LoginPage', () => {
 
       expect(screen.queryByText('Acceso bloqueado 15 minutos')).not.toBeInTheDocument()
       expect(screen.getByRole('button', { name: 'Entrar' })).toBeEnabled()
+      expect(screen.queryByText(/30 días/)).not.toBeInTheDocument()
     })
   })
 

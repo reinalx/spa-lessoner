@@ -28,8 +28,8 @@ type TypeOption = EntryType | 'ALL'
 
 const TYPE_OPTIONS = [
   { value: 'ALL', label: 'Todos' },
-  { value: 'ERROR', label: ENTRY_TYPE_LABELS.ERROR, color: '#c2410c' },
-  { value: 'IMPROVEMENT', label: ENTRY_TYPE_LABELS.IMPROVEMENT, color: '#1d4ed8' },
+  { value: 'ERROR', label: ENTRY_TYPE_LABELS.ERROR, color: 'var(--color-error)' },
+  { value: 'IMPROVEMENT', label: ENTRY_TYPE_LABELS.IMPROVEMENT, color: 'var(--color-improvement)' },
 ] as const satisfies readonly { value: TypeOption; label: string; color?: string }[]
 
 interface EntryFiltersSheetProps {

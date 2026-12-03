@@ -1,0 +1,16 @@
+.button {
+  font-weight: 700;
+}
+
+.desktop {
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 0 14px;
+  font-size: 15px;
+}
+
+.mobile {
+  width: 100%;
+  min-height: 48px;
+  gap: 10px;
+}

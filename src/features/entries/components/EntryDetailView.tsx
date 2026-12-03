@@ -7,6 +7,7 @@ import { dayLabel } from '../model/entryDates'
 import { entryKind, type EntryKind } from '../model/entryKind'
 import { formatEntryTime } from '../model/entryTime'
 import type { EntryClassSlot } from '../model/entryClassSlot'
+import type { EditFocus } from './EntryDetailEditor'
 import { CorrectedPhrase } from './CorrectedPhrase'
 import { HeaderButton } from './EntryDetailHeader'
 import { EntryKindBadge } from './EntryKindBadge'
@@ -33,7 +34,7 @@ interface EntryDetailViewProps {
   paused: boolean
   notice?: ReactNode
   onClose: () => void
-  onEdit: () => void
+  onEdit: (focus?: EditFocus) => void
   onDelete: () => void
 }
 
@@ -110,7 +111,13 @@ export function EntryDetailView({
           {entry.explanation ? (
             <p className={styles.explanation}>{entry.explanation}</p>
           ) : (
-            <p className={styles.missing}>Sin explicación todavía</p>
+            <AddAction
+              onClick={() => {
+                onEdit('explanation')
+              }}
+            >
+              Añadir explicación
+            </AddAction>
           )}
         </section>
         <section className={cx(styles.block, styles.blockTags)}>
@@ -118,7 +125,13 @@ export function EntryDetailView({
           {entry.tags.length > 0 ? (
             <TagList tags={entry.tags} />
           ) : (
-            <p className={styles.missing}>Sin etiquetas todavía</p>
+            <AddAction
+              onClick={() => {
+                onEdit('tags')
+              }}
+            >
+              Añadir etiquetas
+            </AddAction>
           )}
         </section>
         {renderClass?.({ classSession })}
@@ -127,14 +140,13 @@ export function EntryDetailView({
         <Button
           className={styles.primary}
           icon={<Icon name="edit" size={desktop ? 18 : 20} />}
-          onClick={onEdit}
+          aria-keyshortcuts={desktop ? 'E' : undefined}
+          title={desktop ? 'Editar entrada (E)' : undefined}
+          onClick={() => {
+            onEdit()
+          }}
         >
           Editar entrada
-          {desktop && (
-            <kbd className={styles.kbd} aria-hidden="true">
-              E
-            </kbd>
-          )}
         </Button>
         <Button
           variant="ghost"
@@ -147,5 +159,14 @@ export function EntryDetailView({
       </footer>
       {notice}
     </>
+  )
+}
+
+function AddAction({ onClick, children }: { onClick: () => void; children: string }) {
+  return (
+    <button type="button" className={styles.addAction} onClick={onClick}>
+      <Icon name="add" size={16} strokeWidth={2.5} />
+      {children}
+    </button>
   )
 }

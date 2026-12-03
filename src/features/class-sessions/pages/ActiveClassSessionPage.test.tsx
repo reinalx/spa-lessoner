@@ -280,7 +280,7 @@ describe('ActiveClassSessionPage entries', () => {
     renderScreen()
 
     await screen.findAllByRole('article')
-    expect(screen.getAllByText('Pendiente')).toHaveLength(2)
+    expect(screen.getAllByRole('img', { name: 'Pendiente' })).toHaveLength(2)
   })
 
   it('shows the empty state of a phone with the counters at zero', async () => {
@@ -503,7 +503,7 @@ describe('ActiveClassSessionPage editing entries', () => {
 
     expect(await screen.findByText('Entrada completada.')).toBeInTheDocument()
     await waitFor(() => {
-      expect(screen.queryByText('Pendiente')).not.toBeInTheDocument()
+      expect(screen.queryByRole('img', { name: 'Pendiente' })).not.toBeInTheDocument()
     })
     expect(screen.getByText('Arrive in a city')).toBeInTheDocument()
   })

@@ -81,7 +81,7 @@ describe('EntriesPage on mobile', () => {
 
     const card = await screen.findByRole('article')
     expect(within(card).getByText('Error')).toBeInTheDocument()
-    expect(within(card).getByText('Pendiente')).toBeInTheDocument()
+    expect(within(card).getByRole('img', { name: 'Pendiente' })).toBeInTheDocument()
     expect(within(card).getByText('18:43')).toBeInTheDocument()
     expect(within(card).getByText('Everybody were happy.').tagName).toBe('DEL')
     expect(within(card).getByText('was').tagName).toBe('MARK')
@@ -99,7 +99,7 @@ describe('EntriesPage on mobile', () => {
     expect(within(card).getByRole('list', { name: 'Etiquetas' })).toHaveTextContent(
       'Tiempos verbales',
     )
-    expect(within(card).queryByText('Pendiente')).not.toBeInTheDocument()
+    expect(within(card).queryByRole('img', { name: 'Pendiente' })).not.toBeInTheDocument()
   })
 
   it('opens the detail from the link and from the card without leaving the list', async () => {

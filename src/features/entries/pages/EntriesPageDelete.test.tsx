@@ -74,7 +74,7 @@ describe('Deleting on desktop', () => {
     setViewport('desktop')
   })
 
-  it('shows «Eliminar entrada» under «Editar entrada» with the Supr key', async () => {
+  it('shows «Eliminar entrada» under «Editar entrada» with Supr in the tooltip', async () => {
     const user = userEvent.setup()
     renderPage()
 
@@ -87,10 +87,12 @@ describe('Deleting on desktop', () => {
 
     expect(screen.getAllByRole('menuitem').map((item) => item.textContent)).toEqual([
       'Editar entrada',
-      'Eliminar entradaSupr',
+      'Eliminar entrada',
     ])
     const item = screen.getByRole('menuitem', { name: 'Eliminar entrada' })
     expect(item).toHaveAttribute('aria-keyshortcuts', 'Delete')
+    expect(item).toHaveAttribute('title', 'Eliminar entrada (Supr)')
+    expect(item.querySelector('kbd')).toBeNull()
     expect(item.querySelector('svg')).toBeNull()
   })
 

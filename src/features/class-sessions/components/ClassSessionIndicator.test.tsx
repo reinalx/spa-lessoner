@@ -1,4 +1,4 @@
-import { act, cleanup, screen } from '@testing-library/react'
+import { act, cleanup, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { delay, http } from 'msw'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -18,6 +18,23 @@ const NOW = new Date(2026, 9, 13, 18, 30).getTime()
 
 function startedAgo(minutes: number) {
   return new Date(NOW - minutes * MINUTE).toISOString()
+}
+
+function renderIndicatorIn() {
+  renderRoutes(
+    [
+      {
+        path: '/',
+        element: (
+          <div data-testid="slot">
+            <ClassSessionIndicator />
+          </div>
+        ),
+      },
+    ],
+    '/',
+  )
+  return { container: screen.getByTestId('slot') }
 }
 
 function renderIndicator() {
@@ -49,20 +66,18 @@ describe('ClassSessionIndicator', () => {
     expect(screen.queryByText(/Clase en curso/)).not.toBeInTheDocument()
   })
 
-  it('offers to start a class when there is none', async () => {
-    server.use(classSessionHandlers.none())
+  it.each([
+    ['there is no class', classSessionHandlers.none()],
+    ['the class in progress cannot be asked', classSessionHandlers.activeUnavailable()],
+  ])('shows nothing when %s', async (_case, handler) => {
+    server.use(handler)
 
-    renderIndicator()
+    const { container } = renderIndicatorIn()
 
-    expect(await screen.findByRole('button', { name: /Empezar clase/ })).toBeInTheDocument()
-  })
-
-  it('offers to start a class when the class in progress cannot be asked', async () => {
-    server.use(classSessionHandlers.activeUnavailable())
-
-    renderIndicator()
-
-    expect(await screen.findByRole('button', { name: /Empezar clase/ })).toBeInTheDocument()
+    await waitFor(() => {
+      expect(container).toBeEmptyDOMElement()
+    })
+    expect(screen.queryByRole('button', { name: /Empezar clase/ })).not.toBeInTheDocument()
   })
 
   it('shows the class in progress with its time and takes to it', async () => {

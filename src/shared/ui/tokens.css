@@ -9,6 +9,7 @@
   --color-disabled: #e2e4e9;
   --color-disabled-ink: #6b7280;
   --color-row-active: #f9fafb;
+  --color-skeleton: #edeff3;
 
   --color-marker: #ffe066;
   --color-marker-soft: #fff6cc;
@@ -23,6 +24,7 @@
   --color-pending: #7a4e00;
   --color-pending-bg: #fcefc7;
   --color-pending-line: #f1db9b;
+  --color-pending-dot: #d99a00;
   --color-success: #15803d;
   --color-success-bg: #e7f5ec;
   --color-success-line: #bfe3cc;

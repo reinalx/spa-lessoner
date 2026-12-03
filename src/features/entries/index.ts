@@ -31,7 +31,9 @@ export {
 export { editEntry, type Entry, type EntryType } from './api/entriesApi'
 export { pendingGaps, type PendingGaps } from './model/pendingGaps'
 export { entryKind, type EntryKind } from './model/entryKind'
-export type { ClassFieldProps, ClassFieldSlot } from './model/classFieldSlot'
+export { NEW_CLASS_SESSION } from './model/classFieldSlot'
+export type { ClassFieldProps, ClassFieldSlot, PrepareClass } from './model/classFieldSlot'
+export type { EntryDraft } from './model/entryDraft'
 export type {
   ClassFilterProps,
   ClassFilterSlot,
@@ -45,7 +47,7 @@ export {
   missingColumn,
   missingShort,
   pendingBanner,
-  pendingChip,
+  pendingCount,
   pendingSubtitle,
   pendingTabLabel,
 } from './model/pendingTexts'

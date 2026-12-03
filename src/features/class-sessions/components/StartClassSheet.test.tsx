@@ -6,6 +6,7 @@ import { server } from '@/shared/test/server'
 import { ACTIVE_CLASS_SESSION_PATH } from '../paths'
 import { classSession, classSessionHandlers } from '../testing/classSessionHandlers'
 import { ClassSessionIndicator } from './ClassSessionIndicator'
+import { StartClassButton } from './StartClassButton'
 
 const CLASS_SCREEN = 'Pantalla de la clase en curso'
 
@@ -17,7 +18,15 @@ async function openSheet() {
   server.use(classSessionHandlers.none())
   const view = renderRoutes(
     [
-      { path: '/', element: <ClassSessionIndicator /> },
+      {
+        path: '/',
+        element: (
+          <>
+            <ClassSessionIndicator />
+            <StartClassButton on="mobile" />
+          </>
+        ),
+      },
       { path: ACTIVE_CLASS_SESSION_PATH, element: <p>{CLASS_SCREEN}</p> },
     ],
     '/',

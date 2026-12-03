@@ -4,26 +4,20 @@ import {
   missingColumn,
   missingShort,
   pendingBanner,
-  pendingChip,
+  pendingCount,
   pendingSubtitle,
   pendingTabLabel,
 } from './pendingTexts'
 
 describe('pendingTexts', () => {
-  it('words the navigation chip and the accessible tab name', () => {
-    expect([0, 1, 3].map(pendingChip)).toEqual(['Al día', '1 pendiente', '3 pendientes'])
+  it('words the navigation count and the accessible tab name', () => {
+    expect([1, 3].map(pendingCount)).toEqual(['1 pendiente', '3 pendientes'])
     expect([1, 3].map(pendingTabLabel)).toEqual([', 1 pendiente', ', 3 pendientes'])
   })
 
   it('words the banner and the subtitle in singular and plural', () => {
-    expect(pendingBanner(1)).toEqual({
-      title: '1 entrada pendiente',
-      text: 'Le falta la explicación o las etiquetas',
-    })
-    expect(pendingBanner(3)).toEqual({
-      title: '3 entradas pendientes',
-      text: 'Les falta la explicación o las etiquetas',
-    })
+    expect(pendingBanner(1)).toBe('1 entrada por completar')
+    expect(pendingBanner(3)).toBe('3 entradas por completar')
     expect(pendingSubtitle(1)).toBe('1 entrada por completar, las más antiguas primero')
     expect(pendingSubtitle(3)).toBe('3 entradas por completar, las más antiguas primero')
   })

@@ -1771,3 +1771,15 @@ resultados visibles.
 Issue #66 asks for a maximum height on the new-entry sheet and dialog with «Guardar» always visible. The Sheet already had a footer slot, so a footer now turns the dialog into header / scrolling body / fixed footer; the save button lives in that footer outside the <form> and targets it with form={id}. Phrase fields become one-row textareas with field-sizing: content and a useAutoGrow fallback for browsers without it (Safari on iOS 18).
 
 **Consequences:** Every Sheet with a footer (also the filters sheet) keeps its header in view. EntryForm no longer renders its own save buttons: NewEntrySheet passes EntryFormFooter to the Sheet footer.
+
+### Start a class on save through an injected prepareClass hook and drop per-tag colors from the SPA
+
+**Status:** Approved
+**Date:** 2026-12-01
+**ID:** 8755a518
+
+
+
+Spec 68-rasgos-plantilla (approved in reinalx/spa-lessoner#68). «Empezar una clase ahora» must only start a class when the entry is saved, never when the option is picked or the sheet is cancelled. The draft stores a NEW_CLASS sentinel in classSessionId; useEntryCapture accepts an optional prepareClass(draft) that the app injects from class-sessions (POST /api/class-sessions, then the draft switches to the running class with an empty classSessionId so the server assigns it). This keeps the entries feature free of class-sessions internals, as ClassFieldSlot already does. Tags become neutral chips: tagColor/TAG_COLORS are removed and the API color field is ignored by the SPA, because the approved design (mic-lessoner#127) keeps color only for error, improvement, pending and the correction marker.
+
+**Consequences:** Two requests on save when a class is started (class, then entry); if the entry fails the retry reuses the started class. The tag color stays in the API/backend but is unused by the SPA; TopTags bars become neutral. Chip no longer accepts a tagColor prop.

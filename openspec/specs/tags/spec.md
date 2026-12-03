@@ -88,3 +88,7 @@ no conoce, SHALL pintar el chip con un par neutro, sin fallar.
 #### Scenario: Color desconocido
 - **WHEN** una etiqueta llega con un `color` que no está en la paleta de la SPA
 - **THEN** su chip se ve con el par neutro y con su nombre
+
+## Decisions
+
+> Decision pointer: 8755a518 — "Start a class on save through an injected prepareClass hook and drop per-tag colors from the SPA" is recorded in `openspec/specs/entries/spec.md`; it also affects this domain.

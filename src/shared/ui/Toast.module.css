@@ -35,7 +35,7 @@
 
 .neutral {
   background: var(--color-ink);
-  color: #fff;
+  color: var(--color-surface);
 }
 
 .success {

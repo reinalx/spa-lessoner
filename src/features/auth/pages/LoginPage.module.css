@@ -28,15 +28,6 @@
   padding: var(--space-5) var(--space-4) calc(var(--space-6) + env(safe-area-inset-bottom));
 }
 
-.note {
-  margin: 0;
-  padding: 0 var(--space-3);
-  color: var(--color-ink-soft);
-  font-size: 14px;
-  line-height: 20px;
-  text-align: center;
-}
-
 @media (min-width: 900px) {
   .page {
     display: grid;
@@ -59,9 +50,5 @@
     align-items: center;
     justify-content: center;
     padding: var(--space-7) var(--space-5);
-  }
-
-  .note {
-    max-width: 400px;
   }
 }

@@ -21,6 +21,7 @@ import {
   ClassSessionPage,
   ClassSessionsPage,
   PendingEntryStamp,
+  StartClassButton,
   classSessionFieldSlot,
   classSessionFilterSlot,
   entryClassSlot,
@@ -42,7 +43,12 @@ export const routes: RouteObject[] = [
       {
         element: (
           <AppLayout
-            primaryAction={<EntryAction />}
+            primaryAction={
+              <>
+                <EntryAction />
+                <StartClassButton on="desktop" />
+              </>
+            }
             activeSession={<ClassSessionIndicator />}
             pendingIndicator={{
               badge: <PendingTabBadge />,
@@ -116,8 +122,20 @@ export const routes: RouteObject[] = [
               <ClassSessionPage accountMenu={(close) => <LogoutMenuItem onFailure={close} />} />
             ),
           },
-          { path: 'metricas', ...section('Métricas'), element: <PlaceholderPage icon="metrics" /> },
-          { path: 'etiquetas', ...section('Etiquetas'), element: <PlaceholderPage icon="tag" /> },
+          {
+            path: 'metricas',
+            ...section('Métricas'),
+            element: (
+              <PlaceholderPage description="Aquí verás qué tipo de error repites más y cómo evolucionan tus errores con el tiempo." />
+            ),
+          },
+          {
+            path: 'etiquetas',
+            ...section('Etiquetas'),
+            element: (
+              <PlaceholderPage description="Aquí podrás crear, renombrar y eliminar tus etiquetas." />
+            ),
+          },
         ],
       },
     ],

@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react'
 import { Icon } from '@/shared/ui'
 import type { Entry } from '../api/entriesApi'
-import type { ClassFieldSlot } from '../model/classFieldSlot'
+import type { ClassFieldSlot, PrepareClass } from '../model/classFieldSlot'
 import { useNewEntryShortcut } from '../hooks/useNewEntryShortcut'
 import { NewEntrySheet } from './NewEntrySheet'
 import styles from './AddEntryButton.module.css'
@@ -10,12 +10,14 @@ interface AddEntryButtonProps {
   variant?: 'floating' | 'inline'
   renderClassField?: ClassFieldSlot
   onSaved?: (entry: Entry) => void
+  prepareClass?: PrepareClass
 }
 
 export function AddEntryButton({
   variant = 'floating',
   renderClassField,
   onSaved,
+  prepareClass,
 }: AddEntryButtonProps) {
   const [open, setOpen] = useState(false)
   const [openedWithKey, setOpenedWithKey] = useState(false)
@@ -38,6 +40,7 @@ export function AddEntryButton({
           className={styles.button}
           aria-label="Nueva entrada"
           aria-keyshortcuts="N"
+          title="Nueva entrada (N)"
           onClick={openSheet}
         >
           <Icon name="add" strokeWidth={2.5} />
@@ -47,9 +50,6 @@ export function AddEntryButton({
           <span aria-hidden="true" className={styles.long}>
             Nueva entrada
           </span>
-          <kbd aria-hidden="true" className={styles.key}>
-            N
-          </kbd>
         </button>
       ) : (
         <button type="button" className={styles.inline} onClick={openSheet}>
@@ -61,6 +61,7 @@ export function AddEntryButton({
         instant={openedWithKey}
         renderClassField={renderClassField}
         onSaved={onSaved}
+        prepareClass={prepareClass}
         onClose={() => {
           setOpen(false)
         }}

@@ -71,11 +71,11 @@ describe('AddEntryButton shortcut', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
-  it('announces the shortcut without changing the accessible name', () => {
+  it('announces the shortcut in the tooltip without drawing the key', () => {
     renderWithProviders(<AddEntryButton />)
 
     expect(button()).toHaveAttribute('aria-keyshortcuts', 'N')
-    expect(button()).toHaveTextContent('N')
-    expect(button().querySelector('kbd')).toHaveAttribute('aria-hidden', 'true')
+    expect(button()).toHaveAttribute('title', 'Nueva entrada (N)')
+    expect(button().querySelector('kbd')).toBeNull()
   })
 })

@@ -481,7 +481,7 @@ describe('Rest of Registros with filters', () => {
     renderRoutes(routes, '/')
     await applyType('Mejora')
 
-    expect(await screen.findByRole('link', { name: /entradas pendientes/ })).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: /entradas por completar/ })).toBeInTheDocument()
 
     const panel = await openPanel()
     await userEvent.click(await within(panel).findByRole('button', { name: 'Gramática' }))
@@ -490,7 +490,7 @@ describe('Rest of Registros with filters', () => {
     expect(
       await screen.findByRole('heading', { name: 'Ninguna entrada con estos filtros' }),
     ).toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: /entradas pendientes/ })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /entradas por completar/ })).not.toBeInTheDocument()
     expect(screen.getByText('0 entradas')).toBeInTheDocument()
   })
 

@@ -56,7 +56,7 @@ describe('EntryTable', () => {
     if (!row) throw new Error('The table has no rows')
     const cell = within(row).getByRole('list', { name: 'Etiquetas' }).closest('td')
     expect(cell).toHaveTextContent(/^GramáticaVocabularioPendiente/)
-    expect(within(row).getByText('Gramática')).toHaveStyle({ color: '#3730a3' })
+    expect(within(row).getByText('Gramática').getAttribute('style')).toBeNull()
   })
 
   it('shows Pendiente only on the entries that need it', () => {

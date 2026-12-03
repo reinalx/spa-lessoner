@@ -2,7 +2,7 @@ import { useEffect, useId, useRef } from 'react'
 import { DESKTOP_QUERY, Sheet, useMediaQuery } from '@/shared/ui'
 import type { Entry } from '../api/entriesApi'
 import { useEntryCapture } from '../hooks/useEntryCapture'
-import type { ClassFieldSlot } from '../model/classFieldSlot'
+import type { ClassFieldSlot, PrepareClass } from '../model/classFieldSlot'
 import { savedMessage } from '../model/savedMessage'
 import { EntryForm, EntryFormFooter, type EntryFormHandle } from './EntryForm'
 
@@ -12,6 +12,7 @@ interface NewEntrySheetProps {
   onClose: () => void
   renderClassField?: ClassFieldSlot
   onSaved?: (entry: Entry) => void
+  prepareClass?: PrepareClass
 }
 
 export function NewEntrySheet({
@@ -20,6 +21,7 @@ export function NewEntrySheet({
   onClose,
   renderClassField,
   onSaved,
+  prepareClass,
 }: NewEntrySheetProps) {
   const form = useRef<EntryFormHandle>(null)
   const formId = useId()
@@ -29,6 +31,7 @@ export function NewEntrySheet({
   const capture = useEntryCapture({
     onInvalid: (field) => form.current?.focusInvalid(field),
     savedMessage,
+    prepareClass,
     onSaved: (entry) => {
       form.current?.resetAfterSave()
       onSaved?.(entry)
