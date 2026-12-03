@@ -6,7 +6,7 @@ import {
   type ReactNode,
   type Ref,
 } from 'react'
-import { Button, cx, motion, TextArea } from '@/shared/ui'
+import { Button, cx, Icon, motion, TextArea } from '@/shared/ui'
 import { singleLine, type EntryDraft, type EntryField, type FieldErrors } from '../model/entryDraft'
 import { ExplanationField } from './ExplanationField'
 import styles from './EntryPhraseFields.module.css'
@@ -131,6 +131,7 @@ export function EntryPhraseFields({
 
   const addExplanation = (
     <Button variant="ghost" className={styles.addExplanation} onClick={openExplanation}>
+      <Icon name="add" size={18} />
       {foldsTags ? 'Añadir explicación y etiquetas' : 'Añadir explicación'}
     </Button>
   )

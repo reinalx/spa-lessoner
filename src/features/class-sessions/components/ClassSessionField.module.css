@@ -4,20 +4,38 @@
   gap: 6px;
 }
 
-.label {
-  font-size: 14px;
-  font-weight: 600;
-}
-
 .value {
   display: flex;
   align-items: center;
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius-md);
+  color: var(--color-ink);
+  font: inherit;
+  text-align: left;
+}
+
+button.value {
+  cursor: pointer;
+}
+
+button.value:disabled {
+  cursor: default;
+}
+
+.card {
+  gap: 12px;
+  min-height: 52px;
+  padding: 6px 10px 6px 14px;
+  background: var(--color-paper);
+}
+
+.inline {
   gap: 10px;
   min-height: 48px;
-  padding: 4px 8px 4px 14px;
-  border-radius: var(--radius-md);
-  background: var(--color-paper);
-  box-shadow: inset 0 0 0 1.5px var(--color-line);
+  padding: 0 12px 0 14px;
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1.5px var(--color-line-strong);
 }
 
 .icon {
@@ -33,7 +51,6 @@
 
 .icon[data-empty] {
   background: var(--color-line);
-  color: var(--color-ink-soft);
 }
 
 .text {
@@ -43,11 +60,34 @@
   min-width: 0;
 }
 
+.inline .text {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.label {
+  flex: none;
+  color: var(--color-ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.inline .label {
+  font-size: 14px;
+}
+
 .name {
   overflow: hidden;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.inline .name {
+  flex: 1;
+  min-width: 0;
 }
 
 .detail {
@@ -56,6 +96,11 @@
   font-size: 13px;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.inline .detail {
+  flex: none;
+  max-width: 40%;
 }
 
 .status {
@@ -68,32 +113,25 @@
   font-weight: 700;
 }
 
-.lock {
+.lock,
+.chevron {
   display: inline-flex;
   flex: none;
-  padding-right: 6px;
   color: var(--color-ink-soft);
 }
 
 .change {
+  display: inline-flex;
   flex: none;
-  min-width: var(--touch-target);
-  min-height: var(--touch-target);
-  padding: 0 var(--space-3);
-  border: 0;
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: var(--color-ink);
-  font-size: 15px;
+  align-items: center;
+  gap: 2px;
+  font-size: 14px;
   font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
 }
 
-.change:disabled {
+button.value:disabled .change,
+button.value:disabled .chevron {
   color: var(--color-disabled-ink);
-  cursor: default;
 }
 
 .note {

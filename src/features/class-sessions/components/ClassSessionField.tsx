@@ -1,6 +1,6 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NEW_CLASS_SESSION, type ClassFieldProps } from '@/features/entries'
-import { Icon } from '@/shared/ui'
+import { cx, Icon } from '@/shared/ui'
 import { shortDate } from '@/shared/format/shortDate'
 import { useActiveClassSession } from '../hooks/useActiveClassSession'
 import { useClassSessionLabel } from '../hooks/useClassSessionLabel'
@@ -14,13 +14,19 @@ import styles from './ClassSessionField.module.css'
 
 const CLOCK_REFRESH = 60_000
 
-export function ClassSessionField({ value, onChange, mode, entry, disabled }: ClassFieldProps) {
+export function ClassSessionField({
+  value,
+  onChange,
+  mode,
+  entry,
+  disabled,
+  layout = 'sheet',
+}: ClassFieldProps) {
   const active = useActiveClassSession()
   const inProgress = active.data ?? null
   const now = useNow(CLOCK_REFRESH)
   const [picking, setPicking] = useState(false)
   const changeButton = useRef<HTMLButtonElement>(null)
-  const labelId = useId()
   const own = entry?.classSessionId ?? null
 
   const locked = inProgress !== null
@@ -44,11 +50,46 @@ export function ClassSessionField({ value, onChange, mode, entry, disabled }: Cl
     changeButton.current?.focus()
   }
 
+  const dialog = layout === 'dialog'
+  const name = startsOnSave ? 'Clase nueva' : nameOf(session, shown, label.loading)
+  const detail = locked ? '' : startsOnSave ? 'Empieza al guardar' : detailOf(session)
+  const content = (
+    <>
+      {!dialog && (
+        <span className={styles.icon} data-empty={session ? undefined : ''}>
+          <Icon name="classes" size={14} />
+        </span>
+      )}
+      <span className={styles.text}>
+        <span className={styles.label}>Clase</span>
+        <span className={styles.name}>{name}</span>
+        {detail && <span className={styles.detail}>{detail}</span>}
+      </span>
+      {locked && mode === 'new' && <span className={styles.status}>En curso</span>}
+      {locked ? (
+        <span
+          className={styles.lock}
+          role="img"
+          aria-label="No se puede cambiar mientras la clase esté en curso"
+        >
+          <Icon name="lock" size={18} />
+        </span>
+      ) : dialog ? (
+        <span className={styles.chevron}>
+          <Icon name="chevronDown" size={18} />
+        </span>
+      ) : (
+        <span className={styles.change}>
+          Cambiar
+          <Icon name="chevron" size={18} />
+        </span>
+      )}
+    </>
+  )
+  const valueClass = cx(styles.value, dialog ? styles.inline : styles.card)
+
   return (
     <div className={styles.field}>
-      <span className={styles.label} id={labelId}>
-        Clase
-      </span>
       <ClassSessionPicker
         open={picking && !locked}
         value={value}
@@ -57,46 +98,24 @@ export function ClassSessionField({ value, onChange, mode, entry, disabled }: Cl
         returnFocusTo={changeButton}
         offerNewClass={mode === 'new'}
         anchor={
-          <div className={styles.value}>
-            <span className={styles.icon} data-empty={session ? undefined : ''}>
-              <Icon name="classes" size={18} />
-            </span>
-            <span className={styles.text}>
-              <span className={styles.name}>
-                {startsOnSave ? 'Clase nueva' : nameOf(session, shown, label.loading)}
-              </span>
-              {!locked && (
-                <span className={styles.detail}>
-                  {startsOnSave ? 'Empieza al guardar' : detailOf(session)}
-                </span>
-              )}
-            </span>
-            {locked && mode === 'new' && <span className={styles.status}>En curso</span>}
-            {locked ? (
-              <span
-                className={styles.lock}
-                role="img"
-                aria-label="No se puede cambiar mientras la clase esté en curso"
-              >
-                <Icon name="lock" size={18} />
-              </span>
-            ) : (
-              <button
-                ref={changeButton}
-                type="button"
-                className={styles.change}
-                aria-label={`Cambiar la clase, ahora: ${startsOnSave ? 'Clase nueva' : nameOf(session, shown, false)}`}
-                aria-haspopup="listbox"
-                aria-expanded={picking}
-                disabled={disabled || active.isPending}
-                onClick={() => {
-                  setPicking(true)
-                }}
-              >
-                Cambiar
-              </button>
-            )}
-          </div>
+          locked ? (
+            <div className={valueClass}>{content}</div>
+          ) : (
+            <button
+              ref={changeButton}
+              type="button"
+              className={valueClass}
+              aria-label={`Cambiar la clase, ahora: ${startsOnSave ? 'Clase nueva' : nameOf(session, shown, false)}`}
+              aria-haspopup="listbox"
+              aria-expanded={picking}
+              disabled={disabled || active.isPending}
+              onClick={() => {
+                setPicking(true)
+              }}
+            >
+              {content}
+            </button>
+          )
         }
       />
       <p className={styles.note} aria-live="polite">
