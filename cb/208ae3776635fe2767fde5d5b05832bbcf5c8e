@@ -1,0 +1,83 @@
+openspec/changes/64-layout-estable/tasks.md
+  s_b0cd091b76b121::t_b8c22fa7f4e200 3-4,8-11,15,19,23-24,28
+src/app/layout/AppLayout.test.tsx
+  s_b0cd091b76b121::t_f2e3bf4efff77d 6,30-47
+src/features/entries/components/EntryLogTable.module.css
+  s_b0cd091b76b121::t_28c5e880f7d7bc 11,16-31,95-98
+src/features/entries/testing/entriesHandlers.ts
+  s_b0cd091b76b121::t_f6697b38761f32 292-302
+src/shared/ui/base.css
+  s_b0cd091b76b121::t_d2d3eac6cfa99a 7-10
+openspec/decisions/adr-0008-make-the-desktop-sidebar-its-own-sticky-column-dis.md
+  s_b0cd091b76b121::t_fc0a7dfc1415c1 1-24
+src/app/filterEntries.test.tsx
+  s_b0cd091b76b121::t_171384b6b548df 291-372
+src/app/layout/AppLayout.module.css
+  s_b0cd091b76b121::t_324e83a4bdf32c 1-2,19-22,128,130-131,135-143,163-164,214,224,229-232
+src/app/layout/AppLayout.tsx
+  s_b0cd091b76b121::t_b48a836a6b00fe 52-87
+src/features/auth/components/RequireAuth.test.tsx
+  s_b0cd091b76b121::t_95393fde72fdb6 22,27-28
+src/features/auth/components/SessionBoundary.test.tsx
+  s_b0cd091b76b121::t_10760b698f4a16 28,30-36,45,48-50,53-62,65-70,72,74,77,80-81,83-84,90,100
+src/features/auth/components/SessionBoundary.tsx
+  s_b0cd091b76b121::t_8db4a85a8a1bb8 2,8,10,30
+src/features/class-sessions/components/ClassSessionSkeletons.tsx
+  s_b0cd091b76b121::t_c91bcbbedc5723 2,5-45,48
+src/features/class-sessions/components/ClassSessionsTable.module.css
+  s_b0cd091b76b121::t_1e9e1923d36988 2,10-11,16-31
+src/features/class-sessions/components/ClassSessionsTable.tsx
+  s_b0cd091b76b121::t_0fa4a64e4894f8 1,11-46,51-58,69
+src/features/class-sessions/pages/ClassSessionsPage.test.tsx
+  s_b0cd091b76b121::t_b51ee281fb3b20 170-191
+src/features/class-sessions/pages/ClassSessionsPage.tsx
+  s_b0cd091b76b121::t_deb09af3cd277d 2,51-52,58
+src/features/entries/components/ActiveFilters.tsx
+  s_b0cd091b76b121::t_a45471bea6ec00 4,13,16,30
+src/features/entries/components/EntryFilterBar.tsx
+  s_b0cd091b76b121::t_bc83675c39e608 10,27,32,72
+src/features/entries/components/EntryFiltersSheet.tsx
+  s_b0cd091b76b121::t_c89559e673e65d 127-130
+src/features/entries/components/EntryList.module.css
+  s_b0cd091b76b121::t_cb9fbf8abc962c 2,36-79
+src/features/entries/components/EntryList.tsx
+  s_b0cd091b76b121::t_cfae33297c79a2 1,16,28,37-40
+src/features/entries/components/EntryLogTable.tsx
+  s_b0cd091b76b121::t_6a42ac773cb4e5 41-48
+src/features/entries/hooks/useEntryList.ts
+  s_b0cd091b76b121::t_8ba0187fdeaadd 1,19
+src/features/entries/hooks/useEntryListSearch.test.tsx
+  s_b0cd091b76b121::t_bfcd02f3dfc75c 22,37,39,45,47-48
+src/features/entries/model/entryFilterLabels.ts
+  s_b0cd091b76b121::t_285f3a268a6854 57-61
+src/features/entries/model/entryHighlights.test.ts
+  s_b0cd091b76b121::t_7691062a256f8a 4
+src/features/entries/pages/EntriesPage.tsx
+  s_b0cd091b76b121::t_97b361dd738032 17,44-45,47,49,64,66,68,70,81,101,106-113,145
+src/shared/test/setup.ts
+  s_b0cd091b76b121::t_f976146a600262 25
+src/shared/ui/SplashScreen.test.tsx
+  s_b0cd091b76b121::t_b32a1c179783fd 20,24
+src/shared/ui/SplashScreen.tsx
+  s_b0cd091b76b121::t_ffec0e1704d228 4,55
+src/shared/ui/index.ts
+  s_b0cd091b76b121::t_6d7d6678b50a64 24
+src/shared/ui/splash.ts
+  s_b0cd091b76b121::t_a60de13f63e9d7 3-5,8-9,11-23,26,28-29,33,35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "cb208ae3776635fe2767fde5d5b05832bbcf5c8e",
+  "prompts": {},
+  "sessions": {
+    "s_b0cd091b76b121": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ad7223c88d7675776",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
