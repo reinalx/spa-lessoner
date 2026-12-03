@@ -1,0 +1,21 @@
+openspec/decisions/adr-0009-make-the-desktop-sidebar-its-own-sticky-column-dis.md
+  s_4f1d0f72f04d3a::t_70de9f1c5dc15f 1
+src/app/filterEntries.test.tsx
+  s_4f1d0f72f04d3a::t_9fad5c0838fd3d 383
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d8a1562bc6a5fc64a9ed1c04494e7b7ecf13ec5d",
+  "prompts": {},
+  "sessions": {
+    "s_4f1d0f72f04d3a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_4f1d0f72f04d3a",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
