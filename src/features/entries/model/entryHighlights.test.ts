@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { EntryHighlight, EntryPage } from '../api/entriesApi'
 import { highlightsByEntry, tagHighlights } from './entryHighlights'
-import { differOnlyInSearch, entryListQuery } from './entryList'
+import { entryListQuery } from './entryList'
 
 function highlight(entryId: string, start: number): EntryHighlight {
   return {
@@ -49,12 +49,5 @@ describe('search criteria', () => {
       page: 0,
       size: 20,
     })
-  })
-
-  it('tells a change of search apart from a change of filters', () => {
-    expect(differOnlyInSearch({ type: 'ERROR' }, { type: 'ERROR', q: 'expectd' })).toBe(true)
-    expect(differOnlyInSearch({ q: 'expect' }, { q: 'expectd' })).toBe(true)
-    expect(differOnlyInSearch({ q: 'expectd' }, { type: 'ERROR', q: 'expectd' })).toBe(false)
-    expect(differOnlyInSearch({ q: 'expectd' }, { q: 'expectd' })).toBe(false)
   })
 })

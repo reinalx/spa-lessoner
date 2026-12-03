@@ -41,6 +41,18 @@ export function EntryLogTable({
   return (
     <div className={styles.scroll} role="region" aria-label="Entradas" tabIndex={0}>
       <table className={cx(styles.table, compact && styles.compact)}>
+        <colgroup>
+          <col className={styles.dateColumn} />
+          {!compact && <col className={styles.typeColumn} />}
+          <col />
+          <col />
+          {!compact && (
+            <>
+              <col className={styles.tagsColumn} />
+              <col className={styles.actionsColumn} />
+            </>
+          )}
+        </colgroup>
         <thead>
           <tr>
             <th scope="col">Fecha</th>

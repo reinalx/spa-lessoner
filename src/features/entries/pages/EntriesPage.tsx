@@ -12,11 +12,10 @@ import { NoSearchMatches } from '../components/NoSearchMatches'
 import { useEntryCriteria } from '../hooks/useEntryCriteria'
 import { useDetailPresence } from '../hooks/useDetailPresence'
 import { useEntryList } from '../hooks/useEntryList'
-import { useLastDefined } from '../hooks/useLastDefined'
 import { usePruneMissingFilters } from '../hooks/usePruneMissingFilters'
 import type { ClassFieldSlot } from '../model/classFieldSlot'
 import type { ClassFilterSlot } from '../model/classFilterSlot'
-import { entryCountLabel } from '../model/entryFilterLabels'
+import { entryCountStatus } from '../model/entryFilterLabels'
 import { activeFilters } from '../model/entryFilters'
 import { highlightsByEntry } from '../model/entryHighlights'
 import { useEntryFilters } from '../model/entryFiltersStore'
@@ -44,11 +43,12 @@ export function EntriesPage({
   usePruneMissingFilters()
   const criteria = useEntryCriteria(filters)
   const list = useEntryList(criteria)
-  const shownQuery = useShownValue(criteria.q, !list.isPlaceholderData)
+  const filtering = list.isPlaceholderData
+  const shownQuery = useShownValue(criteria.q, !filtering)
   const searching = shownQuery !== undefined
-  const filtered = activeFilters(filters).length > 0
+  const filtered = useShownValue(activeFilters(filters).length > 0, !filtering)
   const total = list.data?.pages[0]?.totalElements
-  const count = useLastDefined(total)
+  const count = filtering ? undefined : total
   const noSearchMatches = searching && total === 0
   const noMatching = !searching && filtered && total === 0
   const entries = list.data ? flattenEntryPages(list.data.pages) : []
@@ -66,13 +66,13 @@ export function EntriesPage({
     <div className={cx(styles.page, split && styles.split)}>
       {classFilter &&
         (desktop ? (
-          <EntryFilterBar classFilter={classFilter} count={count} />
+          <EntryFilterBar classFilter={classFilter} count={count} filtering={filtering} />
         ) : (
-          <ActiveFilters classFilter={classFilter} count={count} />
+          <ActiveFilters classFilter={classFilter} count={count} filtering={filtering} />
         ))}
-      {searching && !filtered && !desktop && count !== undefined && total !== 0 && (
+      {searching && !filtered && !desktop && total !== undefined && total !== 0 && (
         <p role="status" className={styles.count}>
-          {entryCountLabel(count)}
+          {entryCountStatus(count, filtering)}
         </p>
       )}
       {!searching && !noMatching && banner}
@@ -83,6 +83,7 @@ export function EntriesPage({
       ) : (
         <Entries
           list={list}
+          filtering={filtering}
           entries={entries}
           highlights={highlights}
           selectedId={selectedId}
@@ -106,6 +107,7 @@ function useShownValue<T>(value: T, settled: boolean): T {
 
 interface EntriesProps extends Omit<EntriesPageProps, 'banner' | 'classFilter'> {
   list: ReturnType<typeof useEntryList>
+  filtering: boolean
   entries: readonly Entry[]
   highlights?: ReadonlyMap<string, EntryHighlight>
   selectedId?: string
@@ -114,6 +116,7 @@ interface EntriesProps extends Omit<EntriesPageProps, 'banner' | 'classFilter'> 
 
 function Entries({
   list,
+  filtering,
   entries,
   highlights,
   selectedId,
@@ -151,6 +154,7 @@ function Entries({
   return (
     <EntryList
       entries={entries}
+      stale={filtering}
       selectedId={selectedId}
       compact={compact}
       hasMore={list.hasNextPage}

@@ -1,29 +1,36 @@
 import { useEffect, useState } from 'react'
 
-/** Time the splash entrance needs to play in full: the marker is the last piece to finish. */
-export const SPLASH_ANIMATION_MS = 1300
-
-function prefersReducedMotion() {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-}
+export const SPLASH_DELAY_MS = 300
+export const SPLASH_MIN_VISIBLE_MS = 600
+export const SPLASH_INDICATOR_MS = 1300
 
 /**
- * Whether a splash shown on mount still has to play its entrance. The screen behind it waits for this
- * even if its data arrives sooner; when the data takes longer, the splash simply carries on. A splash
- * that was not needed on mount (data already cached) never waits.
+ * Whether the splash covers a wait: only once it has lasted SPLASH_DELAY_MS, so a quick wait shows nothing,
+ * and then for at least SPLASH_MIN_VISIBLE_MS, so it never flickers.
  */
-export function useSplashAnimationPending(shownOnMount: boolean): boolean {
-  const [pending, setPending] = useState(() => shownOnMount && !prefersReducedMotion())
+export function useSplashVisible(waiting: boolean): boolean {
+  const [shown, setShown] = useState(false)
+  const [minimumElapsed, setMinimumElapsed] = useState(false)
 
   useEffect(() => {
-    if (!pending) return
+    if (!waiting || shown) return
     const timer = setTimeout(() => {
-      setPending(false)
-    }, SPLASH_ANIMATION_MS)
+      setShown(true)
+    }, SPLASH_DELAY_MS)
     return () => {
       clearTimeout(timer)
     }
-  }, [pending])
+  }, [waiting, shown])
 
-  return pending
+  useEffect(() => {
+    if (!shown) return
+    const timer = setTimeout(() => {
+      setMinimumElapsed(true)
+    }, SPLASH_MIN_VISIBLE_MS)
+    return () => {
+      clearTimeout(timer)
+    }
+  }, [shown])
+
+  return shown && (waiting || !minimumElapsed)
 }

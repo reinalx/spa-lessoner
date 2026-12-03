@@ -1,4 +1,4 @@
-import { LoadFailure, DESKTOP_QUERY, useMediaQuery, useOnVisible } from '@/shared/ui'
+import { cx, LoadFailure, DESKTOP_QUERY, useMediaQuery, useOnVisible } from '@/shared/ui'
 import type { Entry, EntryHighlight } from '../api/entriesApi'
 import type { ClassFieldSlot } from '../model/classFieldSlot'
 import { groupByDay } from '../model/entryDates'
@@ -13,6 +13,7 @@ interface EntryListProps {
   loadingMore: boolean
   loadMoreFailed: boolean
   onLoadMore: () => void
+  stale?: boolean
   selectedId?: string
   compact?: boolean
   renderClassField?: ClassFieldSlot
@@ -25,6 +26,7 @@ export function EntryList({
   loadingMore,
   loadMoreFailed,
   onLoadMore,
+  stale = false,
   selectedId,
   compact = false,
   renderClassField,
@@ -34,7 +36,10 @@ export function EntryList({
   const now = new Date()
 
   return (
-    <div className={styles.list}>
+    <div className={cx(styles.list, stale && styles.stale)} aria-busy={stale || undefined}>
+      {stale && (
+        <div className={styles.progress} role="progressbar" aria-label="Filtrando entradas" />
+      )}
       {desktop ? (
         <EntryLogTable
           entries={entries}

@@ -19,7 +19,7 @@ function renderList(criteria: EntryListCriteria) {
   })
 }
 
-describe('useEntryList while searching', () => {
+describe('useEntryList while the criteria change', () => {
   it('keeps the previous results while a new search arrives', async () => {
     server.use(entriesHandlers.list([entry()]))
     const { result, rerender } = renderList({})
@@ -34,16 +34,17 @@ describe('useEntryList while searching', () => {
     expect(result.current.data?.pages[0]?.totalElements).toBe(1)
   })
 
-  it('shows the skeletons again when a filter changes', async () => {
+  it('keeps the previous results while a new filter arrives', async () => {
     server.use(entriesHandlers.list([entry()]))
-    const { result, rerender } = renderList({ q: 'expectd' })
+    const { result, rerender } = renderList({})
     await waitFor(() => {
       expect(result.current.data).toBeDefined()
     })
     server.use(entriesHandlers.listPending())
 
-    rerender({ q: 'expectd', type: 'ERROR' })
+    rerender({ type: 'ERROR' })
 
-    expect(result.current.data).toBeUndefined()
+    expect(result.current.isPlaceholderData).toBe(true)
+    expect(result.current.data?.pages[0]?.totalElements).toBe(1)
   })
 })

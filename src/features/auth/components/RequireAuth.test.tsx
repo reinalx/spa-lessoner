@@ -19,12 +19,13 @@ describe('RequireAuth', () => {
     onlineManager.setOnline(true)
   })
 
-  it('shows the splash screen and nothing private while the session is checked', () => {
+  it('shows the splash screen and nothing private while the session is checked', async () => {
     server.use(http.get('/api/auth/me', () => new Promise(() => undefined)))
 
     renderRoutes(routes, '/privada')
 
-    expect(screen.getByRole('status', { name: 'Cargando Lessoner' })).toBeInTheDocument()
+    expect(screen.queryByText('Contenido privado')).not.toBeInTheDocument()
+    expect(await screen.findByRole('status', { name: 'Cargando Lessoner' })).toBeInTheDocument()
     expect(screen.queryByText('Contenido privado')).not.toBeInTheDocument()
   })
 

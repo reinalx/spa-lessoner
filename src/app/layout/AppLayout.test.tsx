@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { authHandlers } from '@/features/auth'
 import { classSessionHandlers } from '@/features/class-sessions'
+import { setViewport } from '@/shared/test/matchMedia'
 import { renderRoutes } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
 import { routes } from '../router'
@@ -25,6 +26,24 @@ describe('AppLayout', () => {
         .map((link) => link.textContent),
     ).toEqual(['Registros', 'Clases', 'Métricas', 'Etiquetas'])
   })
+
+  it.each(['mobile', 'desktop'] as const)(
+    'mounts the brand actions, navigation and log out once, together in the sidebar, on %s',
+    async (viewport) => {
+      setViewport(viewport)
+      await renderAt('/')
+
+      expect(screen.getAllByRole('navigation', { name: 'Principal' })).toHaveLength(1)
+      const sidebar = screen.getByRole('navigation', { name: 'Principal' }).parentElement
+      if (!sidebar) throw new Error('The navigation is not in a sidebar')
+      expect(screen.getAllByRole('button', { name: 'Nueva entrada' })).toHaveLength(1)
+      expect(screen.getAllByRole('button', { name: 'Cerrar sesión' })).toHaveLength(1)
+      expect(within(sidebar).getByRole('button', { name: 'Nueva entrada' })).toBeInTheDocument()
+      expect(within(sidebar).getByRole('button', { name: 'Cerrar sesión' })).toBeInTheDocument()
+      expect(within(sidebar).queryByRole('main')).not.toBeInTheDocument()
+      expect(within(sidebar).queryByRole('heading', { level: 1 })).not.toBeInTheDocument()
+    },
+  )
 
   it('marks the current section and shows its title in the top bar', async () => {
     await renderAt('/metricas')

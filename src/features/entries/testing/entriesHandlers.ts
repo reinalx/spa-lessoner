@@ -289,6 +289,17 @@ export const entriesHandlers = {
 
   listPending: () => http.get(ENTRIES_URL, () => new Promise<never>(() => undefined)),
 
+  listHeld: () => {
+    let release: () => void = () => undefined
+    const held = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    const handler = http.get(ENTRIES_URL, async () => {
+      await held
+    })
+    return { handler, release }
+  },
+
   listUnavailable: () => http.get(ENTRIES_URL, () => problem(500, 'INTERNAL_ERROR', 'Error')),
 
   pendingListUnavailable: () =>

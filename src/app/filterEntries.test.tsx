@@ -369,6 +369,88 @@ describe('Filters on desktop', () => {
   })
 })
 
+describe('Changing a filter without emptying the list', () => {
+  const progressBar = () => screen.queryByRole('progressbar', { name: 'Filtrando entradas' })
+
+  it('keeps the previous entries dimmed with «Filtrando…» on desktop until the new ones arrive', async () => {
+    setViewport('desktop')
+    serve()
+    renderRoutes(routes, '/')
+    const bar = await screen.findByRole('group', { name: 'Filtros' })
+    const chooseType = async (name: string) => {
+      await userEvent.click(within(bar).getByRole('button', { name: /^Tipo/ }))
+      const menu = screen.getByRole('dialog', { name: 'Tipo' })
+      await userEvent.click(within(menu).getByRole('button', { name }))
+    }
+    await chooseType('Mejora')
+    expect(await within(bar).findByText('1 entrada')).toBeInTheDocument()
+    const { handler, release } = entriesHandlers.listHeld()
+    server.use(handler)
+
+    await chooseType('Error')
+
+    expect(within(bar).getByRole('status')).toHaveTextContent('Filtrando…')
+    expect(within(bar).queryByText('1 entrada')).not.toBeInTheDocument()
+    expect(screen.getByText('I am agree.')).toBeInTheDocument()
+    expect(progressBar()?.parentElement).toHaveAttribute('aria-busy', 'true')
+    expect(screen.queryByText('Cargando tus entradas…')).not.toBeInTheDocument()
+
+    release()
+
+    expect(await screen.findByText('She go home.')).toBeInTheDocument()
+    expect(within(bar).getByRole('status')).toHaveTextContent('3 entradas')
+    expect(screen.queryByText('I am agree.')).not.toBeInTheDocument()
+    expect(progressBar()).not.toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Entradas' }).parentElement).not.toHaveAttribute(
+      'aria-busy',
+    )
+  })
+
+  it('keeps the previous cards dimmed with «Filtrando…» on mobile until the new ones arrive', async () => {
+    setViewport('mobile')
+    serve()
+    renderRoutes(routes, '/')
+    const chooseType = async (name: string) => {
+      const panel = await openPanel()
+      await userEvent.click(within(panel).getByRole('radio', { name }))
+      await userEvent.click(await within(panel).findByRole('button', { name: /^Ver/ }))
+    }
+    await chooseType('Mejora')
+    expect(await screen.findByText('1 entrada')).toBeInTheDocument()
+    const { handler, release } = entriesHandlers.listHeld()
+    server.use(handler)
+
+    await chooseType('Error')
+
+    expect(await screen.findByText('Filtrando…')).toBeInTheDocument()
+    expect(screen.queryByText('1 entrada')).not.toBeInTheDocument()
+    expect(screen.getByText('I am agree.')).toBeInTheDocument()
+    expect(progressBar()?.parentElement).toHaveAttribute('aria-busy', 'true')
+    expect(screen.queryByText('Cargando tus entradas…')).not.toBeInTheDocument()
+
+    release()
+
+    expect(await screen.findByText('She go home.')).toBeInTheDocument()
+    expect(screen.getByText('3 entradas')).toBeInTheDocument()
+    expect(progressBar()).not.toBeInTheDocument()
+  })
+
+  it('shows the error of Registros when the new filter fails', async () => {
+    setViewport('desktop')
+    serve()
+    renderRoutes(routes, '/')
+    const bar = await screen.findByRole('group', { name: 'Filtros' })
+    await screen.findByText('Old one.')
+    server.use(entriesHandlers.listUnavailable())
+
+    await userEvent.click(within(bar).getByRole('button', { name: 'Pendientes' }))
+
+    expect(await screen.findByText('No se han podido cargar tus entradas.')).toBeInTheDocument()
+    expect(screen.queryByText('Old one.')).not.toBeInTheDocument()
+    expect(progressBar()).not.toBeInTheDocument()
+  })
+})
+
 describe('Rest of Registros with filters', () => {
   beforeEach(() => {
     setViewport('mobile')
