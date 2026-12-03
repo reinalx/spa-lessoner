@@ -1,6 +1,6 @@
 export { ActiveClassSessionPage } from './pages/ActiveClassSessionPage'
 export { ClassSessionPage } from './pages/ClassSessionPage'
-export { ClassSessionsPage } from './pages/ClassSessionsPage'
+export { ClassSessionsPage, ClassSessionsRefresh } from './pages/ClassSessionsPage'
 export { ClassSessionIndicator } from './components/ClassSessionIndicator'
 export { StartClassButton } from './components/StartClassButton'
 export { PendingEntryStamp } from './components/PendingEntryStamp'
