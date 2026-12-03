@@ -1,12 +1,13 @@
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
-import { DESKTOP_QUERY, Icon, LoadFailure, useMediaQuery } from '@/shared/ui'
+import { DESKTOP_QUERY, EXIT_MS, Icon, LoadFailure, useMediaQuery, usePresence } from '@/shared/ui'
 import type { Entry } from '../api/entriesApi'
 import { AllCaughtUp } from '../components/AllCaughtUp'
 import { CompletePendingSheet } from '../components/CompletePendingSheet'
 import { PendingCardSkeletons } from '../components/PendingCardSkeletons'
 import { PendingEntryCard } from '../components/PendingEntryCard'
 import { PendingEntryTable } from '../components/PendingEntryTable'
+import { useLastDefined } from '../hooks/useLastDefined'
 import { usePendingEntries } from '../hooks/usePendingEntries'
 import { useRecordCompletedEntry } from '../hooks/useRecordCompletedEntry'
 import { pendingSubtitle } from '../model/pendingTexts'
@@ -21,6 +22,8 @@ export function PendingEntriesPage({ renderStamp }: PendingEntriesPageProps) {
   const pending = usePendingEntries()
   const recordCompleted = useRecordCompletedEntry()
   const [completing, setCompleting] = useState<readonly Entry[] | null>(null)
+  const shownCompleting = useLastDefined(completing ?? undefined)
+  const sheetShown = usePresence(completing !== null, EXIT_MS.sheet)
   const { status, entries } = pending
   const ready = status === 'ready' && entries.length > 0
   const subtitle = ready ? pendingSubtitle(entries.length) : null
@@ -110,9 +113,10 @@ export function PendingEntriesPage({ renderStamp }: PendingEntriesPageProps) {
             </ul>
           ))}
       </div>
-      {completing && (
+      {sheetShown && shownCompleting && (
         <CompletePendingSheet
-          entries={completing}
+          open={completing !== null}
+          entries={shownCompleting}
           onSaved={recordCompleted}
           onClose={() => {
             setCompleting(null)

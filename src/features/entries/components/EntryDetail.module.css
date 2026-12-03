@@ -369,6 +369,12 @@
   justify-content: center;
   padding: var(--space-5);
   background: var(--color-scrim);
+  transition: opacity var(--motion-dialog) var(--ease-out);
+}
+
+.discardScrim[data-closing] {
+  opacity: 0;
+  transition-duration: var(--motion-fast);
 }
 
 .discardCard {
@@ -380,6 +386,26 @@
   border-radius: 16px;
   background: var(--color-surface);
   box-shadow: 0 16px 40px rgb(22 24 29 / 0.24);
+  transition:
+    transform var(--motion-dialog) var(--ease-out),
+    opacity var(--motion-dialog) var(--ease-out);
+}
+
+.discardScrim[data-closing] > .discardCard {
+  opacity: 0;
+  transform: scale(0.97);
+  transition-duration: var(--motion-fast);
+}
+
+@starting-style {
+  .discardScrim {
+    opacity: 0;
+  }
+
+  .discardCard {
+    opacity: 0;
+    transform: scale(0.97);
+  }
 }
 
 .discardTitle {

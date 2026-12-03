@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { tagNamed, tagsHandlers } from '@/features/tags'
 import { revealObserved } from '@/shared/test/intersectionObserver'
-import { setViewport } from '@/shared/test/matchMedia'
+import { setReducedMotion, setViewport } from '@/shared/test/matchMedia'
 import { renderRoutes } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
 import { entriesHandlers, entry } from '../testing/entriesHandlers'
@@ -273,6 +273,25 @@ describe('EntriesPage loading by pages', () => {
     await userEvent.setup().click(within(alert).getByRole('button', { name: 'Reintentar' }))
     await waitFor(() => {
       expect(screen.getAllByRole('article')).toHaveLength(40)
+    })
+  })
+})
+
+describe('EntriesPage with motion', () => {
+  it('lets the edit sheet opened from the menu slide out', async () => {
+    setReducedMotion(false)
+    server.use(entriesHandlers.list([pendingToday]))
+    renderPage()
+    const user = userEvent.setup()
+    await user.click(await screen.findByRole('button', { name: 'Opciones de la entrada' }))
+    await user.click(screen.getByRole('menuitem', { name: 'Editar entrada' }))
+    const sheet = await screen.findByRole('dialog', { name: 'Editar entrada' })
+
+    await user.click(within(sheet).getByRole('button', { name: 'Cerrar' }))
+
+    expect(sheet).toHaveAttribute('data-closing')
+    await waitFor(() => {
+      expect(sheet).not.toBeInTheDocument()
     })
   })
 })

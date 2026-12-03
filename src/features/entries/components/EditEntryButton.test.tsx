@@ -2,6 +2,7 @@ import { fireEvent, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { delay, http, HttpResponse } from 'msw'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { setReducedMotion } from '@/shared/test/matchMedia'
 import { renderWithProviders } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
 import { tagNamed, tagsHandlers } from '@/features/tags'
@@ -356,6 +357,18 @@ describe('EditEntryButton', () => {
         expect(save()).toHaveTextContent('Guardar cambios')
       })
       expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    })
+  })
+
+  it('slides the sheet out before removing it', async () => {
+    setReducedMotion(false)
+    const { user } = await open()
+
+    await user.click(screen.getByRole('button', { name: 'Cerrar' }))
+
+    expect(sheet()).toHaveAttribute('data-closing')
+    await waitFor(() => {
+      expect(sheet()).not.toBeInTheDocument()
     })
   })
 })

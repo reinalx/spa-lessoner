@@ -1,6 +1,14 @@
 import { useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { DESKTOP_QUERY, Icon, Menu, MenuItem, useMediaQuery } from '@/shared/ui'
+import {
+  DESKTOP_QUERY,
+  EXIT_MS,
+  Icon,
+  Menu,
+  MenuItem,
+  useMediaQuery,
+  usePresence,
+} from '@/shared/ui'
 import type { Entry } from '../api/entriesApi'
 import type { ClassFieldSlot } from '../model/classFieldSlot'
 import { DeleteEntryMenuItem } from './DeleteEntryMenuItem'
@@ -14,6 +22,7 @@ interface EntryOptionsProps {
 
 export function EntryOptions({ entry, renderClassField, children }: EntryOptionsProps) {
   const [editing, setEditing] = useState(false)
+  const editorShown = usePresence(editing, EXIT_MS.sheet)
   const desktop = useMediaQuery(DESKTOP_QUERY)
 
   return (
@@ -35,9 +44,10 @@ export function EntryOptions({ entry, renderClassField, children }: EntryOptions
         )}
       </Menu>
       {/* In the body so the dialog does not inherit the styles of the table cell or card. */}
-      {editing &&
+      {editorShown &&
         createPortal(
           <EditEntrySheet
+            open={editing}
             entry={entry}
             renderClassField={renderClassField}
             onClose={() => {

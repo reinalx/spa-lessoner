@@ -10,6 +10,7 @@ import { EntryTypeSelector } from './EntryTypeSelector'
 import { EditEntryForm, type EditEntryFormHandle, type EditMode } from './EditEntryForm'
 
 interface EditEntrySheetProps {
+  open?: boolean
   entry: Entry
   mode?: EditMode
   renderClassField?: ClassFieldSlot
@@ -18,6 +19,7 @@ interface EditEntrySheetProps {
 }
 
 export function EditEntrySheet({
+  open = true,
   entry,
   mode = 'edit',
   renderClassField,
@@ -65,7 +67,7 @@ export function EditEntrySheet({
 
   return (
     <Sheet
-      open
+      open={open}
       onClose={close}
       title="Editar entrada"
       {...(desktop && {

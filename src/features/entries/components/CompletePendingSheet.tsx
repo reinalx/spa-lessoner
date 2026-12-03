@@ -6,6 +6,7 @@ import { PendingEntryStep } from './PendingEntryStep'
 import styles from './CompletePendingSheet.module.css'
 
 interface CompletePendingSheetProps {
+  open?: boolean
   entries: readonly Entry[]
   onSaved: (entry: Entry) => void
   onClose: () => void
@@ -15,6 +16,7 @@ interface CompletePendingSheetProps {
 }
 
 export function CompletePendingSheet({
+  open = true,
   entries,
   onSaved,
   onClose,
@@ -41,7 +43,7 @@ export function CompletePendingSheet({
 
   return (
     <Sheet
-      open
+      open={open}
       onClose={close}
       title="Completar pendientes"
       size="full"

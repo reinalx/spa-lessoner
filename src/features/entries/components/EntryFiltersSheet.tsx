@@ -33,11 +33,12 @@ const TYPE_OPTIONS = [
 ] as const satisfies readonly { value: TypeOption; label: string; color?: string }[]
 
 interface EntryFiltersSheetProps {
+  open?: boolean
   classFilter: ClassFilterSlot
   onClose: () => void
 }
 
-export function EntryFiltersSheet({ classFilter, onClose }: EntryFiltersSheetProps) {
+export function EntryFiltersSheet({ open = true, classFilter, onClose }: EntryFiltersSheetProps) {
   const { filters, apply } = useEntryFilters()
   const [draft, setDraft] = useState(filters)
   const count = useDraftCount(filters, draft)
@@ -47,7 +48,7 @@ export function EntryFiltersSheet({ classFilter, onClose }: EntryFiltersSheetPro
 
   return (
     <Sheet
-      open
+      open={open}
       size="tall"
       title="Filtros"
       closeLabel="Cerrar sin aplicar"

@@ -12,6 +12,7 @@ import {
 } from '@/features/class-sessions'
 import { entry } from '@/features/entries'
 import { tagsHandlers } from '@/features/tags'
+import { setReducedMotion } from '@/shared/test/matchMedia'
 import { renderRoutes } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
 import { routes } from './router'
@@ -90,6 +91,28 @@ describe('finishing the class inside the app', () => {
     expect(screen.getByRole('link', { name: 'Clases' })).toHaveAttribute('aria-current', 'page')
     await waitFor(() => {
       expect(screen.getByRole('button', { name: /Empezar clase/ })).toBeInTheDocument()
+    })
+  })
+})
+
+describe('finishing the class with motion', () => {
+  it('lets the dialog fade out when the class goes on', async () => {
+    serveAClassThatCanBeFinished()
+    const { router } = renderRoutes(routes, '/')
+    await act(() => router.navigate(ACTIVE_CLASS_SESSION_PATH))
+    const person = userEvent.setup()
+    await person.click(await screen.findByRole('button', { name: 'Finalizar' }))
+    const dialog = await screen.findByRole('alertdialog')
+
+    // The app splash only lets go of the screen with reduced motion.
+    act(() => {
+      setReducedMotion(false)
+    })
+    await person.click(within(dialog).getByRole('button', { name: 'Seguir en clase' }))
+
+    expect(dialog).toHaveAttribute('data-closing')
+    await waitFor(() => {
+      expect(dialog).not.toBeInTheDocument()
     })
   })
 })

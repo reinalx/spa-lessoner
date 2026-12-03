@@ -6,12 +6,13 @@ const TITLE = '¿Descartar los cambios?'
 const TEXT = 'Lo que has cambiado en esta entrada no se ha guardado.'
 
 interface DiscardDialogProps {
+  open: boolean
   insidePanel: boolean
   onKeepEditing: () => void
   onDiscard: () => void
 }
 
-export function DiscardDialog({ insidePanel, onKeepEditing, onDiscard }: DiscardDialogProps) {
+export function DiscardDialog({ open, insidePanel, onKeepEditing, onDiscard }: DiscardDialogProps) {
   const actions = (
     <div className={styles.discardActions}>
       <Button variant="secondary" onClick={onKeepEditing}>
@@ -25,15 +26,15 @@ export function DiscardDialog({ insidePanel, onKeepEditing, onDiscard }: Discard
 
   if (!insidePanel) {
     return (
-      <Dialog open onCancel={onKeepEditing} title={TITLE} description={TEXT}>
+      <Dialog open={open} onCancel={onKeepEditing} title={TITLE} description={TEXT}>
         {actions}
       </Dialog>
     )
   }
-  return <PanelDiscard>{actions}</PanelDiscard>
+  return <PanelDiscard closing={!open}>{actions}</PanelDiscard>
 }
 
-function PanelDiscard({ children }: { children: ReactNode }) {
+function PanelDiscard({ closing, children }: { closing: boolean; children: ReactNode }) {
   const card = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -55,7 +56,7 @@ function PanelDiscard({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className={styles.discardScrim}>
+    <div className={styles.discardScrim} data-closing={closing || undefined} inert={closing}>
       <div
         ref={card}
         role="alertdialog"

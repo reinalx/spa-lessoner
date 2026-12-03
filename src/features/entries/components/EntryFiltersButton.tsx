@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Icon } from '@/shared/ui'
+import { EXIT_MS, Icon, usePresence } from '@/shared/ui'
 import type { ClassFilterSlot } from '../model/classFilterSlot'
 import { filtersButtonLabel } from '../model/entryFilterLabels'
 import { activeFilters } from '../model/entryFilters'
@@ -10,6 +10,7 @@ import styles from './EntryFiltersButton.module.css'
 export function EntryFiltersButton({ classFilter }: { classFilter: ClassFilterSlot }) {
   const { filters } = useEntryFilters()
   const [open, setOpen] = useState(false)
+  const shown = usePresence(open, EXIT_MS.sheet)
   const active = activeFilters(filters).length
 
   return (
@@ -30,8 +31,9 @@ export function EntryFiltersButton({ classFilter }: { classFilter: ClassFilterSl
           </span>
         )}
       </button>
-      {open && (
+      {shown && (
         <EntryFiltersSheet
+          open={open}
           classFilter={classFilter}
           onClose={() => {
             setOpen(false)

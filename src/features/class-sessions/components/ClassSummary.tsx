@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { CompletePendingSheet, type Entry } from '@/features/entries'
-import { Icon } from '@/shared/ui'
+import { EXIT_MS, Icon, usePresence } from '@/shared/ui'
 import type { ClassSessionSummary } from '../api/classSessionsApi'
 import { useRecordEditedEntry } from '../hooks/useRecordEditedEntry'
 import { EntryCounters } from './EntryCounters'
@@ -47,6 +47,7 @@ interface PendingProps {
 
 function Pending({ classSessionId, pendingCount, entries }: PendingProps) {
   const [completing, setCompleting] = useState(false)
+  const sheetShown = usePresence(completing, EXIT_MS.sheet)
   const recordEdited = useRecordEditedEntry(classSessionId)
   const [hadPending, setHadPending] = useState(pendingCount > 0)
   if (pendingCount > 0 && !hadPending) setHadPending(true)
@@ -67,8 +68,9 @@ function Pending({ classSessionId, pendingCount, entries }: PendingProps) {
           Todo completado: no queda ninguna pendiente.
         </p>
       )}
-      {completing && (
+      {sheetShown && (
         <CompletePendingSheet
+          open={completing}
           entries={entries}
           onSaved={recordEdited}
           closeLabel="Cerrar y volver al resumen"
