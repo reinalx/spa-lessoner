@@ -59,17 +59,3 @@
 .improvement.checked {
   color: var(--color-improvement);
 }
-
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: var(--radius-full);
-}
-
-.error .dot {
-  background: var(--color-error);
-}
-
-.improvement .dot {
-  background: var(--color-improvement);
-}

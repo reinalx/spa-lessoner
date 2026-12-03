@@ -6,9 +6,11 @@ import type { ClassFieldSlot } from '../model/classFieldSlot'
 import type { EntryField } from '../model/entryDraft'
 import { EntryNotice } from './EntryNotice'
 import { EntryPhraseFields, type EntryPhraseFieldsHandle } from './EntryPhraseFields'
-import { EntryTypeHint } from './EntryTypeHint'
-import { EntryTypeSelector } from './EntryTypeSelector'
+import { TypeAndClassRow } from './TypeAndClassRow'
 import styles from './EntryForm.module.css'
+
+type EntryCapture = ReturnType<typeof useEntryCapture>
+type EntryFormLayout = 'sheet' | 'dialog'
 
 export interface EntryFormHandle {
   focusFirstField: () => void
@@ -18,13 +20,13 @@ export interface EntryFormHandle {
 
 interface EntryFormProps {
   ref?: Ref<EntryFormHandle>
-  capture: ReturnType<typeof useEntryCapture>
-  layout: 'sheet' | 'dialog'
+  id: string
+  capture: EntryCapture
+  layout: EntryFormLayout
   renderClassField?: ClassFieldSlot
-  onCancel: () => void
 }
 
-export function EntryForm({ ref, capture, layout, renderClassField, onCancel }: EntryFormProps) {
+export function EntryForm({ ref, id, capture, layout, renderClassField }: EntryFormProps) {
   const phrases = useRef<EntryPhraseFieldsHandle>(null)
   const tags = useRef<TagPickerHandle>(null)
 
@@ -40,42 +42,35 @@ export function EntryForm({ ref, capture, layout, renderClassField, onCancel }: 
 
   const { draft, errors, notice } = capture
   const dialog = layout === 'dialog'
-  const failed = notice === 'offline' || notice === 'unexpected'
-  const saveLabel = capture.saving ? 'Guardando…' : failed ? 'Reintentar' : 'Guardar'
 
   const submit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
     capture.save()
   }
 
-  const classField = renderClassField?.({
-    value: draft.classSessionId,
-    onChange: capture.changeClass,
-    mode: 'new',
-    disabled: capture.saving,
-  })
   const noticeBanner = notice && <EntryNotice notice={notice} savedText={capture.savedText} />
 
   return (
-    <form className={styles.form} onSubmit={submit} noValidate>
-      {!dialog && (
-        <>
-          <EntryTypeSelector
-            value={draft.type}
-            onChange={capture.changeType}
-            size="large"
-            disabled={capture.saving}
-          />
-          {draft.type === 'IMPROVEMENT' && <EntryTypeHint className={styles.hint} />}
-          {classField}
-        </>
-      )}
+    <form id={id} className={styles.form} onSubmit={submit} noValidate>
       <EntryPhraseFields
         ref={phrases}
         draft={draft}
         errors={errors}
         onChange={capture.change}
-        sideBySide={dialog}
+        afterPhrases={
+          <TypeAndClassRow
+            type={draft.type}
+            onChangeType={capture.changeType}
+            layout={layout}
+            disabled={capture.saving}
+            classField={renderClassField?.({
+              value: draft.classSessionId,
+              onChange: capture.changeClass,
+              mode: 'new',
+              disabled: capture.saving,
+            })}
+          />
+        }
         tagsWithExplanation={dialog}
         tags={
           <TagPicker
@@ -85,38 +80,46 @@ export function EntryForm({ ref, capture, layout, renderClassField, onCancel }: 
             error={capture.tagsNotice ?? undefined}
           />
         }
-        beforeActions={
-          dialog && (
-            <>
-              {classField}
-              {noticeBanner}
-            </>
-          )
-        }
-        trailing={
-          dialog && (
-            <div className={styles.footer}>
-              <Button variant="secondary" className={styles.cancel} onClick={onCancel}>
-                Cancelar
-              </Button>
-              <Button type="submit" loading={capture.saving} className={styles.save}>
-                {saveLabel}
-                {!capture.saving && (
-                  <kbd aria-hidden="true" className={styles.key}>
-                    Enter
-                  </kbd>
-                )}
-              </Button>
-            </div>
-          )
-        }
+        beforeActions={dialog && noticeBanner}
       />
       {!dialog && noticeBanner}
-      {!dialog && (
-        <Button type="submit" size="large" fullWidth loading={capture.saving}>
-          {saveLabel}
-        </Button>
-      )}
     </form>
+  )
+}
+
+interface EntryFormFooterProps {
+  formId: string
+  capture: EntryCapture
+  layout: EntryFormLayout
+  onCancel: () => void
+}
+
+export function EntryFormFooter({ formId, capture, layout, onCancel }: EntryFormFooterProps) {
+  const failed = capture.notice === 'offline' || capture.notice === 'unexpected'
+  const saveLabel = capture.saving ? 'Guardando…' : failed ? 'Reintentar' : 'Guardar'
+
+  if (layout === 'sheet') {
+    return (
+      <Button type="submit" form={formId} size="large" fullWidth loading={capture.saving}>
+        {saveLabel}
+      </Button>
+    )
+  }
+
+  return (
+    <div className={styles.footer}>
+      <Button variant="secondary" className={styles.cancel} onClick={onCancel}>
+        Cancelar
+      </Button>
+      <Button
+        type="submit"
+        form={formId}
+        title="Guardar (Enter)"
+        loading={capture.saving}
+        className={styles.save}
+      >
+        {saveLabel}
+      </Button>
+    </div>
   )
 }

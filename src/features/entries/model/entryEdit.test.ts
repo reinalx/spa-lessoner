@@ -42,6 +42,12 @@ describe('toEditRequest', () => {
     expect(toEditRequest(saved, draft)).toEqual({ correctedText: 'I am thirty' })
   })
 
+  it('sends the phrases on a single line', () => {
+    const draft = { ...draftFromEntry(saved), correctedText: 'I am\nthirty' }
+
+    expect(toEditRequest(saved, draft)).toEqual({ correctedText: 'I am thirty' })
+  })
+
   it('sends the type only when it changed', () => {
     const draft = draftFromEntry(saved)
 

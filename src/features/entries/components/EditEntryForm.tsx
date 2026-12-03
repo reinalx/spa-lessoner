@@ -7,8 +7,7 @@ import type { EntryField } from '../model/entryDraft'
 import { missingToComplete, pendingNotice } from '../model/entryEdit'
 import type { EntryEditor } from '../hooks/useEntryEditor'
 import { EntryPhraseFields, type EntryPhraseFieldsHandle } from './EntryPhraseFields'
-import { EntryTypeHint } from './EntryTypeHint'
-import { EntryTypeSelector } from './EntryTypeSelector'
+import { TypeAndClassRow } from './TypeAndClassRow'
 import styles from './EditEntryForm.module.css'
 
 const NOTICES = {
@@ -33,7 +32,7 @@ interface EditEntryFormProps {
   editor: EntryEditor
   renderClassField?: ClassFieldSlot
   explanationOpen: boolean
-  typeInForm: boolean
+  layout: 'sheet' | 'dialog'
   onCancel: () => void
   onDelete: () => void
 }
@@ -44,7 +43,7 @@ export function EditEntryForm({
   editor,
   renderClassField,
   explanationOpen,
-  typeInForm,
+  layout,
   onCancel,
   onDelete,
 }: EditEntryFormProps) {
@@ -66,35 +65,32 @@ export function EditEntryForm({
 
   return (
     <form className={styles.form} onSubmit={submit} noValidate>
-      {typeInForm && (
-        <>
-          <EntryTypeSelector
-            value={draft.type}
-            onChange={editor.changeType}
-            size="large"
-            disabled={saving}
-          />
-          {draft.type === 'IMPROVEMENT' && <EntryTypeHint className={styles.hint} />}
-        </>
-      )}
       {pending && (
         <div>
           <Badge tone="pending">{pending}</Badge>
         </div>
       )}
-      {renderClassField?.({
-        value: draft.classSessionId,
-        onChange: editor.changeClass,
-        mode: 'edit',
-        entry,
-        disabled: saving,
-      })}
       <EntryPhraseFields
         ref={phrases}
         draft={draft}
         errors={errors}
         onChange={editor.change}
         explanationOpen={explanationOpen}
+        afterPhrases={
+          <TypeAndClassRow
+            type={draft.type}
+            onChangeType={editor.changeType}
+            layout={layout}
+            disabled={saving}
+            classField={renderClassField?.({
+              value: draft.classSessionId,
+              onChange: editor.changeClass,
+              mode: 'edit',
+              entry,
+              disabled: saving,
+            })}
+          />
+        }
         tags={
           <TagPicker
             ref={tags}

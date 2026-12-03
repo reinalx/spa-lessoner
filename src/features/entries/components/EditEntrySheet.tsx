@@ -5,8 +5,6 @@ import { useDeleteEntry } from '../hooks/useDeleteEntry'
 import { useEntryEditor } from '../hooks/useEntryEditor'
 import type { ClassFieldSlot } from '../model/classFieldSlot'
 import { draftFromEntry, missingToComplete } from '../model/entryEdit'
-import { EntryTypeHint } from './EntryTypeHint'
-import { EntryTypeSelector } from './EntryTypeSelector'
 import { EditEntryForm, type EditEntryFormHandle, type EditMode } from './EditEntryForm'
 
 interface EditEntrySheetProps {
@@ -66,30 +64,14 @@ export function EditEntrySheet({
   }
 
   return (
-    <Sheet
-      open={open}
-      onClose={close}
-      title="Editar entrada"
-      {...(desktop && {
-        showClose: false,
-        headerAside: (
-          <EntryTypeSelector
-            value={editor.draft.type}
-            onChange={editor.changeType}
-            size="compact"
-            disabled={editor.saving}
-          />
-        ),
-        headerNote: editor.draft.type === 'IMPROVEMENT' && <EntryTypeHint />,
-      })}
-    >
+    <Sheet open={open} onClose={close} title="Editar entrada">
       <EditEntryForm
         ref={form}
         entry={entry}
         editor={editor}
         renderClassField={renderClassField}
         explanationOpen={completingExplanation || !!entry.explanation}
-        typeInForm={!desktop}
+        layout={desktop ? 'dialog' : 'sheet'}
         onCancel={close}
         onDelete={() => {
           onClose()

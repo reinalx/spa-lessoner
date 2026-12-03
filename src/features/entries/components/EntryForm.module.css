@@ -4,38 +4,21 @@
   gap: var(--space-4);
 }
 
-.addExplanation {
-  align-self: flex-start;
-  padding: 0;
-}
-
-.hint {
-  margin: -6px 4px 0;
-}
-
 .footer {
   display: flex;
-  align-items: center;
+  justify-content: flex-end;
   gap: 10px;
 }
 
-.cancel {
+.cancel,
+.save {
   min-height: 44px;
+}
+
+.cancel {
   padding: 0 18px;
 }
 
 .save {
-  min-height: 44px;
-  gap: 10px;
-  padding: 0 16px 0 20px;
-}
-
-.key {
-  min-width: 22px;
-  padding: 2px 6px;
-  border-radius: var(--radius-sm);
-  background: rgb(255 255 255 / 16%);
-  font-family: inherit;
-  font-size: 12px;
-  text-align: center;
+  padding: 0 24px;
 }

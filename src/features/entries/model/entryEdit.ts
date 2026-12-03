@@ -1,5 +1,5 @@
 import type { EditEntryRequest, Entry } from '../api/entriesApi'
-import { sameTagIds, type EntryDraft } from './entryDraft'
+import { sameTagIds, singleLine, type EntryDraft } from './entryDraft'
 
 export function draftFromEntry(entry: Entry): EntryDraft {
   return {
@@ -15,8 +15,8 @@ export function draftFromEntry(entry: Entry): EntryDraft {
 export function toEditRequest(entry: Entry, draft: EntryDraft): EditEntryRequest | null {
   const current = draftFromEntry(entry)
   const request: EditEntryRequest = {}
-  const originalText = draft.originalText.trim()
-  const correctedText = draft.correctedText.trim()
+  const originalText = singleLine(draft.originalText).trim()
+  const correctedText = singleLine(draft.correctedText).trim()
   const explanation = draft.explanation.trim()
   if (draft.type !== current.type) request.type = draft.type
   if (originalText !== current.originalText) request.originalText = originalText
