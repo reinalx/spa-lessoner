@@ -14,6 +14,8 @@
 
 - [x] 3.1 `EntryLogTable` con `table-layout: fixed` y `<colgroup>` (120 / 88 / reparto / reparto / 200 / 56 px), también en las filas esqueleto. Verificar en el navegador que las cabeceras no se mueven al pasar del esqueleto a los datos ni al filtrar.
 
+- [x] 3.2 Token `--content-max-width: 1600px` con `width: 100%` y `margin-inline: auto` en las páginas de «Registros», «Pendientes», «Clases», la pantalla de una clase y las secciones no disponibles, y en la vista dividida. Las dos columnas de frases se reparten el resto a partes iguales. Verificar en el navegador a 1280, 1920 y 2560 px (`H127-RegistrosAncho-escritorio`).
+
 ## 4. Esqueleto de «Clases» en escritorio
 
 - [x] 4.1 Variante de tabla en `ClassSessionSkeletons`, usada desde 900 px en `ClassSessionsPage`. Test: a 1280 px se ven las cabeceras de la tabla durante la carga, y a 390 px, las tarjetas.

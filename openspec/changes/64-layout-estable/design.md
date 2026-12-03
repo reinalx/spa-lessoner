@@ -5,6 +5,9 @@ Lo que hoy provoca cada salto:
 - **Tabla al filtrar.** `useEntryList` solo conserva `placeholderData` cuando el cambio es de búsqueda (`differOnlyInSearch`). Al cambiar un filtro no hay datos y `EntriesPage` pinta los esqueletos.
 - **Contador.** `useLastDefined(total)` enseña el número de la consulta anterior mientras llega la nueva.
 - **Columnas.** La tabla usa `table-layout: auto` con `min-width: 820px`, así que el ancho depende del contenido.
+- **Ancho del contenido.** Un token `--content-max-width: 1600px` sustituye los `max-width: 1120px` de las páginas, con `width: 100%` y `margin-inline: auto`. A 1600 px, cada columna de frases mide unos 570 px (unos 70 caracteres en Literata a 15 px), el límite para leer cómodo. La vista dividida usa `calc(var(--content-max-width) + var(--detail-panel-width))`.
+  - Alternativa descartada: centrar a 1120 px. Quita la asimetría, pero a 2560 px deja dos franjas vacías y las frases siguen apretadas.
+  - Alternativa descartada: el detalle siempre visible en pantallas anchas. Llena el espacio con un panel vacío hasta que se elige una entrada.
 - **Esqueleto de «Clases».** `ClassSessionSkeletons` solo tiene tarjetas.
 - **Arranque.** `useSplashAnimationPending` retiene `SPLASH_ANIMATION_MS` (1300 ms) siempre que la sesión no estuviera en caché.
 

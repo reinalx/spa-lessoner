@@ -1,5 +1,7 @@
 .page {
-  max-width: 1120px;
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
 }
 
 .empty {
@@ -25,7 +27,7 @@
 }
 
 .split {
-  max-width: calc(1120px + var(--detail-panel-width));
+  max-width: calc(var(--content-max-width) + var(--detail-panel-width));
   padding-right: var(--detail-panel-width);
 }
 

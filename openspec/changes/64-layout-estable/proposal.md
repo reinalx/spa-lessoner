@@ -18,6 +18,7 @@ La revisión visual del 30-11-2026 midió varios saltos que hacen que la app se 
   - el contador dice «Filtrando…» en vez del total anterior.
 - **Tabla de «Registros» con columnas de ancho estable** entre la carga, los datos y los cambios de filtro.
 - **Esqueleto de «Clases» en escritorio** con la forma de su tabla.
+- **Ancho en pantallas grandes**: el contenido llena la zona de contenido hasta 1600 px y, por encima, se centra. Hasta ahora se quedaba en 1120 px pegado a la izquierda, y a 2560 px dejaba vacía media pantalla.
 - **Pantalla de arranque** solo si la comprobación de la sesión tarda más de 300 ms. Cuando aparece, se ve al menos 600 ms y no espera a que termine la animación. **Cambia** el requisito de reinalx/mic-lessoner#9, que la retenía 1,3 s.
 
 ## Capabilities
