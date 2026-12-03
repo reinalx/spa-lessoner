@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import { cx } from '@/shared/ui'
 import type { EntryType } from '../api/entriesApi'
 import { EntryTypeHint } from './EntryTypeHint'
 import { EntryTypeSelector } from './EntryTypeSelector'
@@ -35,7 +34,8 @@ export function TypeAndClassRow({
   return (
     <>
       <div className={styles.row}>
-        <div className={cx(styles.type, Boolean(classField) && styles.besideClass)}>
+        {Boolean(classField) && <div className={styles.classField}>{classField}</div>}
+        <div className={styles.type}>
           <EntryTypeSelector
             value={type}
             onChange={onChangeType}
@@ -43,7 +43,6 @@ export function TypeAndClassRow({
             disabled={disabled}
           />
         </div>
-        {Boolean(classField) && <div className={styles.classField}>{classField}</div>}
       </div>
       {hint}
     </>

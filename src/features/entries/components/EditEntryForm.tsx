@@ -9,6 +9,7 @@ import type { EntryEditor } from '../hooks/useEntryEditor'
 import { EntryPhraseFields, type EntryPhraseFieldsHandle } from './EntryPhraseFields'
 import { TypeAndClassRow } from './TypeAndClassRow'
 import styles from './EditEntryForm.module.css'
+import footer from './EntryForm.module.css'
 
 const NOTICES = {
   offline: 'Sin conexión. Los cambios no se han guardado, pero siguen aquí.',
@@ -28,6 +29,7 @@ export interface EditEntryFormHandle {
 
 interface EditEntryFormProps {
   ref?: Ref<EditEntryFormHandle>
+  id?: string
   entry: Entry
   editor: EntryEditor
   renderClassField?: ClassFieldSlot
@@ -39,6 +41,7 @@ interface EditEntryFormProps {
 
 export function EditEntryForm({
   ref,
+  id,
   entry,
   editor,
   renderClassField,
@@ -64,7 +67,7 @@ export function EditEntryForm({
   }
 
   return (
-    <form className={styles.form} onSubmit={submit} noValidate>
+    <form id={id} className={styles.form} onSubmit={submit} noValidate>
       {pending && (
         <div>
           <Badge tone="pending">{pending}</Badge>
@@ -88,6 +91,7 @@ export function EditEntryForm({
               mode: 'edit',
               entry,
               disabled: saving,
+              layout,
             })}
           />
         }
@@ -101,18 +105,44 @@ export function EditEntryForm({
         }
       />
       {notice && <Alert icon={notice === 'offline' ? 'offline' : 'alert'}>{NOTICES[notice]}</Alert>}
-      <div className={styles.actions}>
-        <Button variant="secondary" size="large" onClick={onCancel}>
-          Cancelar
-        </Button>
-        <Button type="submit" size="large" loading={saving}>
-          {saving ? 'Guardando…' : notice ? 'Reintentar' : 'Guardar cambios'}
-        </Button>
-      </div>
+      {layout === 'sheet' && (
+        <div className={styles.actions}>
+          <Button variant="secondary" size="large" onClick={onCancel}>
+            Cancelar
+          </Button>
+          <Button type="submit" size="large" loading={saving}>
+            {saveLabel(editor)}
+          </Button>
+        </div>
+      )}
       <button type="button" className={styles.delete} disabled={saving} onClick={onDelete}>
         <Icon name="trash" size={18} />
         Eliminar entrada
       </button>
     </form>
+  )
+}
+
+function saveLabel({ saving, notice }: Pick<EntryEditor, 'saving' | 'notice'>): string {
+  if (saving) return 'Guardando…'
+  return notice ? 'Reintentar' : 'Guardar cambios'
+}
+
+interface EditEntryFormFooterProps {
+  formId: string
+  editor: EntryEditor
+  onCancel: () => void
+}
+
+export function EditEntryFormFooter({ formId, editor, onCancel }: EditEntryFormFooterProps) {
+  return (
+    <div className={footer.footer}>
+      <Button variant="secondary" className={footer.cancel} onClick={onCancel}>
+        Cancelar
+      </Button>
+      <Button type="submit" form={formId} loading={editor.saving} className={footer.save}>
+        {saveLabel(editor)}
+      </Button>
+    </div>
   )
 }

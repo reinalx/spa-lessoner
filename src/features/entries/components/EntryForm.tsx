@@ -68,6 +68,7 @@ export function EntryForm({ ref, id, capture, layout, renderClassField }: EntryF
               onChange: capture.changeClass,
               mode: 'new',
               disabled: capture.saving,
+              layout,
             })}
           />
         }

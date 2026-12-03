@@ -39,10 +39,10 @@
 }
 
 .compact .option {
-  min-height: 36px;
-  padding: 0 14px;
+  min-height: 40px;
+  padding: 0 20px;
   border-radius: 9px;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .checked {

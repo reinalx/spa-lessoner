@@ -157,7 +157,7 @@ describe('the type in the new entry dialog on a desktop', () => {
     setViewport('desktop')
   })
 
-  it('keeps only the title and Cerrar in the header, with the selector beside the class', async () => {
+  it('keeps only the title and Cerrar in the header, with the class first and the selector beside it', async () => {
     await openNewEntry(classField)
 
     const dialog = screen.getByRole('dialog', { name: 'Nueva entrada' })
@@ -171,8 +171,8 @@ describe('the type in the new entry dialog on a desktop', () => {
     expectInOrder(
       screen.getByLabelText('Lo que dije'),
       screen.getByLabelText('Cómo se dice'),
-      screen.getByRole('radiogroup', { name: 'Tipo de entrada' }),
       screen.getByText('Sin clase'),
+      screen.getByRole('radiogroup', { name: 'Tipo de entrada' }),
       within(dialog).getByRole('button', { name: 'Añadir explicación y etiquetas' }),
     )
   })

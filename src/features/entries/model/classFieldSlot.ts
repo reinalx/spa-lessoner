@@ -12,6 +12,7 @@ export interface ClassFieldProps {
   mode: 'new' | 'edit'
   entry?: Entry
   disabled: boolean
+  layout?: 'sheet' | 'dialog'
 }
 
 export type ClassFieldSlot = (props: ClassFieldProps) => ReactNode
