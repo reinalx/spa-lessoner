@@ -1,0 +1,37 @@
+openspec/changes/64-layout-estable/design.md
+  s_939e12f76dd46c::t_7d3a21ffd16f60 8-10
+openspec/changes/64-layout-estable/proposal.md
+  s_939e12f76dd46c::t_3fb86b347aaae1 21
+openspec/changes/64-layout-estable/specs/layout/spec.md
+  s_939e12f76dd46c::t_960896df693be5 24-43
+openspec/changes/64-layout-estable/tasks.md
+  s_939e12f76dd46c::t_ea32e2570fc851 17-18
+src/app/PlaceholderPage.module.css
+  s_939e12f76dd46c::t_0c1abda3c1a1e7 5-7
+src/features/class-sessions/components/ClassScreen.module.css
+  s_939e12f76dd46c::t_8b045b9295d8d5 5-7
+src/features/class-sessions/pages/ClassSessionsPage.module.css
+  s_939e12f76dd46c::t_2e59a5be7abb65 2-4
+src/features/entries/pages/EntriesPage.module.css
+  s_939e12f76dd46c::t_8230adea8f4d30 2-4,30
+src/features/entries/pages/PendingEntriesPage.module.css
+  s_939e12f76dd46c::t_e0a65f506f31d8 2-4
+src/shared/ui/tokens.css
+  s_939e12f76dd46c::t_b91e8454b60371 66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ad7d92588152745316d00abe20ec4034e319234c",
+  "prompts": {},
+  "sessions": {
+    "s_939e12f76dd46c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_939e12f76dd46c",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
