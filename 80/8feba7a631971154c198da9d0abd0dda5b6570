@@ -1,0 +1,43 @@
+src/features/class-sessions/components/ClassSessionField.module.css
+  s_5a97c325f7af14::t_93231cc57b62cb 10-11,13-29,31-38,63-79,82-83,88-92,101-105,116-117,124,126-128,132-133
+src/features/class-sessions/components/ClassSessionField.tsx
+  s_5a97c325f7af14::t_ac549830815943 1,3,17-24,53-90,101-118
+src/features/entries/components/EditEntryForm.tsx
+  s_5a97c325f7af14::t_c1ff524ae8a179 12,32,44,70,94,108-117,125-148
+src/features/entries/components/EditEntrySheet.tsx
+  s_5a97c325f7af14::t_5d24113688c511 1,8-13,36,73-82,85
+src/features/entries/components/EntryForm.module.css
+  s_5a97c325f7af14::t_a6250deed268d3 24
+src/features/entries/components/EntryForm.tsx
+  s_5a97c325f7af14::t_f3f8fc87eae141 71
+src/features/entries/components/EntryPhraseFields.module.css
+  s_5a97c325f7af14::t_88a925d91addc5 9-13
+src/features/entries/components/EntryPhraseFields.tsx
+  s_5a97c325f7af14::t_29e45473fb412a 9,134
+src/features/entries/components/EntryType.test.tsx
+  s_5a97c325f7af14::t_5bc8908597c51c 160,175
+src/features/entries/components/EntryTypeSelector.module.css
+  s_5a97c325f7af14::t_b57bc5c2b4a7eb 42-43,45
+src/features/entries/components/TypeAndClassRow.tsx
+  s_5a97c325f7af14::t_fb7227c5ac3da8 37-38
+src/features/entries/model/classFieldSlot.ts
+  s_5a97c325f7af14::t_0f1a3e624c7ed3 15
+src/shared/ui/Icon.tsx
+  s_5a97c325f7af14::t_519abe36f7eddc 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "808feba7a631971154c198da9d0abd0dda5b6570",
+  "prompts": {},
+  "sessions": {
+    "s_5a97c325f7af14": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_5a97c325f7af14",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}

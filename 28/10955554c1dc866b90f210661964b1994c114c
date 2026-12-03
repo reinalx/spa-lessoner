@@ -1,0 +1,21 @@
+openspec/changes/64-layout-estable/specs/layout/spec.md
+  s_eb1a425ac1e51a::t_911c7372f2adcd 28-29,41
+src/app/layout/AppLayout.module.css
+  s_eb1a425ac1e51a::t_2e28a60ee2c4ef 154
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2810955554c1dc866b90f210661964b1994c114c",
+  "prompts": {},
+  "sessions": {
+    "s_eb1a425ac1e51a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_eb1a425ac1e51a",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
