@@ -1,0 +1,219 @@
+openspec/changes/68-rasgos-plantilla/tasks.md
+  s_b0cd091b76b121::t_256368baaa78eb 3,7,11-13,17-19,23-25,29-30,34
+openspec/decisions/adr-0011-start-a-class-on-save-through-an-injected-preparec.md
+  s_b0cd091b76b121::t_8388fea31fc092 2-24
+openspec/specs/class-sessions/spec.md
+  s_b0cd091b76b121::t_535cf46b57a843 797-800
+openspec/specs/entries/spec.md
+  s_b0cd091b76b121::t_eee00afb4ba90a 1760-1762,1775-1785
+openspec/specs/tags/spec.md
+  s_b0cd091b76b121::t_f1779e95e5a25d 91-94
+src/app/PlaceholderPage.module.css
+  s_b0cd091b76b121::t_c68c6157fde6e1 4,8-16,18-21
+src/app/PlaceholderPage.tsx
+  s_b0cd091b76b121::t_704453ff72a9a1 3,5-10
+src/app/activeClass.test.tsx
+  s_b0cd091b76b121::t_988c4c4b9edfb8 73
+src/app/filterEntries.test.tsx
+  s_b0cd091b76b121::t_cad4d068f424e3 484,493
+src/app/finishClass.test.tsx
+  s_b0cd091b76b121::t_c116f333416bc6 17,50,80
+src/app/layout/AppLayout.module.css
+  s_b0cd091b76b121::t_3f79965eefed96 173-175,190
+src/app/layout/EntryAction.tsx
+  s_b0cd091b76b121::t_990d60c512f743 1-5,10,17
+src/app/notAvailable.test.tsx
+  s_b0cd091b76b121::t_37601e58c9d44d 1-32
+src/app/pastClasses.test.tsx
+  s_b0cd091b76b121::t_799a376910beb9 135-136
+src/app/pendingEntries.test.tsx
+  s_b0cd091b76b121::t_bafd7089ad037e 90,95-98,108,110,113-125,135,144-146,156
+src/app/router.test.tsx
+  s_b0cd091b76b121::t_de6ff43149fd1f 3,69-74
+src/app/router.tsx
+  s_b0cd091b76b121::t_ed6b677587c38d 24,46-51,125-138
+src/app/searchEntries.test.tsx
+  s_b0cd091b76b121::t_e39a970b37ab07 45
+src/app/startClass.test.tsx
+  s_b0cd091b76b121::t_5c56ddb242418f 1-61
+src/features/auth/components/LoginNotice.module.css
+  s_b0cd091b76b121::t_fba07f5800b1ab 42
+src/features/auth/pages/LoginPage.test.tsx
+  s_b0cd091b76b121::t_7e041983e22918 53,252
+src/features/class-sessions/components/ClassSessionCard.module.css
+  s_b0cd091b76b121::t_b72c37609aa25d 6,13,18,50-56
+src/features/class-sessions/components/ClassSessionCard.test.tsx
+  s_b0cd091b76b121::t_76eaf634219da6 1,27-28,42,48
+src/features/class-sessions/components/ClassSessionCard.tsx
+  s_b0cd091b76b121::t_0cffea37ff3ea9 5,24
+src/features/class-sessions/components/ClassSessionField.module.css
+  s_b0cd091b76b121::t_4dd3c7627156e6 86,89-90
+src/features/class-sessions/components/ClassSessionField.test.tsx
+  s_b0cd091b76b121::t_5332f6709bc520 70,88,107,200,205,230,282
+src/features/class-sessions/components/ClassSessionField.tsx
+  s_b0cd091b76b121::t_6a757d6540e892 2,28-29,58,65-72,88,115-116
+src/features/class-sessions/components/ClassSessionFieldNewClass.test.tsx
+  s_b0cd091b76b121::t_3b458bdb760620 1-150
+src/features/class-sessions/components/ClassSessionIndicator.module.css
+  s_b0cd091b76b121::t_dabf6b642485cf 30
+src/features/class-sessions/components/ClassSessionIndicator.test.tsx
+  s_b0cd091b76b121::t_7456756443d9e9 1,23-39,69-73,75,77-80
+src/features/class-sessions/components/ClassSessionIndicator.tsx
+  s_b0cd091b76b121::t_d758390bbd8999 21
+src/features/class-sessions/components/ClassSessionList.module.css
+  s_b0cd091b76b121::t_210d6695188cde 10,14-16
+src/features/class-sessions/components/ClassSessionOptions.module.css
+  s_b0cd091b76b121::t_23caf60b6d983f 22,61-72,95-101
+src/features/class-sessions/components/ClassSessionOptions.tsx
+  s_b0cd091b76b121::t_6c123668efd5cf 2,15,23,65-78,124-125,142,145,151
+src/features/class-sessions/components/ClassSessionPicker.tsx
+  s_b0cd091b76b121::t_3afcdefc7a4ecb 13,23,26-32
+src/features/class-sessions/components/EntryClassCard.module.css
+  s_b0cd091b76b121::t_bfd81d96314703 19,21,37-38
+src/features/class-sessions/components/EntryCounters.module.css
+  s_b0cd091b76b121::t_238833f58b31dd 38
+src/features/class-sessions/components/StartClassButton.module.css
+  s_b0cd091b76b121::t_90867507973934 1-15
+src/features/class-sessions/components/StartClassButton.test.tsx
+  s_b0cd091b76b121::t_53e8b80d60a8c5 1-2,4-11,14-17,19-21,23,26-30,33-35,37-40,43-50
+src/features/class-sessions/components/StartClassButton.tsx
+  s_b0cd091b76b121::t_294af451844b0f 2-3,5,7-9,11,15-18,23-24
+src/features/class-sessions/components/StartClassSheet.test.tsx
+  s_b0cd091b76b121::t_aff4786946d3e5 9,21-29
+src/features/class-sessions/components/TopTags.module.css
+  s_b0cd091b76b121::t_aebd603aae926c 47
+src/features/class-sessions/components/TopTags.tsx
+  s_b0cd091b76b121::t_df48052116f0d2 1,19
+src/features/class-sessions/hooks/useStartClassOnSave.ts
+  s_b0cd091b76b121::t_cdddb98e34c5b7 1-3,5-6,8-14
+src/features/class-sessions/index.ts
+  s_b0cd091b76b121::t_f5656610b4e2d8 5,13
+src/features/class-sessions/model/classSummaryLine.test.ts
+  s_b0cd091b76b121::t_6da194d0226ea8 2,4,12,15-18,22-24,28,32
+src/features/class-sessions/model/classSummaryLine.ts
+  s_b0cd091b76b121::t_f86e9aae74ff41 9-19
+src/features/class-sessions/pages/ActiveClassSessionPage.test.tsx
+  s_b0cd091b76b121::t_e3c31855f2ab72 283,506
+src/features/class-sessions/pages/ClassSessionPage.test.tsx
+  s_b0cd091b76b121::t_c6714cac7600bb 282
+src/features/class-sessions/pages/ClassSessionsPage.module.css
+  s_b0cd091b76b121::t_1ab5a87c58b125 2-4
+src/features/class-sessions/pages/ClassSessionsPage.tsx
+  s_b0cd091b76b121::t_407aa570580fb6 5,14
+src/features/entries/components/ActiveFilters.module.css
+  s_b0cd091b76b121::t_ad41d34fb86668 64
+src/features/entries/components/AddEntryButton.module.css
+  s_b0cd091b76b121::t_ddc7b0ab0ee5eb 11,18,46
+src/features/entries/components/AddEntryButton.test.tsx
+  s_b0cd091b76b121::t_e932ad143f88ba 74,78-79
+src/features/entries/components/AddEntryButton.tsx
+  s_b0cd091b76b121::t_dbd59671b0269a 4,13,20,43,64
+src/features/entries/components/CompletePendingSheet.test.tsx
+  s_b0cd091b76b121::t_21bcdd16050b24 32,39
+src/features/entries/components/DeleteEntryMenuItem.tsx
+  s_b0cd091b76b121::t_ea73565193917f 20
+src/features/entries/components/EntryCard.test.tsx
+  s_b0cd091b76b121::t_68a4282e19edc5 23,69,85,90
+src/features/entries/components/EntryDetail.module.css
+  s_b0cd091b76b121::t_675ce645b04059 217-219,237,241-252
+src/features/entries/components/EntryDetailContent.tsx
+  s_b0cd091b76b121::t_8152f6e38eeb71 15,36,103,108,119,135,171,173
+src/features/entries/components/EntryDetailEditor.tsx
+  s_b0cd091b76b121::t_11589bae5daa3e 3,19-20,23,35,45,62-63,67,110,120-126,129-135
+src/features/entries/components/EntryDetailRoute.test.tsx
+  s_b0cd091b76b121::t_a05b2f5c393cd2 142-171,355-378,484
+src/features/entries/components/EntryDetailView.tsx
+  s_b0cd091b76b121::t_ab767fc6f21d07 10,37,114-120,128-134,143-147,164-172
+src/features/entries/components/EntryFilterBar.module.css
+  s_b0cd091b76b121::t_3247a746ef54bc 55,101,147
+src/features/entries/components/EntryFiltersSheet.module.css
+  s_b0cd091b76b121::t_f3ed02df2252fe 7
+src/features/entries/components/EntryFiltersSheet.tsx
+  s_b0cd091b76b121::t_45d78516dc81c8 31-32
+src/features/entries/components/EntryList.module.css
+  s_b0cd091b76b121::t_2cba6d359096ba 15,17-18
+src/features/entries/components/EntryLogCard.module.css
+  s_b0cd091b76b121::t_1a8a7732ec6e45 34-35,65,77
+src/features/entries/components/EntryLogCard.tsx
+  s_b0cd091b76b121::t_6430e497513780 2,13
+src/features/entries/components/EntryPhrases.tsx
+  s_b0cd091b76b121::t_a970f8e01007ff 8,28
+src/features/entries/components/EntryTable.test.tsx
+  s_b0cd091b76b121::t_1d69d9e8525961 59
+src/features/entries/components/NewEntrySheet.tsx
+  s_b0cd091b76b121::t_3845870d545340 5,15,18-19,21-25,34
+src/features/entries/components/PendingBanner.module.css
+  s_b0cd091b76b121::t_08b0ab6032b8e5 4-7,9-11,15,19,22,26-27
+src/features/entries/components/PendingBanner.tsx
+  s_b0cd091b76b121::t_32ffbb5377632f 5,16-17,19,21
+src/features/entries/components/PendingDot.module.css
+  s_b0cd091b76b121::t_c8072bf780b974 1-6
+src/features/entries/components/PendingDot.tsx
+  s_b0cd091b76b121::t_73e960b9a0d7ac 1-7
+src/features/entries/components/PendingNavIndicators.module.css
+  s_b0cd091b76b121::t_c985cdaa3633ed 11,18,21-23,25,27,36
+src/features/entries/components/PendingNavIndicators.tsx
+  s_b0cd091b76b121::t_9f02551838083f 3,27,29,31-32
+src/features/entries/hooks/useEntryCapture.ts
+  s_b0cd091b76b121::t_4848355ea7df6e 6,33,41,51,113,134,140-171,173,182-186,195
+src/features/entries/index.ts
+  s_b0cd091b76b121::t_d164df3ac6af72 34-36,50
+src/features/entries/model/classFieldSlot.ts
+  s_b0cd091b76b121::t_cc7d04b7dbbc4e 3-7
+src/features/entries/model/pendingTexts.test.ts
+  s_b0cd091b76b121::t_908bc7361c570e 7,13-14,19-20
+src/features/entries/model/pendingTexts.ts
+  s_b0cd091b76b121::t_2d2f0f0745cc37 7-8,12,15-16,20
+src/features/entries/pages/EntriesPage.test.tsx
+  s_b0cd091b76b121::t_ac055eb86626ff 84,102
+src/features/entries/pages/EntriesPageDelete.test.tsx
+  s_b0cd091b76b121::t_e8c383a0ffd7e1 77,90,94-95
+src/features/entries/pages/PendingEntriesPage.module.css
+  s_b0cd091b76b121::t_b415d6586deb4f 64,77
+src/features/tags/components/TagChip.tsx
+  s_b0cd091b76b121::t_373f14ea056e84 5,11
+src/features/tags/components/TagList.test.tsx
+  s_b0cd091b76b121::t_4deef0e5be23e3 7,12-16,19,22,24-27
+src/features/tags/components/TagPicker.module.css
+  s_b0cd091b76b121::t_950c74e2f91b03 36-37
+src/features/tags/components/TagPicker.test.tsx
+  s_b0cd091b76b121::t_e4a6f234cf8832 65-66,70,72-76
+src/shared/ui/Button.module.css
+  s_b0cd091b76b121::t_53df59edf20669 32,44,49
+src/shared/ui/Chip.module.css
+  s_b0cd091b76b121::t_b25181297e51b5 5-6,8-11,41-42
+src/shared/ui/Chip.test.tsx
+  s_b0cd091b76b121::t_e932b6a4972902 19
+src/shared/ui/Chip.tsx
+  s_b0cd091b76b121::t_b50aface50df76 1,6-7
+src/shared/ui/ClampedText.module.css
+  s_b0cd091b76b121::t_6fe7fb6dd7b5a8 31
+src/shared/ui/EmptyState.module.css
+  s_b0cd091b76b121::t_67604c7e9a07cc 24
+src/shared/ui/SegmentedControl.module.css
+  s_b0cd091b76b121::t_5c82a331290736 7,30
+src/shared/ui/Skeleton.module.css
+  s_b0cd091b76b121::t_4dbf1d9d224dec 4
+src/shared/ui/Toast.module.css
+  s_b0cd091b76b121::t_d826510822efed 38
+src/shared/ui/base.css
+  s_b0cd091b76b121::t_e6b58fe05d07c3 39-40
+src/shared/ui/tokens.css
+  s_b0cd091b76b121::t_a9187c1756c244 12,27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5aa037bd498a5cc02603b711e6005562c4dc4ad5",
+  "prompts": {},
+  "sessions": {
+    "s_b0cd091b76b121": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ad7223c88d7675776",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
