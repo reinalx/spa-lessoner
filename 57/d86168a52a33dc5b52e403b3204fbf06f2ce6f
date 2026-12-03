@@ -1,0 +1,31 @@
+openspec/changes/64-layout-estable/design.md
+  s_a297b773492334::t_f9fc6cce15493d 1-37
+openspec/changes/64-layout-estable/proposal.md
+  s_a297b773492334::t_6e00b8dac68bae 1-45
+openspec/changes/64-layout-estable/specs/auth/spec.md
+  s_a297b773492334::t_ea283a95324065 1-33
+openspec/changes/64-layout-estable/specs/class-sessions/spec.md
+  s_a297b773492334::t_9ff5d0b177043c 1-25
+openspec/changes/64-layout-estable/specs/entries/spec.md
+  s_a297b773492334::t_c92b14f1c5a4d8 1-31
+openspec/changes/64-layout-estable/specs/layout/spec.md
+  s_a297b773492334::t_5029229e008471 1-23
+openspec/changes/64-layout-estable/tasks.md
+  s_a297b773492334::t_f05d3ed26c781b 1-2,5-7,12-14,16-18,20-22,25-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "57d86168a52a33dc5b52e403b3204fbf06f2ce6f",
+  "prompts": {},
+  "sessions": {
+    "s_a297b773492334": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_a297b773492334",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
