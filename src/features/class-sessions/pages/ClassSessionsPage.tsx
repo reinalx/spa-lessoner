@@ -1,5 +1,13 @@
 import { useMemo } from 'react'
-import { Button, DESKTOP_QUERY, EmptyState, useMediaQuery } from '@/shared/ui'
+import {
+  Button,
+  DESKTOP_QUERY,
+  EmptyState,
+  PullToRefresh,
+  RefreshButton,
+  useMediaQuery,
+  useRefresh,
+} from '@/shared/ui'
 import { ClassSessionList } from '../components/ClassSessionList'
 import { ClassSessionSkeletons } from '../components/ClassSessionSkeletons'
 import { StartClassButton } from '../components/StartClassButton'
@@ -9,12 +17,27 @@ import { deviceTimeZone } from '../model/time'
 import styles from './ClassSessionsPage.module.css'
 
 export function ClassSessionsPage() {
-  return (
-    <div className={styles.page}>
+  const desktop = useMediaQuery(DESKTOP_QUERY)
+  const { refresh } = useRefresh(useClassSessionList().refetch)
+  const content = (
+    <>
       <StartClassButton on="mobile" />
       <Classes />
+    </>
+  )
+
+  return (
+    <div className={styles.page}>
+      {desktop ? content : <PullToRefresh onRefresh={refresh}>{content}</PullToRefresh>}
     </div>
   )
+}
+
+export function ClassSessionsRefresh() {
+  const desktop = useMediaQuery(DESKTOP_QUERY)
+  const { refresh, refreshing } = useRefresh(useClassSessionList().refetch)
+
+  return desktop ? <RefreshButton refreshing={refreshing} onRefresh={refresh} /> : null
 }
 
 function Classes() {

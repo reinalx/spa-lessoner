@@ -9,6 +9,7 @@ export interface PendingEntries {
   status: 'loading' | 'error' | 'ready'
   entries: Entry[]
   retry: () => void
+  refresh: () => Promise<unknown>
 }
 
 export function usePendingEntries(): PendingEntries {
@@ -30,7 +31,7 @@ export function usePendingEntries(): PendingEntries {
     void (isError && hasNextPage ? fetchNextPage() : refetch())
   }
   const entries = query.data ? oldestFirst(query.data.pages) : []
-  if (isError) return { status: 'error', entries, retry }
-  if (!query.data || hasNextPage) return { status: 'loading', entries, retry }
-  return { status: 'ready', entries, retry }
+  if (isError) return { status: 'error', entries, retry, refresh: refetch }
+  if (!query.data || hasNextPage) return { status: 'loading', entries, retry, refresh: refetch }
+  return { status: 'ready', entries, retry, refresh: refetch }
 }

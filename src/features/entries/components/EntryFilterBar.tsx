@@ -27,11 +27,12 @@ interface EntryFilterBarProps {
   classFilter: ClassFilterSlot
   count: number | undefined
   filtering: boolean
+  refresh?: ReactNode
 }
 
 type MenuKey = Exclude<EntryFilterKey, 'pending'>
 
-export function EntryFilterBar({ classFilter, count, filtering }: EntryFilterBarProps) {
+export function EntryFilterBar({ classFilter, count, filtering, refresh }: EntryFilterBarProps) {
   const { filters, apply, clear } = useEntryFilters()
   const active = activeFilters(filters)
   const update = (changes: Partial<EntryFilters>) => {
@@ -81,6 +82,7 @@ export function EntryFilterBar({ classFilter, count, filtering }: EntryFilterBar
           </>
         )}
       </div>
+      {refresh}
     </div>
   )
 }
