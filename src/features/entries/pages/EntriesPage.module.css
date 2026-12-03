@@ -24,6 +24,12 @@
   font-size: 14px;
 }
 
+.page {
+  transition:
+    padding-right var(--motion-panel) var(--ease-out),
+    max-width var(--motion-panel) var(--ease-out);
+}
+
 .split {
   max-width: calc(1120px + var(--detail-panel-width));
   padding-right: var(--detail-panel-width);
