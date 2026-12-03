@@ -7,11 +7,13 @@
 .group {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 
 .month {
-  font-size: 18px;
+  padding: 6px var(--space-1) 0;
+  color: var(--color-ink-soft);
+  font-size: 13px;
   font-weight: 700;
 }
 

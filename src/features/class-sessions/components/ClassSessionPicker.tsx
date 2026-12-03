@@ -10,6 +10,7 @@ interface ClassSessionPickerProps {
   onClose: () => void
   returnFocusTo: RefObject<HTMLElement | null>
   anchor: ReactNode
+  offerNewClass?: boolean
 }
 
 export function ClassSessionPicker({
@@ -19,9 +20,16 @@ export function ClassSessionPicker({
   onClose,
   returnFocusTo,
   anchor,
+  offerNewClass = false,
 }: ClassSessionPickerProps) {
   const desktop = useMediaQuery(DESKTOP_QUERY)
-  const options = <ClassSessionOptions value={value} onSelect={onSelect} />
+  const options = (
+    <ClassSessionOptions
+      value={value}
+      onSelect={onSelect}
+      newClassOption={offerNewClass && !desktop}
+    />
+  )
 
   if (desktop) {
     return (

@@ -279,7 +279,7 @@ describe('ClassSessionPage entries', () => {
     const cards = screen.getAllByRole('article')
     expect(cards).toHaveLength(6)
     expect(cards.map((card) => within(card).getByText(/^\d\d:\d\d$/).textContent)[0]).toBe('18:50')
-    expect(screen.getAllByText('Pendiente')).toHaveLength(2)
+    expect(screen.getAllByRole('img', { name: 'Pendiente' })).toHaveLength(2)
     expect(screen.queryByRole('table')).not.toBeInTheDocument()
   })
 

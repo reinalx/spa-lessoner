@@ -139,8 +139,36 @@ describe('entry detail on desktop', () => {
 
     server.use(entriesHandlers.detail(() => ({ entry: pending, classSession: null })))
     await act(() => router.navigate(`/entradas/${pending.id}`))
-    expect(await screen.findByText('Sin explicación todavía')).toBeInTheDocument()
-    expect(screen.getByText('Sin etiquetas todavía')).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: 'Añadir explicación' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Añadir etiquetas' })).toBeInTheDocument()
+  })
+
+  it('opens the editor on the missing field from its action', async () => {
+    server.use(entriesHandlers.list(entries))
+    server.use(entriesHandlers.detail(() => ({ entry: pending, classSession: null })))
+    renderDetail(`/entradas/${pending.id}`)
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Añadir explicación' }))
+    expect(screen.getByLabelText(/Explicación/)).toHaveFocus()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Cancelar' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Añadir etiquetas' }))
+    const tags = within(await screen.findByRole('group', { name: 'Etiquetas' })).getAllByRole(
+      'button',
+    )
+    await waitFor(() => {
+      expect(tags[0]).toHaveFocus()
+    })
+  })
+
+  it('titles the blocks in normal case', async () => {
+    server.use(entriesHandlers.list(entries))
+    serveDetail(complete.id)
+    renderDetail(`/entradas/${complete.id}`)
+
+    const title = await screen.findByRole('heading', { name: 'Explicación' })
+    expect(title).toHaveTextContent(/^Explicación$/)
+    expect(title.className).not.toMatch(/upper/i)
   })
 
   it('moves between the entries of the list without adding steps to the history', async () => {
@@ -324,6 +352,30 @@ describe('editing in place', () => {
     expect(within(panel).queryByLabelText(/Clase/)).not.toBeInTheDocument()
   })
 
+  it('shows the shortcuts in the tooltips without drawing any key', async () => {
+    server.use(entriesHandlers.list(entries))
+    server.use(entriesHandlers.detail(() => ({ entry: pending, classSession: null })))
+    renderDetail(`/entradas/${pending.id}`)
+    await screen.findByText(pending.originalText)
+
+    const edit = screen.getByRole('button', { name: 'Editar entrada' })
+    expect(edit).toHaveAttribute('title', 'Editar entrada (E)')
+    expect(edit).toHaveAttribute('aria-keyshortcuts', 'E')
+
+    await userEvent.click(edit)
+
+    const panel = screen.getByRole('dialog', { name: 'Editar entrada' })
+    expect(within(panel).getByRole('button', { name: 'Cancelar' })).toHaveAttribute(
+      'title',
+      'Cancelar (Esc)',
+    )
+    expect(within(panel).getByRole('button', { name: 'Guardar cambios' })).toHaveAttribute(
+      'title',
+      'Guardar cambios (Ctrl+Enter)',
+    )
+    expect(panel.querySelector('kbd')).toBeNull()
+  })
+
   it('opens with the E key and saves only what changed', async () => {
     const edits: CapturedEdit[] = []
     server.use(entriesHandlers.list(entries))
@@ -429,7 +481,7 @@ describe('editing in place', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Descartar' }))
 
     expect(screen.getByRole('dialog', { name: 'Detalle de la entrada' })).toBeInTheDocument()
-    expect(screen.getByText('Sin explicación todavía')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Añadir explicación' })).toBeInTheDocument()
   })
 
   it('asks before another row or closing replaces what is being edited', async () => {

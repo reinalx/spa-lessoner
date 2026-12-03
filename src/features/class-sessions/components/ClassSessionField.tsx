@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import type { ClassFieldProps } from '@/features/entries'
+import { NEW_CLASS_SESSION, type ClassFieldProps } from '@/features/entries'
 import { Icon } from '@/shared/ui'
 import { shortDate } from '@/shared/format/shortDate'
 import { useActiveClassSession } from '../hooks/useActiveClassSession'
@@ -25,7 +25,8 @@ export function ClassSessionField({ value, onChange, mode, entry, disabled }: Cl
 
   const locked = inProgress !== null
   const shown = mode === 'new' ? value : locked ? own : value
-  const label = useClassSessionLabel(locked && mode === 'new' ? null : shown)
+  const startsOnSave = !locked && shown === NEW_CLASS_SESSION
+  const label = useClassSessionLabel((locked && mode === 'new') || startsOnSave ? null : shown)
   const session = locked && mode === 'new' ? inProgress : label.session
 
   useEffect(() => {
@@ -54,14 +55,21 @@ export function ClassSessionField({ value, onChange, mode, entry, disabled }: Cl
         onSelect={choose}
         onClose={close}
         returnFocusTo={changeButton}
+        offerNewClass={mode === 'new'}
         anchor={
           <div className={styles.value}>
             <span className={styles.icon} data-empty={session ? undefined : ''}>
               <Icon name="classes" size={18} />
             </span>
             <span className={styles.text}>
-              <span className={styles.name}>{nameOf(session, shown, label.loading)}</span>
-              {!locked && <span className={styles.detail}>{detailOf(session, shown)}</span>}
+              <span className={styles.name}>
+                {startsOnSave ? 'Clase nueva' : nameOf(session, shown, label.loading)}
+              </span>
+              {!locked && (
+                <span className={styles.detail}>
+                  {startsOnSave ? 'Empieza al guardar' : detailOf(session)}
+                </span>
+              )}
             </span>
             {locked && mode === 'new' && <span className={styles.status}>En curso</span>}
             {locked ? (
@@ -77,7 +85,7 @@ export function ClassSessionField({ value, onChange, mode, entry, disabled }: Cl
                 ref={changeButton}
                 type="button"
                 className={styles.change}
-                aria-label={`Cambiar la clase, ahora: ${nameOf(session, shown, false)}`}
+                aria-label={`Cambiar la clase, ahora: ${startsOnSave ? 'Clase nueva' : nameOf(session, shown, false)}`}
                 aria-haspopup="listbox"
                 aria-expanded={picking}
                 disabled={disabled || active.isPending}
@@ -104,9 +112,8 @@ function nameOf(session: ClassSession | undefined, id: string | null, loading: b
   return loading ? 'Cargando…' : 'Clase'
 }
 
-function detailOf(session: ClassSession | undefined, id: string | null): string {
-  if (session) return classSlot(session)
-  return id === null ? 'No se agrupa en ninguna clase' : ''
+function detailOf(session: ClassSession | undefined): string {
+  return session ? classSlot(session) : ''
 }
 
 interface NoteInput {

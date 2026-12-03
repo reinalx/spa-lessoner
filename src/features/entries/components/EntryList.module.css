@@ -12,12 +12,10 @@
 }
 
 .day {
-  padding: var(--space-1) var(--space-1) 0;
+  padding: 6px var(--space-1) 0;
   color: var(--color-ink-soft);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .cards {

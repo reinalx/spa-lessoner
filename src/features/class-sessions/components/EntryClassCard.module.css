@@ -16,10 +16,9 @@
 }
 
 .title {
+  color: var(--color-ink-soft);
   font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 600;
 }
 
 .name {
@@ -35,8 +34,8 @@
   align-items: center;
   min-height: var(--touch-target);
   padding: 0 var(--space-1);
-  color: var(--color-improvement);
-  font-size: 15px;
+  color: var(--color-ink);
+  font-size: 14px;
   font-weight: 700;
   text-decoration: none;
 }

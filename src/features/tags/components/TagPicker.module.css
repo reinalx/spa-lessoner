@@ -33,6 +33,8 @@
 
 .action {
   padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .error {

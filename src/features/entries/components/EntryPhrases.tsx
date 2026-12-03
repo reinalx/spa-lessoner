@@ -5,6 +5,7 @@ import { entryKind } from '../model/entryKind'
 import { formatEntryDateTime, formatEntryTime } from '../model/entryTime'
 import { CorrectedPhrase } from './CorrectedPhrase'
 import { EntryKindBadge } from './EntryKindBadge'
+import { PendingDot } from './PendingDot'
 import styles from './EntryPhrases.module.css'
 
 interface EntryPhrasesProps {
@@ -24,7 +25,7 @@ export function EntryPhrases({ entry, trailing, stamp, loggedLate = false }: Ent
         <span className={styles.meta}>
           {stamp ?? (
             <>
-              {entry.pending && <Badge tone="pending">Pendiente</Badge>}
+              {entry.pending && <PendingDot />}
               <span className={styles.stamp}>
                 {loggedLate && <Badge tone="neutral">Apuntada después</Badge>}
                 <time dateTime={entry.occurredAt}>

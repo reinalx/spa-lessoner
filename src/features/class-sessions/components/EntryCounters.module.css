@@ -35,7 +35,7 @@
 
 .improvement {
   background: var(--color-improvement-bg);
-  color: #1e3a8a;
+  color: var(--color-improvement);
 }
 
 .improvement .value {

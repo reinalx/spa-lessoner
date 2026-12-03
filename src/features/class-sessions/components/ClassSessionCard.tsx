@@ -2,9 +2,9 @@ import { Link } from 'react-router'
 import { Card, Icon } from '@/shared/ui'
 import type { ClassSessionOverview } from '../api/classSessionsApi'
 import { displayTitle } from '../model/classSession'
+import { classSummaryLine } from '../model/classSummaryLine'
 import { formatClassStart, formatDurationMinutes } from '../model/time'
 import { classSessionPath } from '../paths'
-import { ClassSessionBadges } from './ClassSessionBadges'
 import styles from './ClassSessionCard.module.css'
 
 export function ClassSessionCard({ overview }: { overview: ClassSessionOverview }) {
@@ -21,7 +21,7 @@ export function ClassSessionCard({ overview }: { overview: ClassSessionOverview 
         <p className={styles.when}>
           {`${formatClassStart(session.startedAt)} · ${formatDurationMinutes(durationMinutes)}`}
         </p>
-        <ClassSessionBadges overview={overview} />
+        <p className={styles.summary}>{classSummaryLine(overview)}</p>
       </div>
       <span className={styles.chevron}>
         <Icon name="chevron" size={20} />

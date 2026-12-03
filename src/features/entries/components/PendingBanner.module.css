@@ -1,43 +1,30 @@
 .banner {
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 56px;
-  margin: 4px 0 8px;
-  padding: 8px 12px 8px 14px;
+  gap: var(--space-3);
+  min-height: 52px;
+  margin: var(--space-1) 0 var(--space-2);
+  padding: 0 10px 0 14px;
   border-radius: 14px;
-  background: var(--color-pending-bg);
-  box-shadow: 0 0 0 1px var(--color-pending-line);
-  color: var(--color-pending);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-line);
+  color: var(--color-ink-soft);
   text-decoration: none;
 }
 
-.icon {
+.dotSlot {
   display: inline-flex;
   flex: none;
-  align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 999px;
-  background: #fff;
-}
-
-.copy {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-width: 0;
+  width: 20px;
 }
 
 .title {
+  flex: 1;
+  min-width: 0;
   color: var(--color-ink);
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.text {
-  font-size: 13px;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .action {

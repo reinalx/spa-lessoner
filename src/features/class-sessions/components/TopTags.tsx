@@ -1,4 +1,4 @@
-import { TagChip, tagColor } from '@/features/tags'
+import { TagChip } from '@/features/tags'
 import type { ClassSessionSummary } from '../api/classSessionsApi'
 import { topTagBars } from '../model/classSessionSummary'
 import styles from './TopTags.module.css'
@@ -16,13 +16,7 @@ export function TopTags({ topTags }: { topTags: ClassSessionSummary['topTags'] }
           <li key={tag.id} className={styles.item}>
             <TagChip tag={tag} />
             <span className={styles.track} aria-hidden="true">
-              <span
-                className={styles.bar}
-                style={{
-                  width: `${width.toString()}%`,
-                  background: tagColor(tag.color).foreground,
-                }}
-              />
+              <span className={styles.bar} style={{ width: `${width.toString()}%` }} />
             </span>
             <span className={styles.count}>{count}</span>
           </li>

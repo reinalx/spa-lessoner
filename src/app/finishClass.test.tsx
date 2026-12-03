@@ -14,6 +14,7 @@ import { entry } from '@/features/entries'
 import { tagsHandlers } from '@/features/tags'
 import { setReducedMotion } from '@/shared/test/matchMedia'
 import { renderRoutes } from '@/shared/test/render'
+import { setViewport } from '@/shared/test/matchMedia'
 import { server } from '@/shared/test/server'
 import { routes } from './router'
 
@@ -46,6 +47,7 @@ function serveAClassThatCanBeFinished() {
 
 describe('finishing the class inside the app', () => {
   it('ends on the summary of the class, without going through Clases', async () => {
+    setViewport('desktop')
     serveAClassThatCanBeFinished()
     const visited: string[] = []
     const { router } = renderRoutes(routes, '/')
@@ -75,6 +77,7 @@ describe('finishing the class inside the app', () => {
   })
 
   it('opens the summary of a past class from its address, with Clases marked', async () => {
+    setViewport('desktop')
     server.use(
       authHandlers.signedIn(),
       tagsHandlers.list(),

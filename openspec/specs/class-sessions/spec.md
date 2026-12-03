@@ -794,3 +794,7 @@ el otro sube sin esperar a que se vuelva a pedir la clase.
 #### Scenario: Cambiar un error a mejora en la clase en curso
 - **WHEN** la clase en curso tiene «4 errores · 1 mejora» y se cambia uno de los errores a «Mejora»
 - **THEN** los contadores pasan a «3 errores · 2 mejoras»
+
+## Decisions
+
+> Decision pointer: 8755a518 — "Start a class on save through an injected prepareClass hook and drop per-tag colors from the SPA" is recorded in `openspec/specs/entries/spec.md`; it also affects this domain.

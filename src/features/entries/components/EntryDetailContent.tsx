@@ -12,7 +12,7 @@ import { flattenEntryPages } from '../model/entryList'
 import { neighbours } from '../model/entryNeighbours'
 import { entryDetailPath } from '../paths'
 import { DiscardDialog } from './DiscardDialog'
-import { EntryDetailEditor } from './EntryDetailEditor'
+import { EntryDetailEditor, type EditFocus } from './EntryDetailEditor'
 import { EntryDetailFrame } from './EntryDetailFrame'
 import { EntryDetailView } from './EntryDetailView'
 import styles from './EntryDetail.module.css'
@@ -33,7 +33,7 @@ export function EntryDetailContent({ detail, desktop, renderClass }: EntryDetail
   const toast = useToast()
   const deleteEntry = useDeleteEntry()
   const list = useEntryListContext()
-  const [editing, setEditing] = useState(false)
+  const [editing, setEditing] = useState<EditFocus | null>(null)
   const [confirmingCancel, setConfirmingCancel] = useState(false)
   const [saved, setSaved] = useState(false)
   const [loadingNext, setLoadingNext] = useState(false)
@@ -100,12 +100,12 @@ export function EntryDetailContent({ detail, desktop, renderClass }: EntryDetail
       }))
       setSaved(true)
     }
-    setEditing(false)
+    setEditing(null)
   }
 
   const cancelEditing = () => {
     if (dirty.current) setConfirmingCancel(true)
-    else setEditing(false)
+    else setEditing(null)
   }
 
   const keepEditing = () => {
@@ -116,7 +116,7 @@ export function EntryDetailContent({ detail, desktop, renderClass }: EntryDetail
   const discard = () => {
     if (confirmingCancel) {
       setConfirmingCancel(false)
-      setEditing(false)
+      setEditing(null)
     } else if (blocker.state === 'blocked') {
       blocker.proceed()
     }
@@ -132,6 +132,7 @@ export function EntryDetailContent({ detail, desktop, renderClass }: EntryDetail
       {editing ? (
         <EntryDetailEditor
           entry={entry}
+          focus={editing}
           desktop={desktop}
           paused={discarding}
           onCancel={cancelEditing}
@@ -167,9 +168,9 @@ export function EntryDetailContent({ detail, desktop, renderClass }: EntryDetail
           onDelete={() => {
             deleteEntry(entry)
           }}
-          onEdit={() => {
+          onEdit={(focus = 'explanation') => {
             setSaved(false)
-            setEditing(true)
+            setEditing(focus)
           }}
         />
       )}

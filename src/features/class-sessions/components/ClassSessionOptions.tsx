@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, type KeyboardEvent, type ReactNode } from 'react'
+import { NEW_CLASS_SESSION } from '@/features/entries'
 import { Button, cx, Icon, Skeleton } from '@/shared/ui'
 import { useClassSessionList } from '../hooks/useClassSessionList'
 import { classSlot, pickerGroups } from '../model/classPicker'
@@ -11,6 +12,7 @@ interface ClassSessionOptionsProps {
   onSelect: (classSessionId: string | null) => void
   label?: string
   allOption?: { selected: boolean; onSelect: () => void }
+  newClassOption?: boolean
 }
 
 export function ClassSessionOptions({
@@ -18,6 +20,7 @@ export function ClassSessionOptions({
   onSelect,
   label = '¿De qué clase es?',
   allOption,
+  newClassOption = false,
 }: ClassSessionOptionsProps) {
   const list = useClassSessionList()
   const listbox = useRef<HTMLDivElement>(null)
@@ -59,6 +62,20 @@ export function ClassSessionOptions({
         className={styles.listbox}
         onKeyDown={handleKeyDown}
       >
+        {newClassOption && (
+          <Option
+            className={styles.newClass}
+            selected={value === NEW_CLASS_SESSION}
+            onSelect={() => {
+              onSelect(NEW_CLASS_SESSION)
+            }}
+          >
+            <span className={styles.name}>
+              <Icon name="add" size={20} strokeWidth={2.5} />
+              Empezar una clase ahora
+            </span>
+          </Option>
+        )}
         {allOption && (
           <Option selected={allOption.selected} onSelect={allOption.onSelect}>
             <span className={styles.name}>Todas las clases</span>
@@ -104,7 +121,8 @@ export function ClassSessionOptions({
       {noClasses && <p className={styles.empty}>Aún no tienes clases anteriores.</p>}
       {list.hasNextPage && (
         <Button
-          variant="secondary"
+          variant="ghost"
+          className={styles.more}
           loading={list.isFetchingNextPage}
           onClick={() => {
             void list.fetchNextPage()
@@ -121,15 +139,16 @@ interface OptionProps {
   selected: boolean
   onSelect: () => void
   children: ReactNode
+  className?: string
 }
 
-function Option({ selected, onSelect, children }: OptionProps) {
+function Option({ selected, onSelect, children, className }: OptionProps) {
   return (
     <div
       role="option"
       aria-selected={selected}
       tabIndex={-1}
-      className={cx(styles.option, selected && styles.selected)}
+      className={cx(styles.option, selected && styles.selected, className)}
       onClick={onSelect}
       onKeyDown={(event) => {
         if (event.key === 'Enter' || event.key === ' ') {

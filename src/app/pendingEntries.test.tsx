@@ -87,12 +87,15 @@ describe('the pending count in the navigation', () => {
     expect(await screen.findByRole('link', { name: 'Registros, 3 pendientes' })).toBeInTheDocument()
   })
 
-  it('shows the chip that leads to Pendientes on desktop', async () => {
+  it('shows the amber number that leads to Pendientes on desktop', async () => {
     setViewport('desktop')
     serve()
     const { router } = renderRoutes(routes, '/')
 
-    await userEvent.click(await screen.findByRole('link', { name: '3 pendientes' }))
+    const count = await screen.findByRole('link', { name: '3 pendientes' })
+    expect(count).toHaveTextContent(/^3$/)
+    expect(count).toHaveAttribute('title', '3 pendientes')
+    await userEvent.click(count)
 
     expect(router.state.location.pathname).toBe('/pendientes')
     expect(
@@ -102,15 +105,24 @@ describe('the pending count in the navigation', () => {
     ).toHaveAttribute('aria-current', 'page')
   })
 
-  it.each([
-    [[oldest], '1 pendiente'],
-    [[done], 'Al día'],
-  ])('words the chip for %#', async (entries, chip) => {
+  it('words the number in singular', async () => {
     setViewport('desktop')
-    serve(entries)
+    serve([oldest])
     renderRoutes(routes, '/')
 
-    expect(await screen.findByRole('link', { name: chip })).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: '1 pendiente' })).toHaveTextContent(/^1$/)
+  })
+
+  it('shows nothing in the navigation when everything is done', async () => {
+    setViewport('desktop')
+    serve([done])
+    renderRoutes(routes, '/')
+
+    await screen.findByText('Already done.')
+    expect(
+      within(screen.getByRole('navigation', { name: 'Principal' })).getAllByRole('link'),
+    ).toHaveLength(4)
+    expect(screen.queryByRole('link', { name: /pendiente/ })).not.toBeInTheDocument()
   })
 
   it('shows nothing when the count cannot be loaded', async () => {
@@ -120,7 +132,7 @@ describe('the pending count in the navigation', () => {
     renderRoutes(routes, '/')
 
     await screen.findByRole('navigation', { name: 'Principal' })
-    expect(screen.queryByRole('link', { name: /pendiente|Al día/ })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /pendiente/ })).not.toBeInTheDocument()
   })
 })
 
@@ -129,8 +141,9 @@ describe('the banner of Registros', () => {
     serve()
     const { router } = renderRoutes(routes, '/')
 
-    const banner = await screen.findByRole('link', { name: /3 entradas pendientes/ })
-    expect(banner).toHaveTextContent('Les falta la explicación o las etiquetas')
+    const banner = await screen.findByRole('link', { name: /3 entradas por completar/ })
+    expect(banner).toHaveTextContent(/^3 entradas por completarCompletar$/)
+    expect(banner.querySelectorAll('svg')).toHaveLength(1)
     await userEvent.click(banner)
 
     expect(router.state.location.pathname).toBe('/pendientes')
@@ -140,9 +153,7 @@ describe('the banner of Registros', () => {
     serve([oldest])
     renderRoutes(routes, '/')
 
-    expect(await screen.findByRole('link', { name: /1 entrada pendiente/ })).toHaveTextContent(
-      'Le falta la explicación o las etiquetas',
-    )
+    expect(await screen.findByRole('link', { name: /1 entrada por completar/ })).toBeInTheDocument()
   })
 
   it('is not shown without pending entries or on desktop', async () => {

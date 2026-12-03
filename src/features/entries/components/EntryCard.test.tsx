@@ -20,7 +20,7 @@ describe('EntryCard', () => {
 
     const card = screen.getByRole('article')
     expect(within(card).getByText('Error')).toBeInTheDocument()
-    expect(within(card).getByText('Pendiente')).toBeInTheDocument()
+    expect(within(card).getByRole('img', { name: 'Pendiente' })).toBeInTheDocument()
     expect(within(card).getByText('18:35')).toBeInTheDocument()
     expect(within(card).getByText('She explained me the problem.').tagName).toBe('DEL')
     expect(card.querySelector('mark')).toHaveTextContent('the problem to me')
@@ -66,7 +66,7 @@ describe('EntryCard', () => {
     )
 
     expect(screen.getByText('Age goes with the verb to be')).toBeInTheDocument()
-    expect(screen.queryByText('Pendiente')).not.toBeInTheDocument()
+    expect(screen.queryByRole('img', { name: 'Pendiente' })).not.toBeInTheDocument()
   })
 
   it('shows the explanation and the tag chip, with no Pendiente, when it has both', () => {
@@ -82,15 +82,12 @@ describe('EntryCard', () => {
 
     const card = screen.getByRole('article')
     const tags = within(card).getByRole('list', { name: 'Etiquetas' })
-    expect(within(tags).getByText('Gramática')).toHaveStyle({
-      background: '#e0e7ff',
-      color: '#3730a3',
-    })
+    expect(within(tags).getByText('Gramática').getAttribute('style')).toBeNull()
     const explanation = within(card).getByText('Age goes with the verb to be')
     expect(
       explanation.compareDocumentPosition(tags) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy()
-    expect(within(card).queryByText('Pendiente')).not.toBeInTheDocument()
+    expect(within(card).queryByRole('img', { name: 'Pendiente' })).not.toBeInTheDocument()
   })
 
   it('shows every tag of the entry', () => {

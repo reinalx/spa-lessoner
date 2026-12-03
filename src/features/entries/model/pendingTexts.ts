@@ -4,26 +4,20 @@ import { pendingGaps } from './pendingGaps'
 const plural = (count: number, one: string, many: string) =>
   count === 1 ? one : `${count.toString()} ${many}`
 
-export function pendingChip(count: number): string {
-  return count === 0 ? 'Al día' : plural(count, '1 pendiente', 'pendientes')
+export function pendingCount(count: number): string {
+  return plural(count, '1 pendiente', 'pendientes')
 }
 
 export function pendingTabLabel(count: number): string {
-  return `, ${plural(count, '1 pendiente', 'pendientes')}`
+  return `, ${pendingCount(count)}`
 }
 
-export function pendingBanner(count: number): { title: string; text: string } {
-  return {
-    title: plural(count, '1 entrada pendiente', 'entradas pendientes'),
-    text:
-      count === 1
-        ? 'Le falta la explicación o las etiquetas'
-        : 'Les falta la explicación o las etiquetas',
-  }
+export function pendingBanner(count: number): string {
+  return `${plural(count, '1 entrada', 'entradas')} por completar`
 }
 
 export function pendingSubtitle(count: number): string {
-  return `${plural(count, '1 entrada', 'entradas')} por completar, las más antiguas primero`
+  return `${pendingBanner(count)}, las más antiguas primero`
 }
 
 export function missingShort(entry: Pick<Entry, 'explanation' | 'tags'>): string {

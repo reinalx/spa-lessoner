@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Button, cx } from '@/shared/ui'
-import { TagPicker } from '@/features/tags'
+import { TagPicker, type TagPickerHandle } from '@/features/tags'
 import type { Entry } from '../api/entriesApi'
 import { useEntryDetailKeys } from '../hooks/useEntryDetailKeys'
 import { useEntryEditor } from '../hooks/useEntryEditor'
@@ -16,8 +16,11 @@ const MESSAGES = {
   correctedText: 'Escribe la forma correcta',
 }
 
+export type EditFocus = 'explanation' | 'tags'
+
 interface EntryDetailEditorProps {
   entry: Entry
+  focus?: EditFocus
   desktop: boolean
   paused: boolean
   onCancel: () => void
@@ -29,6 +32,7 @@ interface EntryDetailEditorProps {
 
 export function EntryDetailEditor({
   entry,
+  focus = 'explanation',
   desktop,
   paused,
   onCancel,
@@ -38,6 +42,7 @@ export function EntryDetailEditor({
   onDirtyChange,
 }: EntryDetailEditorProps) {
   const phrases = useRef<EntryPhraseFieldsHandle>(null)
+  const tagPicker = useRef<TagPickerHandle>(null)
   const editor = useEntryEditor(entry, {
     onSaved: (saved) => {
       onSaved(saved)
@@ -54,11 +59,12 @@ export function EntryDetailEditor({
   }, [dirty, onDirtyChange])
 
   useEffect(() => {
-    phrases.current?.focusField('explanation')
+    if (focus === 'tags') tagPicker.current?.focusFirst()
+    else phrases.current?.focusField('explanation')
     return () => {
       onDirtyChange(false)
     }
-  }, [onDirtyChange])
+  }, [focus, onDirtyChange])
 
   useEntryDetailKeys({
     enabled: !paused,
@@ -101,6 +107,7 @@ export function EntryDetailEditor({
           messages={MESSAGES}
           tags={
             <TagPicker
+              ref={tagPicker}
               selectedIds={editor.draft.tagIds}
               onChange={editor.changeTags}
               error={editor.tagsNotice ?? undefined}
@@ -110,21 +117,23 @@ export function EntryDetailEditor({
       </div>
       {failed && <SaveFailure onRetry={save} />}
       <footer className={styles.editFooter}>
-        <Button variant="secondary" className={styles.secondary} onClick={onCancel}>
+        <Button
+          variant="secondary"
+          className={styles.secondary}
+          aria-keyshortcuts={desktop ? 'Escape' : undefined}
+          title={desktop ? 'Cancelar (Esc)' : undefined}
+          onClick={onCancel}
+        >
           Cancelar
-          {desktop && (
-            <kbd className={styles.kbd} aria-hidden="true">
-              Esc
-            </kbd>
-          )}
         </Button>
-        <Button className={styles.primary} loading={editor.saving} onClick={save}>
+        <Button
+          className={styles.primary}
+          loading={editor.saving}
+          aria-keyshortcuts={desktop ? 'Control+Enter' : undefined}
+          title={desktop ? 'Guardar cambios (Ctrl+Enter)' : undefined}
+          onClick={save}
+        >
           Guardar cambios
-          {desktop && (
-            <kbd className={styles.kbd} aria-hidden="true">
-              Ctrl ↵
-            </kbd>
-          )}
         </Button>
       </footer>
     </>

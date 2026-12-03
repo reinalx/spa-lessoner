@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { Button, DESKTOP_QUERY, EmptyState, useMediaQuery } from '@/shared/ui'
 import { ClassSessionList } from '../components/ClassSessionList'
 import { ClassSessionSkeletons } from '../components/ClassSessionSkeletons'
+import { StartClassButton } from '../components/StartClassButton'
 import { useClassSessionList } from '../hooks/useClassSessionList'
 import { flattenPages, groupByMonth } from '../model/classSessionList'
 import { deviceTimeZone } from '../model/time'
@@ -10,6 +11,7 @@ import styles from './ClassSessionsPage.module.css'
 export function ClassSessionsPage() {
   return (
     <div className={styles.page}>
+      <StartClassButton on="mobile" />
       <Classes />
     </div>
   )

@@ -1,7 +1,7 @@
 .skeleton {
   display: block;
   border-radius: 4px;
-  background: #edeff3;
+  background: var(--color-skeleton);
   animation: pulse 1.6s ease-in-out infinite;
 }
 

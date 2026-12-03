@@ -3,6 +3,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { invalidateDependentQueries } from '@/shared/api/dependentQueries'
 import { tagsQueryKeys } from '@/features/tags'
 import type { Entry, EntryType } from '../api/entriesApi'
+import { NEW_CLASS_SESSION, type PrepareClass } from '../model/classFieldSlot'
 import { clearUnsaved, loadUnsaved, storeUnsaved } from '../model/draftStorage'
 import {
   draftErrors,
@@ -29,6 +30,7 @@ interface EntryCaptureOptions {
   onInvalid?: (field: EntryField) => void
   draftSlot?: string
   savedMessage?: (entry: Entry) => string
+  prepareClass?: PrepareClass
 }
 
 export function useEntryCapture({
@@ -36,6 +38,7 @@ export function useEntryCapture({
   onInvalid,
   draftSlot,
   savedMessage,
+  prepareClass,
 }: EntryCaptureOptions = {}) {
   const queryClient = useQueryClient()
   const registration = useRegisterEntry()
@@ -45,6 +48,7 @@ export function useEntryCapture({
   const [notice, setNotice] = useState<CaptureNotice | null>(null)
   const [tagsNotice, setTagsNotice] = useState<string | null>(null)
   const [savedText, setSavedText] = useState<string | null>(null)
+  const [preparing, setPreparing] = useState(false)
   const lastAttempt = useRef<Attempt | null>(initial?.attempt ?? null)
   const hasStoredDraft = useRef(initial !== null)
 
@@ -106,7 +110,7 @@ export function useEntryCapture({
     onSaved?.(entry)
   }
 
-  const handleFailure = (error: unknown) => {
+  const handleFailure = (error: unknown, content: EntryDraft) => {
     const failure = saveFailure(error)
     if (failure.kind === 'invalid') {
       reject(Object.fromEntries(failure.fields.map((field) => [field, messageFor(field)])))
@@ -127,14 +131,46 @@ export function useEntryCapture({
     }
     if (failure.kind === 'keyReused') {
       lastAttempt.current = null
-      storeUnsaved({ draft, attempt: null }, draftSlot)
+      storeUnsaved({ draft: content, attempt: null }, draftSlot)
     }
     if (failure.kind === 'sessionEnded') return
     setNotice(failure.kind === 'offline' ? 'offline' : 'unexpected')
   }
 
+  const register = (content: EntryDraft) => {
+    const attempt: Attempt = { key: keyForAttempt(content, lastAttempt.current), content }
+    lastAttempt.current = attempt
+    hasStoredDraft.current = true
+    storeUnsaved({ draft: content, attempt }, draftSlot)
+    registration.mutate(
+      { request: toRequest(content), idempotencyKey: attempt.key },
+      {
+        onSuccess: handleSaved,
+        onError: (error) => {
+          handleFailure(error, content)
+        },
+      },
+    )
+  }
+
+  const startClassThenRegister = (prepare: PrepareClass) => {
+    setPreparing(true)
+    prepare(draft)
+      .then((prepared) => {
+        setDraft(prepared)
+        register(prepared)
+      })
+      .catch((error: unknown) => {
+        const { kind } = saveFailure(error)
+        if (kind !== 'sessionEnded') setNotice(kind === 'offline' ? 'offline' : 'unexpected')
+      })
+      .finally(() => {
+        setPreparing(false)
+      })
+  }
+
   const save = () => {
-    if (registration.isPending) return
+    if (registration.isPending || preparing) return
 
     const found = draftErrors(draft)
     if (firstInvalidField(found)) {
@@ -142,15 +178,12 @@ export function useEntryCapture({
       return
     }
 
-    const attempt: Attempt = { key: keyForAttempt(draft, lastAttempt.current), content: draft }
-    lastAttempt.current = attempt
-    hasStoredDraft.current = true
-    storeUnsaved({ draft, attempt }, draftSlot)
     setNotice(null)
-    registration.mutate(
-      { request: toRequest(draft), idempotencyKey: attempt.key },
-      { onSuccess: handleSaved, onError: handleFailure },
-    )
+    if (prepareClass && draft.classSessionId === NEW_CLASS_SESSION) {
+      startClassThenRegister(prepareClass)
+      return
+    }
+    register(draft)
   }
 
   return {
@@ -159,7 +192,7 @@ export function useEntryCapture({
     notice,
     tagsNotice,
     savedText,
-    saving: registration.isPending,
+    saving: registration.isPending || preparing,
     change,
     changeType,
     changeTags,

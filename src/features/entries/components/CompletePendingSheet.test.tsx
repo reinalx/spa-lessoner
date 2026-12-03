@@ -29,14 +29,14 @@ describe('CompletePendingSheet', () => {
 
     expect(screen.getByText('1 de 2')).toBeInTheDocument()
     expect(screen.getByText('I have 30 years.')).toBeInTheDocument()
-    expect(screen.getByText('Pendiente')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Pendiente' })).toBeInTheDocument()
   })
 
   it('shows the stamp instead of the pending badge and the time', () => {
     open({ stamp: () => <span>Clase con Sarah · mar 13 oct · 18:35</span> })
 
     expect(screen.getByText('Clase con Sarah · mar 13 oct · 18:35')).toBeInTheDocument()
-    expect(screen.queryByText('Pendiente')).not.toBeInTheDocument()
+    expect(screen.queryByRole('img', { name: 'Pendiente' })).not.toBeInTheDocument()
   })
 
   it('skips to the next one and uses the given close label', async () => {

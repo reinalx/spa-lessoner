@@ -132,8 +132,8 @@ describe('past classes inside the app', () => {
     await person.click(screen.getByRole('button', { name: 'Volver' }))
 
     expect(router.state.location.pathname).toBe('/clases')
-    expect(await screen.findByText('1 pendiente')).toBeInTheDocument()
-    expect(screen.queryByText('2 pendientes')).not.toBeInTheDocument()
+    expect(await screen.findByText(/· 1 pendiente$/)).toBeInTheDocument()
+    expect(screen.queryByText(/2 pendientes/)).not.toBeInTheDocument()
   })
 
   it('lists a class that has just been finished first', async () => {

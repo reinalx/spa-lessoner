@@ -28,7 +28,7 @@
   border-radius: 10px;
   background: var(--color-ink);
   box-shadow: var(--shadow-raised);
-  color: #fff;
+  color: var(--color-surface);
   font-family: var(--font-ui);
   font-size: 13px;
   font-weight: 400;

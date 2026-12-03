@@ -21,7 +21,7 @@
 }
 
 .neutral {
-  background: #edeff3;
+  background: var(--color-skeleton);
   color: var(--color-ink-soft);
 }
 

@@ -67,6 +67,7 @@ describe.each([
   ['mobile', 'mobile'],
   ['desktop', 'desktop'],
 ] as const)('Class field of the new entry (%s)', (_name, viewport) => {
+  const newClass = viewport === 'mobile' ? ['Empezar una clase ahora'] : []
   beforeEach(() => {
     setViewport(viewport)
     server.use(tagsHandlers.list(), classSessionHandlers.none(), classSessionHandlers.list(past))
@@ -84,6 +85,7 @@ describe.each([
       const { user, dialog } = await openSheet()
 
       expect(await within(dialog).findByText('Sin clase')).toBeInTheDocument()
+      expect(within(dialog).queryByText(/No se agrupa/)).not.toBeInTheDocument()
       expect(await change()).toBeEnabled()
       await save(user)
 
@@ -102,6 +104,7 @@ describe.each([
           .getAllByRole('option')
           .map((option) => option.textContent),
       ).toEqual([
+        ...newClass,
         'Sin clase',
         'Clase con Sarahmar 13 oct · 18:00–19:05',
         `${THURSDAY}jue 8 oct · 19:30–20:28`,
@@ -194,12 +197,12 @@ describe.each([
       server.use(classSessionHandlers.list(many))
       const { user } = await openSheet()
       await user.click(await change())
-      expect(await screen.findAllByRole('option')).toHaveLength(21)
+      expect(await screen.findAllByRole('option')).toHaveLength(21 + newClass.length)
 
       await user.click(screen.getByRole('button', { name: 'Ver clases anteriores' }))
 
       await waitFor(() => {
-        expect(screen.getAllByRole('option')).toHaveLength(22)
+        expect(screen.getAllByRole('option')).toHaveLength(22 + newClass.length)
       })
       expect(within(screen.getByRole('listbox')).getAllByRole('group')).toHaveLength(1)
       expect(
@@ -224,7 +227,7 @@ describe.each([
       await user.click(screen.getByRole('button', { name: 'Ver clases anteriores' }))
 
       expect(await screen.findByRole('button', { name: 'Reintentar' })).toBeInTheDocument()
-      expect(screen.getAllByRole('option')).toHaveLength(21)
+      expect(screen.getAllByRole('option')).toHaveLength(21 + newClass.length)
     })
 
     it('says there are no classes, and still lets choose no class', async () => {
@@ -276,7 +279,7 @@ describe.each([
       expect(screen.getByRole('option', { name: /Clase con Sarah/ })).toHaveFocus()
       await user.keyboard('{End}')
       expect(screen.getByRole('option', { name: /Clase de repaso/ })).toHaveFocus()
-      await user.keyboard('{Home}{ArrowDown}{Enter}')
+      await user.keyboard(`{Home}${'{ArrowDown}'.repeat(1 + newClass.length)}{Enter}`)
 
       expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
       expect(screen.getByText('Clase con Sarah')).toBeInTheDocument()

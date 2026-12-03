@@ -29,10 +29,6 @@ export function LoginPage() {
             </header>
             <main className={styles.main}>
               <LoginForm endedBy={session.endedBy} />
-              <p className={styles.note}>
-                Tu sesión se mantiene en este dispositivo hasta que la cierres o pasen 30 días sin
-                usarla.
-              </p>
             </main>
           </div>
         )

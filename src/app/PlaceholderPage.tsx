@@ -1,14 +1,12 @@
-import { EmptyState, type IconName } from '@/shared/ui'
 import styles from './PlaceholderPage.module.css'
 
-export function PlaceholderPage({ icon }: { icon: IconName }) {
+export function PlaceholderPage({ description }: { description: string }) {
   return (
-    <div className={styles.page}>
-      <EmptyState
-        icon={icon}
-        title="Muy pronto"
-        description="Esta sección llega con las próximas historias del MVP."
-      />
-    </div>
+    <section className={styles.page} aria-labelledby="not-available">
+      <h2 id="not-available" className={styles.title}>
+        Todavía no está disponible
+      </h2>
+      <p className={styles.description}>{description}</p>
+    </section>
   )
 }

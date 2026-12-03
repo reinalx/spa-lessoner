@@ -42,7 +42,7 @@ const agree = entry({
   occurredAt: hoursAgo(5),
 })
 const ALL: readonly Entry[] = [expected, ...homes, agree]
-const BANNER = /entradas pendientes/
+const BANNER = /entradas por completar/
 const expectedLink = { name: 'Ver el detalle: The guys are expected to come.' }
 
 function serve(onList?: (query: URLSearchParams) => void) {

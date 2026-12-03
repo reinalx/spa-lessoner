@@ -2,7 +2,6 @@ import { useEffect, useId, useImperativeHandle, useRef, useState, type Ref } fro
 import { Button, ChipToggle, Skeleton } from '@/shared/ui'
 import { useTags } from '../hooks/useTags'
 import type { Tag } from '../model/tag'
-import { tagColor } from '../model/tagColor'
 import { visibleTags } from '../model/visibleTags'
 import styles from './TagPicker.module.css'
 
@@ -130,7 +129,6 @@ function Catalog({
           <ChipToggle
             key={tag.id}
             label={tag.name}
-            tagColor={tagColor(tag.color)}
             selected={selectedIds.includes(tag.id)}
             onChange={(selected) => {
               onToggle(tag.id, selected)

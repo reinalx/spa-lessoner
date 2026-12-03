@@ -62,13 +62,18 @@ describe('TagPicker', () => {
       expect(chip('Preposiciones')).toHaveAttribute('aria-pressed', 'true')
     })
 
-    it('paints a chosen tag with its color', async () => {
-      server.use(tagsHandlers.list(mostUsed('Preposiciones')))
+    it('marks the chosen tags the same way, without the color of the tag', async () => {
+      server.use(tagsHandlers.list(mostUsed('Preposiciones', 'Gramática')))
       const user = await open()
 
       await user.click(chip('Preposiciones'))
+      await user.click(chip('Gramática'))
 
-      expect(chip('Preposiciones')).toHaveStyle({ background: '#ffedd5', color: '#9a3412' })
+      for (const name of ['Preposiciones', 'Gramática']) {
+        expect(chip(name)).toHaveAttribute('aria-pressed', 'true')
+        expect(chip(name).querySelector('svg')).not.toBeNull()
+        expect(chip(name).getAttribute('style')).toBeNull()
+      }
     })
 
     it('keeps the order of the server when choosing', async () => {

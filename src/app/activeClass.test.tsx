@@ -70,6 +70,7 @@ describe('the class in progress inside the app', () => {
   })
 
   it('does not show the class field without a class in progress', async () => {
+    setViewport('desktop')
     server.use(authHandlers.signedIn(), classSessionHandlers.none())
     renderRoutes(routes, '/')
     await screen.findByRole('button', { name: /Empezar clase/ })
