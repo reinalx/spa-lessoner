@@ -1,0 +1,14 @@
+vite.config.ts
+  h_3757a2b0373cec 40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5a1fbb74f0042ba4bebff30e93f8aab202a8a2c1",
+  "prompts": {},
+  "humans": {
+    "h_3757a2b0373cec": {
+      "author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
