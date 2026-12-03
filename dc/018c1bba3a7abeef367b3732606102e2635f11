@@ -1,0 +1,57 @@
+openspec/changes/80-recargar-tablas/tasks.md
+  s_dd82ea439b46a5::t_e9a639df57ac34 3-5,9-11,15
+src/app/filterEntries.test.tsx
+  s_dd82ea439b46a5::t_1ba88466c9f320 213,221-222
+src/app/refreshLists.test.tsx
+  s_dd82ea439b46a5::t_e2519d415be09e 1-112
+src/app/router.tsx
+  s_dd82ea439b46a5::t_86bce3f7bdba69 23,105-112
+src/features/class-sessions/index.ts
+  s_dd82ea439b46a5::t_7fd1b435462a95 3
+src/features/class-sessions/pages/ClassSessionsPage.tsx
+  s_dd82ea439b46a5::t_5d2e4e06fa387a 2-10,20-23,26-31,36-42
+src/features/entries/components/EntryFilterBar.tsx
+  s_dd82ea439b46a5::t_4e31753db582f9 30,35,85
+src/features/entries/hooks/usePendingEntries.ts
+  s_dd82ea439b46a5::t_24df04da122013 12,34-36
+src/features/entries/pages/EntriesPage.tsx
+  s_dd82ea439b46a5::t_af08224ffbbc6d 3-13,74,76-77,80-85,111-116
+src/features/entries/pages/PendingEntriesPage.module.css
+  s_dd82ea439b46a5::t_2a675d04228e55 100-105
+src/features/entries/pages/PendingEntriesPage.tsx
+  s_dd82ea439b46a5::t_5d5b001e178a16 3-13,38,53-98,114-117,133
+src/shared/ui/Icon.tsx
+  s_dd82ea439b46a5::t_47a4f56575c504 14
+src/shared/ui/PullToRefresh.module.css
+  s_dd82ea439b46a5::t_2de7a127d783c4 1-51
+src/shared/ui/PullToRefresh.test.tsx
+  s_dd82ea439b46a5::t_45a348e64f2e83 1-69
+src/shared/ui/PullToRefresh.tsx
+  s_dd82ea439b46a5::t_79e2f245a0b9c7 1-124
+src/shared/ui/RefreshButton.module.css
+  s_dd82ea439b46a5::t_ee3137d97cfb24 1-45
+src/shared/ui/RefreshButton.test.tsx
+  s_dd82ea439b46a5::t_b15d75276b74ae 1-53
+src/shared/ui/RefreshButton.tsx
+  s_dd82ea439b46a5::t_5db7a222beaeca 1-27
+src/shared/ui/index.ts
+  s_dd82ea439b46a5::t_819898b025d2c3 33-35
+src/shared/ui/useRefresh.ts
+  s_dd82ea439b46a5::t_2dac0c1558d356 1-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "dc018c1bba3a7abeef367b3732606102e2635f11",
+  "prompts": {},
+  "sessions": {
+    "s_dd82ea439b46a5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_dd82ea439b46a5",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
