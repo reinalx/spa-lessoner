@@ -380,7 +380,7 @@ describe('Changing a filter without emptying the list', () => {
     const chooseType = async (name: string) => {
       await userEvent.click(within(bar).getByRole('button', { name: /^Tipo/ }))
       const menu = screen.getByRole('dialog', { name: 'Tipo' })
-      await userEvent.click(within(menu).getByRole('button', { name }))
+      await userEvent.click(within(menu).getByRole('menuitemradio', { name }))
     }
     await chooseType('Mejora')
     expect(await within(bar).findByText('1 entrada')).toBeInTheDocument()

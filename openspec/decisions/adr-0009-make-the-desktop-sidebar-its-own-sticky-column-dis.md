@@ -1,4 +1,4 @@
-# ADR-0008: Make the desktop sidebar its own sticky column (display: contents on mobile)
+# ADR-0009: Make the desktop sidebar its own sticky column (display: contents on mobile)
 
 ## Status
 
