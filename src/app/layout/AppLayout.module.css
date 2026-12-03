@@ -151,7 +151,7 @@
   }
 
   .topbar {
-    padding: var(--space-6) var(--space-6) 0;
+    padding: var(--space-6) max(var(--space-6), calc((100% - var(--content-max-width)) / 2)) 0;
   }
 
   .title {
