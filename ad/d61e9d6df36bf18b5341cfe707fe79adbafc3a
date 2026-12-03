@@ -1,0 +1,27 @@
+openspec/changes/16-gestionar-etiquetas/design.md
+  s_4f364ffb0a1a47::t_5cdd76a6b5ed7e 1-102
+openspec/changes/16-gestionar-etiquetas/proposal.md
+  s_4f364ffb0a1a47::t_ed36843e6546ec 1-61
+openspec/changes/16-gestionar-etiquetas/specs/entries/spec.md
+  s_4f364ffb0a1a47::t_8f402559f3e529 1-19
+openspec/changes/16-gestionar-etiquetas/specs/tags/spec.md
+  s_4f364ffb0a1a47::t_f7f476f63a7511 1-197
+openspec/changes/16-gestionar-etiquetas/tasks.md
+  s_4f364ffb0a1a47::t_669dfb80dafa5d 1-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "add61e9d6df36bf18b5341cfe707fe79adbafc3a",
+  "prompts": {},
+  "sessions": {
+    "s_4f364ffb0a1a47": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_4f364ffb0a1a47",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
