@@ -1,0 +1,19 @@
+src/features/entries/components/AddEntryButton.module.css
+  s_f0ed46a563943f::t_4c21bdf4582364 24-25,27-28,34-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c8052313b2f20771838c6c7f0fbdf14a32577904",
+  "prompts": {},
+  "sessions": {
+    "s_f0ed46a563943f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_f0ed46a563943f",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
