@@ -1,0 +1,29 @@
+openspec/changes/80-recargar-tablas/.openspec.yaml
+  s_3393adbbea5f19::t_5b89054120a4b2 1-2
+openspec/changes/80-recargar-tablas/design.md
+  s_3393adbbea5f19::t_bde69b15984bfd 1-28
+openspec/changes/80-recargar-tablas/proposal.md
+  s_3393adbbea5f19::t_eb1c9baaf67d36 1-34
+openspec/changes/80-recargar-tablas/specs/class-sessions/spec.md
+  s_3393adbbea5f19::t_6c76ce25998f14 1-17
+openspec/changes/80-recargar-tablas/specs/entries/spec.md
+  s_3393adbbea5f19::t_9f9365e1e310ad 1-43
+openspec/changes/80-recargar-tablas/tasks.md
+  s_3393adbbea5f19::t_875f2595a33b65 1-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c5b52b4f00ed0917ea608cbcd5dd17ff810f3f1a",
+  "prompts": {},
+  "sessions": {
+    "s_3393adbbea5f19": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_3393adbbea5f19",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
