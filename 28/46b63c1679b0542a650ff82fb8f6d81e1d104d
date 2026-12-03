@@ -1,0 +1,67 @@
+openspec/changes/64-layout-estable/design.md
+  s_a297b773492334::t_f9fc6cce15493d 1-7,11-40
+  s_939e12f76dd46c::t_7d3a21ffd16f60 8-10
+openspec/changes/64-layout-estable/proposal.md
+  s_a297b773492334::t_6e00b8dac68bae 1-20,22-46
+  s_939e12f76dd46c::t_3fb86b347aaae1 21
+openspec/changes/64-layout-estable/specs/auth/spec.md
+  s_a297b773492334::t_ea283a95324065 1-33
+openspec/changes/64-layout-estable/specs/class-sessions/spec.md
+  s_a297b773492334::t_9ff5d0b177043c 1-25
+openspec/changes/64-layout-estable/specs/entries/spec.md
+  s_a297b773492334::t_c92b14f1c5a4d8 1-31
+openspec/changes/64-layout-estable/specs/layout/spec.md
+  s_a297b773492334::t_5029229e008471 1-23
+  s_939e12f76dd46c::t_960896df693be5 24-27,30-40,42-45
+openspec/changes/64-layout-estable/tasks.md
+  s_a297b773492334::t_f05d3ed26c781b 1-2,5-7,12-14,16,19-20,22-24,27-29
+  s_939e12f76dd46c::t_ea32e2570fc851 17-18
+openspec/decisions/adr-0009-make-the-desktop-sidebar-its-own-sticky-column-dis.md
+  s_4f1d0f72f04d3a::t_70de9f1c5dc15f 1
+src/app/filterEntries.test.tsx
+  s_4f1d0f72f04d3a::t_9fad5c0838fd3d 383
+src/app/PlaceholderPage.module.css
+  s_939e12f76dd46c::t_0c1abda3c1a1e7 5-7
+src/features/class-sessions/components/ClassScreen.module.css
+  s_939e12f76dd46c::t_8b045b9295d8d5 5-7
+src/features/class-sessions/pages/ClassSessionsPage.module.css
+  s_939e12f76dd46c::t_2e59a5be7abb65 2-4
+src/features/entries/pages/EntriesPage.module.css
+  s_939e12f76dd46c::t_8230adea8f4d30 2-4,36
+src/features/entries/pages/PendingEntriesPage.module.css
+  s_939e12f76dd46c::t_e0a65f506f31d8 2-4
+src/shared/ui/tokens.css
+  s_939e12f76dd46c::t_b91e8454b60371 66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2846b63c1679b0542a650ff82fb8f6d81e1d104d",
+  "prompts": {},
+  "sessions": {
+    "s_4f1d0f72f04d3a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_4f1d0f72f04d3a",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    },
+    "s_939e12f76dd46c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_939e12f76dd46c",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    },
+    "s_a297b773492334": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_a297b773492334",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
