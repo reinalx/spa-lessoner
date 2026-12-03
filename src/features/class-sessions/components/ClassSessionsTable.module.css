@@ -1,4 +1,5 @@
 .wrapper {
+  overflow-x: auto;
   border-radius: var(--radius-md);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
@@ -6,8 +7,26 @@
 
 .table {
   width: 100%;
+  min-width: 820px;
+  table-layout: fixed;
   border-collapse: collapse;
   font-size: 15px;
+}
+
+.dateColumn {
+  width: 176px;
+}
+
+.durationColumn {
+  width: 112px;
+}
+
+.countColumn {
+  width: 96px;
+}
+
+.pendingColumn {
+  width: 128px;
 }
 
 .table th {

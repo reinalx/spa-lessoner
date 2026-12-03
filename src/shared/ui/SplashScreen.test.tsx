@@ -17,11 +17,11 @@ describe('SplashScreen', () => {
     expect(screen.getByRole('status', { name: 'Cargando Lessoner' })).toBeInTheDocument()
   })
 
-  it('shows the loading indicator only after 1.3 seconds', () => {
+  it('shows the loading indicator once the wait reaches 1.3 seconds, 1 second after the splash appears', () => {
     render(<SplashScreen />)
 
     act(() => {
-      vi.advanceTimersByTime(1299)
+      vi.advanceTimersByTime(999)
     })
     expect(screen.queryByRole('progressbar')).not.toBeInTheDocument()
 

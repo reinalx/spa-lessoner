@@ -128,7 +128,10 @@ function sameFilters(a: EntryFilters, b: EntryFilters): boolean {
 function useDraftCount(applied: EntryFilters, draft: EntryFilters) {
   const appliedCriteria = useEntryCriteria(applied)
   const draftCriteria = useEntryCriteria(draft)
-  const appliedTotal = useEntryList(appliedCriteria).data?.pages[0]?.totalElements
+  const appliedList = useEntryList(appliedCriteria)
+  const appliedTotal = appliedList.isPlaceholderData
+    ? undefined
+    : appliedList.data?.pages[0]?.totalElements
   const known = sameFilters(applied, draft) ? appliedTotal : undefined
   return useEntryCount(draftCriteria, known)
 }

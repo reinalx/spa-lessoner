@@ -8,7 +8,7 @@ import {
   PERIOD_CHOICE_LABELS,
   TAGS_HELP,
   desktopTagsLabel,
-  entryCountLabel,
+  entryCountStatus,
 } from '../model/entryFilterLabels'
 import {
   PERIOD_CHOICES,
@@ -26,11 +26,12 @@ import styles from './EntryFilterBar.module.css'
 interface EntryFilterBarProps {
   classFilter: ClassFilterSlot
   count: number | undefined
+  filtering: boolean
 }
 
 type MenuKey = Exclude<EntryFilterKey, 'pending'>
 
-export function EntryFilterBar({ classFilter, count }: EntryFilterBarProps) {
+export function EntryFilterBar({ classFilter, count, filtering }: EntryFilterBarProps) {
   const { filters, apply, clear } = useEntryFilters()
   const active = activeFilters(filters)
   const update = (changes: Partial<EntryFilters>) => {
@@ -72,7 +73,7 @@ export function EntryFilterBar({ classFilter, count }: EntryFilterBarProps) {
         {active.length > 0 && (
           <>
             <span role="status" className={styles.count}>
-              {count !== undefined && entryCountLabel(count)}
+              {entryCountStatus(count, filtering)}
             </span>
             <button type="button" className={styles.clear} onClick={clear}>
               Quitar filtros

@@ -8,12 +8,29 @@
 .table {
   width: 100%;
   min-width: 820px;
+  table-layout: fixed;
   border-collapse: collapse;
   font-size: 15px;
 }
 
 .compact {
   min-width: 0;
+}
+
+.dateColumn {
+  width: 120px;
+}
+
+.typeColumn {
+  width: 88px;
+}
+
+.tagsColumn {
+  width: 200px;
+}
+
+.actionsColumn {
+  width: 56px;
 }
 
 .table th {
@@ -100,7 +117,10 @@
 }
 
 .actions {
-  width: 1%;
   padding-block: var(--space-1);
   text-align: right;
+}
+
+.table td.actions {
+  padding-inline: 0 var(--space-2);
 }

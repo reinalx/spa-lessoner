@@ -23,10 +23,6 @@ export function entryListQuery(
   return { ...Object.fromEntries(given), page, size }
 }
 
-export function differOnlyInSearch(a: EntryListCriteria, b: EntryListCriteria): boolean {
-  return a.q !== b.q && JSON.stringify({ ...a, q: null }) === JSON.stringify({ ...b, q: null })
-}
-
 export function nextEntryPage(last: EntryPage): number | undefined {
   return last.page + 1 < last.totalPages ? last.page + 1 : undefined
 }

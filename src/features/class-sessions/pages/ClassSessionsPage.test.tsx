@@ -167,6 +167,28 @@ describe('ClassSessionsPage', () => {
       expect(screen.queryByRole('link')).not.toBeInTheDocument()
     })
 
+    it('shows skeleton cards while loading at 390 px', async () => {
+      server.use(classSessionHandlers.listPending())
+
+      renderPage()
+
+      expect(await screen.findByText('Cargando tus clases…')).toBeInTheDocument()
+      expect(screen.queryByRole('columnheader', { hidden: true })).not.toBeInTheDocument()
+    })
+
+    it('shows the table headers with skeleton rows while loading at 1280 px', async () => {
+      setViewport('desktop')
+      server.use(classSessionHandlers.listPending())
+
+      renderPage()
+
+      expect(await screen.findByText('Cargando tus clases…')).toBeInTheDocument()
+      expect(
+        screen.getAllByRole('columnheader', { hidden: true }).map((header) => header.textContent),
+      ).toEqual(['Fecha', 'Clase', 'Duración', 'Errores', 'Mejoras', 'Pendientes'])
+      expect(screen.getAllByRole('row', { hidden: true })).toHaveLength(4)
+    })
+
     it('keeps the classes in view while it refreshes', async () => {
       server.use(classSessionHandlers.list(october))
       const { queryClient } = renderPage()

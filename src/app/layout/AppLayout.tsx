@@ -48,43 +48,44 @@ export function AppLayout({ primaryAction, activeSession, pendingIndicator }: Ap
       className={cx(styles.layout, ownHeader && styles.ownHeader, motion.fadeIn)}
       data-mobile-chrome={mobileChromeHidden ? 'hidden' : undefined}
     >
-      <div className={styles.sidebar} aria-hidden="true" />
-      <div className={styles.brand}>
-        <BrandMark />
-      </div>
       {!ownHeader && (renderHeader?.(header) ?? header)}
-      {primaryAction && showChrome && <div className={styles.action}>{primaryAction}</div>}
-      {showChrome && (
-        <nav className={styles.nav} aria-label="Principal">
-          {NAVIGATION.map((item) => {
-            const indicator = item.to === '/' ? pendingIndicator : undefined
-            return (
-              <div key={item.to} className={cx(styles.navItem, indicator && styles.withChip)}>
-                <Link
-                  to={item.to}
-                  className={styles.navLink}
-                  aria-current={isActive(item, pathname) ? 'page' : undefined}
-                >
-                  <span className={styles.navIcon}>
-                    <Icon name={item.icon} />
-                    {indicator?.badge}
-                  </span>
-                  {item.label}
-                  {indicator?.label}
-                </Link>
-                {indicator?.chip}
-              </div>
-            )
-          })}
-        </nav>
-      )}
-      {activeSession && (
-        <div className={cx(styles.session, desktopOnlySession && styles.desktopOnly)}>
-          {activeSession}
+      <div className={styles.sidebar}>
+        <div className={styles.brand}>
+          <BrandMark />
         </div>
-      )}
-      <div className={styles.logout}>
-        <LogoutButton />
+        {primaryAction && showChrome && <div className={styles.action}>{primaryAction}</div>}
+        {showChrome && (
+          <nav className={styles.nav} aria-label="Principal">
+            {NAVIGATION.map((item) => {
+              const indicator = item.to === '/' ? pendingIndicator : undefined
+              return (
+                <div key={item.to} className={cx(styles.navItem, indicator && styles.withChip)}>
+                  <Link
+                    to={item.to}
+                    className={styles.navLink}
+                    aria-current={isActive(item, pathname) ? 'page' : undefined}
+                  >
+                    <span className={styles.navIcon}>
+                      <Icon name={item.icon} />
+                      {indicator?.badge}
+                    </span>
+                    {item.label}
+                    {indicator?.label}
+                  </Link>
+                  {indicator?.chip}
+                </div>
+              )
+            })}
+          </nav>
+        )}
+        {activeSession && (
+          <div className={cx(styles.session, desktopOnlySession && styles.desktopOnly)}>
+            {activeSession}
+          </div>
+        )}
+        <div className={styles.logout}>
+          <LogoutButton />
+        </div>
       </div>
       <main className={styles.main}>
         <Outlet />

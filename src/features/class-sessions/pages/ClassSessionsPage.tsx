@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Button, EmptyState } from '@/shared/ui'
+import { Button, DESKTOP_QUERY, EmptyState, useMediaQuery } from '@/shared/ui'
 import { ClassSessionList } from '../components/ClassSessionList'
 import { ClassSessionSkeletons } from '../components/ClassSessionSkeletons'
 import { useClassSessionList } from '../hooks/useClassSessionList'
@@ -48,12 +48,14 @@ function Classes() {
 }
 
 function Loading() {
+  const desktop = useMediaQuery(DESKTOP_QUERY)
+
   return (
     <div aria-busy="true">
       <span className="visually-hidden" role="status">
         Cargando tus clases…
       </span>
-      <ClassSessionSkeletons count={3} />
+      <ClassSessionSkeletons count={3} variant={desktop ? 'table' : 'cards'} />
     </div>
   )
 }

@@ -62,6 +62,11 @@ export function entryCountLabel(count: number): string {
   return count === 1 ? '1 entrada' : `${String(count)} entradas`
 }
 
+export function entryCountStatus(count: number | undefined, filtering: boolean) {
+  if (filtering) return 'Filtrando…'
+  return count === undefined ? undefined : entryCountLabel(count)
+}
+
 export function seeEntriesLabel(count: number): string {
   if (count === 0) return 'Ninguna entrada'
   return count === 1 ? 'Ver 1 entrada' : `Ver ${String(count)} entradas`

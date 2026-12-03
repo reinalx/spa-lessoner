@@ -1,4 +1,5 @@
-/* Every slot is one element placed with grid areas, so nothing renders twice across layouts. */
+/* Every slot is one element placed with grid areas, so nothing renders twice across layouts. On mobile the
+   sidebar is display: contents, so its slots take part in the layout grid as if it were not there. */
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -15,7 +16,10 @@
   align-items: center;
 }
 
-.sidebar,
+.sidebar {
+  display: contents;
+}
+
 .brand,
 .logout {
   display: none;
@@ -121,26 +125,28 @@
 @media (min-width: 900px) {
   .layout {
     grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
-    grid-template-rows: auto auto auto 1fr auto;
+    grid-template-rows: auto 1fr;
     grid-template-areas:
-      'brand topbar'
-      'action main'
-      'nav main'
-      'session main'
-      'logout main';
+      'sidebar topbar'
+      'sidebar main';
   }
 
   .sidebar {
-    display: block;
-    grid-column: 1;
-    grid-row: 1 / -1;
+    position: sticky;
+    top: 0;
+    grid-area: sidebar;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
     background: var(--color-surface);
     box-shadow: 1px 0 0 var(--color-line);
   }
 
   .brand {
     display: block;
-    grid-area: brand;
     padding: var(--space-5) var(--space-5) 0;
   }
 
@@ -154,11 +160,8 @@
 
   .ownHeader {
     grid-template-areas:
-      'brand main'
-      'action main'
-      'nav main'
-      'session main'
-      'logout main';
+      'sidebar main'
+      'sidebar main';
   }
 
   .more {
@@ -167,13 +170,11 @@
 
   .action {
     position: static;
-    grid-area: action;
     padding: var(--space-5) var(--space-4) 0;
   }
 
   .nav {
     position: static;
-    grid-area: nav;
     display: flex;
     flex-direction: column;
     gap: var(--space-1);
@@ -210,8 +211,7 @@
   }
 
   .session {
-    grid-area: session;
-    align-self: end;
+    margin-top: auto;
     padding: var(--space-4);
   }
 
@@ -221,10 +221,13 @@
 
   .logout {
     display: block;
-    grid-area: logout;
-    margin: 0 var(--space-4) var(--space-5);
+    margin: auto var(--space-4) var(--space-5);
     padding-top: var(--space-3);
     box-shadow: 0 -1px 0 var(--color-line);
+  }
+
+  .session:not(:empty) + .logout {
+    margin-top: 0;
   }
 
   .main {

@@ -25,52 +25,69 @@ function sessionArrives(queryClient: ReturnType<typeof createTestQueryClient>) {
 }
 
 const splash = () => screen.queryByRole('status', { name: 'Cargando Lessoner' })
+const content = () => screen.queryByText('Contenido de la sesión')
 
-describe('SessionBoundary splash animation', () => {
+function wait(ms: number) {
+  act(() => {
+    vi.advanceTimersByTime(ms)
+  })
+}
+
+describe('SessionBoundary splash', () => {
   beforeEach(() => {
     vi.useFakeTimers()
-    vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: false } as MediaQueryList)
   })
 
   afterEach(() => {
     vi.useRealTimers()
   })
 
-  it('lets the animation finish when the session arrives before it ends', () => {
+  it('never shows the splash when the session arrives within 300 ms', () => {
     const queryClient = renderBoundary()
 
-    act(() => {
-      vi.advanceTimersByTime(300)
-    })
+    wait(150)
+    expect(splash()).not.toBeInTheDocument()
+    expect(content()).not.toBeInTheDocument()
     sessionArrives(queryClient)
-    act(() => {
-      vi.advanceTimersByTime(999)
-    })
-
-    expect(splash()).toBeInTheDocument()
-    expect(screen.queryByText('Contenido de la sesión')).not.toBeInTheDocument()
-
-    act(() => {
-      vi.advanceTimersByTime(1)
-    })
 
     expect(splash()).not.toBeInTheDocument()
-    expect(screen.getByText('Contenido de la sesión')).toBeInTheDocument()
+    expect(content()).toBeInTheDocument()
   })
 
-  it('keeps loading past the animation and shows the session as soon as it arrives', () => {
+  it('shows the splash at 300 ms and keeps it 600 ms, without waiting for its animation', () => {
     const queryClient = renderBoundary()
 
-    act(() => {
-      vi.advanceTimersByTime(2500)
-    })
+    wait(299)
+    expect(splash()).not.toBeInTheDocument()
+    wait(1)
     expect(splash()).toBeInTheDocument()
+
+    wait(200)
+    sessionArrives(queryClient)
+    wait(399)
+    expect(splash()).toBeInTheDocument()
+    expect(content()).not.toBeInTheDocument()
+    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument()
+
+    wait(1)
+    expect(splash()).not.toBeInTheDocument()
+    expect(content()).toBeInTheDocument()
+  })
+
+  it('shows the loading indicator after 1.3 s and the session as soon as it arrives', () => {
+    const queryClient = renderBoundary()
+
+    wait(300)
+    wait(999)
+    expect(splash()).toBeInTheDocument()
+    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument()
+    wait(201)
     expect(screen.getByRole('progressbar')).toBeInTheDocument()
 
     sessionArrives(queryClient)
 
     expect(splash()).not.toBeInTheDocument()
-    expect(screen.getByText('Contenido de la sesión')).toBeInTheDocument()
+    expect(content()).toBeInTheDocument()
   })
 
   it('skips the splash when the session is already known', () => {
@@ -80,15 +97,6 @@ describe('SessionBoundary splash animation', () => {
     renderBoundary(queryClient)
 
     expect(splash()).not.toBeInTheDocument()
-    expect(screen.getByText('Contenido de la sesión')).toBeInTheDocument()
-  })
-
-  it('does not hold the screen for users who asked for reduced motion', () => {
-    vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as MediaQueryList)
-    const queryClient = renderBoundary()
-
-    sessionArrives(queryClient)
-
-    expect(screen.getByText('Contenido de la sesión')).toBeInTheDocument()
+    expect(content()).toBeInTheDocument()
   })
 })

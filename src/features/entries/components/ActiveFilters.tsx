@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import { Icon } from '@/shared/ui'
 import type { ClassFilterSlot } from '../model/classFilterSlot'
-import { entryCountLabel } from '../model/entryFilterLabels'
+import { entryCountStatus } from '../model/entryFilterLabels'
 import { activeFilters, type EntryFilterKey } from '../model/entryFilters'
 import { useEntryFilters } from '../model/entryFiltersStore'
 import { FilterValue } from './FilterValue'
@@ -10,9 +10,10 @@ import styles from './ActiveFilters.module.css'
 interface ActiveFiltersProps {
   classFilter: ClassFilterSlot
   count: number | undefined
+  filtering: boolean
 }
 
-export function ActiveFilters({ classFilter, count }: ActiveFiltersProps) {
+export function ActiveFilters({ classFilter, count, filtering }: ActiveFiltersProps) {
   const { filters, clear } = useEntryFilters()
   const active = activeFilters(filters)
   if (!active.length) return null
@@ -26,7 +27,7 @@ export function ActiveFilters({ classFilter, count }: ActiveFiltersProps) {
       </div>
       <div className={styles.summary}>
         <span role="status" className={styles.count}>
-          {count !== undefined && entryCountLabel(count)}
+          {entryCountStatus(count, filtering)}
         </span>
         <button type="button" className={styles.clear} onClick={clear}>
           Quitar filtros
