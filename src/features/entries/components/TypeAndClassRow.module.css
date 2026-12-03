@@ -1,0 +1,24 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.type {
+  flex: none;
+}
+
+/* Lines the selector up with the class box, below the field's «Clase» label. */
+.besideClass {
+  padding-top: calc(1.5 * 14px + 6px + 4px);
+}
+
+.classField {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.hint {
+  margin: -6px 4px 0;
+}

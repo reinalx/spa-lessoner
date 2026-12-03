@@ -33,6 +33,17 @@ describe('entryDraft', () => {
     expect(toRequest({ ...draft, explanation: '   ' })).not.toHaveProperty('explanation')
   })
 
+  it('sends each phrase on a single line', () => {
+    const request = toRequest({
+      ...draft,
+      originalText: 'She explained me\n the problem',
+      correctedText: 'She explained\r\nthe problem to me\n',
+    })
+
+    expect(request.originalText).toBe('She explained me the problem')
+    expect(request.correctedText).toBe('She explained the problem to me')
+  })
+
   it('sends the trimmed explanation when it has text', () => {
     expect(toRequest({ ...draft, explanation: ' Age uses to be ' }).explanation).toBe(
       'Age uses to be',

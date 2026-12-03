@@ -72,7 +72,6 @@ export function EntryTypeSelector({ value, onChange, size, disabled }: EntryType
               handleKeyDown(event, index)
             }}
           >
-            <span className={styles.dot} aria-hidden="true" />
             {label}
           </button>
         )

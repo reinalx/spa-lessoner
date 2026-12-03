@@ -44,12 +44,16 @@ export function firstInvalidField(errors: FieldErrors): EntryField | undefined {
   return ENTRY_FIELDS.find((field) => errors[field] !== undefined)
 }
 
+export function singleLine(text: string): string {
+  return text.replace(/\s*\n\s*/g, ' ')
+}
+
 export function toRequest(draft: EntryDraft): RegisterEntryRequest {
   const explanation = draft.explanation.trim()
   return {
     type: draft.type,
-    originalText: draft.originalText.trim(),
-    correctedText: draft.correctedText.trim(),
+    originalText: singleLine(draft.originalText).trim(),
+    correctedText: singleLine(draft.correctedText).trim(),
     ...(explanation !== '' && { explanation }),
     ...(draft.tagIds.length > 0 && { tagIds: draft.tagIds }),
     ...(draft.classSessionId !== null && { classSession: { id: draft.classSessionId } }),

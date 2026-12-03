@@ -14,6 +14,7 @@ interface SheetProps {
   headerNote?: ReactNode
   showClose?: boolean
   closeLabel?: string
+  closeTitle?: string
   compact?: boolean
   instant?: boolean
   footer?: ReactNode
@@ -29,6 +30,7 @@ export function Sheet({
   headerNote,
   showClose = true,
   closeLabel = 'Cerrar',
+  closeTitle,
   compact = false,
   instant = false,
   footer,
@@ -51,6 +53,7 @@ export function Sheet({
         size === 'wide' && styles.wide,
         size === 'tall' && styles.tall,
         compact && styles.compact,
+        footer !== undefined && styles.withFooter,
       )}
       aria-labelledby={titleId}
       data-closing={closing || undefined}
@@ -64,7 +67,7 @@ export function Sheet({
         if (event.target === event.currentTarget) onClose()
       }}
     >
-      <div className={cx(styles.content, footer !== undefined && styles.scrolling)}>
+      <div className={styles.content}>
         <div className={styles.handle} aria-hidden="true" />
         <header className={styles.header}>
           <div className={styles.headerRow}>
@@ -77,6 +80,7 @@ export function Sheet({
                 type="button"
                 className={styles.close}
                 aria-label={closeLabel}
+                title={closeTitle}
                 onClick={onClose}
               >
                 <Icon name="close" />
@@ -85,7 +89,7 @@ export function Sheet({
           </div>
           {headerNote}
         </header>
-        {closing ? openChildren : children}
+        <div className={styles.body}>{closing ? openChildren : children}</div>
       </div>
       {footer !== undefined && <footer className={styles.footer}>{footer}</footer>}
     </dialog>

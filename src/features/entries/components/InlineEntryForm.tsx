@@ -80,7 +80,6 @@ export function InlineEntryForm({ ref, hint, onSaved }: InlineEntryFormProps) {
         draft={draft}
         errors={errors}
         onChange={capture.change}
-        sideBySide
         tagsWithExplanation
         tags={
           <TagPicker
@@ -91,13 +90,8 @@ export function InlineEntryForm({ ref, hint, onSaved }: InlineEntryFormProps) {
           />
         }
         trailing={
-          <Button type="submit" loading={capture.saving} className={styles.save}>
+          <Button type="submit" title="Guardar (Enter)" loading={capture.saving}>
             {capture.saving ? 'Guardando…' : failed ? 'Reintentar' : 'Guardar'}
-            {!capture.saving && (
-              <kbd aria-hidden="true" className={styles.key}>
-                Enter
-              </kbd>
-            )}
           </Button>
         }
       />

@@ -11,6 +11,7 @@ import {
   type CapturedEdit,
   type CapturedRegistration,
 } from '../testing/entriesHandlers'
+import type { ClassFieldSlot } from '../model/classFieldSlot'
 import { AddEntryButton } from './AddEntryButton'
 import { EditEntryButton } from './EditEntryButton'
 import { InlineEntryForm } from './InlineEntryForm'
@@ -30,9 +31,26 @@ function captureRegistrations() {
   return registrations
 }
 
-async function openNewEntry() {
+const classField: ClassFieldSlot = () => <p>Sin clase</p>
+
+function dialogHeader() {
+  const header = screen.getByRole('dialog').querySelector('header')
+  if (!header) throw new Error('The dialog has no header')
+  return header
+}
+
+function expectInOrder(...elements: HTMLElement[]) {
+  elements.reduce((previous, element) => {
+    expect(
+      previous.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+    return element
+  })
+}
+
+async function openNewEntry(renderClassField?: ClassFieldSlot) {
   const user = userEvent.setup()
-  renderWithProviders(<AddEntryButton />)
+  renderWithProviders(<AddEntryButton renderClassField={renderClassField} />)
   await user.click(screen.getByRole('button', { name: 'Nueva entrada' }))
   return user
 }
@@ -46,6 +64,29 @@ afterEach(() => {
 })
 
 describe('the type in the new entry sheet on a phone', () => {
+  it('puts the selector under the phrases and above the class', async () => {
+    await openNewEntry(classField)
+
+    expectInOrder(
+      screen.getByLabelText('Lo que dije'),
+      screen.getByLabelText('Cómo se dice'),
+      screen.getByRole('radiogroup', { name: 'Tipo de entrada' }),
+      screen.getByText('Sin clase'),
+    )
+  })
+
+  it('keeps the improvement hint right under the selector', async () => {
+    const user = await openNewEntry(classField)
+
+    await user.click(mejora())
+
+    expectInOrder(
+      screen.getByRole('radiogroup'),
+      screen.getByText(HINT),
+      screen.getByText('Sin clase'),
+    )
+  })
+
   it('starts as an error, above the class, with the usual second field', async () => {
     await openNewEntry()
 
@@ -116,18 +157,35 @@ describe('the type in the new entry dialog on a desktop', () => {
     setViewport('desktop')
   })
 
-  it('puts the selector in the header with no close button and a Cancelar at the foot', async () => {
+  it('keeps only the title and Cerrar in the header, with the selector beside the class', async () => {
+    await openNewEntry(classField)
+
+    const dialog = screen.getByRole('dialog', { name: 'Nueva entrada' })
+    const header = dialogHeader()
+    expect(within(header).getByRole('button', { name: 'Cerrar' })).toHaveAttribute(
+      'title',
+      'Cerrar (Esc)',
+    )
+    expect(within(header).queryByRole('radiogroup')).not.toBeInTheDocument()
+    expect(error()).toBeChecked()
+    expectInOrder(
+      screen.getByLabelText('Lo que dije'),
+      screen.getByLabelText('Cómo se dice'),
+      screen.getByRole('radiogroup', { name: 'Tipo de entrada' }),
+      screen.getByText('Sin clase'),
+      within(dialog).getByRole('button', { name: 'Añadir explicación y etiquetas' }),
+    )
+  })
+
+  it('shows Cancelar and Guardar at the foot with no key drawn', async () => {
     await openNewEntry()
 
     const dialog = screen.getByRole('dialog', { name: 'Nueva entrada' })
-    expect(within(dialog).getByRole('radiogroup', { name: 'Tipo de entrada' })).toBeInTheDocument()
-    expect(error()).toBeChecked()
-    expect(screen.queryByRole('button', { name: 'Cerrar' })).not.toBeInTheDocument()
-    expect(
-      within(dialog).getByRole('button', { name: 'Añadir explicación y etiquetas' }),
-    ).toBeInTheDocument()
+    const save = within(dialog).getByRole('button', { name: 'Guardar' })
     expect(within(dialog).getByRole('button', { name: 'Cancelar' })).toBeInTheDocument()
-    expect(within(dialog).getByRole('button', { name: /Guardar/ })).toHaveTextContent('Enter')
+    expect(save).toHaveAttribute('title', 'Guardar (Enter)')
+    expect(save.closest('footer')).not.toBeNull()
+    expect(dialog.querySelector('kbd')).toBeNull()
   })
 
   it('shows the hint under the header with an improvement', async () => {
@@ -228,12 +286,15 @@ describe('the type when editing', () => {
     expect(screen.getByLabelText('Cómo sonaría más natural')).toBeInTheDocument()
   })
 
-  it('puts the selector in the header on a desktop, with no close button', async () => {
+  it('puts the selector under the phrases on a desktop, with Cerrar in the header', async () => {
     setViewport('desktop')
     await openEdit()
 
+    const header = dialogHeader()
+    expect(within(header).getByRole('button', { name: 'Cerrar' })).toBeInTheDocument()
+    expect(within(header).queryByRole('radiogroup')).not.toBeInTheDocument()
     expect(error()).toBeChecked()
-    expect(screen.queryByRole('button', { name: 'Cerrar' })).not.toBeInTheDocument()
+    expectInOrder(screen.getByLabelText('Cómo se dice'), screen.getByRole('radiogroup'))
     expect(screen.getByRole('button', { name: 'Cancelar' })).toBeInTheDocument()
   })
 })

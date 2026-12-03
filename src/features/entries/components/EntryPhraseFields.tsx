@@ -6,8 +6,8 @@ import {
   type ReactNode,
   type Ref,
 } from 'react'
-import { Button, cx, motion, TextField } from '@/shared/ui'
-import type { EntryDraft, EntryField, FieldErrors } from '../model/entryDraft'
+import { Button, cx, motion, TextArea } from '@/shared/ui'
+import { singleLine, type EntryDraft, type EntryField, type FieldErrors } from '../model/entryDraft'
 import { ExplanationField } from './ExplanationField'
 import styles from './EntryPhraseFields.module.css'
 
@@ -32,7 +32,7 @@ interface EntryPhraseFieldsProps {
   errors: FieldErrors
   onChange: (field: EntryField, value: string) => void
   explanationOpen?: boolean
-  sideBySide?: boolean
+  afterPhrases?: ReactNode
   tags?: ReactNode
   tagsWithExplanation?: boolean
   trailing?: ReactNode
@@ -48,7 +48,7 @@ export function EntryPhraseFields({
   errors,
   onChange,
   explanationOpen = false,
-  sideBySide = false,
+  afterPhrases,
   tags,
   tagsWithExplanation = false,
   trailing,
@@ -57,8 +57,8 @@ export function EntryPhraseFields({
   submitOnEnter = true,
   messages,
 }: EntryPhraseFieldsProps) {
-  const originalRef = useRef<HTMLInputElement>(null)
-  const correctedRef = useRef<HTMLInputElement>(null)
+  const originalRef = useRef<HTMLTextAreaElement>(null)
+  const correctedRef = useRef<HTMLTextAreaElement>(null)
   const explanationRef = useRef<HTMLTextAreaElement>(null)
   const [explanationOpened, setExplanationOpened] = useState(explanationOpen)
   const [unfolding, setUnfolding] = useState(false)
@@ -78,8 +78,10 @@ export function EntryPhraseFields({
   const errorOf = (field: EntryField) =>
     errors[field] ? (messages?.[field] ?? errors[field]) : undefined
 
-  const keepOnCorrected = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Enter' && !submitOnEnter) event.preventDefault()
+  const saveFromCorrected = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
+    event.preventDefault()
+    if (submitOnEnter) event.currentTarget.form?.requestSubmit()
   }
 
   useImperativeHandle(ref, () => ({
@@ -102,7 +104,7 @@ export function EntryPhraseFields({
     !!errors.explanation ||
     (foldsTags && draft.tagIds.length > 0)
 
-  const moveToCorrected = (event: KeyboardEvent<HTMLInputElement>) => {
+  const moveToCorrected = (event: KeyboardEvent<HTMLTextAreaElement>) => {
     if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
     event.preventDefault()
     focusField('correctedText')
@@ -135,8 +137,8 @@ export function EntryPhraseFields({
 
   return (
     <>
-      <div className={cx(styles.phrases, sideBySide && styles.sideBySide)}>
-        <TextField
+      <div className={styles.phrases}>
+        <TextArea
           ref={originalRef}
           label="Lo que dije"
           name="originalText"
@@ -146,11 +148,11 @@ export function EntryPhraseFields({
           enterKeyHint="next"
           onKeyDown={moveToCorrected}
           onChange={(event) => {
-            onChange('originalText', event.target.value)
+            onChange('originalText', singleLine(event.target.value))
           }}
           {...PHRASE_ATTRIBUTES}
         />
-        <TextField
+        <TextArea
           ref={correctedRef}
           label={
             correctedLabel ??
@@ -161,13 +163,14 @@ export function EntryPhraseFields({
           value={draft.correctedText}
           error={errorOf('correctedText')}
           enterKeyHint={submitOnEnter ? 'send' : 'done'}
-          onKeyDown={keepOnCorrected}
+          onKeyDown={saveFromCorrected}
           onChange={(event) => {
-            onChange('correctedText', event.target.value)
+            onChange('correctedText', singleLine(event.target.value))
           }}
           {...PHRASE_ATTRIBUTES}
         />
       </div>
+      {afterPhrases}
       {showExplanation && unfolding ? (
         <div className={cx(motion.unfold, styles.unfolding, !trailing && styles.inPlaceOfButton)}>
           <div>

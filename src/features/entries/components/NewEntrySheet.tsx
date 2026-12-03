@@ -1,12 +1,10 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import { DESKTOP_QUERY, Sheet, useMediaQuery } from '@/shared/ui'
 import type { Entry } from '../api/entriesApi'
 import { useEntryCapture } from '../hooks/useEntryCapture'
 import type { ClassFieldSlot } from '../model/classFieldSlot'
 import { savedMessage } from '../model/savedMessage'
-import { EntryForm, type EntryFormHandle } from './EntryForm'
-import { EntryTypeHint } from './EntryTypeHint'
-import { EntryTypeSelector } from './EntryTypeSelector'
+import { EntryForm, EntryFormFooter, type EntryFormHandle } from './EntryForm'
 
 interface NewEntrySheetProps {
   open: boolean
@@ -24,7 +22,9 @@ export function NewEntrySheet({
   onSaved,
 }: NewEntrySheetProps) {
   const form = useRef<EntryFormHandle>(null)
+  const formId = useId()
   const desktop = useMediaQuery(DESKTOP_QUERY)
+  const layout = desktop ? 'dialog' : 'sheet'
 
   const capture = useEntryCapture({
     onInvalid: (field) => form.current?.focusInvalid(field),
@@ -47,26 +47,17 @@ export function NewEntrySheet({
       instant={instant}
       onClose={onClose}
       title="Nueva entrada"
-      {...(desktop && {
-        size: 'wide',
-        showClose: false,
-        headerAside: (
-          <EntryTypeSelector
-            value={capture.draft.type}
-            onChange={capture.changeType}
-            size="compact"
-            disabled={capture.saving}
-          />
-        ),
-        headerNote: capture.draft.type === 'IMPROVEMENT' && <EntryTypeHint />,
-      })}
+      {...(desktop && { size: 'wide', closeTitle: 'Cerrar (Esc)' })}
+      footer={
+        <EntryFormFooter formId={formId} capture={capture} layout={layout} onCancel={onClose} />
+      }
     >
       <EntryForm
         ref={form}
+        id={formId}
         capture={capture}
-        layout={desktop ? 'dialog' : 'sheet'}
+        layout={layout}
         renderClassField={renderClassField}
-        onCancel={onClose}
       />
     </Sheet>
   )
