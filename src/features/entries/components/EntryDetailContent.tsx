@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useBlocker, useLocation, useNavigate } from 'react-router'
 import { useQueryClient } from '@tanstack/react-query'
-import { cx, useToast } from '@/shared/ui'
+import { cx, EXIT_MS, usePresence, useToast } from '@/shared/ui'
 import type { Entry } from '../api/entriesApi'
 import { useDeleteEntry } from '../hooks/useDeleteEntry'
 import { entriesQueryKeys } from '../model/entriesQueryKeys'
@@ -43,6 +43,7 @@ export function EntryDetailContent({ detail, desktop, renderClass }: EntryDetail
       dirty.current && currentLocation.pathname !== nextLocation.pathname,
   )
   const discarding = confirmingCancel || blocker.state === 'blocked'
+  const discardShown = usePresence(discarding, EXIT_MS.dialog)
   const around = neighbours(list.entries, entry.id)
   const loadsMore = around.isLast && list.hasNextPage
 
@@ -172,8 +173,13 @@ export function EntryDetailContent({ detail, desktop, renderClass }: EntryDetail
           }}
         />
       )}
-      {discarding && (
-        <DiscardDialog insidePanel={desktop} onKeepEditing={keepEditing} onDiscard={discard} />
+      {discardShown && (
+        <DiscardDialog
+          open={discarding}
+          insidePanel={desktop}
+          onKeepEditing={keepEditing}
+          onDiscard={discard}
+        />
       )}
     </EntryDetailFrame>
   )

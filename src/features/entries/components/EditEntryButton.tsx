@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Icon } from '@/shared/ui'
+import { EXIT_MS, Icon, usePresence } from '@/shared/ui'
 import type { Entry } from '../api/entriesApi'
 import type { ClassFieldSlot } from '../model/classFieldSlot'
 import { EditEntrySheet } from './EditEntrySheet'
@@ -20,6 +20,7 @@ export function EditEntryButton({
   onMoved,
 }: EditEntryButtonProps) {
   const [open, setOpen] = useState(false)
+  const shown = usePresence(open, EXIT_MS.sheet)
   const completing = variant === 'complete'
 
   return (
@@ -47,9 +48,10 @@ export function EditEntryButton({
         </button>
       )}
       {/* In the body so the dialog does not inherit the styles of the table cell or card. */}
-      {open &&
+      {shown &&
         createPortal(
           <EditEntrySheet
+            open={open}
             entry={entry}
             mode={completing ? 'complete' : 'edit'}
             renderClassField={renderClassField}

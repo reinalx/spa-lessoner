@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react'
+import { act, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { beforeEach, describe, expect, it } from 'vitest'
@@ -6,7 +6,7 @@ import { authHandlers } from '@/features/auth'
 import { classSession, classSessionHandlers, classSessionSummary } from '@/features/class-sessions'
 import { entriesHandlers, entry, type Entry } from '@/features/entries'
 import { tagNamed, tagsHandlers } from '@/features/tags'
-import { setViewport } from '@/shared/test/matchMedia'
+import { setReducedMotion, setViewport } from '@/shared/test/matchMedia'
 import { renderRoutes } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
 import { routes } from './router'
@@ -312,5 +312,27 @@ describe('completing from Pendientes', () => {
     expect(
       await screen.findByText('3 entradas por completar, las más antiguas primero'),
     ).toBeVisible()
+  })
+})
+
+describe('completing from Pendientes with motion', () => {
+  it('lets the sheet slide out with what it was showing', async () => {
+    serve()
+    const person = userEvent.setup()
+    renderRoutes(routes, '/pendientes')
+    await person.click(await screen.findByRole('button', { name: 'Completarlas todas' }))
+    const sheet = await screen.findByRole('dialog', { name: 'Completar pendientes' })
+
+    // The app splash only lets go of the screen with reduced motion.
+    act(() => {
+      setReducedMotion(false)
+    })
+    await person.click(within(sheet).getByRole('button', { name: 'Cerrar' }))
+
+    expect(sheet).toHaveAttribute('data-closing')
+    expect(within(sheet).getByText('1 de 3')).toBeInTheDocument()
+    await waitFor(() => {
+      expect(sheet).not.toBeInTheDocument()
+    })
   })
 })

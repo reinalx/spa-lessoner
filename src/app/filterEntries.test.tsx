@@ -5,7 +5,7 @@ import { authHandlers } from '@/features/auth'
 import { classSessionHandlers } from '@/features/class-sessions'
 import { entriesHandlers, entry, entryDetail, type Entry } from '@/features/entries'
 import { tagNamed, tagsHandlers } from '@/features/tags'
-import { setViewport } from '@/shared/test/matchMedia'
+import { setReducedMotion, setViewport } from '@/shared/test/matchMedia'
 import { renderRoutes } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
 import { routes } from './router'
@@ -453,5 +453,24 @@ describe('Rest of Registros with filters', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Entrada siguiente (→)' }))
 
     expect(router.state.location.pathname).toBe(`/entradas/${thisMonth[2]?.id ?? ''}`)
+  })
+})
+
+describe('Filters with motion', () => {
+  it('lets the panel slide out when it closes', async () => {
+    serve()
+    renderRoutes(routes, '/')
+    const panel = await openPanel()
+
+    // The app splash only lets go of the screen with reduced motion.
+    act(() => {
+      setReducedMotion(false)
+    })
+    await userEvent.click(within(panel).getByRole('button', { name: 'Cerrar sin aplicar' }))
+
+    expect(panel).toHaveAttribute('data-closing')
+    await waitFor(() => {
+      expect(panel).not.toBeInTheDocument()
+    })
   })
 })

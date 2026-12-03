@@ -4,6 +4,7 @@ import { delay, http, HttpResponse } from 'msw'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { entry, type Entry } from '@/features/entries'
 import { tagNamed, tagsHandlers } from '@/features/tags'
+import { setReducedMotion } from '@/shared/test/matchMedia'
 import { renderRoutes } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
 import { ClassSessionPage } from '../pages/ClassSessionPage'
@@ -278,5 +279,20 @@ describe('CompletePendingSheet', () => {
 
     expect(screen.getByRole('dialog', { name: 'Completar pendientes' })).toBeInTheDocument()
     expect(within(sheet).getByRole('button', { name: 'Saltar' })).toBeDisabled()
+  })
+})
+
+describe('closing with motion', () => {
+  it('lets the sheet slide out back to the summary', async () => {
+    setReducedMotion(false)
+    serveAClass()
+    const { person, sheet } = await openTheFlow()
+
+    await person.click(within(sheet).getByRole('button', { name: 'Cerrar y volver al resumen' }))
+
+    expect(sheet).toHaveAttribute('data-closing')
+    await waitFor(() => {
+      expect(sheet).not.toBeInTheDocument()
+    })
   })
 })

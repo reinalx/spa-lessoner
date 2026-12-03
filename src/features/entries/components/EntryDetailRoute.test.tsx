@@ -2,7 +2,7 @@ import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { tagNamed, tagsHandlers } from '@/features/tags'
-import { setViewport } from '@/shared/test/matchMedia'
+import { setReducedMotion, setViewport } from '@/shared/test/matchMedia'
 import { renderRoutes } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
 import type { EntryClassSlot } from '../model/entryClassSlot'
@@ -600,5 +600,99 @@ describe('entry detail on mobile', () => {
 
     expect(router.state.location.pathname).toBe(`/entradas/${pending.id}`)
     expect(screen.queryByLabelText('Lo que dije')).not.toBeInTheDocument()
+  })
+})
+
+describe('with motion', () => {
+  beforeEach(() => {
+    setReducedMotion(false)
+  })
+
+  const leaving = () => document.querySelector('[data-detail="closing"]')
+
+  it('keeps the desktop panel while it leaves and then removes it', async () => {
+    setViewport('desktop')
+    server.use(entriesHandlers.list(entries))
+    serveDetail(complete.id)
+    const { router } = renderDetail(`/entradas/${complete.id}`)
+    await screen.findByText('Use «to be» for age.')
+    const panel = screen.getByRole('dialog', { name: 'Detalle de la entrada' })
+
+    await userEvent.keyboard('{Escape}')
+
+    expect(router.state.location.pathname).toBe('/')
+    expect(leaving()).toContainElement(panel)
+    expect(leaving()).toHaveAttribute('inert')
+    expect(columns()).toContain('Etiquetas')
+    await waitFor(() => {
+      expect(panel).not.toBeInTheDocument()
+    })
+    expect(leaving()).toBeNull()
+  })
+
+  it('keeps the mobile sheet while it slides down', async () => {
+    server.use(entriesHandlers.list(entries))
+    server.use(entriesHandlers.detail(() => ({ entry: complete, classSession: null })))
+    renderDetail(`/entradas/${complete.id}`)
+    await screen.findByText('Use «to be» for age.')
+    const sheet = screen.getByRole('dialog', { name: 'Detalle de la entrada' })
+
+    await userEvent.click(within(sheet).getByRole('button', { name: 'Cerrar' }))
+
+    expect(leaving()).toContainElement(sheet)
+    await waitFor(() => {
+      expect(sheet).not.toBeInTheDocument()
+    })
+  })
+
+  it('does not animate again when the panel changes to another entry', async () => {
+    setViewport('desktop')
+    serveEntries()
+    renderDetail(`/entradas/${complete.id}`)
+    await screen.findByRole('dialog', { name: 'Detalle de la entrada' })
+    await waitFor(() => {
+      expect(document.querySelector('[data-detail="open"]')).toBeInTheDocument()
+    })
+
+    await userEvent.click(screen.getByRole('link', { name: /She goes to school/ }))
+
+    expect(document.querySelector('[data-detail="open"]')).toBeInTheDocument()
+  })
+
+  it('lets the discard card leave inside the panel', async () => {
+    setViewport('desktop')
+    server.use(entriesHandlers.list(entries))
+    server.use(entriesHandlers.detail(() => ({ entry: pending, classSession: null })))
+    renderDetail(`/entradas/${pending.id}`)
+    await userEvent.click(await screen.findByRole('button', { name: 'Editar entrada' }))
+    await userEvent.type(screen.getByLabelText(/Explicación/), 'Algo')
+    await userEvent.keyboard('{Escape}')
+    const card = screen.getByRole('alertdialog', { name: '¿Descartar los cambios?' })
+
+    await userEvent.click(within(card).getByRole('button', { name: 'Seguir editando' }))
+
+    expect(card.parentElement).toHaveAttribute('data-closing')
+    expect(card.parentElement).toHaveAttribute('inert')
+    await waitFor(() => {
+      expect(card).not.toBeInTheDocument()
+    })
+  })
+
+  it('lets the discard dialog leave on mobile', async () => {
+    server.use(entriesHandlers.list(entries))
+    server.use(entriesHandlers.detail(() => ({ entry: pending, classSession: null })))
+    renderDetail(`/entradas/${pending.id}`)
+    await userEvent.click(await screen.findByRole('button', { name: 'Editar entrada' }))
+    await userEvent.type(screen.getByLabelText(/Explicación/), 'Algo')
+    await userEvent.click(screen.getByRole('button', { name: /^Cancelar$/ }))
+    const dialog = screen.getByRole('alertdialog', { name: '¿Descartar los cambios?' })
+
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Seguir editando' }))
+
+    expect(dialog).toHaveAttribute('data-closing')
+    expect(dialog).toHaveAttribute('open')
+    await waitFor(() => {
+      expect(dialog).not.toBeInTheDocument()
+    })
   })
 })

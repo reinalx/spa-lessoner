@@ -16,11 +16,16 @@ const FAILURE_MESSAGES = {
 }
 
 interface FinishClassSessionDialogProps {
+  open?: boolean
   session: ClassSession
   onClose: () => void
 }
 
-export function FinishClassSessionDialog({ session, onClose }: FinishClassSessionDialogProps) {
+export function FinishClassSessionDialog({
+  open = true,
+  session,
+  onClose,
+}: FinishClassSessionDialogProps) {
   const now = useNow(REFRESH_INTERVAL)
   const entries = useClassSessionEntries(session.id)
   const finishing = useFinishClassSession()
@@ -38,7 +43,7 @@ export function FinishClassSessionDialog({ session, onClose }: FinishClassSessio
 
   return (
     <Dialog
-      open
+      open={open}
       onCancel={keepGoing}
       title="¿Finalizar la clase?"
       description={description}
