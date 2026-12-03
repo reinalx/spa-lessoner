@@ -37,6 +37,7 @@ export default defineConfig({
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
   server: {
+    allowedHosts: ['.ts.net'],
     // Same origin as in production: the SPA calls /api and Vite forwards it to the backend.
     proxy: { '/api': process.env.API_PROXY_TARGET ?? 'http://localhost:8080' },
   },
