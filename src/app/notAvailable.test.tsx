@@ -14,7 +14,6 @@ describe('sections not available yet', () => {
       'Métricas',
       'Aquí verás qué tipo de error repites más y cómo evolucionan tus errores con el tiempo.',
     ],
-    ['/etiquetas', 'Etiquetas', 'Aquí podrás crear, renombrar y eliminar tus etiquetas.'],
   ])('says what %s will have, without jargon or icon', async (path, title, description) => {
     server.use(
       authHandlers.signedIn(),

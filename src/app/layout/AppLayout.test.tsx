@@ -86,7 +86,7 @@ describe('AppLayout', () => {
     expect(screen.queryByRole('menuitem')).not.toBeInTheDocument()
   })
 
-  it.each(['/', '/clases', '/metricas', '/etiquetas'])(
+  it.each(['/', '/clases', '/metricas'])(
     'offers to write a new entry from %s without leaving it',
     async (path) => {
       const { router } = await renderAt(path)
@@ -98,6 +98,20 @@ describe('AppLayout', () => {
       expect(router.state.location.pathname).toBe(path)
     },
   )
+
+  it('has no floating button to add an entry on /etiquetas', async () => {
+    await renderAt('/etiquetas')
+
+    expect(screen.queryByRole('button', { name: 'Nueva entrada' })).not.toBeInTheDocument()
+  })
+
+  it('keeps offering a new entry on /etiquetas on desktop', async () => {
+    setViewport('desktop')
+
+    await renderAt('/etiquetas')
+
+    expect(screen.getByRole('button', { name: /Nueva entrada/ })).toBeInTheDocument()
+  })
 
   it('does not offer to write a new entry on the access screen', async () => {
     server.use(authHandlers.signedOut())

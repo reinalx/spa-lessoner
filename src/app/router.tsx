@@ -27,6 +27,7 @@ import {
   classSessionFilterSlot,
   entryClassSlot,
 } from '@/features/class-sessions'
+import { NewTagButton, TagsPage } from '@/features/tags'
 import { AppLayout } from './layout/AppLayout'
 import { EntryAction } from './layout/EntryAction'
 import type { RouteHandle } from './layout/routeHandle'
@@ -139,10 +140,12 @@ export const routes: RouteObject[] = [
           },
           {
             path: 'etiquetas',
-            ...section('Etiquetas'),
-            element: (
-              <PlaceholderPage description="Aquí podrás crear, renombrar y eliminar tus etiquetas." />
-            ),
+            handle: {
+              title: 'Etiquetas',
+              headerAction: <NewTagButton />,
+              floatingEntryAction: 'hidden',
+            } satisfies RouteHandle,
+            element: <TagsPage />,
           },
         ],
       },

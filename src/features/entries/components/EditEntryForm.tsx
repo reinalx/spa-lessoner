@@ -98,6 +98,7 @@ export function EditEntryForm({
         tags={
           <TagPicker
             ref={tags}
+            entryTags={entry.tags}
             selectedIds={draft.tagIds}
             onChange={editor.changeTags}
             error={editor.tagsNotice ?? undefined}
