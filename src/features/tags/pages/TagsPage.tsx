@@ -61,7 +61,10 @@ export function TagsPage() {
         action: { label: 'Reintentar', onClick: () => void remove(tag) },
       })
     }
-    show('closed')
+    // A retry from the notice can land while another tag is open: that one stays.
+    setSelection((current) =>
+      current?.tag.id === tag.id ? { ...current, view: 'closed' } : current,
+    )
   }
 
   return (

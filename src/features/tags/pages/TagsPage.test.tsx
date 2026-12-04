@@ -277,6 +277,25 @@ describe('TagsPage', () => {
   })
 
   describe('deleting', () => {
+    it('leaves another open tag alone when a retry succeeds', async () => {
+      serve()
+      server.use(tagsHandlers.removeError())
+      const user = await openTag('Artículos')
+      await user.click(button('Eliminar etiqueta'))
+      await user.click(
+        within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Eliminar etiqueta' }),
+      )
+      const retry = await screen.findByRole('button', { name: 'Reintentar' })
+      server.use(tagsHandlers.remove())
+      await user.click(await row('Gramática'))
+
+      await user.click(retry)
+
+      expect(await screen.findByText('Etiqueta «Artículos» eliminada')).toBeInTheDocument()
+      expect(screen.getByRole('dialog', { name: 'Etiqueta' })).toBeInTheDocument()
+      expect(nameField()).toHaveValue('Gramática')
+    })
+
     async function askToDelete(name: string) {
       const user = await openTag(name)
       await user.click(button('Eliminar etiqueta'))
