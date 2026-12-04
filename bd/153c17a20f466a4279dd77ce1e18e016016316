@@ -1,0 +1,103 @@
+src/app/layout/AppLayout.test.tsx
+  s_18401bd2803721::t_4df0065cd5217c 89,102-115
+src/app/layout/AppLayout.tsx
+  s_18401bd2803721::t_464e9ddb18267c 8,33-34,59
+src/app/layout/routeHandle.ts
+  s_18401bd2803721::t_5995d7fdbf0876 11,44-49
+src/app/manageTags.test.tsx
+  s_18401bd2803721::t_8ddb09eba540ab 1-114
+src/app/router.tsx
+  s_18401bd2803721::t_3a5439a1328232 30,143-148
+src/features/entries/components/EditEntryForm.tsx
+  s_18401bd2803721::t_95698dd611ae08 101
+src/features/entries/components/EditEntryTags.test.tsx
+  s_18401bd2803721::t_41de224b2a0251 4,246-277
+src/features/entries/components/EntryDetailEditor.tsx
+  s_18401bd2803721::t_567a674e2b4036 111
+src/features/entries/components/PendingEntryStep.tsx
+  s_18401bd2803721::t_38d6d0f1ee66c0 81-86
+src/features/tags/api/tagsApi.ts
+  s_18401bd2803721::t_6c8d01e2b78c7e 1,3,5-6,9-50
+src/features/tags/components/DeleteTagConfirm.module.css
+  s_18401bd2803721::t_2fd7a0aae66786 1-19
+src/features/tags/components/DeleteTagConfirm.tsx
+  s_18401bd2803721::t_6272a52f130c5b 1-50
+src/features/tags/components/NewTagButton.tsx
+  s_18401bd2803721::t_538a5aad50db94 1-17
+src/features/tags/components/NewTagField.module.css
+  s_18401bd2803721::t_4fd5532298d8fd 1-97
+src/features/tags/components/NewTagField.test.tsx
+  s_18401bd2803721::t_23fb27a189f300 1-161
+src/features/tags/components/NewTagField.tsx
+  s_18401bd2803721::t_500d8d27e79e49 1-165
+src/features/tags/components/TagPicker.module.css
+  s_18401bd2803721::t_afa08c7e4e5432 45-64
+src/features/tags/components/TagPicker.test.tsx
+  s_18401bd2803721::t_a3c9ec99a27a0e 164,168-169
+src/features/tags/components/TagPicker.tsx
+  s_18401bd2803721::t_c6b8ee708fece7 2,4,6,20,24-32,64-65,81,115-116,127,135-142,145,149-168,170-174,176-185
+src/features/tags/components/TagSheet.module.css
+  s_18401bd2803721::t_4379aebc544f89 1-33
+src/features/tags/components/TagSheet.tsx
+  s_18401bd2803721::t_4323f5ba4a1f57 1-167
+src/features/tags/components/TagsList.module.css
+  s_18401bd2803721::t_65e28f7d20fd3e 1-58
+src/features/tags/components/TagsList.tsx
+  s_18401bd2803721::t_8d5194a245c513 1-50
+src/features/tags/hooks/tagMutations.test.tsx
+  s_18401bd2803721::t_841e61ffd8536e 1-79
+src/features/tags/hooks/tagsCache.ts
+  s_18401bd2803721::t_c9575f64f831a9 1-20
+src/features/tags/hooks/useCreateTag.ts
+  s_18401bd2803721::t_f304bd9a2ea55d 1-21
+src/features/tags/hooks/useDeleteTag.ts
+  s_18401bd2803721::t_3f616ef3555a78 1-15
+src/features/tags/hooks/useDeletedTags.ts
+  s_18401bd2803721::t_c3a389525ee93f 1-7
+src/features/tags/hooks/useNewTagSheet.ts
+  s_18401bd2803721::t_33b5b32bce8a6d 1-21
+src/features/tags/hooks/useRenameTag.ts
+  s_18401bd2803721::t_f8a9727f1d7116 1-18
+src/features/tags/hooks/useTags.ts
+  s_18401bd2803721::t_c927011aa472d0 6
+src/features/tags/index.ts
+  s_18401bd2803721::t_a9adb2d0634df1 4,6-8
+src/features/tags/model/formatEntryCount.ts
+  s_18401bd2803721::t_60b16eb7abe003 1-4
+src/features/tags/model/tag.ts
+  s_18401bd2803721::t_454390cddc3343 4,6
+src/features/tags/model/tagName.test.ts
+  s_18401bd2803721::t_a8cd5e3b644766 1-27
+src/features/tags/model/tagName.ts
+  s_18401bd2803721::t_064c8416819f4d 1-17
+src/features/tags/pages/TagsPage.module.css
+  s_18401bd2803721::t_fae75d66499f4e 1-14
+src/features/tags/pages/TagsPage.test.tsx
+  s_18401bd2803721::t_b92377031a77e2 1-352
+src/features/tags/pages/TagsPage.tsx
+  s_18401bd2803721::t_f185d092960df8 1-136
+src/features/tags/testing/tagsHandlers.ts
+  s_18401bd2803721::t_9ea1b0414f4d06 4,8-9,11-13,17,32,38,43-67,69,72,78,82-129
+src/shared/api/openapi.yml
+  s_18401bd2803721::t_95bea2b1d5ebad 401,410,415-554,1205-1249,1251,1518-1525
+src/shared/api/schema.d.ts
+  s_18401bd2803721::t_e8002e174cac93 168,172-195,203-226,551-573,754-755,1142-1210,1217-1299
+src/shared/ui/Sheet.tsx
+  s_18401bd2803721::t_fbc4ea9f150409 21,38,61-62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "bd153c17a20f466a4279dd77ce1e18e016016316",
+  "prompts": {},
+  "sessions": {
+    "s_18401bd2803721": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_18401bd2803721",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
