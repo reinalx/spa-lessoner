@@ -1,0 +1,23 @@
+src/features/tags/components/TagList.test.tsx
+  s_10231a9a0c41c5::t_fd2d0c26990b56 7
+src/features/tags/components/TagPicker.test.tsx
+  s_10231a9a0c41c5::t_a33cefed9f3334 65
+src/features/tags/testing/tagsHandlers.ts
+  s_10231a9a0c41c5::t_c832bf369961ae 11,13,18-29,44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b9c59e5dfae8b93c0290f062ebf049a3d307f9a2",
+  "prompts": {},
+  "sessions": {
+    "s_10231a9a0c41c5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_10231a9a0c41c5",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
