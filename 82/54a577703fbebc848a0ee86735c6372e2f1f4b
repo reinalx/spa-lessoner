@@ -1,0 +1,19 @@
+openspec/changes/16-gestionar-etiquetas/tasks.md
+  s_67185c7c548ab8::t_0218cc349e2d38 3,6,12,16,22,26,29,34,41,44,49,51,56,58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "8254a577703fbebc848a0ee86735c6372e2f1f4b",
+  "prompts": {},
+  "sessions": {
+    "s_67185c7c548ab8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_67185c7c548ab8",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
