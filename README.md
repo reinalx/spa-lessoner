@@ -58,3 +58,7 @@ src/
   `openlore install --agent claude-code --repo-only`. Después, mueve los hooks `SessionStart` y
   `UserPromptSubmit` que añade a `.claude/settings.json` a `.claude/settings.local.json`, porque llevan rutas de
   tu máquina.
+
+## Licencia
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md): puedes ver, usar, modificar y compartir el código para fines no comerciales. El uso comercial no está permitido.
