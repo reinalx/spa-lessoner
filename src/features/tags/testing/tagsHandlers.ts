@@ -8,25 +8,25 @@ const TAGS_URL = '/api/tags'
 const DELETED_URL = '/api/tags/deleted'
 const TAG_URL = '/api/tags/:id'
 
-function tag(id: number, name: string, color: TagOverview['color']): TagOverview {
+function tag(id: number, name: string): TagOverview {
   const uuid = `00000000-0000-4000-8000-${String(id).padStart(12, '0')}`
-  return { id: uuid, name, color, entryCount: 0 }
+  return { id: uuid, name, entryCount: 0 }
 }
 
 // What the server answers while no entry has used any tag: all of them, by name.
 export const CATALOG: readonly TagOverview[] = [
-  tag(1, 'Artículos', 'LIME'),
-  tag(2, 'Collocations', 'CYAN'),
-  tag(3, 'False friends', 'PURPLE'),
-  tag(4, 'Gramática', 'INDIGO'),
-  tag(5, 'Orden de palabras', 'YELLOW'),
-  tag(6, 'Ortografía', 'SLATE'),
-  tag(7, 'Phrasal verbs', 'RED'),
-  tag(8, 'Preposiciones', 'ORANGE'),
-  tag(9, 'Pronunciación', 'TEAL'),
-  tag(10, 'Tiempos verbales', 'GREEN'),
-  tag(11, 'Traducción literal', 'SKY'),
-  tag(12, 'Vocabulario', 'PINK'),
+  tag(1, 'Artículos'),
+  tag(2, 'Collocations'),
+  tag(3, 'False friends'),
+  tag(4, 'Gramática'),
+  tag(5, 'Orden de palabras'),
+  tag(6, 'Ortografía'),
+  tag(7, 'Phrasal verbs'),
+  tag(8, 'Preposiciones'),
+  tag(9, 'Pronunciación'),
+  tag(10, 'Tiempos verbales'),
+  tag(11, 'Traducción literal'),
+  tag(12, 'Vocabulario'),
 ]
 
 export function tagNamed(name: string): TagOverview {
@@ -41,7 +41,7 @@ export function mostUsed(...names: string[]): TagOverview[] {
 }
 
 export function newTag(name: string, entryCount = 0): TagOverview {
-  return { id: crypto.randomUUID(), name, color: 'SLATE', entryCount }
+  return { id: crypto.randomUUID(), name, entryCount }
 }
 
 type Tags = readonly TagOverview[] | (() => readonly TagOverview[])

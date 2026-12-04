@@ -535,18 +535,12 @@ export interface components {
              */
             count: number;
         };
-        /**
-         * @description Key of the tag palette. The SPA maps each key to its background and text colors; the API never sends colors.
-         * @enum {string}
-         */
-        TagColor: "INDIGO" | "GREEN" | "ORANGE" | "PINK" | "SKY" | "PURPLE" | "YELLOW" | "TEAL" | "LIME" | "CYAN" | "RED" | "SLATE";
         /** @description A tag to classify entries */
         Tag: {
             /** Format: uuid */
             id: string;
             /** @example Preposiciones */
             name: string;
-            color: components["schemas"]["TagColor"];
         };
         /** @description A tag with the number of entries that have it */
         TagOverview: components["schemas"]["Tag"] & {
