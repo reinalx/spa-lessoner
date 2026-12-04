@@ -1,0 +1,21 @@
+src/features/tags/pages/TagsPage.test.tsx
+  s_b775581cbc3053::t_000785de8fe7c3 280-298
+src/features/tags/pages/TagsPage.tsx
+  s_b775581cbc3053::t_bef123710890a6 64-67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "aafd2ccb0105ebc9797ba976079f1063e51f25d9",
+  "prompts": {},
+  "sessions": {
+    "s_b775581cbc3053": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_b775581cbc3053",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
