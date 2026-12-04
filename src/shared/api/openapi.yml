@@ -1169,23 +1169,6 @@ components:
           format: int64
           minimum: 0
           description: Pending entries of the owner
-    TagColor:
-      type: string
-      description: |
-        Key of the tag palette. The SPA maps each key to its background and text colors; the API never sends colors.
-      enum:
-        - INDIGO
-        - GREEN
-        - ORANGE
-        - PINK
-        - SKY
-        - PURPLE
-        - YELLOW
-        - TEAL
-        - LIME
-        - CYAN
-        - RED
-        - SLATE
     Tag:
       type: object
       description: A tag to classify entries
@@ -1196,12 +1179,9 @@ components:
         name:
           type: string
           example: Preposiciones
-        color:
-          $ref: '#/components/schemas/TagColor'
       required:
         - id
         - name
-        - color
     TagOverview:
       description: A tag with the number of entries that have it
       allOf:

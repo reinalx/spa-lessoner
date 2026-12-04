@@ -68,7 +68,6 @@ export function NewTagField({ tags, selectedIds, onToggle, onClose }: NewTagFiel
         appendTag(queryClient, {
           id: taken.tagId,
           name: taken.name,
-          color: 'SLATE',
           entryCount: 0,
         })
         choose(taken.tagId)

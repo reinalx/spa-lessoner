@@ -62,7 +62,7 @@ describe('TagPicker', () => {
       expect(chip('Preposiciones')).toHaveAttribute('aria-pressed', 'true')
     })
 
-    it('marks the chosen tags the same way, without the color of the tag', async () => {
+    it('marks the chosen tags the same way', async () => {
       server.use(tagsHandlers.list(mostUsed('Preposiciones', 'Gramática')))
       const user = await open()
 
