@@ -1,7 +1,7 @@
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { mostUsed, tagNamed, tagsHandlers } from '@/features/tags'
+import { mostUsed, newTag, tagNamed, tagsHandlers } from '@/features/tags'
 import { renderWithProviders } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
 import { entriesHandlers, entry, type CapturedEdit } from '../testing/entriesHandlers'
@@ -241,6 +241,38 @@ describe('EditEntryButton with tags', () => {
 
       expect(await screen.findByText('Esta entrada ya no existe.')).toBeInTheDocument()
       expect(sheet()).not.toBeInTheDocument()
+    })
+  })
+
+  describe('with a deleted tag', () => {
+    const deleted = newTag('Modismos')
+    const withDeleted = entry({ ...tagged, tags: [grammar, deleted] })
+
+    it('shows it chosen and saves without it once removed', async () => {
+      const { edits, onEdit } = captureEdits()
+      server.use(entriesHandlers.edited(withDeleted, onEdit))
+      const user = await open(withDeleted)
+      expect(chip('Gramática')).toHaveAttribute('aria-pressed', 'true')
+      expect(chip('Modismos')).toHaveAttribute('aria-pressed', 'true')
+
+      await user.click(chip('Modismos'))
+      await user.click(save())
+
+      await waitFor(() => {
+        expect(edits[0]?.body.tagIds).toEqual([grammar.id])
+      })
+    })
+
+    it('sends nothing when it is removed and chosen again', async () => {
+      const user = await open(withDeleted)
+
+      await user.click(chip('Modismos'))
+      await user.click(chip('Modismos'))
+      await user.click(save())
+
+      await waitFor(() => {
+        expect(sheet()).not.toBeInTheDocument()
+      })
     })
   })
 })

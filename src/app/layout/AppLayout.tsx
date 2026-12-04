@@ -5,6 +5,7 @@ import { BrandMark, cx, DESKTOP_QUERY, Icon, Menu, motion, useMediaQuery } from 
 import { isActive, NAVIGATION } from './navigation'
 import {
   useDesktopOnlySessionIndicator,
+  useFloatingEntryActionHidden,
   useHeaderAction,
   useHeaderRenderer,
   useMobileChromeHidden,
@@ -29,6 +30,8 @@ export function AppLayout({ primaryAction, activeSession, pendingIndicator }: Ap
   const mobileChromeHidden = useMobileChromeHidden()
   const desktop = useMediaQuery(DESKTOP_QUERY)
   const showChrome = desktop || !mobileChromeHidden
+  const floatingEntryActionHidden = useFloatingEntryActionHidden()
+  const showPrimaryAction = desktop || (showChrome && !floatingEntryActionHidden)
   const header = (
     <header className={styles.topbar}>
       <h1 className={styles.title}>{title}</h1>
@@ -53,7 +56,7 @@ export function AppLayout({ primaryAction, activeSession, pendingIndicator }: Ap
         <div className={styles.brand}>
           <BrandMark />
         </div>
-        {primaryAction && showChrome && <div className={styles.action}>{primaryAction}</div>}
+        {primaryAction && showPrimaryAction && <div className={styles.action}>{primaryAction}</div>}
         {showChrome && (
           <nav className={styles.nav} aria-label="Principal">
             {NAVIGATION.map((item) => {

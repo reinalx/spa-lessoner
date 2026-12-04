@@ -78,7 +78,12 @@ export function PendingEntryStep({
           editor.change('explanation', value)
         }}
       />
-      <TagPicker selectedIds={editor.draft.tagIds} onChange={editor.changeTags} error={tagsError} />
+      <TagPicker
+        entryTags={entry.tags}
+        selectedIds={editor.draft.tagIds}
+        onChange={editor.changeTags}
+        error={tagsError}
+      />
       {editor.notice && (
         <Alert icon={editor.notice === 'offline' ? 'offline' : 'alert'}>
           {SAVE_FAILURES[editor.notice === 'offline' ? 'offline' : 'unexpected']}

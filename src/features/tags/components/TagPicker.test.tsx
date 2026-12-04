@@ -161,11 +161,12 @@ describe('TagPicker', () => {
       expect(screen.queryByText('No se han podido cargar las etiquetas.')).not.toBeInTheDocument()
     })
 
-    it('says that there are no tags', async () => {
+    it('offers only a new tag when there are none', async () => {
       server.use(tagsHandlers.list([]))
       renderWithProviders(<Harness />)
 
-      expect(await screen.findByText('Aún no tienes etiquetas.')).toBeInTheDocument()
+      expect(await screen.findByRole('button', { name: 'Nueva etiqueta' })).toBeInTheDocument()
+      expect(screen.queryByRole('button', { pressed: false })).not.toBeInTheDocument()
       expect(screen.queryByRole('button', { name: 'Más etiquetas' })).not.toBeInTheDocument()
     })
 

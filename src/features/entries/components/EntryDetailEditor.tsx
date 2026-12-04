@@ -108,6 +108,7 @@ export function EntryDetailEditor({
           tags={
             <TagPicker
               ref={tagPicker}
+              entryTags={entry.tags}
               selectedIds={editor.draft.tagIds}
               onChange={editor.changeTags}
               error={editor.tagsNotice ?? undefined}

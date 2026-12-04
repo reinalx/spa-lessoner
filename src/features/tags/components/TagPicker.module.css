@@ -42,3 +42,23 @@
   font-size: 14px;
   color: var(--color-error);
 }
+
+.group {
+  display: contents;
+}
+
+.newTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch-target);
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1.5px var(--color-line-strong);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}

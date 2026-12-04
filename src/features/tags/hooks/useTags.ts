@@ -3,6 +3,7 @@ import { listTags } from '../api/tagsApi'
 
 export const tagsQueryKeys = {
   all: ['tags'] as const,
+  deleted: ['tags', 'deleted'] as const,
 }
 
 export function useTags() {

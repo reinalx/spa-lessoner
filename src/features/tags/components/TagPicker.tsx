@@ -1,8 +1,9 @@
 import { useEffect, useId, useImperativeHandle, useRef, useState, type Ref } from 'react'
-import { Button, ChipToggle, Skeleton } from '@/shared/ui'
+import { Button, ChipToggle, Icon, Skeleton } from '@/shared/ui'
 import { useTags } from '../hooks/useTags'
-import type { Tag } from '../model/tag'
+import type { Tag, TagOverview } from '../model/tag'
 import { visibleTags } from '../model/visibleTags'
+import { NewTagField } from './NewTagField'
 import styles from './TagPicker.module.css'
 
 const SKELETON_CHIPS = 4
@@ -16,10 +17,19 @@ interface TagPickerProps {
   ref?: Ref<TagPickerHandle>
   selectedIds: readonly string[]
   onChange: (selectedIds: string[]) => void
+  entryTags?: readonly Tag[]
   error?: string
 }
 
-export function TagPicker({ ref, selectedIds, onChange, error }: TagPickerProps) {
+const NO_TAGS: readonly Tag[] = []
+
+export function TagPicker({
+  ref,
+  selectedIds,
+  onChange,
+  entryTags = NO_TAGS,
+  error,
+}: TagPickerProps) {
   const labelId = useId()
   const tags = useTags()
   const [expanded, setExpanded] = useState(false)
@@ -51,7 +61,8 @@ export function TagPicker({ ref, selectedIds, onChange, error }: TagPickerProps)
   }))
 
   const toggle = (id: string, selected: boolean) => {
-    onChange(selected ? [...selectedIds, id] : selectedIds.filter((current) => current !== id))
+    const others = selectedIds.filter((current) => current !== id)
+    onChange(selected ? [...others, id] : others)
   }
 
   const showAll = (firstHidden: number) => {
@@ -67,6 +78,7 @@ export function TagPicker({ ref, selectedIds, onChange, error }: TagPickerProps)
       {tags.data ? (
         <Catalog
           tags={tags.data}
+          entryTags={entryTags}
           selectedIds={selectedIds}
           expanded={expanded}
           groupRef={group}
@@ -100,7 +112,8 @@ export function TagPicker({ ref, selectedIds, onChange, error }: TagPickerProps)
 }
 
 interface CatalogProps {
-  tags: readonly Tag[]
+  tags: readonly TagOverview[]
+  entryTags: readonly Tag[]
   selectedIds: readonly string[]
   expanded: boolean
   groupRef: Ref<HTMLDivElement>
@@ -111,6 +124,7 @@ interface CatalogProps {
 
 function Catalog({
   tags,
+  entryTags,
   selectedIds,
   expanded,
   groupRef,
@@ -118,24 +132,57 @@ function Catalog({
   onToggle,
   onShowAll,
 }: CatalogProps) {
-  if (tags.length === 0) return <p className={styles.message}>Aún no tienes etiquetas.</p>
+  const [creating, setCreating] = useState(false)
+  const newTagChip = useRef<HTMLButtonElement>(null)
+  const wasCreating = useRef(false)
+
+  useEffect(() => {
+    if (!creating && wasCreating.current) newTagChip.current?.focus()
+    wasCreating.current = creating
+  }, [creating])
 
   const shown = visibleTags(tags, selectedIds, expanded)
+  const deleted = entryTags.filter((tag) => !tags.some(({ id }) => id === tag.id))
 
   return (
     <>
-      <div ref={groupRef} role="group" aria-labelledby={labelId} className={styles.chips}>
-        {shown.map((tag) => (
-          <ChipToggle
-            key={tag.id}
-            label={tag.name}
-            selected={selectedIds.includes(tag.id)}
-            onChange={(selected) => {
-              onToggle(tag.id, selected)
+      <div ref={groupRef} className={styles.chips}>
+        <div role="group" aria-labelledby={labelId} className={styles.group}>
+          {[...shown, ...deleted].map((tag) => (
+            <ChipToggle
+              key={tag.id}
+              label={tag.name}
+              selected={selectedIds.includes(tag.id)}
+              onChange={(selected) => {
+                onToggle(tag.id, selected)
+              }}
+            />
+          ))}
+        </div>
+        {!creating && (
+          <button
+            ref={newTagChip}
+            type="button"
+            className={styles.newTag}
+            onClick={() => {
+              setCreating(true)
             }}
-          />
-        ))}
+          >
+            <Icon name="add" size={16} strokeWidth={2.5} />
+            Nueva etiqueta
+          </button>
+        )}
       </div>
+      {creating && (
+        <NewTagField
+          tags={tags}
+          selectedIds={selectedIds}
+          onToggle={onToggle}
+          onClose={() => {
+            setCreating(false)
+          }}
+        />
+      )}
       {shown.length < tags.length && (
         <Button
           variant="ghost"
