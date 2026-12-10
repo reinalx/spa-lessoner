@@ -1,0 +1,21 @@
+src/shared/api/openapi.yml
+  s_c878c16094ab56::t_b9918a0afe454b 866-914,1648-1773
+src/shared/api/schema.d.ts
+  s_c878c16094ab56::t_4d5e5ad26d85ae 368-387,757-819,1726-1756
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7c9cea5e07517322525a1975ca00ce388be3752a",
+  "prompts": {},
+  "sessions": {
+    "s_c878c16094ab56": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_c878c16094ab56",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
