@@ -1,0 +1,19 @@
+openspec/specs/metrics/spec.md
+  s_e17a91b2570b1c::t_1916c503560aed 1-157
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4ce30452f4583c5b8d8034a7f394658de4a21910",
+  "prompts": {},
+  "sessions": {
+    "s_e17a91b2570b1c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_e17a91b2570b1c",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
