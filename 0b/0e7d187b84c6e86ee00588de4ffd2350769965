@@ -1,0 +1,29 @@
+src/app/router.test.tsx
+  s_1fc66eea5f270f::t_eb3c5d400640cc 1,41-43
+src/features/auth/components/Logout.test.tsx
+  s_1fc66eea5f270f::t_5dff6c44a13cc2 1,65-67
+src/features/auth/pages/LoginPage.test.tsx
+  s_1fc66eea5f270f::t_9da3feb66a5f52 1,99-101
+src/features/entries/components/EditEntryButton.test.tsx
+  s_1fc66eea5f270f::t_b7a7d099a30f8d 3,193-196,200,215
+src/features/entries/components/NewEntrySheet.test.tsx
+  s_1fc66eea5f270f::t_79a7c0b8778206 3,238-241,248,259
+src/shared/test/render.tsx
+  s_1fc66eea5f270f::t_a0f8bc28be0100 36-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0b0e7d187b84c6e86ee00588de4ffd2350769965",
+  "prompts": {},
+  "sessions": {
+    "s_1fc66eea5f270f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_1fc66eea5f270f",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
