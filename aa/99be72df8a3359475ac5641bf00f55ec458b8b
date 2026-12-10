@@ -1,0 +1,75 @@
+src/features/metrics/components/AverageChart.module.css
+  s_fb007f4adbb778::t_4fbc8f7064a969 1-42
+src/features/metrics/components/AverageChart.tsx
+  s_fb007f4adbb778::t_a6b70ac6c051ef 1-67
+src/features/metrics/components/BarsChart.tsx
+  s_fb007f4adbb778::t_21832395203b30 1-63
+src/features/metrics/components/ChartFrame.module.css
+  s_fb007f4adbb778::t_fb73790b433ff3 1-31
+src/features/metrics/components/ChartFrame.tsx
+  s_fb007f4adbb778::t_fcca984e5bf6bf 1-83
+src/features/metrics/components/ChartLegend.module.css
+  s_fb007f4adbb778::t_1e8a602ff2b5d6 1-48
+src/features/metrics/components/ChartLegend.tsx
+  s_fb007f4adbb778::t_c4fb2d46f826a3 1-90
+src/features/metrics/components/ChartScrubber.module.css
+  s_fb007f4adbb778::t_0e5aa96a6040ad 1-70
+src/features/metrics/components/ChartScrubber.tsx
+  s_fb007f4adbb778::t_c6bb343f9711f8 1-102
+src/features/metrics/components/EvolutionChart.module.css
+  s_fb007f4adbb778::t_e38e6cf27aed6f 1-9
+src/features/metrics/components/EvolutionChart.tsx
+  s_fb007f4adbb778::t_28ceb3b48e2af2 1-46
+src/features/metrics/components/EvolutionSection.module.css
+  s_fb007f4adbb778::t_3fc6da8cc56c6d 1-109
+src/features/metrics/components/EvolutionSection.test.tsx
+  s_fb007f4adbb778::t_1a05c1521ed4ad 1-246
+src/features/metrics/components/EvolutionSection.tsx
+  s_fb007f4adbb778::t_a31e139e434635 1-110
+src/features/metrics/components/EvolutionSkeleton.module.css
+  s_fb007f4adbb778::t_5144b2aa6026f3 1-153
+src/features/metrics/components/EvolutionSkeleton.tsx
+  s_fb007f4adbb778::t_6ff1a4bb2e71b1 1-54
+src/features/metrics/components/MeasureTabs.module.css
+  s_fb007f4adbb778::t_7da5d18e0e7609 1-62
+src/features/metrics/components/MeasureTabs.test.tsx
+  s_fb007f4adbb778::t_7ddb6f2211cc09 1-34
+src/features/metrics/components/MeasureTabs.tsx
+  s_fb007f4adbb778::t_cb9cbbaee246ad 1-63
+src/features/metrics/components/PeriodFigures.module.css
+  s_fb007f4adbb778::t_cd3a93069692a3 1-163
+src/features/metrics/components/PeriodFigures.tsx
+  s_fb007f4adbb778::t_5d67d91768d0fd 1-93
+src/features/metrics/components/SectionFailure.module.css
+  s_fb007f4adbb778::t_c02fa199d2a762 1-50
+src/features/metrics/components/SectionFailure.tsx
+  s_fb007f4adbb778::t_5ad9701de516e2 1-12
+src/features/metrics/components/TrendLine.module.css
+  s_fb007f4adbb778::t_eb62a0a6e62aef 1-97
+src/features/metrics/components/TrendLine.tsx
+  s_fb007f4adbb778::t_709eb104ce2ba0 1-53
+src/features/metrics/components/entrance.module.css
+  s_fb007f4adbb778::t_e622b3759990c4 3-4,16-19,30-31
+src/features/metrics/components/swap.module.css
+  s_fb007f4adbb778::t_2db96621596ddb 1-24
+src/features/metrics/hooks/useElementWidth.ts
+  s_fb007f4adbb778::t_9eb87174edb6d1 1-19
+src/shared/ui/Icon.tsx
+  s_fb007f4adbb778::t_f19b766560e47c 14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "aa99be72df8a3359475ac5641bf00f55ec458b8b",
+  "prompts": {},
+  "sessions": {
+    "s_fb007f4adbb778": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_fb007f4adbb778",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
