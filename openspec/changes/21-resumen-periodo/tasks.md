@@ -64,5 +64,5 @@
 
 - [x] 5.1 Comprobar en el navegador a 390 px y a 1280 px contra las mesas `H65-*` (selector, línea, tarjeta oscura,
   proporción, totales, hoja / diálogo y estados), también con movimiento reducido.
-- [ ] 5.2 `npm run lint && npm run typecheck && npm test && npm run build` en verde y checklist de la definición de
+- [x] 5.2 `npm run lint && npm run typecheck && npm test && npm run build` en verde y checklist de la definición de
   hecho de #21 marcado.
