@@ -1,0 +1,73 @@
+src/features/metrics/components/AverageCard.module.css
+  s_ae3e6054274929::t_6eb469e369d9b5 1-197
+src/features/metrics/components/AverageCard.tsx
+  s_ae3e6054274929::t_a476d8c112203d 1-65
+src/features/metrics/components/DateRangeSheet.module.css
+  s_ae3e6054274929::t_e0f679e8b887fd 1-167
+src/features/metrics/components/DateRangeSheet.tsx
+  s_ae3e6054274929::t_668c295589efcf 1-202
+src/features/metrics/components/MetricsSkeleton.module.css
+  s_ae3e6054274929::t_1aa5c3110fb929 1-102
+src/features/metrics/components/MetricsSkeleton.tsx
+  s_ae3e6054274929::t_23883f82a174e1 1-26
+src/features/metrics/components/PeriodSwitch.module.css
+  s_ae3e6054274929::t_b0f6d7ca868610 1-72
+src/features/metrics/components/PeriodSwitch.test.tsx
+  s_ae3e6054274929::t_255ceb8220d57c 1-68
+src/features/metrics/components/PeriodSwitch.tsx
+  s_ae3e6054274929::t_7c165ade1b6cd5 1-77
+src/features/metrics/components/RangeLine.module.css
+  s_ae3e6054274929::t_9f63ac891cb5ee 1-39
+src/features/metrics/components/RangeLine.tsx
+  s_ae3e6054274929::t_caa2ae7a7eee62 1-25
+src/features/metrics/components/RatioCard.module.css
+  s_ae3e6054274929::t_f959044b3e3548 1-105
+src/features/metrics/components/RatioCard.tsx
+  s_ae3e6054274929::t_bd312e5201f2fd 1-39
+src/features/metrics/components/TotalCards.module.css
+  s_ae3e6054274929::t_9b75eefdadc837 1-97
+src/features/metrics/components/TotalCards.tsx
+  s_ae3e6054274929::t_6c8857922deec6 1-29
+src/features/metrics/components/VerdictPill.module.css
+  s_ae3e6054274929::t_498581e3d68f27 1-11
+src/features/metrics/components/VerdictPill.tsx
+  s_ae3e6054274929::t_497b884b0d9b95 1-13
+src/features/metrics/components/entrance.module.css
+  s_ae3e6054274929::t_74afea98ee3b09 1-36
+src/features/metrics/components/tones.module.css
+  s_ae3e6054274929::t_c17b4158cc98a9 1-14
+src/features/metrics/index.ts
+  s_ae3e6054274929::t_a790e56cd80a40 1-2
+src/features/metrics/model/periods.test.ts
+  s_ae3e6054274929::t_377b5a2f120b20 30
+src/features/metrics/model/rangeDraft.ts
+  s_ae3e6054274929::t_ddc356246b96e6 1-34
+src/features/metrics/model/summaryView.test.ts
+  s_ae3e6054274929::t_1ec0979bc5a8db 27,158-162
+src/features/metrics/model/summaryView.ts
+  s_ae3e6054274929::t_bd13aaaac85aba 13,116
+src/features/metrics/pages/MetricsPage.module.css
+  s_ae3e6054274929::t_504291fd973b50 1-58
+src/features/metrics/pages/MetricsPage.test.tsx
+  s_ae3e6054274929::t_e03ed5b1f6198e 1-320
+src/features/metrics/pages/MetricsPage.tsx
+  s_ae3e6054274929::t_437cc189e57cc3 1-130
+src/shared/ui/Icon.tsx
+  s_ae3e6054274929::t_9f26843a60bd41 6-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "906fb95cae23e9df392e112f33c4133e70f13bc6",
+  "prompts": {},
+  "sessions": {
+    "s_ae3e6054274929": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_ae3e6054274929",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
