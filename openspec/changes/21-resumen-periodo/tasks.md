@@ -1,25 +1,25 @@
 ## 1. Contrato
 
-- [ ] 1.1 Sincronizar el contrato con `npm run api:sync`, con `mic-lessoner` en la rama de reinalx/mic-lessoner#67
+- [x] 1.1 Sincronizar el contrato con `npm run api:sync`, con `mic-lessoner` en la rama de reinalx/mic-lessoner#67
   (`feat/67-resumen-periodo`, o `MIC_LESSONER_DIR` apuntando a ella), y commitear `openapi.yml` y `schema.d.ts`.
   Verificar que `schema.d.ts` incluye `/metrics/summary` con los cinco parámetros obligatorios, `MetricsSummary`,
   `PeriodMetrics`, `MetricsChanges`, `IndicatorChange` y `MetricTrend`, y que `npm run typecheck` pasa.
 
 ## 2. Feature `metrics`: datos y reglas
 
-- [ ] 2.1 `testing/metricsHandlers.ts` (design.md §7), tipado con `schema.d.ts`. Verificar que `npm run typecheck`
+- [x] 2.1 `testing/metricsHandlers.ts` (design.md §7), tipado con `schema.d.ts`. Verificar que `npm run typecheck`
   falla si una respuesta no encaja con el esquema (comprobado en local y revertido).
-- [ ] 2.2 `model/periods.ts` (design.md §2). Verificar con tests unitarios, con hoy = 10 dic 2026 en `Europe/Madrid`:
+- [x] 2.2 `model/periods.ts` (design.md §2). Verificar con tests unitarios, con hoy = 10 dic 2026 en `Europe/Madrid`:
   Mes → 1–10 dic / 1–10 nov; Semana → 7–10 dic / 30 nov – 3 dic; 3 meses → 10 sep – 10 dic / 10 jun – 9 sep; Año →
   1 ene – 10 dic / 1 ene – 10 dic 2025; Mes el 31 mar 2027 → 1–28 feb; Año el 29 feb 2028 → hasta el 28 feb 2027;
   Semana un lunes → un solo día; comparación automática de 1–10 dic → 21–30 nov; `todayIn` a las 23:30 UTC del 9 dic
   da 10 dic en Madrid.
-- [ ] 2.3 `model/rangeLabel.ts` y `model/summaryView.ts` (design.md §3). Verificar con tests unitarios: etiquetas
+- [x] 2.3 `model/rangeLabel.ts` y `model/summaryView.ts` (design.md §3). Verificar con tests unitarios: etiquetas
   «1–10 dic», «30 nov – 3 dic», «1 ene – 10 dic 2025», cruce de año; media «3,5» con «↓ A mejor» y «1,5 menos por clase
   que en 1–10 nov.»; «Igual que en…»; «Sin clases» con su frase; «Sin datos de … para comparar.» sin barra;
   proporción «—» sin mejoras y «· antes 6,7»; tarjetas «↓ 6 · mejor», «↑ 3 · más», «= igual», «sin comparar» y errores
   con `trend` `null` → «↓ 6 · menos» neutro; `isEmpty`.
-- [ ] 2.4 `api/metricsApi.ts` y `hooks/useMetricsSummary.ts` (design.md §4). Verificar con un test de hook + MSW: envía
+- [x] 2.4 `api/metricsApi.ts` y `hooks/useMetricsSummary.ts` (design.md §4). Verificar con un test de hook + MSW: envía
   `from`, `to`, `compareFrom`, `compareTo` y `timeZone` del atajo; mantiene los datos anteriores al cambiar de periodo;
   se vuelve a pedir al invalidar `entries`.
 
