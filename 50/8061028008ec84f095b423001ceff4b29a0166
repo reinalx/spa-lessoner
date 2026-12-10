@@ -1,0 +1,25 @@
+src/features/metrics/model/periods.test.ts
+  s_bb153770f5eae5::t_739f9c038cff84 1-79
+src/features/metrics/model/periods.ts
+  s_bb153770f5eae5::t_864ce44be412df 1-90
+src/features/metrics/model/rangeLabel.test.ts
+  s_bb153770f5eae5::t_c95907f47cad6c 1-20
+src/features/metrics/model/rangeLabel.ts
+  s_bb153770f5eae5::t_6836313cd6030d 1-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "508061028008ec84f095b423001ceff4b29a0166",
+  "prompts": {},
+  "sessions": {
+    "s_bb153770f5eae5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_bb153770f5eae5",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
