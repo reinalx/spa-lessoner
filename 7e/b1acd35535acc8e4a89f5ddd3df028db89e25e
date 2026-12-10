@@ -1,0 +1,21 @@
+src/features/entries/components/AddEntryButton.test.tsx
+  s_f8ff195b5d5276::t_a794da62b59e13 82-97
+src/features/entries/components/AddEntryButton.tsx
+  s_f8ff195b5d5276::t_ae711f5c12e16a 11,19,58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7eb1acd35535acc8e4a89f5ddd3df028db89e25e",
+  "prompts": {},
+  "sessions": {
+    "s_f8ff195b5d5276": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_f8ff195b5d5276",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
