@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { delay, http } from 'msw'
 import { describe, expect, it } from 'vitest'
@@ -62,7 +62,9 @@ describe('LogoutMenuItem (H9-Menu-movil)', () => {
     expect(await screen.findByText('Has cerrado sesión en este dispositivo.')).toBeInTheDocument()
     expect(router.state.location.pathname).toBe('/acceso')
     expect(screen.queryByRole('heading', { name: 'Etiquetas' })).not.toBeInTheDocument()
-    expect(queryClient.getQueryData(['tags'])).toBeUndefined()
+    await waitFor(() => {
+      expect(queryClient.getQueryData(['tags'])).toBeUndefined()
+    })
   })
 
   it('is disabled while it waits for the backend', async () => {

@@ -1,6 +1,6 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { delay, http, HttpResponse } from 'msw'
+import { http, HttpResponse } from 'msw'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { setReducedMotion } from '@/shared/test/matchMedia'
 import { renderWithProviders } from '@/shared/test/render'
@@ -190,10 +190,14 @@ describe('EditEntryButton', () => {
 
     it('shows that it is saving, sends once and does not close', async () => {
       let requests = 0
+      let respond!: () => void
+      const response = new Promise<void>((resolve) => {
+        respond = resolve
+      })
       server.use(
         http.patch('/api/entries/:id', async () => {
           requests++
-          await delay(100)
+          await response
           return HttpResponse.json(explained)
         }),
       )
@@ -208,6 +212,7 @@ describe('EditEntryButton', () => {
       await user.click(screen.getByRole('button', { name: 'Cerrar' }))
 
       expect(sheet()).toBeInTheDocument()
+      respond()
       await waitFor(() => {
         expect(sheet()).not.toBeInTheDocument()
       })

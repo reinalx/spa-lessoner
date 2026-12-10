@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { delay, http, HttpResponse } from 'msw'
+import { http, HttpResponse } from 'msw'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderWithProviders } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
@@ -235,13 +235,17 @@ describe('NewEntrySheet', () => {
 
     it('shows saving and does not send twice while waiting', async () => {
       const { registrations, onRequest } = captureRegistrations()
+      let respond!: () => void
+      const response = new Promise<void>((resolve) => {
+        respond = resolve
+      })
       server.use(
         http.post('/api/entries', async ({ request }) => {
           onRequest({
             body: (await request.json()) as CapturedRegistration['body'],
             headers: request.headers,
           })
-          await delay(50)
+          await response
           return HttpResponse.error()
         }),
       )
@@ -252,6 +256,7 @@ describe('NewEntrySheet', () => {
       expect(submit()).toHaveTextContent('Guardando…')
       await user.type(corrected(), '{Enter}')
       await user.click(submit())
+      respond()
 
       await screen.findByText(OFFLINE)
       expect(registrations).toHaveLength(1)
