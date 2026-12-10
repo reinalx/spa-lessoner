@@ -1,6 +1,7 @@
 .first,
 .second,
-.third {
+.third,
+.fourth {
   animation: enter 300ms var(--ease-out) both;
 }
 
@@ -10,6 +11,10 @@
 
 .third {
   animation-delay: 110ms;
+}
+
+.fourth {
+  animation-delay: 160ms;
 }
 
 @keyframes enter {
@@ -22,7 +27,8 @@
 @media (prefers-reduced-motion: reduce) {
   .first,
   .second,
-  .third {
+  .third,
+  .fourth {
     animation-name: appear;
     animation-delay: 0ms;
     animation-duration: 200ms !important;

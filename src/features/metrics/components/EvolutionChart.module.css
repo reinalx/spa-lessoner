@@ -1,0 +1,9 @@
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.plot {
+  position: relative;
+}

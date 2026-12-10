@@ -1,0 +1,48 @@
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  color: #3f4450;
+  font-size: 13px;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.line {
+  stroke: var(--color-ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.dashed {
+  stroke: var(--color-ink);
+  stroke-width: 2;
+  stroke-dasharray: 5 3;
+}
+
+.open {
+  fill: var(--color-surface);
+  stroke: var(--color-ink);
+  stroke-width: 2;
+}
+
+.stripe {
+  stroke: var(--color-ink-soft);
+  stroke-width: 2.5;
+}
+
+.striped {
+  stroke: var(--color-ink-soft);
+  stroke-width: 1.5;
+}
+
+.gap {
+  fill: none;
+  stroke: #9aa0ac;
+  stroke-width: 1.5;
+  stroke-dasharray: 2 2.5;
+}

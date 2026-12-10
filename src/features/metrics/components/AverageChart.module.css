@@ -1,0 +1,42 @@
+.previous,
+.recent {
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  stroke-linecap: round;
+}
+
+.previous {
+  stroke: #9aa0ac;
+}
+
+.recent {
+  stroke: var(--color-ink);
+}
+
+.line,
+.pending {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.line {
+  stroke-linejoin: round;
+}
+
+.pending {
+  stroke-dasharray: 2 5;
+}
+
+.point {
+  fill: var(--color-ink);
+  stroke: var(--color-surface);
+  stroke-width: 2;
+}
+
+.open {
+  fill: var(--color-surface);
+  stroke: var(--color-ink);
+  stroke-width: 2.5;
+}
