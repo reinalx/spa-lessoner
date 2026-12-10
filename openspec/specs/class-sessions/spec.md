@@ -486,8 +486,8 @@ SHALL sustituir la ruta por la de la clase en curso.
 ### Requirement: Contadores y etiquetas más repetidas
 La pantalla de una clase SHALL mostrar los contadores de errores y mejoras como en la clase en curso, con los valores
 del resumen del servidor («5 errores», «1 mejora»). Si la clase tiene entradas con etiquetas, SHALL mostrar «Etiquetas
-más repetidas» con las del resumen (hasta 3, en su orden): cada una con su chip de color, una barra del color de la
-etiqueta proporcional a la más repetida y su número. Sin etiquetas en la clase, esa sección MUST NOT mostrarse.
+más repetidas» con las del resumen (hasta 3, en su orden): cada una con su chip neutro, una barra gris oscuro, igual
+para todas, proporcional a la más repetida y su número. Sin etiquetas en la clase, esa sección MUST NOT mostrarse.
 
 #### Scenario: Etiquetas más repetidas
 - **WHEN** el resumen trae Gramática con 2, Preposiciones con 1 y Traducción literal con 1

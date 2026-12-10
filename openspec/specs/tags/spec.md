@@ -2,7 +2,7 @@
 
 ## Purpose
 Clasificar entradas con etiquetas desde la SPA de Lessoner: elegirlas con un toque en los formularios, con las más
-usadas primero, y reconocer cada etiqueta por su color allí donde aparezca.
+usadas primero, y reconocerlas por su nombre allí donde aparezcan.
 
 ## Requirements
 

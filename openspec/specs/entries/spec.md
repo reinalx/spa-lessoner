@@ -349,7 +349,7 @@ sus etiquetas, cada una como un chip neutro. Mientras las entradas no tengan tip
 
 ### Requirement: Tabla de entradas
 La SPA SHALL mostrar entradas en escritorio en una tabla con las columnas «Hora», «Tipo», «Lo que dije» (tachado si es
-un error), «Cómo se dice» y «Etiquetas», que muestra un chip con su color por cada etiqueta de la entrada y, si está
+un error), «Cómo se dice» y «Etiquetas», que muestra un chip neutro por cada etiqueta de la entrada y, si está
 pendiente, «Pendiente». Si no cabe, la tabla SHALL desplazarse en horizontal dentro de su caja, sin desplazar la
 página.
 
