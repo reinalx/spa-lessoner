@@ -8,6 +8,7 @@ import styles from './AddEntryButton.module.css'
 
 interface AddEntryButtonProps {
   variant?: 'floating' | 'inline'
+  label?: string
   renderClassField?: ClassFieldSlot
   onSaved?: (entry: Entry) => void
   prepareClass?: PrepareClass
@@ -15,6 +16,7 @@ interface AddEntryButtonProps {
 
 export function AddEntryButton({
   variant = 'floating',
+  label = 'Añadir entrada',
   renderClassField,
   onSaved,
   prepareClass,
@@ -53,7 +55,7 @@ export function AddEntryButton({
         </button>
       ) : (
         <button type="button" className={styles.inline} onClick={openSheet}>
-          Añadir entrada
+          {label}
         </button>
       )}
       <NewEntrySheet
