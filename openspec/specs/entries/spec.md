@@ -1668,7 +1668,7 @@ Cada chip salvo «Pendientes» SHALL abrir un desplegable de 300 px cuyo cambio 
 - **THEN** el chip dice «Periodo · 1 oct – 31 oct» y el listado muestra solo esos días
 
 #### Scenario: Los chips no se mueven
-- **WHEN** se activa el primer filtro y aparecen «N entradas» y «Quitar filtros»
+- **WHEN** se activa «Pendientes» como primer filtro y aparecen «N entradas» y «Quitar filtros»
 - **THEN** ningún chip cambia de posición
 
 ### Requirement: Valor de cada filtro activo
