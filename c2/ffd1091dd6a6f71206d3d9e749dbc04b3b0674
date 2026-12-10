@@ -1,0 +1,33 @@
+src/app/layout/AppLayout.test.tsx
+  s_9da0adcd7808a9::t_f6cdc5f63a4361 18
+src/app/metricsEvolution.test.tsx
+  s_9da0adcd7808a9::t_5bfea1d8caf7a1 1-128
+src/app/periodMetrics.test.tsx
+  s_9da0adcd7808a9::t_8207cd00f121df 27
+src/features/entries/hooks/useOpenEntriesInPeriod.test.tsx
+  s_9da0adcd7808a9::t_dca153040f7941 1-47
+src/features/entries/hooks/useOpenEntriesInPeriod.ts
+  s_9da0adcd7808a9::t_0db10ecabcfadf 1-15
+src/features/entries/index.ts
+  s_9da0adcd7808a9::t_9d0580e31241a0 22
+src/features/metrics/pages/MetricsPage.test.tsx
+  s_9da0adcd7808a9::t_4b9960d3334d84 27-31
+src/features/metrics/pages/MetricsPage.tsx
+  s_9da0adcd7808a9::t_2ab852fdac44b4 3,7,13,15,25-31,77-82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c2ffd1091dd6a6f71206d3d9e749dbc04b3b0674",
+  "prompts": {},
+  "sessions": {
+    "s_9da0adcd7808a9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_9da0adcd7808a9",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
