@@ -22,7 +22,7 @@ export function DateRangeSheet({ open, today, initial, onClose, onApply }: DateR
     setWasOpen(open)
     if (open) setDraft(initial)
   }
-  const { period, comparison, edited, ready, differentLength } = reviewDraft(draft)
+  const { period, comparison, edited, ready, differentLength } = reviewDraft(draft, today)
   const longest = Math.max(period.days, comparison.days, 1)
 
   const apply = (
@@ -172,11 +172,10 @@ function RangeFields({
               value={range[field]}
               min={EARLIEST_DAY}
               max={today}
-              aria-invalid={(reversed && field === 'from') || undefined}
+              aria-invalid={(reversed && field === 'from') || range[field] > today || undefined}
               aria-describedby={reversed && field === 'from' ? errorId : undefined}
               onChange={(event) => {
-                const { value } = event.target
-                if (value <= today) onChange({ ...range, [field]: value })
+                onChange({ ...range, [field]: event.target.value })
               }}
             />
           </label>

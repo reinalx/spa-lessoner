@@ -229,12 +229,19 @@ describe('choosing the dates', () => {
     )
   })
 
-  it('does not accept days after today', async () => {
+  it('does not apply a day after today, and keeps what is being typed', async () => {
     const { group } = await openDates()
+    const to = group('Periodo').getByLabelText('Hasta')
 
-    write(group('Periodo').getByLabelText('Hasta'), '2026-12-11')
+    write(to, '2026-12-25')
 
-    expect(group('Periodo').getByLabelText('Hasta')).toHaveValue('2026-12-10')
+    expect(to).toHaveValue('2026-12-25')
+    expect(to).toHaveAttribute('aria-invalid', 'true')
+    expect(apply()).toBeDisabled()
+
+    write(to, '2026-11-25')
+
+    expect(to).not.toHaveAttribute('aria-invalid')
   })
 
   it('waits for the whole year to be typed', async () => {
