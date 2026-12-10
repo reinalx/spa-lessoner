@@ -79,3 +79,19 @@ describe('AddEntryButton shortcut', () => {
     expect(button().querySelector('kbd')).toBeNull()
   })
 })
+
+describe('AddEntryButton inline', () => {
+  it('says «Añadir entrada» unless it is given another label', () => {
+    renderWithProviders(<AddEntryButton variant="inline" />)
+
+    expect(screen.getByRole('button', { name: 'Añadir entrada' })).toBeInTheDocument()
+  })
+
+  it('shows the label it is given', async () => {
+    renderWithProviders(<AddEntryButton variant="inline" label="Registrar un error" />)
+
+    await userEvent.click(screen.getByRole('button', { name: 'Registrar un error' }))
+
+    expect(screen.getByRole('dialog', { name: 'Nueva entrada' })).toBeInTheDocument()
+  })
+})

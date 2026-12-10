@@ -3,6 +3,8 @@ const PATHS = {
   entries: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
   classes: 'M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z',
   metrics: 'M3 20h18M6 16v-5M11 16V6M16 16v-8M21 16v-3',
+  calendar: 'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4',
+  warning: 'M12 3l9.5 17h-19zM12 10v4M12 17h.01',
   tag: 'M3 12V3h9l9 9-9 9zM7.5 7.5h.01',
   search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.35-4.35',
   filter: 'M3 5h18l-7 8v6l-4 2v-8z',

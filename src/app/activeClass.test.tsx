@@ -97,7 +97,7 @@ describe('the class in progress inside the app', () => {
         return HttpResponse.json(saved, { status: 201 })
       }),
     )
-    const { router } = renderRoutes(routes, '/metricas')
+    const { router } = renderRoutes(routes, '/')
     await screen.findByText('4 errores · 0 mejoras')
     await userEvent.click(screen.getByRole('button', { name: 'Nueva entrada' }))
     await userEvent.type(screen.getByLabelText('Lo que dije'), 'Everybody were happy.')

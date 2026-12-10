@@ -345,6 +345,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/metrics/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Compare the indicators of two periods
+         * @description Indicators of the authenticated owner in a period and in the period it is compared with. The client sends both ranges. Days are calendar days in timeZone, both ends included, and may overlap or lie in the future.
+         */
+        get: operations["getMetricsSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -636,6 +656,84 @@ export interface components {
             /** Format: int32 */
             classCount: number;
         };
+        MetricsSummary: {
+            period: components["schemas"]["DateRange"];
+            comparisonPeriod: components["schemas"]["DateRange"];
+            /** @description Whether both ranges last the same number of days */
+            sameLength: boolean;
+            current: components["schemas"]["PeriodMetrics"];
+            /** @description Indicators of the comparison period, or null when it has neither entries nor finished classes */
+            previous: components["schemas"]["PeriodMetrics"] | null;
+            /** @description Variation of every indicator, or null when previous is null */
+            changes: components["schemas"]["MetricsChanges"] | null;
+        };
+        DateRange: {
+            /**
+             * Format: date
+             * @description First day of the range
+             */
+            from: string;
+            /**
+             * Format: date
+             * @description Last day of the range, included
+             */
+            to: string;
+            /**
+             * Format: int32
+             * @description Calendar days of the range, both ends included
+             */
+            days: number;
+        };
+        PeriodMetrics: {
+            /**
+             * Format: int32
+             * @description Entries of type ERROR that happened in the range, in a finished class, in the class in progress or in none. Deleted entries do not count.
+             */
+            errors: number;
+            /**
+             * Format: int32
+             * @description Entries of type IMPROVEMENT that happened in the range, counted like errors
+             */
+            improvements: number;
+            /**
+             * Format: int32
+             * @description Finished classes that started in the range. The class in progress does not count.
+             */
+            classes: number;
+            /**
+             * @description Errors of those finished classes divided by classes, rounded half up to one decimal. Null when classes is 0.
+             * @example 3.5
+             */
+            errorsPerClass: number | null;
+            /**
+             * @description errors divided by improvements, rounded half up to one decimal. Null when improvements is 0.
+             * @example 2.3
+             */
+            errorsPerImprovement: number | null;
+        };
+        MetricsChanges: {
+            /** @description Null when errorsPerClass is null in either period. Fewer is better. */
+            errorsPerClass: components["schemas"]["IndicatorChange"] | null;
+            /** @description Null when errorsPerImprovement is null in either period. Fewer is better. */
+            errorsPerImprovement: components["schemas"]["IndicatorChange"] | null;
+            /** @description Fewer is better. Its trend is null when the ranges do not last the same. */
+            errors: components["schemas"]["IndicatorChange"];
+            /** @description Not judged, so its trend is always null */
+            improvements: components["schemas"]["IndicatorChange"];
+            /** @description Not judged, so its trend is always null */
+            classes: components["schemas"]["IndicatorChange"];
+        };
+        IndicatorChange: {
+            /**
+             * @description Value of the period minus value of the comparison period. Averages and ratios are subtracted after rounding.
+             * @example -1.5
+             */
+            difference: number;
+            /** @description Whether the indicator went better or worse, or null when it is not judged */
+            trend: (string & components["schemas"]["MetricTrend"]) | null;
+        };
+        /** @enum {string} */
+        MetricTrend: "BETTER" | "WORSE" | "SAME";
         /**
          * @description ERROR when what was said was wrong; IMPROVEMENT when it was correct but could sound more natural. Both have the same fields and rules.
          * @enum {string}
@@ -1505,6 +1603,40 @@ export interface operations {
             400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    getMetricsSummary: {
+        parameters: {
+            query: {
+                /** @description First day of the period */
+                from: string;
+                /** @description Last day of the period, not earlier than from */
+                to: string;
+                /** @description First day of the comparison period */
+                compareFrom: string;
+                /** @description Last day of the comparison period, not earlier than compareFrom */
+                compareTo: string;
+                /** @description IANA region time zone of the client. Days are computed with it. */
+                timeZone: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The indicators of both periods and how they changed */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MetricsSummary"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
             500: components["responses"]["InternalServerError"];
         };
     };

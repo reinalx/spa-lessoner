@@ -5,7 +5,7 @@ export interface RouteHandle {
   title: string
   headerAction?: ReactNode
   renderHeader?: (header: ReactNode) => ReactNode
-  ownHeader?: boolean
+  ownHeader?: boolean | 'desktop'
   sessionIndicator?: 'desktop'
   mobileChrome?: 'hidden'
   floatingEntryAction?: 'hidden'
@@ -26,8 +26,11 @@ export function useHeaderRenderer(): ((header: ReactNode) => ReactNode) | undefi
   return handles.findLast((handle) => handle?.renderHeader !== undefined)?.renderHeader
 }
 
-export function useOwnHeader(): boolean {
-  return useMatches().some((match) => (match.handle as RouteHandle | undefined)?.ownHeader === true)
+export function useOwnHeader(desktop: boolean): boolean {
+  return useMatches().some((match) => {
+    const ownHeader = (match.handle as RouteHandle | undefined)?.ownHeader
+    return ownHeader === true || (ownHeader === 'desktop' && desktop)
+  })
 }
 
 export function useDesktopOnlySessionIndicator(): boolean {

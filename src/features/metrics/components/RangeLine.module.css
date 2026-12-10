@@ -1,0 +1,39 @@
+.line {
+  margin: 0;
+  font-size: 15px;
+}
+
+.comparison {
+  color: var(--color-ink-soft);
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-1);
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--motion-press) var(--ease-out);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button svg {
+  flex: none;
+}
+
+.dates {
+  flex: 1;
+}
+
+.change {
+  color: var(--color-improvement);
+  font-weight: 700;
+}
