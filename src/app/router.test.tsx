@@ -1,4 +1,4 @@
-import { act, screen } from '@testing-library/react'
+import { act, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Children, isValidElement, type ReactElement, type ReactNode } from 'react'
 import type { RouteObject } from 'react-router'
@@ -38,7 +38,9 @@ describe('routes', () => {
 
     expect(await screen.findByText('Has cerrado sesión en este dispositivo.')).toBeInTheDocument()
     expect(router.state.location.pathname).toBe('/acceso')
-    expect(queryClient.getQueryData(['tags'])).toBeUndefined()
+    await waitFor(() => {
+      expect(queryClient.getQueryData(['tags'])).toBeUndefined()
+    })
 
     await act(() => router.navigate(-1))
 

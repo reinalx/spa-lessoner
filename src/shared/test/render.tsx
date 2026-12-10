@@ -33,6 +33,10 @@ function renderWithClient(
 
 export function renderRoutes(routes: RouteObject[], path: string, options: RenderOptions = {}) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
-  const { queryClient } = renderWithClient(<RouterProvider router={router} />, options)
+  // As a transition, a navigation can render after the toast raised with it, and tests turn flaky.
+  const { queryClient } = renderWithClient(
+    <RouterProvider router={router} useTransitions={false} />,
+    options,
+  )
   return { router, queryClient }
 }

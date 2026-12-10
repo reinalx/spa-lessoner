@@ -1,4 +1,4 @@
-import { act, screen } from '@testing-library/react'
+import { act, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { delay, http } from 'msw'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -96,7 +96,9 @@ describe('LoginPage', () => {
       renderRoutes(routes, '/acceso', { queryClient })
       await screen.findByRole('heading', { name: 'Entra en tu cuaderno' })
 
-      expect(queryClient.getQueryData(['entries'])).toBeUndefined()
+      await waitFor(() => {
+        expect(queryClient.getQueryData(['entries'])).toBeUndefined()
+      })
       expect(queryClient.getQueryData(sessionQueryKey)).toEqual({ status: 'anonymous' })
     })
   })
