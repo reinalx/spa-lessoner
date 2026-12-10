@@ -1,0 +1,31 @@
+openspec/changes/21-resumen-periodo/tasks.md
+  s_9eaafcdc6f74b3::t_7c6b9ba3ebae16 3,10,12,17,22
+src/features/metrics/api/metricsApi.ts
+  s_9eaafcdc6f74b3::t_edb8d641a1f59a 1-11
+src/features/metrics/hooks/useMetricsSummary.test.tsx
+  s_9eaafcdc6f74b3::t_fbdef624cfdeab 1-89
+src/features/metrics/hooks/useMetricsSummary.ts
+  s_9eaafcdc6f74b3::t_221e15dafe2e1a 1-24
+src/features/metrics/model/summaryView.test.ts
+  s_9eaafcdc6f74b3::t_b63c2821ff6105 1-165
+src/features/metrics/model/summaryView.ts
+  s_9eaafcdc6f74b3::t_68acfb3bd87c1d 1-158
+src/features/metrics/testing/metricsHandlers.ts
+  s_9eaafcdc6f74b3::t_a7e12cfe3f316c 1-118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fec8c3cee751cdc0791b7114717bc1294f85562c",
+  "prompts": {},
+  "sessions": {
+    "s_9eaafcdc6f74b3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_9eaafcdc6f74b3",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
