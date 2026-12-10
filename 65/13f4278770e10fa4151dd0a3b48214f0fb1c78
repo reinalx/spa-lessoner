@@ -1,0 +1,19 @@
+openspec/changes/21-resumen-periodo/tasks.md
+  s_b7ef3883a8707d::t_dac7c718c6b0e6 65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6513f4278770e10fa4151dd0a3b48214f0fb1c78",
+  "prompts": {},
+  "sessions": {
+    "s_b7ef3883a8707d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_b7ef3883a8707d",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
