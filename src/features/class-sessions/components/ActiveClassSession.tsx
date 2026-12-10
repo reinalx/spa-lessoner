@@ -7,7 +7,12 @@ import { ForgottenClassBanner } from './ForgottenClassBanner'
 
 const REFRESH_INTERVAL = 30_000
 
-export function ActiveClassSession({ session }: { session: ClassSession }) {
+interface ActiveClassSessionProps {
+  session: ClassSession
+  detail?: string
+}
+
+export function ActiveClassSession({ session, detail }: ActiveClassSessionProps) {
   const now = useNow(REFRESH_INTERVAL)
   const [confirmedAt, setConfirmedAt] = useState(() => readStillInClass(session.id))
 
@@ -24,5 +29,5 @@ export function ActiveClassSession({ session }: { session: ClassSession }) {
       />
     )
   }
-  return <ActiveClassBanner session={session} now={now} />
+  return <ActiveClassBanner session={session} now={now} detail={detail} />
 }

@@ -10,11 +10,10 @@ import styles from './ClassSessionIndicator.module.css'
 interface ActiveClassBannerProps {
   session: ClassSession
   now: number
+  detail?: string
 }
 
-export function ActiveClassBanner({ session, now }: ActiveClassBannerProps) {
-  const { data, isError } = useClassSessionEntries(session.id)
-
+export function ActiveClassBanner({ session, now, detail }: ActiveClassBannerProps) {
   return (
     <Link to={ACTIVE_CLASS_SESSION_PATH} className={cx(styles.band, styles.active)}>
       <span className={styles.liveDot} aria-hidden="true" />
@@ -22,11 +21,10 @@ export function ActiveClassBanner({ session, now }: ActiveClassBannerProps) {
         <span className={styles.headline}>
           {`Clase en curso · ${formatElapsed(session.startedAt, now)}`}
         </span>
-        {!isError && (
-          <span className={styles.counts}>
-            {data &&
-              `${countLabel(data.errorCount, 'error')} · ${countLabel(data.improvementCount, 'improvement')}`}
-          </span>
+        {detail === undefined ? (
+          <ClassCounts sessionId={session.id} />
+        ) : (
+          <span className={styles.counts}>{detail}</span>
         )}
       </span>
       <span className={styles.link}>
@@ -34,5 +32,18 @@ export function ActiveClassBanner({ session, now }: ActiveClassBannerProps) {
         <Icon name="chevron" size={18} />
       </span>
     </Link>
+  )
+}
+
+function ClassCounts({ sessionId }: { sessionId: string }) {
+  const { data, isError } = useClassSessionEntries(sessionId)
+
+  if (isError) return null
+
+  return (
+    <span className={styles.counts}>
+      {data &&
+        `${countLabel(data.errorCount, 'error')} · ${countLabel(data.improvementCount, 'improvement')}`}
+    </span>
   )
 }
