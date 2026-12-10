@@ -27,9 +27,12 @@ foco a «Lo que dije».
 - **THEN** el formulario se cierra y se sigue en la misma pantalla
 
 ### Requirement: Campos de la entrada
-El formulario SHALL tener «Lo que dije» y «Cómo se dice», obligatorias, y «Explicación», opcional. La explicación SHALL
-empezar plegada tras la acción «Añadir explicación», que la despliega y lleva el foco a ella. Los campos de las frases
-SHALL indicar que el texto está en inglés y MUST NOT corregir ni completar automáticamente lo escrito.
+El formulario SHALL tener «Lo que dije» y «Cómo se dice», obligatorias, y «Explicación», opcional. «Lo que dije» y
+«Cómo se dice» SHALL ser los primeros campos del formulario, uno debajo del otro y a todo el ancho, con la tipografía
+de las frases. SHALL crecer en alto con el texto, de una a cuatro líneas; a partir de la cuarta, SHALL desplazarse por
+dentro, de modo que una frase larga se lea entera mientras se escribe. La explicación SHALL empezar plegada tras la
+acción «Añadir explicación», que la despliega y lleva el foco a ella. Los campos de las frases SHALL indicar que el
+texto está en inglés y MUST NOT corregir ni completar automáticamente lo escrito.
 
 #### Scenario: Formulario recién abierto
 - **WHEN** se abre el formulario
@@ -44,9 +47,20 @@ SHALL indicar que el texto está en inglés y MUST NOT corregir ni completar aut
 - **THEN** «Lo que dije» y «Cómo se dice» tienen `lang="en"`, `autocorrect="off"`, `spellcheck="false"` y
   `autocomplete="off"`
 
+#### Scenario: Frase larga
+- **WHEN** en «Lo que dije» se escribe «Yesterday I have went to the supermarket with my sister because we needed buy
+  some things for the dinner» a 390 px
+- **THEN** el campo crece hasta mostrar la frase entera, sin cortar el principio
+
+#### Scenario: Más de cuatro líneas
+- **WHEN** la frase ocupa seis líneas del ancho del campo
+- **THEN** el campo se queda en cuatro líneas y se desplaza por dentro
+
 ### Requirement: Guardar desde el teclado
 Intro (o la tecla de acción del teclado del móvil) en «Lo que dije» SHALL llevar el foco a «Cómo se dice», e Intro en
 «Cómo se dice» SHALL guardar la entrada, sin cerrar el teclado ni desplazarse. El botón «Guardar» SHALL hacer lo mismo.
+Las frases MUST NOT tener saltos de línea: Intro nunca los escribe en ellas, y al pegar un texto con saltos de línea,
+cada salto (con los espacios de alrededor) SHALL convertirse en un solo espacio.
 
 #### Scenario: Pasar a la forma correcta
 - **WHEN** se escribe en «Lo que dije» y se pulsa Intro
@@ -55,6 +69,10 @@ Intro (o la tecla de acción del teclado del móvil) en «Lo que dije» SHALL ll
 #### Scenario: Guardar con Intro
 - **WHEN** con las dos frases escritas se pulsa Intro en «Cómo se dice»
 - **THEN** se envía `POST /api/entries`
+
+#### Scenario: Pegar con saltos de línea
+- **WHEN** se pega en «Lo que dije» «She explained me⏎the problem»
+- **THEN** el campo contiene «She explained me the problem», en una sola línea lógica
 
 ### Requirement: Campos obligatorios sin perder lo escrito
 Si al guardar «Lo que dije» o «Cómo se dice» están vacías o solo tienen espacios, la SPA SHALL marcar cada campo que
@@ -198,8 +216,9 @@ misma ruta, los mismos parámetros de búsqueda (los filtros y la búsqueda acti
 Con teclado físico, la tecla N, sin Ctrl, Cmd ni Alt, SHALL abrir el formulario «Nueva entrada» igual que el botón, sin
 cambiar de pantalla y sin escribir la letra en ningún campo. El atajo MUST NOT actuar si el foco está en un campo
 editable (texto, área de texto, desplegable o contenido editable), si hay un diálogo, una hoja o un menú abiertos, o si
-la tecla se mantiene pulsada. En escritorio, «Nueva entrada» SHALL mostrar la tecla «N», y el atajo SHALL anunciarse a
-los lectores de pantalla sin cambiar el nombre accesible del botón.
+la tecla se mantiene pulsada. En escritorio, el tooltip de «Nueva entrada» SHALL decir «Nueva entrada (N)» y la tecla
+MUST NOT dibujarse en el botón; el atajo SHALL anunciarse a los lectores de pantalla sin cambiar el nombre accesible del
+botón.
 
 #### Scenario: Abrir con N
 - **WHEN** en `/metricas`, sin el foco en ningún campo, se pulsa N
@@ -220,7 +239,8 @@ los lectores de pantalla sin cambiar el nombre accesible del botón.
 
 #### Scenario: Se anuncia el atajo
 - **WHEN** se muestra el acceso «Nueva entrada»
-- **THEN** su nombre accesible es «Nueva entrada», anuncia el atajo N y en escritorio se ve la tecla «N»
+- **THEN** su nombre accesible es «Nueva entrada», anuncia el atajo N y en escritorio su tooltip dice «Nueva entrada
+  (N)», sin ninguna tecla dibujada en el botón
 
 ### Requirement: Refrescar lo que se ve al guardar una entrada
 Cuando `POST /api/entries` responde `201` o `200`, se haya guardado desde el acceso de cualquier pantalla o desde otro
@@ -276,16 +296,18 @@ nada se vuelve a pedir.
 
 ### Requirement: Nueva entrada con una clase en curso
 Mientras haya una clase en curso, el formulario «Nueva entrada» de la hoja (o del diálogo de escritorio) SHALL
-mostrar arriba, desde cualquier pantalla, el campo «Clase» fijo: el nombre de la clase en curso, el distintivo «En
-curso» y un candado con la etiqueta accesible «No se puede cambiar mientras la clase esté en curso», sin opción de
-cambiarla, y debajo el texto «Mientras la clase esté en curso, lo que apuntes se guarda en ella.». La SPA MUST NOT
-enviar la clase en la petición: la asigna el servidor. Si el servidor devuelve la entrada asociada a una clase, el
-aviso de guardado SHALL ser «Guardada en la clase. Ya puedes apuntar la siguiente.»; si la devuelve sin clase, el de
-siempre, «Guardada. Ya puedes apuntar la siguiente.». Sin clase en curso, el formulario no muestra el campo «Clase».
+mostrar, bajo las frases y el selector de tipo y desde cualquier pantalla, el campo «Clase» fijo: el nombre de la clase
+en curso, el distintivo «En curso» y un candado con la etiqueta accesible «No se puede cambiar mientras la clase esté en
+curso», sin opción de cambiarla, y debajo el texto «Mientras la clase esté en curso, lo que apuntes se guarda en
+ella.». La SPA MUST NOT enviar la clase en la petición: la asigna el servidor. Si el servidor devuelve la entrada
+asociada a una clase, el aviso de guardado SHALL ser «Guardada en la clase. Ya puedes apuntar la siguiente.»; si la
+devuelve sin clase, el de siempre, «Guardada. Ya puedes apuntar la siguiente.». Sin clase en curso, el formulario no
+muestra el campo «Clase».
 
 #### Scenario: Hoja con clase en curso
 - **WHEN** hay en curso «Clase con Sarah» y en «Registros» se pulsa «Añadir»
-- **THEN** la hoja «Nueva entrada» muestra «Clase», «Clase con Sarah», «En curso» y el candado, sin «Cambiar»
+- **THEN** la hoja «Nueva entrada» muestra, bajo las frases y el selector, «Clase», «Clase con Sarah», «En curso» y el
+  candado, sin «Cambiar»
 - **AND** debajo dice «Mientras la clase esté en curso, lo que apuntes se guarda en ella.»
 
 #### Scenario: Guardada en la clase
@@ -303,15 +325,16 @@ siempre, «Guardada. Ya puedes apuntar la siguiente.». Sin clase en curso, el f
 
 ### Requirement: Tarjeta de entrada
 La SPA SHALL mostrar una entrada en móvil con la tarjeta del sistema base: arriba, el distintivo del tipo («Error» en
-naranja o «Mejora» en azul), «Pendiente» si le faltan datos y la hora (`HH:MM`, hora local de `occurredAt`); después,
-lo que se dijo, tachado y en naranja si es un error o en gris si es una mejora; la forma correcta, con el fragmento
-que cambia resaltado con el marcador amarillo; la explicación, si la tiene, y al pie sus etiquetas, cada una como un
-chip con su color. Mientras las entradas no tengan tipo, toda entrada SHALL mostrarse como «Error».
+naranja o «Mejora» en azul), un punto ámbar con el nombre accesible «Pendiente» si le faltan datos y la hora (`HH:MM`,
+hora local de `occurredAt`); después, lo que se dijo, tachado y en naranja si es un error o en gris si es una mejora; la
+forma correcta, con el fragmento que cambia resaltado con el marcador amarillo; la explicación, si la tiene, y al pie
+sus etiquetas, cada una como un chip neutro. Mientras las entradas no tengan tipo, toda entrada SHALL mostrarse como
+«Error».
 
 #### Scenario: Error con fragmento corregido
 - **WHEN** se muestra la entrada «She explained me the problem.» → «She explained the problem to me.», sin explicación,
   apuntada a las 18:35
-- **THEN** la tarjeta muestra «Error», «Pendiente» y «18:35»
+- **THEN** la tarjeta muestra «Error», el punto ámbar «Pendiente» y «18:35»
 - **AND** «She explained me the problem.» se ve tachada y en «She explained the problem to me.» se resalta «the
   problem to me»
 
@@ -321,7 +344,8 @@ chip con su color. Mientras las entradas no tengan tipo, toda entrada SHALL most
 
 #### Scenario: Con explicación y etiquetas
 - **WHEN** la entrada tiene la explicación «Age goes with the verb to be» y la etiqueta Gramática
-- **THEN** la tarjeta muestra la explicación bajo la forma correcta, el chip «Gramática» al pie y no lleva «Pendiente»
+- **THEN** la tarjeta muestra la explicación bajo la forma correcta, el chip neutro «Gramática» al pie y no lleva el
+  punto de pendiente
 
 ### Requirement: Tabla de entradas
 La SPA SHALL mostrar entradas en escritorio en una tabla con las columnas «Hora», «Tipo», «Lo que dije» (tachado si es
@@ -338,10 +362,10 @@ página.
 ### Requirement: Formulario fijo de entrada
 La SPA SHALL ofrecer, para pantallas de escritorio que lo necesiten, un formulario de entrada fijo en la página con el
 mismo comportamiento que la hoja «Nueva entrada» (campos, etiquetas, teclado, validación, envío, reintento sin duplicar
-y borrador), con «Lo que dije» y «Cómo se dice» uno junto al otro, «Añadir explicación y etiquetas», que despliega la
-explicación y el selector de etiquetas, «Guardar» con la indicación de la tecla Enter y una pista que pone la pantalla
-que lo usa. Su borrador sin guardar SHALL guardarse aparte del de la hoja, para que lo escrito en uno no aparezca en el
-otro.
+y borrador), con «Lo que dije» y «Cómo se dice» uno debajo del otro, «Añadir explicación y etiquetas», que despliega la
+explicación y el selector de etiquetas, «Guardar» (con la tecla Enter indicada en su tooltip, «Guardar (Enter)», y no
+dibujada en el botón) y una pista que pone la pantalla que lo usa. Su borrador sin guardar SHALL guardarse aparte del de
+la hoja, para que lo escrito en uno no aparezca en el otro.
 
 #### Scenario: Teclado
 - **WHEN** en el formulario fijo se pulsa Enter en «Lo que dije» y después en «Cómo se dice»
@@ -585,10 +609,10 @@ tratándose como una entrada que ya no existe.
 - **THEN** la hoja «Editar entrada» sigue abierta, con lo editado y el aviso
 
 ### Requirement: Campo «Clase» al registrar sin clase en curso
-Sin una clase en curso, el formulario «Nueva entrada» SHALL mostrar arriba el campo «Clase» con «Sin clase» y el
-botón «Cambiar». Al guardar con «Sin clase», la SPA SHALL enviar `POST /api/entries` sin `classSession`. Al guardar
-con una clase elegida, SHALL enviar `classSession: { id }` con el `id` de esa clase. La clase elegida SHALL mantenerse
-tras guardar mientras la hoja siga abierta, y SHALL volver a «Sin clase» al cerrarla.
+Sin una clase en curso, el formulario «Nueva entrada» SHALL mostrar, bajo las frases y el selector de tipo, el campo
+«Clase» con «Sin clase» y el botón «Cambiar». Al guardar con «Sin clase», la SPA SHALL enviar `POST /api/entries` sin
+`classSession`. Al guardar con una clase elegida, SHALL enviar `classSession: { id }` con el `id` de esa clase. La
+clase elegida SHALL mantenerse tras guardar mientras la hoja siga abierta, y SHALL volver a «Sin clase» al cerrarla.
 
 #### Scenario: Por defecto, sin clase
 - **WHEN** no hay clase en curso y se abre «Nueva entrada»
@@ -732,26 +756,26 @@ la más antigua. La pantalla MUST NOT ofrecer ninguna forma de cambiar el orden.
 
 ### Requirement: Registros en el móvil
 Por debajo de 900 px de ancho, la SPA SHALL mostrar las entradas como tarjetas agrupadas por día (en la zona horaria del
-dispositivo), cada grupo con una cabecera en mayúsculas: «Hoy», «Ayer» o el día con el formato «Vie 3 oct». Cada
+dispositivo), cada grupo con una cabecera en caja normal: «Hoy», «Ayer» o el día con el formato «Vie 3 oct». Cada
 tarjeta SHALL mostrar, en este orden:
-- arriba a la izquierda, el distintivo «Error» (naranja) o «Mejora» (azul); arriba a la derecha, el distintivo
-  amarillo «Pendiente» si la entrada está pendiente, la hora (`HH:MM`) y el botón «Opciones de la entrada» (⋮);
+- arriba a la izquierda, el distintivo «Error» (naranja) o «Mejora» (azul); arriba a la derecha, el punto ámbar
+  «Pendiente» si la entrada está pendiente, la hora (`HH:MM`) y el botón «Opciones de la entrada» (⋮);
 - lo que se dijo, tachado en naranja si es un error o en gris sin tachar si es una mejora;
 - la forma correcta, con el fragmento que cambia resaltado en amarillo;
 - la explicación en gris, cortada con «…» a partir de la segunda línea, solo si la tiene;
-- las etiquetas como chips de su color, solo si tiene alguna.
+- las etiquetas como chips neutros, solo si tiene alguna.
 
 Las tarjetas MUST NOT provocar desplazamiento horizontal a 390 px. En el encabezado SHALL verse el botón «Buscar» (lupa)
 junto a «Más opciones». Mientras las entradas no tengan tipo, toda entrada SHALL mostrarse como «Error».
 
 #### Scenario: Agrupación por días
 - **WHEN** hay tres entradas de hoy, una de ayer y una del viernes 3 de octubre
-- **THEN** se ven los grupos «HOY» con tres tarjetas, «AYER» con una y «VIE 3 OCT» con una, en ese orden
+- **THEN** se ven los grupos «Hoy» con tres tarjetas, «Ayer» con una y «Vie 3 oct» con una, en ese orden
 
 #### Scenario: Entrada pendiente sin explicación ni etiquetas
 - **WHEN** la entrada «Everybody were happy.» → «Everybody was happy.» de las 18:43 no tiene explicación ni etiquetas
-- **THEN** su tarjeta muestra «Error», «Pendiente» y «18:43», «Everybody were happy.» tachada, «was» resaltada, y
-  ninguna línea de explicación ni de etiquetas
+- **THEN** su tarjeta muestra «Error», el punto ámbar «Pendiente» y «18:43», «Everybody were happy.» tachada, «was»
+  resaltada, y ninguna línea de explicación ni de etiquetas
 
 #### Scenario: Explicación larga
 - **WHEN** la explicación ocupa más de dos líneas del ancho de la tarjeta
@@ -822,12 +846,19 @@ Al navegar a `/entradas/<id>` desde «Registros» (tocando una tarjeta o haciend
 el detalle de esa entrada sin desmontar el listado:
 - por debajo de 900 px, como una hoja inferior sobre «Registros», con velo oscuro, asa y su borde superior a 48 px del
   borde de la pantalla; la hoja SHALL cerrarse con ✕ («Cerrar») o deslizándola hacia abajo;
-- desde 900 px, como un panel de 440 px pegado al borde derecho, sin velo, de forma que la tabla siga visible y se
-  pueda usar; la fila de la entrada abierta SHALL resaltarse con fondo amarillo claro; un clic en otra fila SHALL
-  cambiar el panel a esa entrada; `Esc` y ✕ («Cerrar (Esc)») SHALL cerrarlo.
+- desde 1200 px, en vista dividida: el detalle SHALL ocupar una columna de 420 px a la derecha del listado, sin velo, y
+  la tabla SHALL estrecharse a tres columnas («Fecha», con el tipo y la marca de pendiente debajo; «Lo que dije»; y
+  «Cómo se dice»), sin quedar tapada por el panel; la fila de la entrada abierta SHALL resaltarse con fondo amarillo
+  claro; un clic en otra fila SHALL cambiar el panel a esa entrada;
+- entre 900 y 1199 px, como un panel de 420 px pegado al borde derecho, encima de la tabla y con un velo que la
+  atenúa; un clic en el velo SHALL cerrarlo.
 
-El detalle se anuncia como diálogo «Detalle de la entrada» (modal en móvil, no modal en escritorio). Cerrarlo SHALL
-dejar la URL en `/`, con las entradas cargadas y la posición del listado como estaban. Volver atrás SHALL cerrarlo.
+En escritorio, el panel SHALL entrar desde la derecha con un fundido en unos 220 ms y salir en unos 160 ms. `Esc` y ✕
+(«Cerrar (Esc)») SHALL cerrarlo.
+
+El detalle se anuncia como diálogo «Detalle de la entrada» (modal en móvil y entre 900 y 1199 px; no modal en la vista
+dividida). Cerrarlo SHALL dejar la URL en `/`, con las entradas cargadas y la posición del listado como estaban, y la
+tabla con todas sus columnas. Volver atrás SHALL cerrarlo.
 
 Cada tarjeta y cada fila SHALL tener un enlace accesible «Ver el detalle: <forma correcta>»: en la tarjeta, su
 cuerpo; en la fila, la celda «Cómo se dice». Tocar ⋮ o su menú MUST NOT abrir el detalle.
@@ -849,16 +880,25 @@ cuerpo; en la fila, la celda «Cómo se dice». Tocar ⋮ o su menú MUST NOT ab
 - **THEN** se abre la hoja con su detalle sobre «Registros», con el velo y el asa
 
 #### Scenario: Cambiar de entrada desde la tabla
-- **WHEN** en escritorio, con el panel abierto, se hace clic en otra fila
+- **WHEN** a 1280 px, con el panel abierto en vista dividida, se hace clic en otra fila
 - **THEN** el panel muestra esa entrada y la fila resaltada pasa a ser la nueva
 
 #### Scenario: Cerrar con Esc
 - **WHEN** en escritorio, con el panel en lectura, se pulsa `Esc`
-- **THEN** el panel se cierra, la URL vuelve a `/` y ninguna fila queda resaltada
+- **THEN** el panel se cierra, la URL vuelve a `/`, ninguna fila queda resaltada y la tabla recupera todas sus columnas
 
 #### Scenario: Deslizar la hoja
 - **WHEN** en el móvil se arrastra la hoja hacia abajo desde el asa o la cabecera y se suelta pasado el umbral
 - **THEN** la hoja se cierra; si se suelta antes, vuelve a su sitio
+
+#### Scenario: Vista dividida
+- **WHEN** a 1280 px se abre el detalle de una entrada
+- **THEN** la tabla muestra solo «Fecha», «Lo que dije» y «Cómo se dice», ninguna columna queda tapada y el panel
+  ocupa la derecha
+
+#### Scenario: Pantalla mediana
+- **WHEN** a 1024 px se abre el detalle y después se hace clic en el velo
+- **THEN** el panel aparece encima de la tabla atenuada y, con el clic en el velo, se cierra y la URL vuelve a `/`
 
 ### Requirement: Carga progresiva de las entradas
 La SPA SHALL pedir las entradas de 20 en 20 y la tanda siguiente al acercarse al final de la lista, mientras queden
@@ -919,10 +959,10 @@ tandas ya cargadas.
 La navegación principal SHALL mostrar cuántas entradas pendientes tiene el propietario, según
 `GET /api/entries/pending/count`. En móvil (< 900 px) SHALL ser un distintivo con el número sobre el icono de la
 pestaña «Registros», y el nombre accesible de la pestaña SHALL ser «Registros, N pendientes» («Registros, 1
-pendiente»). En escritorio (≥ 900 px) SHALL ser un chip al final de la fila «Registros» del menú lateral con «N
-pendientes» o «1 pendiente», que lleva a «Pendientes». Con 0 pendientes el distintivo MUST NOT mostrarse, el nombre
-accesible SHALL ser «Registros» y el chip SHALL decir «Al día». Mientras no se conoce el número, o si no se ha podido
-cargar, MUST NOT mostrarse ni el distintivo ni el chip.
+pendiente»). En escritorio (≥ 900 px) SHALL ser el número en ámbar al final de la fila «Registros» del menú lateral,
+sin pastilla, como enlace a «Pendientes» con el nombre accesible y el tooltip «N pendientes» («1 pendiente»). Con 0
+pendientes MUST NOT mostrarse ni el distintivo ni el número, y el nombre accesible de la pestaña SHALL ser «Registros».
+Mientras no se conoce el número, o si no se ha podido cargar, MUST NOT mostrarse ni el distintivo ni el número.
 
 #### Scenario: Tres pendientes en móvil
 - **WHEN** el recuento es 3 y la pantalla mide 390 px
@@ -930,38 +970,39 @@ cargar, MUST NOT mostrarse ni el distintivo ni el chip.
 
 #### Scenario: Tres pendientes en escritorio
 - **WHEN** el recuento es 3 y la pantalla mide 1280 px
-- **THEN** junto a «Registros» del menú lateral aparece el chip «3 pendientes», y al pulsarlo se abre «Pendientes»
+- **THEN** al final de «Registros» del menú lateral aparece «3» en ámbar, con el tooltip «3 pendientes», y al pulsarlo
+  se abre «Pendientes»
 
 #### Scenario: Una pendiente
 - **WHEN** el recuento es 1
-- **THEN** el chip dice «1 pendiente» y la pestaña se anuncia como «Registros, 1 pendiente»
+- **THEN** el número se anuncia como «1 pendiente» y la pestaña como «Registros, 1 pendiente»
 
 #### Scenario: Al día
 - **WHEN** el recuento es 0
-- **THEN** no hay distintivo en la pestaña y el chip dice «Al día»
+- **THEN** no hay distintivo en la pestaña ni número en el menú lateral
 
 #### Scenario: Recuento no disponible
 - **WHEN** la petición del recuento falla o aún no ha respondido
-- **THEN** no se muestran ni el distintivo ni el chip, y la navegación funciona igual
+- **THEN** no se muestran ni el distintivo ni el número, y la navegación funciona igual
 
 ### Requirement: Banda de pendientes en Registros
-En móvil, la pantalla «Registros» SHALL mostrar encima del listado, cuando hay pendientes, una banda amarilla con un
-icono de lápiz, el título «N entradas pendientes» («1 entrada pendiente»), el texto «Les falta la explicación o las
-etiquetas» («Le falta la explicación o las etiquetas» con una) y «Completar». Toda la banda SHALL ser un enlace a
-«Pendientes». Sin pendientes, mientras no se conoce el recuento, si falla, y en escritorio, MUST NOT mostrarse.
+En móvil, la pantalla «Registros» SHALL mostrar encima del listado, cuando hay pendientes, una sola fila blanca con un
+punto ámbar, «N entradas por completar» («1 entrada por completar»), «Completar» y un chevron, sin icono de lápiz ni
+texto de descripción. Toda la fila SHALL ser un enlace a «Pendientes». Sin pendientes, mientras no se conoce el
+recuento, si falla, y en escritorio, MUST NOT mostrarse.
 
 #### Scenario: Banda con tres pendientes
 - **WHEN** el recuento es 3 y se abre «Registros» a 390 px
-- **THEN** encima de las entradas aparece «3 entradas pendientes», «Les falta la explicación o las etiquetas» y
-  «Completar», y tocarla abre «Pendientes»
+- **THEN** encima de las entradas aparece una fila con «3 entradas por completar» y «Completar», y tocarla abre
+  «Pendientes»
 
 #### Scenario: Banda con una pendiente
 - **WHEN** el recuento es 1
-- **THEN** la banda dice «1 entrada pendiente» y «Le falta la explicación o las etiquetas»
+- **THEN** la fila dice «1 entrada por completar»
 
 #### Scenario: Sin banda
 - **WHEN** el recuento es 0, o la pantalla mide 1280 px
-- **THEN** «Registros» no muestra la banda
+- **THEN** «Registros» no muestra la fila
 
 ### Requirement: Pantalla «Pendientes»
 La pantalla «Pendientes» (`/pendientes`) SHALL listar todas las entradas pendientes del propietario, de cualquier
@@ -1106,24 +1147,24 @@ la página.
 
 ### Requirement: Elegir si la entrada es un error o una mejora
 Los formularios «Nueva entrada» SHALL llevar el selector segmentado «Tipo de entrada» con dos opciones, «Error» y
-«Mejora», cada una con su punto de color (naranja y azul), y «Error» SHALL estar marcado al abrirlos. Elegir una opción
-SHALL costar un toque y la opción marcada SHALL verse en blanco con su color (naranja «Error», azul «Mejora») y la otra
-en gris. El selector SHALL ir:
-- en la hoja de móvil (menos de 900 px), arriba del formulario, bajo la cabecera y encima del campo «Clase», ocupando
-  todo el ancho;
-- en el diálogo de escritorio (desde 900 px), a la derecha de la cabecera, a la altura del título.
+«Mejora», y «Error» SHALL estar marcado al abrirlos. Elegir una opción SHALL costar un toque y la opción marcada SHALL
+verse en blanco con el texto de su color (naranja «Error», azul «Mejora») y la otra en gris, sin puntos de color. El
+selector SHALL ir:
+- en la hoja de móvil (menos de 900 px), bajo las frases y encima del campo «Clase», ocupando todo el ancho;
+- en el diálogo de escritorio (desde 900 px), bajo las frases, en la misma fila que el campo «Clase» y a su izquierda.
 
 El selector SHALL ser un grupo de opciones accesible: se recorre con Tab, se cambia con las flechas y anuncia cuál está
 marcada.
 
 #### Scenario: Error por defecto en móvil
 - **WHEN** a 390 px se abre «Nueva entrada»
-- **THEN** bajo la cabecera se ve el selector con «Error» marcado y «Mejora» sin marcar, encima del campo «Clase»
+- **THEN** bajo «Cómo se dice» se ve el selector con «Error» marcado y «Mejora» sin marcar, encima del campo «Clase»
 - **AND** el segundo campo se llama «Cómo se dice»
 
 #### Scenario: Selector en la cabecera en escritorio
 - **WHEN** en escritorio se abre «Nueva entrada»
-- **THEN** a la derecha del título se ve el selector con «Error» marcado, y no hay botón «Cerrar»
+- **THEN** la cabecera solo tiene el título y «Cerrar»; el selector, con «Error» marcado, está bajo las frases, en una
+  fila con el campo «Clase» a su derecha
 
 #### Scenario: Teclado
 - **WHEN** con el foco en «Error» se pulsa la flecha derecha
@@ -1131,7 +1172,7 @@ marcada.
 
 ### Requirement: Formulario de una mejora
 Con «Mejora» elegida, el formulario SHALL mostrar el texto «Era correcta, pero se puede decir de forma más natural.»
-(en móvil, justo bajo el selector; en escritorio, justo bajo la cabecera) y el segundo campo SHALL llamarse «Cómo
+justo bajo el selector (en escritorio, bajo la fila del selector y la clase) y el segundo campo SHALL llamarse «Cómo
 sonaría más natural». Los campos, los límites, las validaciones y los avisos SHALL ser los mismos que en un error.
 Cambiar de tipo SHALL conservar todo lo escrito y elegido (frases, explicación, etiquetas y clase).
 
@@ -1170,32 +1211,38 @@ SHALL contar como otro contenido (clave de idempotencia nueva).
 - **THEN** se envía `type` `ERROR`
 
 ### Requirement: Diálogo «Nueva entrada» de escritorio
-Desde 900 px, «Nueva entrada» SHALL abrirse en un diálogo de hasta 560 px de ancho, centrado en horizontal y a 72 px
-del borde superior, con, en este orden: la cabecera (título «Nueva entrada» a la izquierda y el selector a la derecha,
-sin botón «Cerrar») y, con «Mejora», el texto de ayuda bajo ella; «Lo que dije» y el segundo campo uno junto al otro
-(uno debajo del otro si no caben); el campo «Clase»; y al pie, «Añadir explicación y etiquetas» a la izquierda (despliega
-la explicación y las etiquetas) y «Cancelar» y «Guardar» con la tecla «Enter» a la derecha. «Cancelar» y `Esc` SHALL
-cerrarlo como hasta ahora la ✕.
+Desde 900 px, «Nueva entrada» SHALL abrirse en un diálogo de hasta 600 px de ancho, centrado en horizontal y anclado a
+56 px del borde superior, de modo que al crecer se alargue hacia abajo sin moverse. Contiene, en este orden:
+- la cabecera, con el título «Nueva entrada» y el botón «Cerrar» (✕, con el tooltip «Cerrar (Esc)»);
+- «Lo que dije» y el segundo campo, uno debajo del otro;
+- la fila del selector de tipo y el campo «Clase» y, con «Mejora», el texto de ayuda;
+- «Añadir explicación y etiquetas», que despliega la explicación y las etiquetas;
+- al pie, fijo, «Cancelar» y «Guardar». La tecla Enter se indica en el tooltip de «Guardar» («Guardar (Enter)») y MUST
+  NOT dibujarse en el botón.
+
+«Cerrar», «Cancelar» y `Esc` SHALL cerrarlo sin guardar.
 
 #### Scenario: Diálogo de escritorio
 - **WHEN** en escritorio se abre «Nueva entrada» sin clase en curso
-- **THEN** se ven el título y el selector en la cabecera, las dos frases en una fila, «Clase» con «Sin clase», «Añadir
-  explicación y etiquetas», «Cancelar» y «Guardar» con «Enter»
+- **THEN** se ven el título y «Cerrar» en la cabecera, las dos frases una debajo de otra, la fila con el selector y
+  «Clase» con «Sin clase», «Añadir explicación y etiquetas», «Cancelar» y «Guardar» sin ninguna tecla dibujada
 
 #### Scenario: Cancelar
-- **WHEN** en el diálogo se pulsa «Cancelar» o `Esc`
-- **THEN** el diálogo se cierra sin guardar, como antes con «Cerrar»
+- **WHEN** en el diálogo se pulsa «Cancelar», «Cerrar» o `Esc`
+- **THEN** el diálogo se cierra sin guardar
 
 #### Scenario: Explicación y etiquetas
 - **WHEN** se pulsa «Añadir explicación y etiquetas»
-- **THEN** aparecen la explicación y las etiquetas bajo las frases
+- **THEN** aparecen la explicación y las etiquetas bajo la fila del selector y la clase, y el diálogo se alarga hacia
+  abajo sin cambiar su borde superior
 
 ### Requirement: Cambiar el tipo al editar
-«Editar entrada» SHALL llevar el mismo selector con el tipo actual de la entrada marcado: en móvil arriba del
-formulario, encima del campo «Clase»; en escritorio a la derecha de la cabecera, sin botón «Cerrar» (cierran «Cancelar» y
-`Esc`). Con «Mejora», SHALL mostrar el texto de ayuda y «Cómo sonaría más natural» como al registrar. Al guardar, la SPA
-SHALL enviar `type` en `PATCH /api/entries/{id}` solo si el tipo ha cambiado; si no ha cambiado nada, SHALL cerrar sin
-enviar, como hasta ahora.
+«Editar entrada» SHALL llevar el mismo selector con el tipo actual de la entrada marcado y en el mismo sitio que al
+registrar: en móvil, bajo las frases y encima del campo «Clase»; en escritorio, bajo las frases, en la fila del campo
+«Clase». El diálogo de escritorio SHALL tener «Cerrar» (✕) en la cabecera; «Cerrar», «Cancelar» y `Esc` lo cierran sin
+guardar. Con «Mejora», SHALL mostrar el texto de ayuda y «Cómo sonaría más natural» como al registrar. Al guardar, la
+SPA SHALL enviar `type` en `PATCH /api/entries/{id}` solo si el tipo ha cambiado; si no ha cambiado nada, SHALL cerrar
+sin enviar, como hasta ahora.
 
 #### Scenario: De error a mejora
 - **WHEN** en «Editar entrada» de un error se elige «Mejora» y se pulsa «Guardar cambios»
@@ -1207,7 +1254,7 @@ enviar, como hasta ahora.
 
 #### Scenario: Editar en escritorio
 - **WHEN** en escritorio se abre «Editar entrada»
-- **THEN** el selector está a la derecha del título y no hay botón «Cerrar»
+- **THEN** el selector está bajo las frases, en la fila del campo «Clase», y la cabecera tiene el título y «Cerrar»
 
 ### Requirement: Error y mejora se distinguen al verlas
 Toda entrada que se pinta (tarjeta, fila de tabla y las vistas que reutilicen el mismo tratamiento) SHALL mostrar su
@@ -1225,8 +1272,9 @@ amarillo. Al cambiar el tipo de una entrada, su distintivo y su frase SHALL actu
 
 ### Requirement: Eliminar desde el menú de una entrada
 El menú «Opciones de la entrada» (⋮) de cada tarjeta y de cada fila de «Registros» SHALL tener, bajo «Editar entrada»,
-el elemento «Eliminar entrada» en rojo: en móvil con el icono de la papelera, y en escritorio sin icono y con la tecla
-«Supr» a la derecha. Elegirlo SHALL cerrar el menú y eliminar la entrada sin pedir confirmación.
+el elemento «Eliminar entrada» en rojo: en móvil con el icono de la papelera, y en escritorio sin icono y con el tooltip
+«Eliminar entrada (Supr)», sin la tecla dibujada. Elegirlo SHALL cerrar el menú y eliminar la entrada sin pedir
+confirmación.
 
 #### Scenario: Eliminar desde el menú en móvil
 - **WHEN** en móvil se pulsa ⋮ en la tarjeta de «She explained me the problem.» y se elige «Eliminar entrada»
@@ -1234,7 +1282,8 @@ el elemento «Eliminar entrada» en rojo: en móvil con el icono de la papelera,
 
 #### Scenario: Menú en escritorio
 - **WHEN** en escritorio se abre el menú ⋮ de una fila
-- **THEN** muestra «Editar entrada» y, debajo, «Eliminar entrada» en rojo con «Supr» a la derecha
+- **THEN** muestra «Editar entrada» y, debajo, «Eliminar entrada» en rojo, sin ninguna tecla dibujada y con el tooltip
+  «Eliminar entrada (Supr)»
 
 ### Requirement: Eliminar con la tecla Supr en escritorio
 En la tabla de «Registros» de escritorio, pulsar `Supr` con el foco dentro de una fila (su enlace, su botón ⋮ o su menú
@@ -1335,17 +1384,18 @@ En lectura, el detalle SHALL mostrar, de arriba abajo:
   19:05» o «Vie 3 oct · 18:20» (zona del dispositivo); a la derecha, los botones «Entrada anterior», «Entrada
   siguiente» y «Cerrar» (en escritorio, con los títulos «Entrada anterior (←)», «Entrada siguiente (→)» y «Cerrar
   (Esc)»);
-- el bloque «LO QUE DIJE» con la frase original, tachada si es un error y en gris sin tachar si es una mejora;
-- el bloque «CÓMO SE DICE» (error) o «CÓMO SONARÍA MÁS NATURAL» (mejora) con la forma correcta y el fragmento que
+- el bloque «Lo que dije» con la frase original, tachada si es un error y en gris sin tachar si es una mejora;
+- el bloque «Cómo se dice» (error) o «Cómo sonaría más natural» (mejora) con la forma correcta y el fragmento que
   cambia resaltado en amarillo;
-- el bloque «EXPLICACIÓN» con la explicación completa, sin cortar;
-- el bloque «ETIQUETAS» con los chips de sus etiquetas;
-- la tarjeta «CLASE» con el nombre de la clase (su título o, sin título, «Clase del <día>», como en «Clases») y el
-  enlace «Ir a la clase», o con «Sin clase» y sin enlace si la entrada no tiene clase;
-- un pie fijo con el botón oscuro «Editar entrada» (en escritorio, con la tecla `E` dibujada en el botón).
+- el bloque «Explicación» con la explicación completa, sin cortar;
+- el bloque «Etiquetas» con los chips neutros de sus etiquetas;
+- la tarjeta «Clase» con el nombre de la clase (su título o, sin título, «Clase del <día>», como en «Clases») y el
+  enlace «Ir a la clase», en tinta, o con «Sin clase» y sin enlace si la entrada no tiene clase;
+- un pie fijo con el botón oscuro «Editar entrada» (en escritorio, con el tooltip «Editar entrada (E)» y sin la tecla
+  dibujada en el botón).
 
-Los títulos de los bloques y de la tarjeta SHALL verse en negrita y en mayúsculas. El contenido SHALL desplazarse dentro
-del detalle sin mover la cabecera ni el pie.
+Los títulos de los bloques y de la tarjeta SHALL verse en caja normal y en gris, no en mayúsculas. El contenido SHALL
+desplazarse dentro del detalle sin mover la cabecera ni el pie.
 
 #### Scenario: Entrada completa
 - **WHEN** se abre la entrada «I have 30 years» → «I am 30 years old», de hoy a las 18:20, con explicación y la
@@ -1366,13 +1416,14 @@ del detalle sin mover la cabecera ni el pie.
 - **THEN** se abre el detalle de esa clase (`/clases/<id>`); si es la clase en curso, la pantalla de la clase en curso
 
 ### Requirement: Entrada pendiente en el detalle
-Si la entrada no tiene explicación, el bloque «EXPLICACIÓN» SHALL mostrar el aviso amarillo «Sin explicación
-todavía»; si no tiene etiquetas, el bloque «ETIQUETAS» SHALL mostrar «Sin etiquetas todavía». Lo que falta se completa
-con «Editar entrada».
+Si la entrada no tiene explicación, el bloque «Explicación» SHALL mostrar la acción «Añadir explicación» (con un +, en
+tinta y sin fondo); si no tiene etiquetas, el bloque «Etiquetas» SHALL mostrar la acción «Añadir etiquetas». Cada
+acción SHALL abrir «Editar entrada» con el foco en ese campo: la explicación o las etiquetas.
 
 #### Scenario: Pendiente sin explicación ni etiquetas
 - **WHEN** se abre una entrada sin explicación ni etiquetas
-- **THEN** se ven «Sin explicación todavía» y «Sin etiquetas todavía» en sus bloques
+- **THEN** se ven «Añadir explicación» y «Añadir etiquetas» en sus bloques, sin ningún aviso de color
+- **AND** al pulsar «Añadir explicación» el detalle pasa a «Editar entrada» con el foco en «Explicación (opcional)»
 
 ### Requirement: Navegar entre entradas
 Los botones ‹ («Entrada anterior») y › («Entrada siguiente») de la cabecera, y en escritorio las teclas ← y →, SHALL
@@ -1403,8 +1454,8 @@ historial: volver atrás cierra el detalle.
 sitio, en el formulario «Editar entrada»: cabecera con el título «Editar entrada» y el botón ✕ «Cancelar la edición»;
 los campos «Lo que dije», «Cómo se dice» (error) o «Cómo sonaría más natural» (mejora), «Explicación (opcional)»
 (área de texto, siempre visible, con el cursor al entrar) y «Etiquetas» como chips del catálogo que se marcan y
-desmarcan; y el pie «Cancelar» y «Guardar cambios» (en escritorio, con `Esc` y `Ctrl ↵` dibujados en los botones). La
-edición MUST NOT ofrecer cambiar la clase ni la fecha.
+desmarcan; y el pie «Cancelar» y «Guardar cambios» (en escritorio, con los tooltips «Cancelar (Esc)» y «Guardar cambios
+(Ctrl+Enter)», sin teclas dibujadas en los botones). La edición MUST NOT ofrecer cambiar la clase ni la fecha.
 
 `Ctrl+Enter` SHALL guardar desde cualquier campo; `Enter` SHALL hacer salto de línea en la explicación y MUST NOT
 guardar en ningún campo. Al guardar, SHALL enviarse solo lo que ha cambiado y, si va bien, el detalle SHALL volver a
@@ -1416,7 +1467,7 @@ tal. Guardar sin ningún cambio SHALL volver a lectura sin aviso.
 - **WHEN** en una entrada pendiente se pulsa «Editar entrada», se escribe la explicación, se marca «Gramática» y se
   pulsa «Guardar cambios»
 - **THEN** el detalle vuelve a lectura con la explicación, el chip «Gramática» y el aviso «Cambios guardados», y la
-  tarjeta de «Registros» deja de mostrar «Pendiente»
+  tarjeta de «Registros» deja de mostrar el punto de pendiente
 
 #### Scenario: Guardar con el teclado
 - **WHEN** en escritorio, editando la explicación, se pulsa `Ctrl+Enter`
@@ -1543,14 +1594,14 @@ más reciente a la más antigua y la carga por tandas de «Registros».
 Por debajo de 900 px, el encabezado de «Registros» SHALL mostrar, entre «Buscar» y «Más opciones», el botón de filtros
 (icono de líneas) con el nombre accesible «Filtros» o «Filtros, N activos» («1 activo») y, con filtros activos, un
 distintivo negro con el número de filtros activos (las etiquetas cuentan como un filtro). Al pulsarlo SHALL abrirse un
-panel en hoja inferior alta con el título «Filtros», «Quitar filtros», el botón «Cerrar sin aplicar» (✕) y las
-secciones, en este orden: «Periodo» (chips «Esta semana», «Este mes», «Últimos 3 meses» y «Personalizado»; tocar el
-marcado lo desmarca; «Personalizado» muestra «Desde» y «Hasta»), «Tipo» («Todos», «Error», «Mejora»), «Etiquetas» (la
-ayuda «Salen las que tengan cualquiera de las elegidas.» y un chip conmutable con ✓ por etiqueta), «Clase» (desplegable
-que muestra «Todas las clases» o la elegida) y «Pendientes» («Solo las que falta completar» con un interruptor). El pie
-SHALL mostrar «Ver N entradas» («Ver 1 entrada»; «Ninguna entrada» si es 0), con N actualizado mientras se elige.
-Los cambios del panel MUST aplicarse solo al pulsar el botón del pie; «Quitar filtros» del panel desmarca todo en el
-panel, y cerrarlo con ✕, tocando fuera o con Escape MUST NOT cambiar los filtros aplicados.
+panel en hoja inferior alta con el título «Filtros», el botón «Cerrar sin aplicar» (✕) y, solo si hay algo marcado en el
+panel, «Quitar filtros»; y las secciones, en este orden: «Periodo» (chips «Esta semana», «Este mes», «Últimos 3 meses»
+y «Personalizado»; tocar el marcado lo desmarca; «Personalizado» muestra «Desde» y «Hasta»), «Tipo» («Todos», «Error»,
+«Mejora»), «Etiquetas» (un chip conmutable con ✓ por etiqueta y, debajo, «Con cualquiera de ellas»), «Clase»
+(desplegable que muestra «Todas las clases» o la elegida) y «Pendientes» («Solo las que falta completar» con un
+interruptor). El pie SHALL mostrar «Ver N entradas» («Ver 1 entrada»; «Ninguna entrada» si es 0), con N actualizado
+mientras se elige. Los cambios del panel MUST aplicarse solo al pulsar el botón del pie; «Quitar filtros» del panel
+desmarca todo en el panel, y cerrarlo con ✕, tocando fuera o con Escape MUST NOT cambiar los filtros aplicados.
 
 #### Scenario: Aplicar desde el panel
 - **WHEN** en el panel se marcan «Este mes» y «Gramática» y el pie dice «Ver 12 entradas»
@@ -1564,6 +1615,10 @@ panel, y cerrarlo con ✕, tocando fuera o con Escape MUST NOT cambiar los filtr
 - **WHEN** lo elegido en el panel no deja ninguna entrada
 - **THEN** el pie dice «Ninguna entrada»
 
+#### Scenario: Panel sin nada marcado
+- **WHEN** se abre el panel sin ningún filtro marcado
+- **THEN** no se ve «Quitar filtros»; al marcar «Este mes», aparece
+
 ### Requirement: Filtros activos en el móvil
 Por debajo de 900 px y con algún filtro activo, bajo el encabezado SHALL verse una fila desplazable en horizontal con un
 chip oscuro por filtro activo, en el orden de los filtros, con su valor y un botón ✕ con el nombre «Quitar filtro
@@ -1575,20 +1630,46 @@ quitar solo ese filtro y «Quitar filtros» todos, al momento. Sin filtros activ
 - **THEN** solo queda «Este mes», el listado se actualiza y el distintivo pasa a «1»
 
 ### Requirement: Filtros en escritorio
-Desde 900 px, bajo el título «Registros» SHALL verse los chips «Periodo», «Tipo», «Etiquetas», «Clase» y
-«Pendientes». Un chip inactivo es blanco con su nombre; uno activo es oscuro con su valor. Cada chip salvo
-«Pendientes» SHALL abrir un desplegable de 300 px cuyo cambio se aplica al momento: Periodo (los atajos y
-«Personalizado» con «Desde» y «Hasta»), Tipo, Etiquetas (la ayuda «Salen las que tengan cualquiera de las elegidas.»
-y una lista marcable con ✓) y Clase. «Pendientes» se activa y desactiva al pulsarlo. Con algún filtro activo, a la
-derecha de los chips SHALL verse «N entradas» y «Quitar filtros».
+Desde 900 px, bajo el título «Registros» SHALL verse una sola barra con, en este orden: el campo de búsqueda, los chips
+«Periodo», «Tipo», «Etiquetas», «Clase» y «Pendientes» y, al final de la fila, un hueco reservado para el contador y
+«Quitar filtros». Un chip inactivo es blanco con borde gris y su nombre. Uno activo SHALL llevar fondo amarillo claro y
+borde de tinta, con su nombre, « · » y su valor («Periodo · Este mes», «Tipo · Error», «Clase · Sin clase»); en
+«Etiquetas», el valor SHALL ser el nombre de la etiqueta si hay una sola («Etiquetas · Gramática») y el número de
+etiquetas elegidas si hay varias («Etiquetas · 2»). «Pendientes» activo dice solo «Pendientes».
+
+Cada chip salvo «Pendientes» SHALL abrir un desplegable de 300 px cuyo cambio se aplica al momento:
+- «Periodo», «Tipo» y «Clase» son de una sola elección: la opción elegida lleva ✓ a la derecha y el desplegable SHALL
+  cerrarse al elegir, salvo «Personalizado», que muestra «Desde» y «Hasta» y deja el desplegable abierto;
+- «Etiquetas» es de varias: cada etiqueta SHALL tener una casilla, el desplegable SHALL quedarse abierto mientras se
+  marcan y al pie SHALL verse «Con cualquiera de ellas» y el botón «Limpiar», que desmarca todas.
+
+«Pendientes» se activa y desactiva al pulsarlo. Con algún filtro activo, en el hueco de la derecha SHALL verse
+«N entradas» y «Quitar filtros» (en tinta, subrayado). Que aparezcan o desaparezcan MUST NOT desplazar los chips.
 
 #### Scenario: Etiquetas en escritorio
-- **WHEN** en el desplegable de «Etiquetas» se marcan «Gramática» y «Tiempos verbales»
-- **THEN** el listado se actualiza con cada marca y el chip queda oscuro con «Gramática +1»
+- **WHEN** en el desplegable de «Etiquetas» se marcan las casillas de «Gramática» y «Tiempos verbales»
+- **THEN** el listado se actualiza con cada marca, el desplegable sigue abierto y el chip dice «Etiquetas · 2» con
+  fondo amarillo claro
+
+#### Scenario: Una sola etiqueta
+- **WHEN** solo está marcada «Gramática»
+- **THEN** el chip dice «Etiquetas · Gramática»
+
+#### Scenario: Limpiar las etiquetas
+- **WHEN** con dos etiquetas marcadas se pulsa «Limpiar» al pie del desplegable
+- **THEN** se desmarcan las dos y el chip vuelve a «Etiquetas», blanco
+
+#### Scenario: Selección única
+- **WHEN** en «Tipo» se elige «Error»
+- **THEN** el desplegable se cierra, el foco vuelve al chip y el chip dice «Tipo · Error»
 
 #### Scenario: Periodo personalizado en escritorio
 - **WHEN** en «Periodo» se elige «Personalizado» con «Desde» 1 de octubre y «Hasta» 31 de octubre
-- **THEN** el chip queda oscuro con «1 oct – 31 oct» y el listado muestra solo esos días
+- **THEN** el chip dice «Periodo · 1 oct – 31 oct» y el listado muestra solo esos días
+
+#### Scenario: Los chips no se mueven
+- **WHEN** se activa «Pendientes» como primer filtro y aparecen «N entradas» y «Quitar filtros»
+- **THEN** ningún chip cambia de posición
 
 ### Requirement: Valor de cada filtro activo
 El valor de un filtro activo SHALL ser, en móvil y en escritorio: el atajo («Esta semana», «Este mes», «Últimos 3
@@ -1658,10 +1739,16 @@ La barra MUST NOT mostrar el título «Registros» ni «Más opciones». Los chi
   el foco vuelve a «Buscar»
 
 ### Requirement: Buscador en escritorio
-Desde 900 px, a la derecha del título «Registros» SHALL verse siempre el campo de búsqueda con la etiqueta accesible
-«Buscar en mis entradas», el texto de ejemplo «Buscar en frases y explicaciones», una lupa, la pista `/` y, cuando
-tiene texto, el botón «Borrar la búsqueda». Pulsar `/` fuera de un campo de texto y sin un diálogo o menú abierto SHALL
-enfocar el campo sin escribir la «/».
+Desde 900 px, el campo de búsqueda SHALL ser el primer elemento de la barra de filtros de «Registros», a la izquierda de
+los chips y con su misma altura, con la etiqueta accesible «Buscar en mis entradas», el texto de ejemplo «Buscar frases
+y explicaciones», una lupa y, cuando tiene texto, el botón «Borrar la búsqueda». El atajo `/` SHALL indicarse en el
+tooltip del campo («Buscar (/)») y MUST NOT dibujarse dentro de él. Pulsar `/` fuera de un campo de texto y sin un
+diálogo o menú abierto SHALL enfocar el campo sin escribir la «/».
+
+#### Scenario: Junto a los filtros
+- **WHEN** se abre «Registros» a 1280 px
+- **THEN** el buscador está en la misma fila que los chips, a su izquierda, y el título «Registros» queda solo en su
+  línea
 
 #### Scenario: Atajo para enfocar
 - **WHEN** el usuario pulsa `/` en «Registros» sin estar escribiendo en otro campo
@@ -1758,6 +1845,106 @@ resultados visibles.
 - **WHEN** la búsqueda devuelve tres entradas y el usuario abre el detalle de la segunda
 - **THEN** «anterior» y «siguiente» llevan a la primera y a la tercera de los resultados
 
+### Requirement: Cambiar de filtro sin vaciar el listado
+Al cambiar un filtro, en móvil o en escritorio, mientras llega el resultado nuevo la SPA SHALL seguir mostrando el
+listado anterior atenuado, con una barra fina de progreso sobre él, y MUST NOT sustituirlo por esqueletos. Mientras
+tanto, el contador de entradas SHALL decir «Filtrando…» y MUST NOT mostrar el total anterior. Los esqueletos SHALL
+quedar solo para la primera carga, cuando aún no hay ninguna entrada que mostrar. Si el filtro nuevo falla, SHALL verse
+el aviso de error de «Registros» como en la primera carga.
+
+#### Scenario: Elegir una etiqueta en escritorio
+- **WHEN** «Registros» muestra 7 entradas y se marca la etiqueta «Gramática»
+- **THEN** mientras responde el servidor se ven las 7 entradas atenuadas con la barra de progreso y el contador dice
+  «Filtrando…»
+- **AND** al llegar la respuesta se ven las 3 entradas de «Gramática» sin atenuar y el contador dice «3 entradas»
+
+#### Scenario: Primera carga
+- **WHEN** se abre «Registros» y aún no ha llegado ninguna entrada
+- **THEN** se ven los esqueletos, como hasta ahora
+
+### Requirement: Columnas estables en la tabla de «Registros»
+Desde 900 px, las columnas «Fecha», «Tipo», «Etiquetas» y la de acciones de la tabla de «Registros» SHALL tener un
+ancho fijo, y «Lo que dije» y «Cómo se dice» SHALL repartirse el resto. El ancho de las columnas MUST NOT cambiar entre
+el esqueleto y los datos, al filtrar o al cargar la tanda siguiente.
+
+#### Scenario: Del esqueleto a los datos
+- **WHEN** la tabla pasa de las filas esqueleto a las entradas
+- **THEN** las cabeceras «Fecha», «Tipo», «Lo que dije», «Cómo se dice» y «Etiquetas» no cambian de posición
+
+#### Scenario: Filtrar
+- **WHEN** se aplica un filtro que deja solo entradas con frases cortas
+- **THEN** las columnas mantienen el mismo ancho que antes de filtrar
+
+### Requirement: Formulario con alto máximo
+La hoja «Nueva entrada» del móvil y el diálogo de escritorio SHALL tener un alto máximo: la hoja, el de la pantalla
+menos 48 px, y el diálogo, el de la ventana menos sus márgenes. Cuando el contenido no cabe, SHALL desplazarse por
+dentro, con la cabecera arriba y el pie («Guardar» en la hoja; «Cancelar» y «Guardar» en el diálogo) siempre a la
+vista.
+
+#### Scenario: Frases largas con explicación y etiquetas en el móvil
+- **WHEN** a 390 × 844 px se escriben dos frases de cuatro líneas y se despliegan la explicación y las etiquetas
+- **THEN** el contenido de la hoja se desplaza y «Guardar» sigue visible al pie
+
+### Requirement: Recargar el listado
+En «Registros» y «Pendientes», la SPA SHALL permitir volver a pedir el listado sin recargar la página.
+
+- **Escritorio (desde 900 px).** SHALL haber un botón de icono redondo de 40 px con el nombre accesible «Recargar»:
+  - en «Registros», al final de la barra de filtros, a la derecha;
+  - en «Pendientes», a la derecha del título.
+- **Por debajo de 900 px.** No SHALL haber botón: tirar hacia abajo desde arriba del todo de la lista, más de 64 px, y soltar SHALL recargar. Si se suelta antes, la lista SHALL volver a su sitio sin recargar. El gesto MUST NOT activar la recarga nativa del navegador.
+
+Mientras recarga:
+- el listado SHALL quedarse como está, sin esqueletos;
+- se SHALL conservar los filtros, la búsqueda y las páginas ya cargadas;
+- el icono SHALL girar durante al menos 500 ms;
+- el botón SHALL tener `aria-busy="true"` y el tooltip «Recargando…».
+
+Con movimiento reducido, el icono MUST NOT girar.
+
+#### Scenario: Recargar «Registros» en escritorio
+- **WHEN** en «Registros» con el filtro «Mejora» activo se pulsa «Recargar»
+- **THEN** se vuelve a pedir el listado con el filtro «Mejora»
+- **AND** las filas siguen a la vista y no aparecen esqueletos
+- **AND** cuando llega la respuesta se ven las entradas nuevas
+
+#### Scenario: Icono girando
+- **WHEN** se pulsa «Recargar» y la respuesta tarda 2 s
+- **THEN** el botón tiene `aria-busy="true"` hasta que llega
+
+#### Scenario: Tirar hacia abajo en el móvil
+- **WHEN** a 390 px, con «Registros» arriba del todo, se arrastra el dedo 160 px hacia abajo y se suelta
+- **THEN** se vuelve a pedir el listado
+
+#### Scenario: Soltar antes de tiempo
+- **WHEN** a 390 px se arrastra el dedo 40 px hacia abajo y se suelta
+- **THEN** no se vuelve a pedir el listado
+
+#### Scenario: Con la lista desplazada
+- **WHEN** a 390 px, con la lista desplazada hacia abajo, se arrastra el dedo hacia abajo
+- **THEN** la lista se desplaza hacia arriba como siempre y no se recarga
+
+#### Scenario: Recargar «Pendientes»
+- **WHEN** en «Pendientes» de escritorio se pulsa «Recargar»
+- **THEN** se vuelven a pedir las entradas pendientes
+
+### Requirement: Cambios de etiquetas a la vista
+Tras renombrar, eliminar, crear o recuperar una etiqueta, la SPA SHALL volver a pedir las etiquetas y las consultas que
+muestran entradas o etiquetas (listado, detalle, pendientes, clases y su resumen), para que el cambio se vea sin
+recargar. Una etiqueta eliminada SHALL seguir viéndose igual que las demás en las entradas que la tienen (tarjetas,
+tabla y detalle), MUST NOT ofrecerse en los filtros y, si estaba en el filtro activo, MUST quitarse de él.
+
+#### Scenario: Renombrar y volver a «Registros»
+- **WHEN** se renombra «Artículos» a «Articles» y se vuelve a «Registros»
+- **THEN** las entradas que la tenían muestran el chip «Articles»
+
+#### Scenario: Eliminar una etiqueta del filtro activo
+- **WHEN** con el filtro «Etiquetas · Artículos» activo se elimina «Artículos» y se vuelve a «Registros»
+- **THEN** el filtro por «Artículos» ya no está activo y «Artículos» no aparece entre las opciones del filtro
+
+#### Scenario: La entrada la conserva
+- **WHEN** se elimina «Artículos» y se abre el detalle de una entrada que la tenía
+- **THEN** el detalle sigue mostrando el chip «Artículos»
+
 ## Decisions
 
 ### Sheets with a footer keep the header and footer fixed and scroll only the body; the entry form submits from the footer with the form attribute
@@ -1765,8 +1952,6 @@ resultados visibles.
 **Status:** Approved
 **Date:** 2026-12-01
 **ID:** 722b74f9
-
-
 
 Issue #66 asks for a maximum height on the new-entry sheet and dialog with «Guardar» always visible. The Sheet already had a footer slot, so a footer now turns the dialog into header / scrolling body / fixed footer; the save button lives in that footer outside the <form> and targets it with form={id}. Phrase fields become one-row textareas with field-sizing: content and a useAutoGrow fallback for browsers without it (Safari on iOS 18).
 
@@ -1777,8 +1962,6 @@ Issue #66 asks for a maximum height on the new-entry sheet and dialog with «Gua
 **Status:** Approved
 **Date:** 2026-12-01
 **ID:** 8755a518
-
-
 
 Spec 68-rasgos-plantilla (approved in reinalx/spa-lessoner#68). «Empezar una clase ahora» must only start a class when the entry is saved, never when the option is picked or the sheet is cancelled. The draft stores a NEW_CLASS sentinel in classSessionId; useEntryCapture accepts an optional prepareClass(draft) that the app injects from class-sessions (POST /api/class-sessions, then the draft switches to the running class with an empty classSessionId so the server assigns it). This keeps the entries feature free of class-sessions internals, as ClassFieldSlot already does. Tags become neutral chips: tagColor/TAG_COLORS are removed and the API color field is ignored by the SPA, because the approved design (mic-lessoner#127) keeps color only for error, improvement, pending and the correction marker.
 

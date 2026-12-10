@@ -7,16 +7,19 @@ mientras dura y poder ponerle título y nota cuando se sepa de qué va.
 ## Requirements
 
 ### Requirement: Empezar una clase desde las pantallas principales
-Mientras no haya una clase en curso, la SPA SHALL ofrecer «Empezar clase» en el layout de las pantallas principales:
-una banda bajo la barra superior en móvil («Lo que apuntes quedará agrupado en ella») y una tarjeta al pie del menú
-lateral en escritorio («Agrupa lo que apuntes en ella»). Al pulsarla SHALL abrir una hoja inferior en móvil y un
+Mientras no haya una clase en curso, la SPA SHALL ofrecer «Empezar clase»:
+- en escritorio, como botón secundario bajo «Nueva entrada» en el menú lateral, en todas las pantallas principales;
+- en móvil, como botón secundario arriba de la pestaña «Clases», encima de la lista, y no en las demás pantallas, y
+  además desde el selector «¿De qué clase es?» de «Nueva entrada» (ver «Selector «¿De qué clase es?»»).
+
+Ninguno de los dos lleva texto de descripción. Al pulsar el botón SHALL abrirse una hoja inferior en móvil y un
 diálogo en escritorio, titulados «Empezar clase», con el texto «Si aún no sabes de qué va, empieza sin título: podrás
 ponérselo después.», los campos «Título» y «Nota», los dos opcionales, y el botón «Empezar clase». Al abrirse, el foco
 MUST NOT ir a un campo de texto, para que no se abra el teclado. El campo «Título» enseña de ejemplo el nombre por
 defecto de una clase que empezara hoy. En escritorio, el diálogo tiene además «Cancelar».
 
 #### Scenario: Abrir la hoja en el móvil
-- **WHEN** no hay clase en curso y se toca «Empezar clase» en la banda
+- **WHEN** no hay clase en curso y se toca «Empezar clase» arriba de la pestaña «Clases»
 - **THEN** se abre la hoja «Empezar clase» con «Título» y «Nota» vacíos y marcados como opcionales
 - **AND** el foco no está en ningún campo de texto
 - **AND** el ejemplo del título es «Clase del <día> <d> <mes>» de hoy, p. ej. «Clase del mar 13 oct»
@@ -27,7 +30,15 @@ defecto de una clase que empezara hoy. En escritorio, el diálogo tiene además 
 
 #### Scenario: Cerrar sin empezar
 - **WHEN** se cierra la hoja con «Cerrar», «Cancelar», Escape o tocando fuera
-- **THEN** no se empieza ninguna clase y la banda sigue ofreciendo «Empezar clase»
+- **THEN** no se empieza ninguna clase y «Empezar clase» se sigue ofreciendo
+
+#### Scenario: Registros en el móvil
+- **WHEN** a 390 px, sin clase en curso, se abre «Registros»
+- **THEN** no se ve «Empezar clase» encima de la lista
+
+#### Scenario: Menú lateral
+- **WHEN** a 1280 px no hay clase en curso
+- **THEN** «Empezar clase» está bajo «Nueva entrada» en el menú lateral, sin descripción
 
 ### Requirement: Empezar la clase
 Al pulsar «Empezar clase», la SPA SHALL pedir al servidor que empiece la clase con el título y la nota escritos, sin
@@ -611,15 +622,15 @@ Por debajo de 900 px, cada clase SHALL ser una tarjeta que enlaza a su detalle, 
 desplazamiento horizontal a 390 px, con:
 - el título, o el nombre por defecto («Clase del jue 8 oct») si no tiene;
 - la fecha, la hora de inicio y la duración («jue 8 oct · 18:00 · 1 h 05 min»);
-- los distintivos que correspondan, en este orden: «<N> errores» («1 error») si tiene algún error, «<N> mejoras» («1
-  mejora») si tiene alguna mejora, «Sin errores» si no tiene ninguna entrada, y «<N> pendientes» («1 pendiente») si le
-  quedan entradas pendientes.
+- una línea de resumen en texto, sin distintivos, con lo que corresponda en este orden y separado por « · »: «<N>
+  errores» («1 error») si tiene algún error, «<N> mejoras» («1 mejora») si tiene alguna mejora, «Sin errores» si no
+  tiene ninguna entrada, y «<N> pendientes» («1 pendiente») si le quedan entradas pendientes.
 
 La tarjeta MUST NOT mostrar etiquetas.
 
 #### Scenario: Clase con errores y pendientes
 - **WHEN** a 390 px se ve «Clase con Sarah», del jueves 8 de octubre de 18:00 a 19:05, con 5 errores y 2 pendientes
-- **THEN** la tarjeta muestra «Clase con Sarah», «jue 8 oct · 18:00 · 1 h 05 min», «5 errores» y «2 pendientes»
+- **THEN** la tarjeta muestra «Clase con Sarah», «jue 8 oct · 18:00 · 1 h 05 min» y «5 errores · 2 pendientes»
 - **AND** no muestra «mejoras» ni «Sin errores»
 
 #### Scenario: Clase sin título
@@ -628,11 +639,11 @@ La tarjeta MUST NOT mostrar etiquetas.
 
 #### Scenario: Clase sin entradas
 - **WHEN** una clase no tiene ninguna entrada
-- **THEN** la tarjeta muestra solo el distintivo «Sin errores»
+- **THEN** la línea de resumen dice solo «Sin errores»
 
 #### Scenario: Sin desplazamiento horizontal
-- **WHEN** a 390 px una clase tiene un título largo y todos sus distintivos
-- **THEN** el título y los distintivos pasan a otra línea y la página no se desplaza en horizontal
+- **WHEN** a 390 px una clase tiene un título largo y todo el resumen
+- **THEN** el título y el resumen pasan a otra línea y la página no se desplaza en horizontal
 
 ### Requirement: Tabla de clases en escritorio
 Desde 900 px, la lista SHALL ser una tabla con las columnas Fecha, Clase, Duración, Errores, Mejoras y Pendientes, con
@@ -680,31 +691,45 @@ clase y cuando se edita el título o la nota de una clase, de modo que sus conta
 - **THEN** la clase finalizada aparece la primera de la lista
 
 ### Requirement: Estados del listado
-Mientras no tiene datos, la pestaña SHALL mostrar un esqueleto de tarjetas y anunciar «Cargando tus clases…» a los
-lectores de pantalla; durante un refresco MUST NOT volver al esqueleto. Sin clases finalizadas, SHALL mostrar «Aún no
-tienes clases» bajo la banda «Empezar clase». Si la carga falla sin datos previos, SHALL mostrar «No se han podido
-cargar tus clases.» con «Reintentar».
+Mientras no tiene datos, la pestaña SHALL mostrar un esqueleto con la forma de lo que va a cargar (tarjetas por debajo
+de 900 px; desde 900 px, la tabla con sus cabeceras y filas esqueleto) y anunciar «Cargando tus clases…» a los lectores
+de pantalla; durante un refresco MUST NOT volver al esqueleto. Sin clases finalizadas, SHALL mostrar «Aún no tienes
+clases» bajo «Empezar clase». Si la carga falla sin datos previos, SHALL mostrar «No se han podido cargar tus clases.»
+con «Reintentar».
 
 #### Scenario: Cargando
-- **WHEN** se abre «Clases» y el servidor aún no ha respondido
+- **WHEN** se abre «Clases» a 390 px y el servidor aún no ha respondido
 - **THEN** se ve el esqueleto de tarjetas y los lectores de pantalla anuncian «Cargando tus clases…»
+
+#### Scenario: Cargando en escritorio
+- **WHEN** se abre «Clases» a 1280 px y el servidor aún no ha respondido
+- **THEN** se ve la tabla con las cabeceras Fecha, Clase, Duración, Errores, Mejoras y Pendientes y filas esqueleto
+- **AND** al llegar los datos las cabeceras no cambian de sitio
 
 #### Scenario: Sin clases
 - **WHEN** el propietario no tiene ninguna clase finalizada
-- **THEN** se ve «Aún no tienes clases» y, encima, la banda «Empezar clase»
+- **THEN** se ve «Aún no tienes clases» y, encima, «Empezar clase»
 
 #### Scenario: Error y reintento
 - **WHEN** falla la carga del listado
 - **THEN** se ve «No se han podido cargar tus clases.» y «Reintentar», que vuelve a pedirlo
 
 ### Requirement: Selector «¿De qué clase es?»
-«Cambiar» en el campo «Clase» SHALL abrir el selector «¿De qué clase es?», de una sola elección, con este orden:
-«Sin clase»; las clases recientes del propietario, de la más reciente a la más antigua, agrupadas bajo el nombre de su
-mes («Octubre 2026»), cada una con su título (o el nombre por defecto) y su fecha y franja («mar 13 oct ·
-18:00–19:05»); y «Ver clases anteriores» mientras queden más. La opción elegida SHALL verse marcada. Al elegir una, el
-selector SHALL cerrarse y volver al formulario con el foco en «Cambiar». En móvil SHALL ocupar el contenido de la hoja,
-con «Volver» para cerrarlo sin cambiar; desde 900 px SHALL ser un desplegable bajo el campo, que se cierra con Escape o
-al pulsar fuera sin cambiar la elección. Las clases que aún no han terminado MUST NOT aparecer.
+«Cambiar» en el campo «Clase» SHALL abrir el selector «¿De qué clase es?», de una sola elección, con este orden: en
+móvil, la opción «Empezar una clase ahora»; «Sin clase»; las clases recientes del propietario, de la más reciente a la
+más antigua, agrupadas bajo el nombre de su mes («Octubre 2026»), cada una con su título (o el nombre por defecto) y su
+fecha y franja («mar 13 oct · 18:00–19:05»); y «Ver clases anteriores» mientras queden más. La opción elegida SHALL
+verse marcada. Al elegir una, el selector SHALL cerrarse y volver al formulario con el foco en «Cambiar». En móvil SHALL
+ocupar el contenido de la hoja, con «Volver» para cerrarlo sin cambiar; desde 900 px SHALL ser un desplegable bajo el
+campo, que se cierra con Escape o al pulsar fuera sin cambiar la elección. Las clases que aún no han terminado MUST NOT
+aparecer.
+
+Con «Empezar una clase ahora» elegida, el campo «Clase» SHALL decir «Clase nueva» con «Empieza al guardar», y la clase
+MUST NOT empezarse hasta guardar. Al guardar, la SPA SHALL empezar una clase sin título ni nota
+(`POST /api/class-sessions`) y, cuando esté en curso, SHALL enviar la entrada sin `classSession`, para que el servidor la
+asigne a esa clase. Si no se puede empezar la clase, MUST NOT enviarse la entrada: SHALL verse el aviso de error, con lo
+escrito intacto. Si la clase empieza pero falla la entrada, el reintento SHALL usar esa misma clase, sin empezar otra.
+Cerrar la hoja sin guardar MUST NOT empezar ninguna clase.
 
 #### Scenario: Clases agrupadas por mes
 - **WHEN** se abre el selector y el propietario tiene clases en octubre y septiembre de 2026
@@ -722,6 +747,20 @@ al pulsar fuera sin cambiar la elección. Las clases que aún no han terminado M
 #### Scenario: Desplegable en escritorio
 - **WHEN** a 1280 px se pulsa «Cambiar» y después Escape
 - **THEN** el desplegable se cierra, el campo no cambia y el foco vuelve a «Cambiar»
+
+#### Scenario: Empezar una clase al guardar
+- **WHEN** a 390 px, sin clase en curso, se elige «Empezar una clase ahora», se escriben las frases y se pulsa
+  «Guardar»
+- **THEN** se envía primero `POST /api/class-sessions` y, después, `POST /api/entries` sin `classSession`
+- **AND** la entrada queda en la clase nueva, que pasa a estar en curso, y el campo «Clase» pasa a fijo con ella
+
+#### Scenario: Cerrar sin guardar
+- **WHEN** se elige «Empezar una clase ahora» y se cierra la hoja sin guardar
+- **THEN** no se envía `POST /api/class-sessions` y no hay ninguna clase en curso
+
+#### Scenario: Falla al empezar la clase
+- **WHEN** con «Empezar una clase ahora» elegida se guarda y `POST /api/class-sessions` falla
+- **THEN** no se envía la entrada, se ve el aviso de error y las frases siguen escritas
 
 ### Requirement: Carga, vacío y error del selector
 Mientras se cargan las clases, el selector SHALL mostrar «Sin clase» y filas de esqueleto. Si el propietario no tiene
@@ -794,6 +833,22 @@ el otro sube sin esperar a que se vuelva a pedir la clase.
 #### Scenario: Cambiar un error a mejora en la clase en curso
 - **WHEN** la clase en curso tiene «4 errores · 1 mejora» y se cambia uno de los errores a «Mejora»
 - **THEN** los contadores pasan a «3 errores · 2 mejoras»
+
+### Requirement: Recargar las clases
+En «Clases», la SPA SHALL permitir volver a pedir el listado de clases sin recargar la página.
+
+- **Escritorio (desde 900 px).** SHALL haber un botón de icono redondo de 40 px, «Recargar», a la derecha del título de la cabecera.
+- **Por debajo de 900 px.** Tirar hacia abajo desde arriba del todo, más de 64 px, y soltar SHALL recargar.
+
+Mientras recarga, el listado SHALL quedarse como está, sin esqueletos, y el icono SHALL girar al menos 500 ms (salvo con movimiento reducido).
+
+#### Scenario: Recargar «Clases» en escritorio
+- **WHEN** en «Clases» de escritorio se pulsa «Recargar»
+- **THEN** se vuelve a pedir el listado de clases, sin esqueletos mientras llega
+
+#### Scenario: Tirar hacia abajo en «Clases»
+- **WHEN** a 390 px, con «Clases» arriba del todo, se arrastra el dedo 160 px hacia abajo y se suelta
+- **THEN** se vuelve a pedir el listado de clases
 
 ## Decisions
 
