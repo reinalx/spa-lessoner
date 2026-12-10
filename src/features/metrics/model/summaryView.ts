@@ -10,6 +10,7 @@ export interface Verdict {
 
 export interface AverageBar {
   previousLabel: string
+  currentLabel: string
   previousPosition: number
   currentPosition: number
 }
@@ -112,6 +113,7 @@ function averageBar({ current, previous }: MetricsSummary): AverageBar | null {
   const position = (value: number) => Math.max(MIN_BAR_POSITION, (value / top) * 100)
   return {
     previousLabel: decimal.format(before),
+    currentLabel: decimal.format(now),
     previousPosition: position(before),
     currentPosition: position(now),
   }

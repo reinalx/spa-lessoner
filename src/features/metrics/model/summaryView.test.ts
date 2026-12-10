@@ -24,6 +24,7 @@ describe('summaryView', () => {
       sentence: '1,5 menos por clase que en 1–10 nov.',
       bar: {
         previousLabel: '5,0',
+        currentLabel: '3,5',
         previousPosition: expect.closeTo(86.96) as number,
         currentPosition: expect.closeTo(60.87) as number,
       },
@@ -154,7 +155,11 @@ describe('summaryView', () => {
       bar: null,
     })
     expect(result.ratio).toMatchObject({ previous: null, verdict: null })
-    expect(totalsText(result)).toEqual(['14 · sin comparar', '6 · sin comparar', '4 · sin comparar'])
+    expect(totalsText(result)).toEqual([
+      '14 · sin comparar',
+      '6 · sin comparar',
+      '4 · sin comparar',
+    ])
   })
 
   it('is empty only without entries and finished classes', () => {

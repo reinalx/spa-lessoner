@@ -1,0 +1,72 @@
+.switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: var(--space-1);
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+.pill {
+  position: absolute;
+  top: var(--space-1);
+  bottom: var(--space-1);
+  left: var(--space-1);
+  width: calc((100% - 2 * var(--space-1)) / 4);
+  border-radius: 10px;
+  background: var(--color-ink);
+  transform: translateX(calc(var(--selected) * 100%));
+  transition: transform 320ms var(--ease-out);
+}
+
+.option,
+.highlight {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.option {
+  position: relative;
+  min-height: var(--touch-target);
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-ink-soft);
+  cursor: pointer;
+  transition:
+    transform var(--motion-press) var(--ease-out),
+    color var(--motion-fast) ease;
+}
+
+.option:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .option:hover {
+    color: var(--color-ink);
+  }
+}
+
+.highlight {
+  position: absolute;
+  inset: var(--space-1);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  color: var(--color-surface);
+  pointer-events: none;
+  clip-path: inset(0 calc((3 - var(--selected)) * 25%) 0 calc(var(--selected) * 25%) round 10px);
+  transition: clip-path 320ms var(--ease-out);
+}
+
+.highlight > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.switch[data-empty] .pill,
+.switch[data-empty] .highlight {
+  opacity: 0;
+}

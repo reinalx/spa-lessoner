@@ -27,9 +27,7 @@ describe('presetRanges', () => {
   })
 
   it('compares the 29th of February with the 28th of the year before', () => {
-    expect(presetRanges('year', '2028-02-29').comparison).toEqual(
-      range('2027-01-01', '2027-02-28'),
-    )
+    expect(presetRanges('year', '2028-02-29').comparison).toEqual(range('2027-01-01', '2027-02-28'))
   })
 
   it('has a week of a single day on Monday', () => {

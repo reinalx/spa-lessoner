@@ -1,0 +1,36 @@
+.first,
+.second,
+.third {
+  animation: enter 300ms var(--ease-out) both;
+}
+
+.second {
+  animation-delay: 60ms;
+}
+
+.third {
+  animation-delay: 110ms;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .first,
+  .second,
+  .third {
+    animation-name: appear;
+    animation-delay: 0ms;
+    animation-duration: 200ms !important;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

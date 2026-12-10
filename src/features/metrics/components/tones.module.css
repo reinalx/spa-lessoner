@@ -1,0 +1,14 @@
+.better {
+  background: var(--color-success-bg);
+  color: #166534;
+}
+
+.worse {
+  background: var(--color-pending-bg);
+  color: var(--color-pending);
+}
+
+.neutral {
+  background: var(--color-skeleton);
+  color: #3f4450;
+}
