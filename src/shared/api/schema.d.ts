@@ -365,6 +365,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/metrics/evolution": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * See how errors evolve by weeks or months
+         * @description Indicators of the authenticated owner in up to 12 weeks or months ending in the one that contains to, and the trend between the last two blocks of 4 weeks or 3 months. from and to are the period selected in the client and only to moves the series. Days are calendar days in timeZone and may lie in the future.
+         */
+        get: operations["getMetricsEvolution"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -734,6 +754,69 @@ export interface components {
         };
         /** @enum {string} */
         MetricTrend: "BETTER" | "WORSE" | "SAME";
+        MetricsEvolution: {
+            granularity: components["schemas"]["EvolutionGranularity"];
+            /** @description Oldest first. The last one contains the day to. Nothing before the first entry or class of the owner is included, so it is empty when there is no activity. */
+            periods: components["schemas"]["EvolutionPeriod"][];
+            trend: components["schemas"]["EvolutionTrend"];
+        };
+        /**
+         * @description Monday to Sunday weeks or calendar months
+         * @enum {string}
+         */
+        EvolutionGranularity: "WEEK" | "MONTH";
+        EvolutionPeriod: {
+            period: components["schemas"]["DateRange"];
+            metrics: components["schemas"]["PeriodMetrics"];
+            /** @description Whether the period contains today in timeZone */
+            inProgress: boolean;
+            /** @description Whether the period shares at least one day with the range from from to to */
+            inSelection: boolean;
+            /** @description Block of the trend the period belongs to, or null when it belongs to neither */
+            block: (string & components["schemas"]["TrendBlock"]) | null;
+            /** @description Comparison with the closest earlier period of the series that had finished classes, or null when the period has none or no earlier one had them */
+            comparison: components["schemas"]["PeriodComparison"] | null;
+        };
+        /** @enum {string} */
+        TrendBlock: "RECENT" | "PREVIOUS";
+        PeriodComparison: {
+            period: components["schemas"]["DateRange"];
+            /**
+             * @description errorsPerClass of the period compared with
+             * @example 6
+             */
+            errorsPerClass: number;
+            /**
+             * @description errorsPerClass of the period minus errorsPerClass of the period compared with, both rounded
+             * @example -0.5
+             */
+            difference: number;
+            trend: components["schemas"]["MetricTrend"];
+        };
+        EvolutionTrend: {
+            recent: components["schemas"]["TrendBlockAverage"];
+            previous: components["schemas"]["TrendBlockAverage"];
+            /**
+             * @description Recent average minus previous average, both rounded. Null when there is no verdict.
+             * @example -1.5
+             */
+            difference: number | null;
+            /** @description Whether the recent block went better or worse, or null when either block has no finished classes */
+            trend: (string & components["schemas"]["MetricTrend"]) | null;
+        };
+        TrendBlockAverage: {
+            period: components["schemas"]["DateRange"];
+            /**
+             * Format: int32
+             * @description Finished classes that started in the block
+             */
+            classes: number;
+            /**
+             * @description Errors of those classes divided by classes, rounded half up to one decimal. Null when classes is 0.
+             * @example 4.3
+             */
+            errorsPerClass: number | null;
+        };
         /**
          * @description ERROR when what was said was wrong; IMPROVEMENT when it was correct but could sound more natural. Both have the same fields and rules.
          * @enum {string}
@@ -1633,6 +1716,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MetricsSummary"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    getMetricsEvolution: {
+        parameters: {
+            query: {
+                /** @description First day of the selected period */
+                from: string;
+                /** @description Last day of the selected period, not earlier than from */
+                to: string;
+                granularity: components["schemas"]["EvolutionGranularity"];
+                /** @description IANA region time zone of the client. Days are computed with it. */
+                timeZone: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The series of periods and its trend */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MetricsEvolution"];
                 };
             };
             400: components["responses"]["BadRequest"];
