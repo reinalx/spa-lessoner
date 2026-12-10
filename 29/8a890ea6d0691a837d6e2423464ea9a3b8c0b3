@@ -1,0 +1,19 @@
+openspec/specs/entries/spec.md
+  s_4d8e5264188168::t_1035b6b1e0730b 1671
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "298a890ea6d0691a837d6e2423464ea9a3b8c0b3",
+  "prompts": {},
+  "sessions": {
+    "s_4d8e5264188168": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_4d8e5264188168",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
