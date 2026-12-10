@@ -1,0 +1,23 @@
+src/features/metrics/components/DateRangeSheet.tsx
+  s_5436da2fac2b4a::t_773e546a36061f 25,175,178
+src/features/metrics/model/rangeDraft.ts
+  s_5436da2fac2b4a::t_e0d0c163e7664a 11-12,15-16,22-23,25
+src/features/metrics/pages/MetricsPage.test.tsx
+  s_5436da2fac2b4a::t_4f2b1aafeb0e85 232,234,236,238-244
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1ad26c26384705a617c3722bc0d07e0cb0be8913",
+  "prompts": {},
+  "sessions": {
+    "s_5436da2fac2b4a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_5436da2fac2b4a",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
