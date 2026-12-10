@@ -1,0 +1,27 @@
+src/features/class-sessions/components/ActiveClassBanner.tsx
+  s_d704ebf5ba72e1::t_b92cb95a8e0be4 13,16,24-27,37-49
+src/features/class-sessions/components/ActiveClassNotice.test.tsx
+  s_d704ebf5ba72e1::t_e93fc0637d0484 1-58
+src/features/class-sessions/components/ActiveClassNotice.tsx
+  s_d704ebf5ba72e1::t_24bf66baf922a0 1-8
+src/features/class-sessions/components/ActiveClassSession.tsx
+  s_d704ebf5ba72e1::t_536313ddcf2783 10-15,32
+src/features/class-sessions/index.ts
+  s_d704ebf5ba72e1::t_501fb1acc1dd23 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "46e48b6e76d1a4e1215f798c393144f112ae3b96",
+  "prompts": {},
+  "sessions": {
+    "s_d704ebf5ba72e1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_d704ebf5ba72e1",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
