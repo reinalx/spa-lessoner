@@ -27,15 +27,11 @@ import {
   classSessionFilterSlot,
   entryClassSlot,
 } from '@/features/class-sessions'
+import { MetricsPage } from '@/features/metrics'
 import { NewTagButton, TagsPage } from '@/features/tags'
 import { AppLayout } from './layout/AppLayout'
 import { EntryAction } from './layout/EntryAction'
 import type { RouteHandle } from './layout/routeHandle'
-import { PlaceholderPage } from './PlaceholderPage'
-
-function section(title: string): { handle: RouteHandle } {
-  return { handle: { title } }
-}
 
 export const routes: RouteObject[] = [
   { path: 'acceso', element: <LoginPage /> },
@@ -133,9 +129,15 @@ export const routes: RouteObject[] = [
           },
           {
             path: 'metricas',
-            ...section('Métricas'),
+            handle: {
+              title: 'Métricas',
+              ownHeader: 'desktop',
+              sessionIndicator: 'desktop',
+            } satisfies RouteHandle,
             element: (
-              <PlaceholderPage description="Aquí verás qué tipo de error repites más y cómo evolucionan tus errores con el tiempo." />
+              <MetricsPage
+                emptyAction={<EntryAction variant="inline" label="Registrar un error" />}
+              />
             ),
           },
           {

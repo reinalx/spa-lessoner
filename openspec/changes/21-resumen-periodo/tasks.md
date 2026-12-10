@@ -25,19 +25,19 @@
 
 ## 3. Feature `metrics`: pantalla
 
-- [ ] 3.1 `PeriodSwitch` según el selector de `H65-Metricas-movil` / `H65-Metricas-escritorio` (design.md §5).
+- [x] 3.1 `PeriodSwitch` según el selector de `H65-Metricas-movil` / `H65-Metricas-escritorio` (design.md §5).
   Verificar con Testing Library: `radiogroup` con «Semana», «Mes», «3 meses», «Año»; `aria-checked` del elegido; flechas
   izquierda / derecha cambian y enfocan; con `value` `null` ninguno marcado.
-- [ ] 3.2 `RangeLine`, `AverageCard`, `RatioCard`, `TotalCards` y `MetricsSkeleton` según `H65-Metricas-movil` (estados
+- [x] 3.2 `RangeLine`, `AverageCard`, `RatioCard`, `TotalCards` y `MetricsSkeleton` según `H65-Metricas-movil` (estados
   `datos`, `sinAnterior`, `sinClases`, `cargando`) y `H65-Metricas-escritorio`, con el movimiento del diseño y su
   variante de movimiento reducido. Verificar con tests de componentes de los textos de los escenarios de la spec
   «Media…», «Proporción y totales» y «Sin datos de comparación».
-- [ ] 3.3 `DateRangeSheet` según `H65-Fechas-movil` (`auto`), `H65-FechasDistinta-movil`, `H65-FechasError-movil` y
+- [x] 3.3 `DateRangeSheet` según `H65-Fechas-movil` (`auto`), `H65-FechasDistinta-movil`, `H65-FechasError-movil` y
   `H65-Fechas-escritorio`. Verificar con Testing Library los escenarios de «Elegir fechas propias»: se abre con las
   fechas vistas; comparación automática y su texto; editar → «Fechas elegidas por ti.» y «Usar la automática»; barras
   «10 días» / «30 días» y aviso; fechas al revés (periodo y comparación) → mensaje, `aria-invalid` y «Ver métricas»
   desactivado; `max` = hoy; cerrar sin aplicar no cambia nada.
-- [ ] 3.4 `MetricsPage` (design.md §5) con el estado del periodo, «Mes» al entrar, la hoja, `emptyAction`, el aviso de
+- [x] 3.4 `MetricsPage` (design.md §5) con el estado del periodo, «Mes» al entrar, la hoja, `emptyAction`, el aviso de
   clase en curso en móvil y los estados `H65-Cargando-movil`, `H65-Vacia-movil` y `H65-Error-movil`. `index.ts` exporta
   `MetricsPage` y `metricsHandlers`. Verificar con Testing Library + MSW: esqueleto mientras carga; vacío con «Nada apuntado en este
   periodo»; error con «No se han podido cargar las métricas.» y «Reintentar» que vuelve a pedir; aplicar un rango
@@ -45,17 +45,17 @@
 
 ## 4. Composición
 
-- [ ] 4.1 `class-sessions`: `ActiveClassNotice({ detail })` exportado desde `index.ts` (design.md §6). Verificar con un
+- [x] 4.1 `class-sessions`: `ActiveClassNotice({ detail })` exportado desde `index.ts` (design.md §6). Verificar con un
   test: con clase en curso muestra «Clase en curso · <tiempo>», el `detail` y «Ver clase»; sin clase no pinta nada; el
   aviso de clase olvidada se mantiene; los tests de `ClassSessionIndicator` siguen en verde.
-- [ ] 4.2 `entries`: `label` opcional en `AddEntryButton` (en línea) y en `EntryAction`. Verificar que los tests de
+- [x] 4.2 `entries`: `label` opcional en `AddEntryButton` (en línea) y en `EntryAction`. Verificar que los tests de
   `AddEntryButton` y del estado vacío de entradas siguen en verde y que con `label` se ve ese texto.
-- [ ] 4.3 `router.tsx`: `metricas` con `MetricsPage`, `emptyAction={<EntryAction variant="inline" label="Registrar un
+- [x] 4.3 `router.tsx`: `metricas` con `MetricsPage`, `emptyAction={<EntryAction variant="inline" label="Registrar un
   error" />}` y `sessionIndicator: 'desktop'`; quitar el texto provisional. Verificar con
   `src/app/periodMetrics.test.tsx`: entrar en `/metricas` muestra «Mes» y «1–10 dic frente a 1–10 nov»; con clase en
   curso en móvil se ve el aviso de Métricas y no la banda general; «Registrar un error» abre la hoja de nueva entrada y,
   al guardar, se vuelve a pedir el resumen.
-- [ ] 4.4 Borrar `PlaceholderPage` (y su CSS) y `notAvailable.test.tsx`, y adaptar `activeClass.test.tsx` y
+- [x] 4.4 Borrar `PlaceholderPage` (y su CSS) y `notAvailable.test.tsx`, y adaptar `activeClass.test.tsx` y
   `addEntryAnywhere.test.tsx`, que usaban `/metricas` como sección cualquiera (design.md §6): la comprobación de la
   banda con «4 errores · 0 mejoras» pasa a otra sección y el resto activa `metricsHandlers`. Verificar que
   `npm test` pasa entero, `router.test.tsx` incluido.

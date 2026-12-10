@@ -5,13 +5,19 @@ import {
 } from '@/features/class-sessions'
 import { AddEntryButton } from '@/features/entries'
 
-export function EntryAction({ variant }: { variant?: 'floating' | 'inline' }) {
+interface EntryActionProps {
+  variant?: 'floating' | 'inline'
+  label?: string
+}
+
+export function EntryAction({ variant, label }: EntryActionProps) {
   const recordSavedEntry = useRecordSavedEntry()
   const startClassOnSave = useStartClassOnSave()
 
   return (
     <AddEntryButton
       variant={variant}
+      label={label}
       renderClassField={classSessionFieldSlot}
       onSaved={recordSavedEntry}
       prepareClass={startClassOnSave}

@@ -23,12 +23,12 @@ interface AppLayoutProps {
 export function AppLayout({ primaryAction, activeSession, pendingIndicator }: AppLayoutProps) {
   const title = useSectionTitle()
   const { pathname } = useLocation()
-  const ownHeader = useOwnHeader()
   const headerAction = useHeaderAction()
   const renderHeader = useHeaderRenderer()
   const desktopOnlySession = useDesktopOnlySessionIndicator()
   const mobileChromeHidden = useMobileChromeHidden()
   const desktop = useMediaQuery(DESKTOP_QUERY)
+  const ownHeader = useOwnHeader(desktop)
   const showChrome = desktop || !mobileChromeHidden
   const floatingEntryActionHidden = useFloatingEntryActionHidden()
   const showPrimaryAction = desktop || (showChrome && !floatingEntryActionHidden)
