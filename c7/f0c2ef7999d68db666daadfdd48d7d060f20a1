@@ -1,0 +1,41 @@
+src/features/metrics/api/metricsApi.ts
+  s_cd78c8dbf0ab57::t_a1e74727683183 6-10,17-22
+src/features/metrics/hooks/useMetricsEvolution.test.tsx
+  s_cd78c8dbf0ab57::t_2a612bba2288f1 1-56
+src/features/metrics/hooks/useMetricsEvolution.ts
+  s_cd78c8dbf0ab57::t_f5de9adafde777 1-19
+src/features/metrics/hooks/useMetricsSummary.ts
+  s_cd78c8dbf0ab57::t_7ed2ff48a22d7f 23
+src/features/metrics/model/chartGeometry.test.ts
+  s_cd78c8dbf0ab57::t_7cf4b6fc202a1e 1-80
+src/features/metrics/model/chartGeometry.ts
+  s_cd78c8dbf0ab57::t_10783172ba7029 1-120
+src/features/metrics/model/evolutionGranularity.test.ts
+  s_cd78c8dbf0ab57::t_44baba3d015483 1-48
+src/features/metrics/model/evolutionGranularity.ts
+  s_cd78c8dbf0ab57::t_2081e054ed0f55 1-21
+src/features/metrics/model/evolutionView.test.ts
+  s_cd78c8dbf0ab57::t_6bfc2645cc4504 1-210
+src/features/metrics/model/evolutionView.ts
+  s_cd78c8dbf0ab57::t_3ed440bed3529c 1-307
+src/features/metrics/model/summaryView.ts
+  s_cd78c8dbf0ab57::t_927c7095b181ce 63
+src/features/metrics/testing/metricsHandlers.ts
+  s_cd78c8dbf0ab57::t_8f2fc5c0600719 3,11-12,89-272,291-300,302-305
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c7f0c2ef7999d68db666daadfdd48d7d060f20a1",
+  "prompts": {},
+  "sessions": {
+    "s_cd78c8dbf0ab57": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_cd78c8dbf0ab57",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
