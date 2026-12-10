@@ -1,0 +1,25 @@
+src/app/layout/AppLayout.test.tsx
+  s_f9432876eb7b0f::t_a40f961445366c 6,13-18
+src/features/metrics/components/DateRangeSheet.tsx
+  s_f9432876eb7b0f::t_44ea1ec5ea505a 4,89,121-126,129-131
+src/features/metrics/model/rangeLabel.ts
+  s_f9432876eb7b0f::t_ed2ac780f5febb 9-13
+src/features/metrics/pages/MetricsPage.test.tsx
+  s_f9432876eb7b0f::t_8c9ad444ac6dad 222-231
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "75760f713b2b3b039006f5d947fa8e833341a95a",
+  "prompts": {},
+  "sessions": {
+    "s_f9432876eb7b0f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_f9432876eb7b0f",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
