@@ -3,13 +3,19 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { authHandlers } from '@/features/auth'
 import { classSessionHandlers } from '@/features/class-sessions'
+import { metricsHandlers } from '@/features/metrics'
 import { setViewport } from '@/shared/test/matchMedia'
 import { renderRoutes } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
 import { routes } from '../router'
 
 async function renderAt(path: string) {
-  server.use(authHandlers.signedIn(), classSessionHandlers.none(), classSessionHandlers.listEmpty())
+  server.use(
+    authHandlers.signedIn(),
+    classSessionHandlers.none(),
+    classSessionHandlers.listEmpty(),
+    metricsHandlers.summary(),
+  )
   const view = renderRoutes(routes, path)
   await screen.findByRole('navigation', { name: 'Principal' })
   return view

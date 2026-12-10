@@ -1,7 +1,7 @@
 import { useId, useState, type ReactNode } from 'react'
 import { Button, cx, DESKTOP_QUERY, Icon, Sheet, useMediaQuery } from '@/shared/ui'
 import type { DayRange } from '../model/periods'
-import { shortDay } from '../model/rangeLabel'
+import { datedDay } from '../model/rangeLabel'
 import { EARLIEST_DAY, reviewDraft, type RangeDraft } from '../model/rangeDraft'
 import styles from './DateRangeSheet.module.css'
 
@@ -86,7 +86,7 @@ export function DateRangeSheet({ open, today, initial, onClose, onApply }: DateR
           }}
         >
           <div className={styles.note}>
-            <span>{comparisonNote(edited, period.days, comparison.range)}</span>
+            <span>{comparisonNote(edited, period.days, comparison.range, today)}</span>
             {edited && (
               <button
                 type="button"
@@ -118,11 +118,17 @@ export function DateRangeSheet({ open, today, initial, onClose, onApply }: DateR
   )
 }
 
-function comparisonNote(edited: boolean, periodDays: number, { from, to }: DayRange): string {
+function comparisonNote(
+  edited: boolean,
+  periodDays: number,
+  { from, to }: DayRange,
+  today: string,
+): string {
   if (edited) return 'Fechas elegidas por ti.'
   if (periodDays === 0) return 'Se rellena cuando el periodo es correcto.'
-  if (periodDays === 1) return `Automática: el día anterior (${shortDay(to)}).`
-  return `Automática: los ${String(periodDays)} días anteriores (${shortDay(from)} – ${shortDay(to)}).`
+  if (periodDays === 1) return `Automática: el día anterior (${datedDay(to, today)}).`
+  const range = `${datedDay(from, today)} – ${datedDay(to, today)}`
+  return `Automática: los ${String(periodDays)} días anteriores (${range}).`
 }
 
 interface RangeFieldsProps {

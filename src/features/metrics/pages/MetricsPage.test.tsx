@@ -219,6 +219,16 @@ describe('choosing the dates', () => {
     expect(dialog).toHaveTextContent('Automática: el día anterior (9 dic).')
   })
 
+  it('writes the year of an automatic comparison from another one', async () => {
+    const { dialog, group } = await openDates()
+
+    write(group('Periodo').getByLabelText('Desde'), '2025-12-11')
+
+    expect(dialog).toHaveTextContent(
+      'Automática: los 365 días anteriores (11 dic 2024 – 10 dic 2025).',
+    )
+  })
+
   it('does not accept days after today', async () => {
     const { group } = await openDates()
 

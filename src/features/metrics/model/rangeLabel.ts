@@ -6,6 +6,11 @@ export function shortDay(day: string): string {
   return dayMonth(new Date(`${day}T00:00:00`)).replace('sept', 'sep')
 }
 
+export function datedDay(day: string, today: string): string {
+  const year = day.slice(0, 4)
+  return year === today.slice(0, 4) ? shortDay(day) : `${shortDay(day)} ${year}`
+}
+
 export function rangeLabel({ from, to }: DayRange, today: string): string {
   const fromYear = from.slice(0, 4)
   const toYear = to.slice(0, 4)
