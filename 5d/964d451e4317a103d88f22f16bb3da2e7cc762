@@ -1,0 +1,23 @@
+openspec/changes/23-errores-por-etiqueta/tasks.md
+  s_2e5d6e9d123574::t_9aeb7a77b3c6b1 56,58
+src/features/metrics/components/TagRanking.module.css
+  s_2e5d6e9d123574::t_f07c6d84e67a90 177-180
+src/features/metrics/components/highlights.module.css
+  s_2e5d6e9d123574::t_29880824b7dea7 181-186
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5d964d451e4317a103d88f22f16bb3da2e7cc762",
+  "prompts": {},
+  "sessions": {
+    "s_2e5d6e9d123574": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_2e5d6e9d123574",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
