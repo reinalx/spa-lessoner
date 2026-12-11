@@ -385,6 +385,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/metrics/errors-by-tag": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Count the errors of each tag in two periods
+         * @description Errors of the authenticated owner by tag in a period and in the period it is compared with, with the verdict of each tag. The client sends both ranges, the same as for the summary. Days are calendar days in timeZone, both ends included, and may overlap or lie in the future. Improvements and deleted entries do not count.
+         */
+        get: operations["getErrorsByTag"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -676,6 +696,44 @@ export interface components {
             /** Format: int32 */
             classCount: number;
         };
+        ErrorsByTag: {
+            period: components["schemas"]["DateRange"];
+            comparisonPeriod: components["schemas"]["DateRange"];
+            /**
+             * Format: int32
+             * @description Errors of the period, each entry counted once, however many tags it has. Same value as current.errors of the summary.
+             */
+            errors: number;
+            /**
+             * Format: int32
+             * @description Errors of the comparison period, counted like errors, or null when it has neither entries nor finished classes
+             */
+            previousErrors: number | null;
+            /** @description Ranking of the tags with errors in the period or in the comparison period, and only in the period when there is nothing to compare with. Most errors first; then the one that rose the most; then by name, with the untagged row last among the tied ones. Deleted tags are left out. */
+            tags: components["schemas"]["TagErrors"][];
+            /** @description First rows of tags with a tag and errors in the period */
+            mostErrors: components["schemas"]["TagErrors"][];
+            /** @description Rows with a tag, at least 3 errors before and a fall of more than 10 %, the largest fall first. Empty when there is nothing to compare with. */
+            mostImproved: components["schemas"]["TagErrors"][];
+        };
+        TagErrors: {
+            /** @description The tag, or null for the entries without any tag */
+            tag: components["schemas"]["Tag"] | null;
+            /**
+             * Format: int32
+             * @description Errors of the period with the tag, or without any tag when tag is null. An entry counts in each of its tags.
+             */
+            errors: number;
+            /**
+             * Format: int32
+             * @description The same in the comparison period, or null when there is nothing to compare with
+             */
+            previousErrors: number | null;
+            /** @description SAME when the difference is less than 10 % of previousErrors, NEW when previousErrors is 0, otherwise UP or DOWN. Null when there is nothing to compare with. */
+            trend: (string & components["schemas"]["TagTrend"]) | null;
+        };
+        /** @enum {string} */
+        TagTrend: "UP" | "DOWN" | "SAME" | "NEW";
         MetricsSummary: {
             period: components["schemas"]["DateRange"];
             comparisonPeriod: components["schemas"]["DateRange"];
@@ -1040,6 +1098,8 @@ export interface operations {
                 type?: components["schemas"]["EntryType"];
                 /** @description Only entries that have at least one of these tags. Unknown tags match nothing. */
                 tagId?: string[];
+                /** @description true also lists the entries without any tag: on its own, only them; with tagId, the entries that match either condition. false is the same as not sending it. */
+                untagged?: boolean;
                 /** @description Only entries of this class session, or none for the entries without a class session. Unknown class sessions match nothing. */
                 classSession?: string;
                 /** @description Text to search in the original sentence, the correct form, the explanation, the tag names and the class session title. Case and accent insensitive, tolerant to small typos. Trimmed and with inner spaces collapsed; it must then have between 2 and 100 characters. */
@@ -1747,6 +1807,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MetricsEvolution"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    getErrorsByTag: {
+        parameters: {
+            query: {
+                /** @description First day of the period */
+                from: string;
+                /** @description Last day of the period, not earlier than from */
+                to: string;
+                /** @description First day of the comparison period */
+                compareFrom: string;
+                /** @description Last day of the comparison period, not earlier than compareFrom */
+                compareTo: string;
+                /** @description IANA region time zone of the client. Days are computed with it. */
+                timeZone: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The errors of each tag in both periods */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorsByTag"];
                 };
             };
             400: components["responses"]["BadRequest"];
