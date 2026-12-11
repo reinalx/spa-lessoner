@@ -1,0 +1,19 @@
+openspec/changes/22-evolucion-errores/tasks.md
+  s_522a2cc34595b3::t_5dba9b08210cbd 3,11,13,15,18,24,30,32,36,38,41,49,51,59,61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "67fb7b11dbb7bcb957544d71cb8d6a8bf0f1e07a",
+  "prompts": {},
+  "sessions": {
+    "s_522a2cc34595b3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_522a2cc34595b3",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
