@@ -1,0 +1,83 @@
+openspec/changes/23-errores-por-etiqueta/tasks.md
+  s_2eb33eabe558ef::t_d2ef0c3ef2ad60 6,24,26,34,37,41,47
+src/app/layout/AppLayout.test.tsx
+  s_2eb33eabe558ef::t_273057f1505ae6 19
+src/app/metricsErrorsByTag.test.tsx
+  s_2eb33eabe558ef::t_f41d2a380ffc9e 1-154
+src/app/metricsEvolution.test.tsx
+  s_2eb33eabe558ef::t_4913e031b91da1 37
+src/app/periodMetrics.test.tsx
+  s_2eb33eabe558ef::t_cc459e858b56d6 28
+src/features/metrics/api/metricsApi.ts
+  s_2eb33eabe558ef::t_1b7a76bd4ddab1 11-13,26-31
+src/features/metrics/components/ErrorsByTagSection.module.css
+  s_2eb33eabe558ef::t_56596789a711b3 1-90
+src/features/metrics/components/ErrorsByTagSection.test.tsx
+  s_2eb33eabe558ef::t_a15653108f7806 1-186
+src/features/metrics/components/ErrorsByTagSection.tsx
+  s_2eb33eabe558ef::t_999514406bef38 1-99
+src/features/metrics/components/ErrorsByTagSkeleton.module.css
+  s_2eb33eabe558ef::t_b81fce86a158a4 1-147
+src/features/metrics/components/ErrorsByTagSkeleton.tsx
+  s_2eb33eabe558ef::t_f9f90830fdb653 1-31
+src/features/metrics/components/ImprovementsCard.tsx
+  s_2eb33eabe558ef::t_7f1b6d6efc34ec 1-40
+src/features/metrics/components/MostErrorsCard.tsx
+  s_2eb33eabe558ef::t_ecceb2bc85122d 1-38
+src/features/metrics/components/NoErrorsCard.module.css
+  s_2eb33eabe558ef::t_3cbb3d6c9375c8 1-40
+src/features/metrics/components/NoErrorsCard.tsx
+  s_2eb33eabe558ef::t_ad9b99e7720edc 1-16
+src/features/metrics/components/TagLink.tsx
+  s_2eb33eabe558ef::t_76f16bca26cb1e 1-26
+src/features/metrics/components/TagRanking.module.css
+  s_2eb33eabe558ef::t_b4ded222f7a92e 1-223
+src/features/metrics/components/TagRanking.tsx
+  s_2eb33eabe558ef::t_0f44421b7f089d 1-48
+src/features/metrics/components/TagRankingRow.tsx
+  s_2eb33eabe558ef::t_0debca24cb5aa3 1-44
+src/features/metrics/components/VerdictPill.module.css
+  s_2eb33eabe558ef::t_204a01dcd6cb26 12-18
+src/features/metrics/components/VerdictPill.tsx
+  s_2eb33eabe558ef::t_376bb0299a728b 6-11,13-14
+src/features/metrics/components/highlights.module.css
+  s_2eb33eabe558ef::t_b8e5698b379bd2 1-184
+src/features/metrics/components/tones.module.css
+  s_2eb33eabe558ef::t_87bf4e3ea88371 15-19
+src/features/metrics/hooks/useErrorsByTag.test.tsx
+  s_2eb33eabe558ef::t_3bc7e962fc9a6f 1-52
+src/features/metrics/hooks/useErrorsByTag.ts
+  s_2eb33eabe558ef::t_21859174349117 1-11
+src/features/metrics/hooks/useMetricsSummary.ts
+  s_2eb33eabe558ef::t_2b9cd5188e90be 23
+src/features/metrics/model/errorsByTagView.test.ts
+  s_2eb33eabe558ef::t_634f7f9e9551a1 1-120
+src/features/metrics/model/errorsByTagView.ts
+  s_2eb33eabe558ef::t_2975313e2caee5 1-150
+src/features/metrics/model/summaryView.ts
+  s_2eb33eabe558ef::t_66866d37d34550 5-6,8-9,70
+src/features/metrics/pages/MetricsPage.test.tsx
+  s_2eb33eabe558ef::t_75f885fc40ab31 31
+src/features/metrics/pages/MetricsPage.tsx
+  s_2eb33eabe558ef::t_1a0cc5e43aaed1 7,14,27-28,86-94
+src/features/metrics/testing/metricsHandlers.ts
+  s_2eb33eabe558ef::t_7f1b928c1f0324 2,4-11,20,264-335,387-403
+src/shared/ui/Icon.tsx
+  s_2eb33eabe558ef::t_1d5119e07bf140 21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "eb9cb75a73237275d1abb9d9d1568890e2570862",
+  "prompts": {},
+  "sessions": {
+    "s_2eb33eabe558ef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_2eb33eabe558ef",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
