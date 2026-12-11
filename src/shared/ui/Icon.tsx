@@ -18,6 +18,7 @@ const PATHS = {
   back: 'M15 6l-6 6 6 6',
   close: 'M6 6l12 12M18 6L6 18',
   check: 'M5 12l5 5L20 7',
+  done: 'M5 12.5l4.5 4.5L19 7.5',
   improvement: 'M12 19V5M5 12l7-7 7 7',
   logout: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
   more: 'M12 5h.01M12 12h.01M12 19h.01',

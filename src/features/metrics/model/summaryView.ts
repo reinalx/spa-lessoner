@@ -2,9 +2,11 @@ import type { MetricsSummary } from '../api/metricsApi'
 
 export type Tone = 'better' | 'worse' | 'neutral'
 
+type Arrow = '↓' | '↑' | '='
+
 export interface Verdict {
-  tone: Tone
-  arrow: '↓' | '↑' | '='
+  tone: Tone | 'new'
+  arrow?: Arrow
   label: string
 }
 
@@ -65,7 +67,7 @@ export const decimal = new Intl.NumberFormat('es-ES', {
   maximumFractionDigits: 1,
 })
 
-function arrowOf(difference: number): Verdict['arrow'] {
+function arrowOf(difference: number): Arrow {
   if (difference === 0) return '='
   return difference < 0 ? '↓' : '↑'
 }

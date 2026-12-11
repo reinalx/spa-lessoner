@@ -25,6 +25,7 @@ beforeEach(() => {
     classSessionHandlers.none(),
     entriesHandlers.pendingCount(0),
     metricsHandlers.noEvolution(),
+    metricsHandlers.noErrorsByTag(),
     metricsHandlers.summary({}, () => {
       requests += 1
     }),

@@ -34,6 +34,7 @@ beforeEach(() => {
     metricsHandlers.evolution({}, (query) => {
       evolutionRequests.push(query)
     }),
+    metricsHandlers.noErrorsByTag(),
   )
 })
 

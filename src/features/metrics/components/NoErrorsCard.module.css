@@ -1,0 +1,40 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-ink);
+  color: #ffffff;
+}
+
+.mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: var(--color-marker);
+  color: var(--color-ink);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 26px;
+}
+
+.detail {
+  color: var(--color-line-strong);
+  font-size: 14px;
+  line-height: 20px;
+}

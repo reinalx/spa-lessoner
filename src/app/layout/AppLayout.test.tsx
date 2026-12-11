@@ -16,6 +16,7 @@ async function renderAt(path: string) {
     classSessionHandlers.listEmpty(),
     metricsHandlers.summary(),
     metricsHandlers.noEvolution(),
+    metricsHandlers.noErrorsByTag(),
   )
   const view = renderRoutes(routes, path)
   await screen.findByRole('navigation', { name: 'Principal' })

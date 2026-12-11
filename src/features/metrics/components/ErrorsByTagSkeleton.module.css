@@ -1,0 +1,147 @@
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px var(--space-4);
+  border-radius: var(--radius-lg);
+}
+
+.dark {
+  background: var(--color-ink);
+}
+
+.light {
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+.heading,
+.line,
+.number,
+.label {
+  border-radius: 4px;
+}
+
+.heading {
+  height: 14px;
+}
+
+.dark > .heading {
+  width: 130px;
+}
+
+.light > .heading {
+  width: 150px;
+}
+
+.dark .heading,
+.circle,
+.line,
+.number {
+  background: #2e323b;
+}
+
+.light > .heading,
+.label,
+.bar {
+  background: var(--color-skeleton);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.circle {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-full);
+}
+
+.line {
+  height: 14px;
+}
+
+.full {
+  flex: 1;
+}
+
+.wide {
+  width: 55%;
+}
+
+.narrow {
+  width: 45%;
+}
+
+.number {
+  width: 24px;
+  height: 22px;
+}
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  height: 12px;
+}
+
+.bar {
+  height: 6px;
+  border-radius: 3px;
+}
+
+.first .label {
+  width: 60%;
+}
+
+.second .label {
+  width: 45%;
+}
+
+.second .bar {
+  width: 70%;
+}
+
+.third .label {
+  width: 52%;
+}
+
+.third .bar {
+  width: 50%;
+}
+
+@media (min-width: 900px) {
+  .skeleton {
+    flex-flow: row wrap;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .dark {
+    max-width: 360px;
+    flex: 1 1 320px;
+  }
+
+  .light {
+    min-width: 0;
+    flex: 999 1 480px;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
