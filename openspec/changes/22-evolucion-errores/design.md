@@ -1,159 +1,177 @@
 ## Context
 
-Ver proposal.md (Why). Lo que ya existe y condiciona el diseño (change `67-resumen-periodo`, mergeado en #136):
+Ver proposal.md (Why). Lo que ya existe y condiciona el diseño (change `21-resumen-periodo`, mergeado en #88):
 
-- `domain/metrics`: `DateRange` (con `days`, `start(zone)` y `end(zone)` exclusivo), `PeriodCounts`
-  (`errors`, `improvements`, `finishedClasses`, `finishedClassErrors`), `PeriodMetrics.of(counts)` (media y proporción
-  a un decimal `HALF_UP`, `hasData`), `Trend` (`BETTER`, `WORSE`, `SAME`) con `whenFewerIsBetter(difference)`.
-- `MetricsRepository.countBetween(ownerId, start, end): PeriodCounts`, implementado en `MetricsPostgresqlAdapter` con
-  tres consultas QueryDSL (totales por `occurredAt`, clases terminadas por `startedAt` y errores de esas clases). Las
-  entradas eliminadas quedan fuera por `@SQLRestriction`.
-- `MetricsController` implementa `MetricsApi` (tag `metrics`), valida la zona con `regionZone(timeZone)` y lanza
-  `InvalidRequestParameterException(campo)` para el `400`. `GlobalExceptionHandler` ya responde `400 VALIDATION_ERROR`
-  con el campo si falta un parámetro o no se puede convertir (fecha o enum).
-- Hay un `Clock` en `boot` (`ClockConfig`) que ya usan los handlers de comandos.
-- Precedente de contar por tramos con una consulta por tramo: `ListClassSessionsHandler` con
-  `countFinishedStartedBetween` por mes.
+- `MetricsPage` guarda el `PeriodChoice` en estado local («Mes» al entrar) y `useMetricsSummary(choice)` resuelve los
+  tramos con `rangesFor(choice, todayIn(deviceTimeZone(), now))`. El resumen es un bloque `Summary` con su esqueleto,
+  su `LoadFailure` y su `EmptyState` («Nada apuntado en este periodo»). En escritorio, dos columnas a la misma altura.
+- `model/periods.ts` (`days`, `DayRange`, `Preset`), `model/rangeLabel.ts` (`shortDay`, `datedDay`, `rangeLabel`),
+  `model/summaryView.ts` (`Verdict`, `Tone`, número con coma decimal) y `components/VerdictPill.tsx` con
+  `tones.module.css`. `entrance.module.css` tiene la entrada de las tarjetas.
+- No hay librería de gráficas: las barras de #65 son `div` con `scaleX`. El diseño de #68 es SVG.
+- Registros guarda sus filtros en un store en memoria (`entries/model/entryFiltersStore.ts`, `useEntryFilters` con
+  `apply`) y la búsqueda en `entrySearchStore` (`resetEntrySearch`); no hay filtros en la URL. Un periodo propio es
+  `{ preset: 'custom', from, to }` y Registros filtra por el momento en que se apuntó cada registro. La ruta de Registros
+  es `/`.
+- Las features se usan entre sí por su `index.ts` (`MetricsPage` ya importa `ActiveClassNotice` de `class-sessions`).
 
 ## Goals / Non-Goals
 
 **Goals:**
-- Un único endpoint con todo lo que pinta la sección Evolución: serie, marcas de periodo en curso y elegido, bloques,
-  tendencia y comparación de cada periodo, con las reglas de juicio en el dominio y sus tests.
-- Mismos criterios de conteo que el resumen, para que el periodo elegido cuadre en las dos secciones.
+- Implementar las mesas de `#68 Evolución` con la lógica (granularidad, textos, geometría) en funciones puras testeadas
+  y los componentes casi sin lógica.
+- Usar el contrato de `70-evolucion-errores` tal cual: veredictos, bloques y comparaciones vienen del servidor.
 
 **Non-Goals:**
-- Decidir la granularidad en el servidor.
-- Optimizar las consultas más allá de lo que pide el volumen de un único usuario.
+- Añadir una librería de gráficas.
+- Mover a `shared` las utilidades de fechas de `metrics` y `entries`.
 
 ## Decisions
 
-### 1. Endpoint: el cliente manda el periodo elegido y la granularidad
+### 1. Contrato (de reinalx/mic-lessoner#70, change `70-evolucion-errores`)
 
-`GET /api/metrics/evolution?from&to&granularity&timeZone`, todos obligatorios.
+`GET /api/metrics/evolution?from&to&granularity&timeZone` (todos obligatorios; `from`–`to` el periodo elegido, el mismo
+del resumen; `granularity` `WEEK | MONTH`; zona IANA del dispositivo). Respuesta `MetricsEvolution`:
 
-- La granularidad sale del atajo y no de la duración del tramo: «Mes» del 1 al 10 dura 10 días y va por meses, mientras
-  que un rango propio de 10 días va por semanas. Los atajos los resuelve la SPA (design de `67-resumen-periodo` §1), así
-  que también decide `granularity`. Alternativa descartada: `?preset=MONTH`, que obliga a mover los atajos al servidor.
-- `to` fija el final de la serie (el periodo que lo contiene). Con los atajos es hoy, así que la serie acaba en el
-  periodo en curso, como dice la historia. Con fechas propias en el pasado la serie acaba en ese rango, para que la
-  gráfica pueda marcarlo (si acabara siempre hoy, un rango de marzo podría quedar fuera de las 12 semanas).
-- `from` solo sirve para marcar `inSelection`; no recorta la serie.
-- No se valida que las fechas sean futuras: la SPA no las permite y un tramo futuro solo da ceros.
-
-### 2. Contrato
-
-```yaml
-MetricsEvolution:            # todos required
-  granularity: EvolutionGranularity       # enum [WEEK, MONTH]
-  periods: EvolutionPeriod[]              # del más antiguo al más reciente, maxItems 12; [] sin actividad
-  trend: EvolutionTrend
-
-EvolutionPeriod:             # todos required
-  period: DateRange                       # semana lunes–domingo o mes natural, completos
-  metrics: PeriodMetrics                  # el mismo esquema del resumen
-  inProgress: boolean                     # contiene hoy en timeZone
-  inSelection: boolean                    # comparte algún día con from–to
-  block: TrendBlock | null                # enum [RECENT, PREVIOUS]
-  comparison: PeriodComparison | null     # null sin media o sin periodo anterior con clases en la serie
-
-PeriodComparison:            # todos required
-  period: DateRange                       # el periodo con el que se compara
-  errorsPerClass: number                  # su media
-  difference: number                      # media del periodo − errorsPerClass, ya redondeadas
-  trend: MetricTrend
-
-EvolutionTrend:              # todos required
-  recent: TrendBlockAverage
-  previous: TrendBlockAverage
-  difference: number | null               # null si no hay veredicto
-  trend: MetricTrend | null               # null = sin veredicto (algún bloque sin clases terminadas)
-
-TrendBlockAverage:           # todos required
-  period: DateRange                       # 4 semanas o 3 meses
-  classes: int32 ≥ 0
-  errorsPerClass: number | null           # un decimal; null si classes = 0
+```
+granularity: 'WEEK' | 'MONTH'
+periods: [{                                   // del más antiguo al más reciente, ≤ 12, [] sin actividad
+  period: { from, to, days },                 // semana lunes–domingo o mes natural, completos
+  metrics: { errors, improvements, classes, errorsPerClass: number|null, errorsPerImprovement: number|null },
+  inProgress: boolean, inSelection: boolean,
+  block: 'RECENT' | 'PREVIOUS' | null,
+  comparison: { period, errorsPerClass, difference, trend: 'BETTER'|'WORSE'|'SAME' } | null
+}]
+trend: {
+  recent:   { period, classes, errorsPerClass: number|null },
+  previous: { period, classes, errorsPerClass: number|null },
+  difference: number | null,
+  trend: 'BETTER' | 'WORSE' | 'SAME' | null   // null = sin veredicto
+}
 ```
 
-- Se reutilizan `DateRange`, `PeriodMetrics` y `MetricTrend` del resumen; anulables con `allOf` + `nullable: true` y
-  decimales como `type: number` sin `format` (`BigDecimal`), como en `67-resumen-periodo`.
-- `block` en cada periodo y las fechas de cada bloque en `trend`: la SPA dibuja la media de cada bloque sobre sus
-  periodos sin hacer cuentas de fechas.
-- El servidor da los veredictos (tendencia y comparación de cada periodo) y no solo los valores: la tolerancia del
-  10 % y el caso de media anterior cero son reglas de la historia y viven en el dominio, como las del resumen.
-- La comparación de cada periodo (añadida en el diseño) va en la respuesta y no en una segunda petición: sale de los
-  mismos contadores y la pantalla la necesita al instante, al tocar.
-- Las fechas de los periodos son las del periodo completo (el mes en curso es 1–31 dic). Recortar a hoy el texto o el
-  filtro de Registros es cosa de la SPA, que ya conoce hoy.
+Errores: `400 VALIDATION_ERROR` y `401`. La SPA nunca manda parámetros no válidos, así que cualquier fallo se trata
+igual (`LoadFailure` de la sección); el `401` lo gestiona ya `queryClient`.
 
-### 3. Qué cuenta en cada periodo: los mismos criterios que el resumen
+- La SPA no juzga: pinta `trend` y `comparison.trend` con `VerdictPill`. Las medias llegan redondeadas a un decimal.
+- Las fechas de cada periodo son las del periodo completo; la SPA las recorta a hoy cuando `inProgress` para el texto y
+  para el filtro de Registros.
 
-Errores y mejoras por `occurredAt`; clases y media por las clases terminadas que empezaron en el periodo, con todos sus
-errores (design de `67-resumen-periodo` §3). Así, con «Semana» o «Mes», el periodo marcado de la gráfica da las mismas
-cifras que el resumen de arriba, y «Ver los N registros» abre en Registros (que filtra por `occurredAt`) exactamente N
-registros.
+### 2. Granularidad y petición (`model/evolutionGranularity.ts`, `hooks/useMetricsEvolution.ts`)
 
-- La propuesta funcional dice que cada clase cae en el periodo en que empezó y un registro sin clase en el de su fecha.
-  Coincide con este criterio salvo en dos bordes: un registro apuntado en un periodo y asignado después a una clase de
-  otro (#75), o una clase que cruza la medianoche del domingo o del último día del mes. En esos bordes el registro cuenta
-  en los totales del periodo en que se apuntó, y en la media de su clase. Alternativa descartada: contar los registros de
-  una clase en el periodo de la clase, que haría que el periodo marcado no cuadrara con el resumen y que «Ver los N
-  registros» abriera otro número.
+- `evolutionGranularity(choice, period)`: preset `week` → `WEEK`; `month`, `threeMonths`, `year` → `MONTH`; `custom` →
+  `days(period) <= 31 ? 'WEEK' : 'MONTH'`. Es la regla de la historia; se decide en la SPA porque depende del atajo y no
+  solo de la duración («Mes» del 1 al 10 va por meses).
+- `useMetricsEvolution({ period, granularity, timeZone })` recibe el tramo ya resuelto por `useMetricsSummary` (que
+  `MetricsPage` ya tiene), con `queryKey ['metrics', 'evolution', query]`, `meta: { dependsOn: ['entries'] }` y
+  `placeholderData: keepPreviousData`: al cambiar de periodo se mantiene la gráfica anterior y se funde con la nueva, sin
+  volver al esqueleto (solo con `isPending`).
+- Una consulta aparte del resumen: carga y error independientes, como pide la historia, y un `refetch` propio para
+  «Reintentar».
 
-### 4. Dominio (`domain/metrics`, sin Spring)
+### 3. Textos (`model/evolutionView.ts`, puro)
 
-- `EvolutionGranularity` (`WEEK`, `MONTH`): `periodContaining(day): DateRange` (lunes–domingo con
-  `TemporalAdjusters.previousOrSame(MONDAY)`; mes del día 1 al último), `previous(period): DateRange` y `blockSize`
-  (4 o 3).
-- `EvolutionPeriods.endingAt(to, granularity, count = 12): List<DateRange>`: los 12 periodos que acaban en el que contiene
-  `to`. Siempre se cuentan los 12 (los bloques necesitan 8 semanas o 6 meses, que caben); luego se quitan los anteriores
-  a la primera actividad.
-- `Trend.betweenAverages(current, previous): Trend`: media anterior 0 → `SAME` si la actual es 0, `WORSE` si no;
-  `|actual − anterior| < anterior × 0.1` → `SAME`; si no, `whenFewerIsBetter`. Se aplica sobre los valores ya redondeados,
-  para que el texto («4,6 frente a 5,0») cuadre con el veredicto.
-- `TrendBlockAverage.of(period, counts)` suma los `PeriodCounts` del bloque y calcula la media con el mismo redondeo que
-  `PeriodMetrics` (no la media de las medias).
-- `MetricsEvolution.of(granularity, counted: List<Pair<DateRange, PeriodCounts>>, selection: DateRange, today: LocalDate,
-  firstActivity: LocalDate?)`: marca `inProgress`, `inSelection` y `block`; calcula la tendencia sobre los 12 contados;
-  recorta los periodos anteriores al de `firstActivity` (todos si es `null` o posterior al último); y calcula la
-  `comparison` de cada periodo con el anterior con clases dentro de la serie.
+`evolutionView(evolution, { today, selectionLabel })` → todo lo que pinta la sección:
 
-### 5. Aplicación
+- `subtitle`: «Por semanas · las últimas 12» / «Por semanas · desde el 2 nov» / «Por meses · los últimos 12» / «Por
+  meses · desde abril» (con «de 2025» si el primer mes no es del año de hoy).
+- Por periodo: etiqueta del eje («21 sep», «Esta»; «abr»), nombre («Semana del 21 sep», «Esta semana»; «Octubre»,
+  «Diciembre de 2025» si no es del año de hoy), fechas recortadas a hoy si está en curso (`rangeLabel`), texto de clases,
+  media («—»), errores, mejoras, `hasData` (`errors + improvements + classes > 0`), botón («Ver el registro» / «Ver los N
+  registros», solo si `errors + improvements > 0`), texto vacío y comparación («0,8 menos por clase que la semana
+  anterior (5,0).», «… la semana del 9 nov …», «… en octubre …»; `SAME` → «Casi lo mismo por clase que …»).
+- `trend`: veredicto (`↓ A mejor`, `↑ A repasar`, `= Igual`) y frase «Tendencia de 4 semanas: 4,2 errores por clase,
+  0,8 menos que las 4 anteriores (5,0).» (`SAME` → «casi lo mismo que …»; `WORSE` → «… más que …»), o `missing` con
+  «Aún faltan clases para ver tu evolución» y el porqué:
+  - si la serie empieza dentro de los dos bloques: «La tendencia compara tus últimas 4 semanas con las 4 anteriores, y
+    aún no tienes tantas.» / «La tendencia compara tus últimos 3 meses con los 3 anteriores, y empezaste en noviembre.»;
+  - si no: «…, y en las 4 semanas anteriores no terminaste ninguna clase.» o «…, y en las últimas 4 semanas no has
+    terminado ninguna clase.» (y sus versiones por meses).
+- `selectionLabel` de la banda: «Esta semana», «Este mes», «Últimos 3 meses», «Este año» o `rangeLabel` de las fechas
+  propias; lo calcula `MetricsPage`, que conoce el `PeriodChoice`.
+- `chartLabel` (descripción accesible): «Media de errores por clase en las últimas 12 semanas: de 6,5 a 4,0; esta
+  semana, en curso, va por 6,0. La semana del 12 de octubre no hubo clases.» y su versión de barras.
+- Separar los textos de los componentes deja los casos (pocos datos, en curso, sin clases, comparación saltando huecos)
+  en tests unitarios rápidos.
 
-- Query `ports/input/queries/getmetricsevolution/`: `GetMetricsEvolutionQuery(selection: DateRange, granularity:
-  EvolutionGranularity, zone: ZoneId)`, `GetMetricsEvolutionUseCase` y `GetMetricsEvolutionHandler`
-  (`@Transactional(readOnly = true)`, con `CurrentOwner` y `Clock`). Calcula hoy con `LocalDate.now(clock.withZone(zone))`,
-  los 12 periodos, sus contadores con `countBetween(ownerId, period.start(zone), period.end(zone))` y la primera
-  actividad, y compone `MetricsEvolution`.
-- `MetricsRepository.firstActivityAt(ownerId): Instant?`: el menor de la primera `occurredAt` de sus entradas y el
-  primer `startedAt` de sus clases. El handler lo pasa a día con la zona.
+### 4. Gráficas en SVG propio (`model/chartGeometry.ts`, `components/AverageChart.tsx`, `components/BarsChart.tsx`)
 
-### 6. Persistencia (`MetricsPostgresqlAdapter`)
+- Sin librería: son una línea y unas barras con 12 columnas como mucho, y el diseño pide detalles (huecos, banda,
+  rayado, discontinuas) que una librería obligaría a sobrescribir. Se evita además una dependencia pesada en una PWA que
+  se usa en el móvil.
+- `chartGeometry` (puro): columnas de ancho `width / n`; escala Y con tope «redondo» (media: múltiplo de 4, mínimo 4;
+  barras: múltiplo de 15, mínimo 15) y tres marcas (0, la mitad y el tope); segmentos de la línea cortados en los periodos sin media; posiciones de los
+  puntos (hueco si `inProgress`); segmento discontinuo de cada bloque sobre los periodos con su `block`, a la altura de
+  `trend.recent/previous.errorsPerClass`; extensión de la banda (primer y último periodo con `inSelection`); y el índice
+  de periodo para una X dada (arrastre).
+- El SVG se dibuja con `viewBox` y ancho 100 % (326 px en la mesa móvil, 566 px en escritorio); los textos del eje
+  muestran 4 etiquetas por semanas («21 sep», «19 oct», «16 nov», «Esta») y todas por meses, como en el diseño.
+- Colores y trazos del diseño: naranja para errores y azul para mejoras (los de #65), amarillo para la banda y el punto
+  tocado, hueco punteado «Sin clases» y barras rayadas con un `pattern` del SVG.
 
-- `firstActivityAt`: dos `min` (QueryDSL) filtrados por `ownerId`, sobre `ix_entry_owner_occurred_at` y el índice de
-  clases por propietario; se devuelve el menor de los dos.
-- Los contadores reutilizan `countBetween` por periodo: 12 × 3 consultas sencillas sobre índices, más las dos de la
-  primera actividad. Alternativa descartada: agrupar por `date_trunc(... at time zone ...)` en SQL nativo, que se sale de
-  la convención de QueryDSL, se salta el `@SQLRestriction` de las eliminadas y duplica en SQL la regla de semanas y meses
-  que ya está en el dominio. Con el volumen de un único usuario no compensa; ver riesgos.
+### 5. Interacción (`components/ChartScrubber.tsx`)
 
-### 7. API REST
+- Encima de la gráfica, una fila de botones transparentes, uno por periodo, con `aria-label` («Semana del 21 sep: 6,5
+  errores por clase», «…: sin clases») y `aria-pressed`: se puede tocar, tabular y pulsar con el teclado. El contenedor
+  lleva `aria-label="Toca un periodo para ver sus cifras"`.
+- Arrastre: `pointerdown` + `setPointerCapture` y `pointermove` eligen el periodo bajo el dedo con
+  `chartGeometry.indexAt(x)`; `touch-action: pan-y` para que el scroll vertical de la página siga funcionando.
+- Estado del periodo elegido local de la sección (`useState<number | null>`), indexado por `period.from` para que no se
+  pierda ni apunte a otro periodo al refrescar; se limpia al cambiar de granularidad.
+- Movimiento del diseño: al cambiar de pestaña se desliza el subrayado y la gráfica se funde con 2 px de desenfoque
+  (200 ms); la línea guía y el punto se deslizan al cambiar de periodo (320 ms, `cubic-bezier(0.23, 1, 0.32, 1)`) y las
+  cifras sustituyen a la tendencia con un fundido (`aria-live="polite"`). Con `prefers-reduced-motion`, solo fundidos.
 
-- `v1/services/metrics/metrics-evolution.yml`: `GET`, `tags: [metrics]`, `operationId: getMetricsEvolution`,
-  `security: sessionCookie`; respuestas `200 MetricsEvolution`, `400 BadRequest`, `401 Unauthorized` y
-  `500 InternalServerError`. `granularity` como `$ref` a `EvolutionGranularity`, que se reutiliza en la respuesta.
-- `MetricsController.getMetricsEvolution`: `regionZone(timeZone)`, `InvalidRequestParameterException("to")` si `to <
-  from` (el mismo `dateRange` privado que ya usa el resumen), y el caso de uso. `MetricsRestMapper.toDto(evolution)`.
+### 6. Componentes (`components/`, `pages/MetricsPage.tsx`)
+
+| Componente | Mesa de trabajo | Notas |
+| --- | --- | --- |
+| `EvolutionSection` | `H68-Metricas-movil`, `H68-Metricas-escritorio` | Cabecera «Evolución» + subtítulo (`h2`, la misma cabecera que usará #71); estados datos, `H68-PocosDatos-movil`, `H68-EvoCargando-movil` y `H68-EvoError-movil`. No se pinta si `periods` está vacío. |
+| `MeasureTabs` | pestañas de las dos mesas | `tablist` «Medida» con «Media por clase» y «Errores y mejoras», subrayado deslizante con `transform`. No se reutiliza `PeriodSwitch` (otro aspecto y `radiogroup`). |
+| `AverageChart` / `BarsChart` | gráfica de las dos mesas | Ver §4. |
+| `ChartScrubber` | toques de `H68-Periodo-movil` | Ver §5. |
+| `TrendLine` | pie de la tarjeta; columna derecha en escritorio | `VerdictPill` + frase, o «Aún faltan clases…» (`H68-PocosDatos-movil`). |
+| `PeriodFigures` | `H68-Periodo-movil`, `H68-PeriodoEnCurso-movil`, `H68-PeriodoSinClases-movil`, `H68-Periodo-escritorio` | Nombre, «En curso», fechas y clases, X «Cerrar las cifras», tres cifras (`dl`), comparación con `VerdictPill` y botón «Ver los N registros»; o solo la frase de periodo vacío. |
+| `EvolutionSkeleton` | `H68-EvoCargando-movil` | Con la forma de la tarjeta, `role="status"` «Cargando tu evolución». |
+
+- Escritorio (`useMediaQuery(DESKTOP_QUERY)`): tarjeta con la gráfica a la izquierda y una columna a la derecha con la
+  tendencia en grande y la pista «Haz clic en una semana / un mes de la gráfica para ver sus cifras.»; al elegir un
+  periodo, la columna muestra `PeriodFigures` sin mover la gráfica. La columna se sombrea al pasar el ratón por la
+  gráfica.
+- `MetricsPage` pinta `EvolutionSection` debajo de `Summary` en todos sus estados salvo cuando el resumen está vacío y la
+  evolución no tiene periodos (así se mantiene solo el estado vacío de Métricas). Con el resumen vacío y evolución con
+  datos (p. ej. un periodo propio sin nada), la sección se ve: el usuario sí tiene historia.
+
+### 7. Abrir Registros con un periodo (`entries`)
+
+- `entries` exporta `useOpenEntriesInPeriod()` → `(range: { from: string; to: string }) => void`, que aplica
+  `{ ...NO_FILTERS, period: { preset: 'custom', from, to } }` en `useEntryFilters`, llama a `resetEntrySearch()` y navega
+  a `/`. Vive en `entries` porque el store de filtros es interno suyo; `metrics` solo lo importa de `@/features/entries`.
+- Se quitan los demás filtros y la búsqueda para que Registros muestre exactamente los N registros del botón; el
+  servidor cuenta los totales de cada periodo por el momento en que se apuntaron, igual que filtra Registros.
+- Alternativa descartada: pasar las fechas por la URL de Registros, que hoy no lee filtros de la URL; sería un cambio de
+  comportamiento de Registros fuera del alcance.
+
+### 8. Tests y mocks
+
+- `testing/metricsHandlers.ts` añade `metricsEvolution(overrides)` y handlers de `GET /api/metrics/evolution` (12
+  semanas con hueco y en curso, meses desde abril, pocos datos sin veredicto, vacío y `500`), tipados con `schema.d.ts`
+  y guardando los parámetros recibidos. Los handlers del resumen que ya usan los tests de app añaden el de evolución
+  vacío para que una petición sin handler no rompa tests existentes.
+- Unitarios para `evolutionGranularity`, `evolutionView` y `chartGeometry`; Testing Library para `MeasureTabs`,
+  `ChartScrubber` (toque, teclado y arrastre con `pointer` events), `PeriodFigures` y `EvolutionSection`; test de app
+  `src/app/metricsEvolution.test.tsx` (granularidad enviada según el periodo, error solo en la sección con el resumen
+  visible y reintento, «Ver los N registros» → Registros con el periodo como único filtro). Fecha fija con
+  `vi.setSystemTime(new Date('2026-12-10T10:00:00Z'))`, como en `21-resumen-periodo`.
 
 ## Risks / Trade-offs
 
-- [Unas 38 consultas por petición] → Todas por índice y de un solo usuario; el listado de clases ya hace lo mismo por
-  meses. Si se nota la latencia, se sustituye `countBetween` por una consulta agrupada por tramos (un `CASE` con los
-  límites de cada periodo) sin cambiar el contrato.
-- [Criterio de conteo frente a la letra de la propuesta funcional] → Ver §3: solo difiere en dos bordes raros y a cambio
-  el periodo marcado cuadra con el resumen y con Registros. Se avisa al usuario al publicar la propuesta.
-- [Rango propio en el pasado] → La serie acaba en el periodo que contiene `to` y la tendencia compara los bloques que
-  acaban ahí (§1). Con los atajos no cambia nada: acaba hoy.
-- [Comparación de un periodo con uno fuera de la serie] → Solo se compara dentro de las 12 contadas, que es lo que se ve;
-  el primer periodo visible con media puede quedarse sin comparación aunque haya historia anterior.
-- [Cambio de horario] → `DateRange.start/end(zone)` ya resuelve los días de 23 o 25 horas.
+- [SVG propio] → Más código que una librería, pero acotado (una línea y unas barras) y con la geometría en funciones
+  puras testeadas. Si #71 necesita otra gráfica, reutiliza `chartGeometry`.
+- [12 columnas en 326 px] → Cada columna mide unos 27 px, por debajo de los 44 px recomendados para tocar; por eso el
+  arrastre con el dedo del diseño, y botones accesibles por teclado.
+- [Registros abierto con solo el periodo] → Se pierden los filtros que el usuario tuviera puestos en Registros. Es lo
+  que hace que el número del botón cuadre; los filtros se pueden volver a poner.
+- [Contrato aún sin mergear] → Se sincroniza desde la rama de #70 (`npm run api:sync` con `MIC_LESSONER_DIR`) y se
+  trabaja con MSW mientras el endpoint no exista.
+- [Rango propio en el pasado] → La serie acaba en ese rango (lo decide el servidor), así que la banda siempre se ve.

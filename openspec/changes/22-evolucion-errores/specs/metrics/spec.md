@@ -1,169 +1,135 @@
 ## ADDED Requirements
 
-### Requirement: Evolución por semanas o por meses
-El sistema SHALL responder `200` a `GET /api/metrics/evolution` con la evolución del propietario autenticado. Recibe el
-periodo elegido en Métricas (`from`–`to`, días de calendario inclusivos), la granularidad (`granularity`: `WEEK` o
-`MONTH`) y la zona horaria del cliente (`timeZone`). La respuesta SHALL incluir `granularity`, la serie de periodos
-(`periods`) y la tendencia (`trend`). Solo SHALL contar datos del propietario autenticado.
+### Requirement: Sección de evolución en Métricas
+La pantalla de Métricas SHALL mostrar, debajo del resumen del periodo, la sección «Evolución» con una línea de contexto
+y una gráfica del periodo elegido arriba dentro de su historia. La sección SHALL seguir el periodo elegido arriba, sin
+selector de tiempo propio:
+- «Semana» → por semanas (de lunes a domingo);
+- «Mes», «3 meses» y «Año» → por meses;
+- fechas propias → por semanas si el rango dura 31 días o menos, y por meses si dura más.
 
-Los periodos de la serie SHALL ser semanas de lunes a domingo (`WEEK`) o meses naturales (`MONTH`) en la zona del
-cliente, ordenados del más antiguo al más reciente, y cada uno SHALL traer sus fechas completas (`period`, con `from`,
-`to` y `days`). El último es el que contiene el día `to`. La serie SHALL tener como mucho 12 periodos y SHALL empezar en
-el periodo de la primera actividad del propietario (su primera entrada o su primera clase) si es posterior; no SHALL
-incluir nada anterior a esa actividad. Si el propietario no tiene ninguna actividad hasta el final del último periodo,
-`periods` SHALL ser una lista vacía.
+La gráfica SHALL mostrar como mucho 12 periodos, desde el primero con actividad, y la línea de contexto SHALL decirlo:
+«Por semanas · las últimas 12», «Por semanas · desde el 2 nov», «Por meses · los últimos 12» o «Por meses · desde
+abril» (con el año si no es el actual). Si no hay ningún periodo con actividad, la sección no SHALL mostrarse.
 
-#### Scenario: Últimas 12 semanas
-- **WHEN** el propietario, con actividad desde 2025, pide `from=2026-12-07`, `to=2026-12-10`, `granularity=WEEK` y
-  `timeZone=Europe/Madrid`
-- **THEN** la respuesta es `200` con 12 periodos, el primero del 21 al 27 de septiembre de 2026 y el último del 7 al 13
-  de diciembre de 2026
+#### Scenario: Semana elegida
+- **WHEN** el usuario elige «Semana» el 10 de diciembre de 2026 y tiene actividad desde hace meses
+- **THEN** la sección pide la evolución por semanas y muestra «Por semanas · las últimas 12»
 
-#### Scenario: Por meses desde la primera actividad
-- **WHEN** la primera entrada del propietario es del 3 de abril de 2026 y pide `from=2026-12-01`, `to=2026-12-10` y
-  `granularity=MONTH`
-- **THEN** la respuesta trae 9 periodos, de abril (1–30 abr) a diciembre (1–31 dic)
+#### Scenario: Mes elegido
+- **WHEN** el usuario entra en Métricas («Mes») y su primer registro es de abril
+- **THEN** la sección muestra la gráfica por meses con «Por meses · desde abril»
 
-#### Scenario: Como mucho 12 meses
-- **WHEN** el propietario tiene actividad desde 2025 y pide `to=2026-12-10` con `granularity=MONTH`
-- **THEN** la respuesta trae 12 periodos, de enero a diciembre de 2026
+#### Scenario: Fechas propias cortas y largas
+- **WHEN** el usuario elige del 1 al 31 de marzo
+- **THEN** la gráfica va por semanas
+- **AND** si elige del 1 de marzo al 1 de abril (32 días), va por meses
 
-#### Scenario: Primera actividad en una clase sin entradas
-- **WHEN** lo primero que hizo el propietario fue una clase que empezó el 2 de noviembre de 2026, sin entradas, y pide
-  `to=2026-12-10` con `granularity=WEEK`
-- **THEN** la serie empieza en la semana del 2 al 8 de noviembre
+#### Scenario: Sin nada apuntado
+- **WHEN** el usuario no tiene ningún registro ni ninguna clase
+- **THEN** se ve el estado vacío de Métricas y no se ve la sección «Evolución»
 
-#### Scenario: Nada apuntado
-- **WHEN** el propietario no tiene entradas ni clases
-- **THEN** `periods` es una lista vacía y `trend` no tiene veredicto
+### Requirement: Gráfica con dos medidas
+La gráfica SHALL tener dos pestañas: «Media por clase» (elegida al entrar) y «Errores y mejoras». «Media por clase»
+SHALL dibujar la media de cada periodo como una línea con puntos y la media de cada bloque de la tendencia en
+discontinua sobre sus periodos. «Errores y mejoras» SHALL dibujar barras de errores y de mejoras por periodo. En las dos:
+- un periodo sin clases ni registros SHALL verse como un hueco marcado «Sin clases», distinto de un periodo con cero
+  errores (punto en cero); la línea de la media se corta en él;
+- un periodo con registros y sin clases terminadas SHALL tener barras y no punto de media;
+- el periodo en curso SHALL verse con punto hueco o barras rayadas;
+- los periodos del periodo elegido SHALL marcarse con una banda con su nombre («Esta semana», «Este mes», «Últimos 3
+  meses», «Este año» o las fechas propias).
 
-#### Scenario: Datos de otro propietario
-- **WHEN** otro propietario tiene entradas y clases en las mismas fechas
-- **THEN** no cuentan en ningún periodo ni en la primera actividad
+La gráfica SHALL tener una descripción accesible que resuma la evolución y nombre los periodos sin clases.
 
-### Requirement: Indicadores de cada periodo de la serie
-Cada periodo SHALL traer en `metrics` los mismos indicadores que el resumen de un periodo, con las mismas reglas:
-`errors` e `improvements` por el momento en que se apuntaron (estén en una clase terminada, en la clase en curso o sin
-clase; las eliminadas no cuentan), `classes` como clases terminadas que empezaron en el periodo, `errorsPerClass` como
-los errores de esas clases entre `classes` (un decimal, mitad hacia arriba; `null` si `classes` es 0) y
-`errorsPerImprovement`. Cada periodo SHALL indicar además `inProgress` (`true` si contiene el día de hoy en la zona del
-cliente) y `inSelection` (`true` si comparte algún día con `from`–`to`).
+#### Scenario: Cambiar de medida
+- **WHEN** el usuario toca «Errores y mejoras»
+- **THEN** la pestaña queda seleccionada y la gráfica pasa a barras de errores y mejoras
 
-#### Scenario: Periodo con clase y sin errores
-- **WHEN** en una semana hubo una clase terminada sin errores
-- **THEN** ese periodo trae `classes` 1 y `errorsPerClass` 0.0
+#### Scenario: Periodo sin clases frente a cero errores
+- **WHEN** en la serie hay una semana sin clases ni registros y otra con una clase terminada sin errores
+- **THEN** la primera se ve como hueco «Sin clases» con la línea cortada y la segunda como un punto en cero
 
-#### Scenario: Periodo sin clases ni registros
-- **WHEN** en una semana no hubo clases ni entradas
-- **THEN** ese periodo trae `errors`, `improvements` y `classes` a 0 y `errorsPerClass` a `null`
+#### Scenario: Periodo en curso
+- **WHEN** la serie acaba en la semana de hoy
+- **THEN** su punto es hueco y sus barras son rayadas
 
-#### Scenario: Periodo sin clases pero con registros
-- **WHEN** en un mes hay 3 errores y 1 mejora sin clase y ninguna clase terminada
-- **THEN** ese periodo trae `errors` 3, `improvements` 1, `classes` 0 y `errorsPerClass` `null`
+### Requirement: Línea de tendencia
+Debajo de la gráfica SHALL verse la tendencia con el veredicto que da el servidor, con flecha y palabra, no solo color:
+«↓ A mejor», «↑ A repasar» o «= Igual», seguido de «Tendencia de 4 semanas» (o «de 3 meses»), la media del bloque
+reciente y la comparación con el anterior: por ejemplo «Tendencia de 3 meses: 4,3 errores por clase, 1,5 menos que los
+3 anteriores (5,8).». Con «= Igual» la comparación SHALL decir «casi lo mismo que las 4 anteriores (…)». Si no hay
+veredicto, SHALL verse «Aún faltan clases para ver tu evolución» con el porqué: que la tendencia compara 4 semanas (o 3
+meses) con las anteriores y aún no hay tantas (o cuándo empezó), o en qué bloque no se terminó ninguna clase.
 
-#### Scenario: Clase en curso
-- **WHEN** hoy es 10 de diciembre de 2026 y hay una clase en curso con 3 errores y una clase terminada esta semana con
-  4 errores
-- **THEN** el último periodo trae `inProgress` `true`, `errors` 7, `classes` 1 y `errorsPerClass` 4.0
+#### Scenario: A mejor
+- **WHEN** la tendencia es `BETTER` con 4,3 en los últimos 3 meses y 5,8 en los 3 anteriores
+- **THEN** se ve «↓ A mejor» y «Tendencia de 3 meses: 4,3 errores por clase, 1,5 menos que los 3 anteriores (5,8).»
 
-#### Scenario: Periodo elegido marcado
-- **WHEN** se pide `from=2026-09-10`, `to=2026-12-10` y `granularity=MONTH`
-- **THEN** septiembre, octubre, noviembre y diciembre traen `inSelection` `true` y los meses anteriores `false`
+#### Scenario: Igual
+- **WHEN** la tendencia es `SAME` con 4,6 frente a 5,0 por semanas
+- **THEN** se ve «= Igual» y «Tendencia de 4 semanas: 4,6 errores por clase, casi lo mismo que las 4 anteriores (5,0).»
 
-#### Scenario: Límites de la semana en la zona del cliente
-- **WHEN** hay un error apuntado el domingo 6 de diciembre de 2026 a las 23:30 en Madrid (22:30 UTC) y se pide con
-  `timeZone=Europe/Madrid` y `granularity=WEEK`
-- **THEN** cuenta en la semana del 30 de noviembre al 6 de diciembre y no en la siguiente
+#### Scenario: Pocos datos
+- **WHEN** el usuario empezó en noviembre, mira por meses en diciembre y la tendencia no tiene veredicto
+- **THEN** se ve la gráfica desde noviembre y, en lugar de la tendencia, «Aún faltan clases para ver tu evolución» y
+  «La tendencia compara tus últimos 3 meses con los 3 anteriores, y empezaste en noviembre.»
 
-### Requirement: Tendencia por bloques
-El sistema SHALL calcular la tendencia comparando dos bloques de periodos consecutivos que acaban en el último periodo
-de la serie: el reciente (las últimas 4 semanas o los últimos 3 meses, con el periodo en curso dentro) y el anterior (las
-4 semanas o los 3 meses de justo antes). `trend` SHALL traer cada bloque (`recent` y `previous`) con sus fechas, sus
-clases terminadas y su media (`errorsPerClass`: la suma de los errores de sus clases terminadas entre la suma de sus
-clases terminadas, redondeada a un decimal; `null` sin clases), la diferencia (`difference`, reciente menos anterior
-sobre los valores redondeados) y el veredicto (`trend`):
-- `null` (sin veredicto, y `difference` también `null`) si alguno de los dos bloques no tiene clases terminadas;
-- si la media anterior es 0: `SAME` si la reciente también es 0 y `WORSE` si no;
-- si no: `SAME` si el valor absoluto de la diferencia es menor que el 10 % de la media anterior; si no, `BETTER` si la
-  diferencia es negativa y `WORSE` si es positiva.
+### Requirement: Cifras de un periodo
+Al tocar un periodo de la gráfica (o arrastrar el dedo por ella) SHALL marcarse con una línea guía y verse sus cifras en
+lugar de la línea de tendencia: su nombre («Semana del 9 nov», «Esta semana», «Octubre»), «En curso» si lo está, sus
+fechas (hasta hoy si está en curso) y sus clases («2 clases», «1 clase terminada» si está en curso, «sin clases»), la
+media por clase («—» sin clases terminadas), los errores y las mejoras. Si tiene media y hay un periodo anterior con
+clases en la gráfica, SHALL verse la comparación con él con el veredicto del servidor («↓ A mejor · 0,8 menos por clase
+que la semana anterior (5,0).», «… que la semana del 9 nov …», «… que en octubre …»; con «= Igual», «Casi lo mismo por
+clase que …»). Si tiene registros, SHALL verse el botón «Ver los N registros» («Ver el registro» con uno). Un periodo
+sin clases ni registros SHALL mostrar solo «Esa semana no hubo clases ni apuntaste nada.» (o «Ese mes…»), sin cifras ni
+botón. Las cifras se cierran con la X o tocando otra vez el mismo periodo, y al tocar otro pasan a ese.
 
-Cada periodo de la serie SHALL indicar en `block` a qué bloque pertenece (`RECENT`, `PREVIOUS` o `null` si a ninguno).
+En escritorio, la tendencia y las cifras del periodo elegido SHALL verse en una columna junto a la gráfica, con la pista
+«Haz clic en una semana de la gráfica para ver sus cifras.» (o «en un mes») mientras no hay ninguno elegido.
 
-#### Scenario: A mejor por meses
-- **WHEN** con `granularity=MONTH`, los últimos 3 meses suman 12 clases terminadas con 52 errores y los 3 anteriores
-  11 clases con 64 errores
-- **THEN** `trend.recent.errorsPerClass` es 4.3, `trend.previous.errorsPerClass` es 5.8, `difference` es -1.5 y `trend`
-  es `BETTER`
+#### Scenario: Periodo pasado
+- **WHEN** el usuario toca la semana del 16 de noviembre, con 2 clases, 8 errores y 3 mejoras, y la anterior tuvo media
+  5,0
+- **THEN** ve «Semana del 16 nov», «16–22 nov · 2 clases», «4,0» por clase, 8 errores, 3 mejoras, la comparación con
+  «la semana anterior» y «Ver los 11 registros»
 
-#### Scenario: La media de un bloque no es la media de las medias
-- **WHEN** el bloque reciente tiene una semana con 1 clase y 10 errores y otra con 3 clases y 3 errores
-- **THEN** la media del bloque es 3.3 (13 errores entre 4 clases), no 5.5
+#### Scenario: Periodo en curso
+- **WHEN** el usuario toca la semana de hoy, 10 de diciembre, con una clase terminada
+- **THEN** ve «Esta semana», «En curso» y «7–10 dic · 1 clase terminada»
 
-#### Scenario: Diferencia menor del 10 %
-- **WHEN** la media reciente es 4.6 y la anterior 5.0
-- **THEN** `difference` es -0.4 y `trend` es `SAME`
+#### Scenario: Periodo sin clases
+- **WHEN** el usuario toca un hueco «Sin clases»
+- **THEN** ve solo «Esa semana no hubo clases ni apuntaste nada.», sin cifras ni botón
 
-#### Scenario: Diferencia del 10 % justo
-- **WHEN** la media reciente es 4.5 y la anterior 5.0
-- **THEN** `difference` es -0.5 y `trend` es `BETTER`
+#### Scenario: Cerrar las cifras
+- **WHEN** el usuario toca la X o vuelve a tocar el mismo periodo
+- **THEN** vuelve a verse la línea de tendencia
 
-#### Scenario: Media anterior cero
-- **WHEN** el bloque anterior tiene clases terminadas sin errores y el reciente tiene media 1.0
-- **THEN** `trend` es `WORSE`
-- **AND** si el reciente también tiene media 0.0, `trend` es `SAME`
+### Requirement: Abrir los registros de un periodo
+«Ver los N registros» SHALL abrir Registros con un único filtro: el periodo de fechas propio del periodo tocado (del
+primer día al último, o hasta hoy si está en curso). Cualquier otro filtro o búsqueda que hubiera en Registros SHALL
+quitarse, para que se vean esos N registros.
 
-#### Scenario: Un bloque sin clases
-- **WHEN** el propietario empezó hace 5 semanas y en las semanas del bloque anterior no terminó ninguna clase
-- **THEN** `trend.previous.classes` es 0, `trend.previous.errorsPerClass` es `null` y `difference` y `trend` son `null`
+#### Scenario: Ver los registros de una semana
+- **WHEN** el usuario toca «Ver los 11 registros» de la semana del 16 de noviembre de 2026
+- **THEN** se abre Registros con el periodo del 16 al 22 de noviembre como único filtro
 
-#### Scenario: Bloques en la serie
-- **WHEN** se pide con `granularity=WEEK` una serie de 12 semanas
-- **THEN** las 4 últimas traen `block` `RECENT`, las 4 anteriores `PREVIOUS` y las 4 primeras `null`
+#### Scenario: Ver los registros del mes en curso
+- **WHEN** el usuario toca «Ver los 20 registros» de diciembre el 10 de diciembre
+- **THEN** se abre Registros con el periodo del 1 al 10 de diciembre
 
-### Requirement: Comparación de cada periodo con el anterior que tuvo clases
-Cada periodo con `errorsPerClass` SHALL traer en `comparison` la comparación con el periodo anterior más cercano de la
-serie que tuvo clases terminadas: sus fechas (`period`), su media (`errorsPerClass`), la diferencia (`difference`,
-sobre los valores redondeados) y el veredicto (`trend`) con la misma regla que la tendencia por bloques. `comparison`
-SHALL ser `null` si el periodo no tiene `errorsPerClass` o si ningún periodo anterior de la serie tuvo clases
-terminadas.
+### Requirement: Carga y error de la sección
+La sección SHALL cargarse aparte del resumen: mientras carga, SHALL verse un esqueleto con la forma de la tarjeta; si
+falla, SHALL verse «No se ha podido cargar tu evolución.» con «Reintentar», sin afectar al resumen. Al cambiar de periodo
+arriba SHALL mantenerse la gráfica anterior hasta que llegue la nueva, sin volver al esqueleto.
 
-#### Scenario: Comparación saltando un periodo sin clases
-- **WHEN** la semana del 19 de octubre tiene media 5.5, la del 12 de octubre no tuvo clases y la del 5 de octubre tuvo
-  media 6.0
-- **THEN** la `comparison` de la semana del 19 de octubre es con la del 5 de octubre, con `difference` -0.5 y `trend`
-  `SAME`
+#### Scenario: Error solo en la evolución
+- **WHEN** el resumen carga y la evolución falla
+- **THEN** se ve el resumen y, en la sección, «No se ha podido cargar tu evolución.» con «Reintentar»
+- **AND** al tocar «Reintentar» se vuelve a pedir solo la evolución
 
-#### Scenario: Primer periodo con clases
-- **WHEN** un periodo tiene media y ningún periodo anterior de la serie tuvo clases terminadas
-- **THEN** su `comparison` es `null`
-
-#### Scenario: Periodo sin media
-- **WHEN** un periodo no tiene clases terminadas
-- **THEN** su `comparison` es `null`
-
-### Requirement: Parámetros de la evolución
-El sistema SHALL exigir `from` y `to` (fechas `YYYY-MM-DD`), `granularity` (`WEEK` o `MONTH`) y `timeZone` (zona
-horaria IANA de región). SHALL responder `400` en Problem Details con `code` `VALIDATION_ERROR` y el campo afectado en
-`errors` si falta alguno, si una fecha no es válida, si `to` es anterior a `from` (campo `to`), si `granularity` no es
-`WEEK` ni `MONTH` (campo `granularity`) o si `timeZone` no es una zona de región (campo `timeZone`). El periodo puede
-incluir días futuros. Sin sesión, SHALL responder `401`.
-
-#### Scenario: Periodo al revés
-- **WHEN** se pide `from=2026-12-12` y `to=2026-12-10`
-- **THEN** la respuesta es `400` con `code` `VALIDATION_ERROR` y un error en el campo `to`
-
-#### Scenario: Granularidad no válida
-- **WHEN** se pide `granularity=DAY`
-- **THEN** la respuesta es `400` con un error en el campo `granularity`
-
-#### Scenario: Zona horaria no válida
-- **WHEN** se pide `timeZone=+01:00`
-- **THEN** la respuesta es `400` con un error en el campo `timeZone`
-
-#### Scenario: Falta un parámetro
-- **WHEN** se pide la evolución sin `granularity`
-- **THEN** la respuesta es `400` con un error en el campo `granularity`
-
-#### Scenario: Sin sesión
-- **WHEN** se pide la evolución sin cookie de sesión
-- **THEN** la respuesta es `401`
+#### Scenario: Cargando
+- **WHEN** la evolución aún no ha llegado
+- **THEN** la sección muestra el esqueleto con el título «Evolución»

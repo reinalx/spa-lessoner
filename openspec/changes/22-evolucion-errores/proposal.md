@@ -1,45 +1,36 @@
 ## Why
 
 La historia [reinalx/mic-lessoner#68](https://github.com/reinalx/mic-lessoner/issues/68) pide ver cómo evolucionan los
-errores semana a semana o mes a mes y una conclusión de si la tendencia va a mejor. El backend solo tiene el resumen de
-un periodo (`GET /api/metrics/summary`, change `67-resumen-periodo`). Esta subtarea,
-[reinalx/mic-lessoner#70](https://github.com/reinalx/mic-lessoner/issues/70), añade la serie de la evolución y la
-tendencia, y publica el contrato que consume la `[FE]` [reinalx/spa-lessoner#22](https://github.com/reinalx/spa-lessoner/issues/22).
+errores semana a semana o mes a mes y una frase que diga si la tendencia va a mejor, a repasar o igual. Hoy Métricas
+solo enseña el resumen de un periodo (#65). Esta subtarea, [reinalx/spa-lessoner#22](https://github.com/reinalx/spa-lessoner/issues/22),
+añade la sección «Evolución» debajo del resumen, con el diseño aprobado en
+[reinalx/mic-lessoner#69](https://github.com/reinalx/mic-lessoner/issues/69): página
+[#68 Evolución](https://claude.ai/artifact/CVzRGUQR8CjVmzo24NzwjD#page-h68) del canvas «Lessoner · Sistema visual»
+(mesas `H68-Metricas-movil`, `H68-Periodo-movil`, `H68-PeriodoEnCurso-movil`, `H68-PeriodoSinClases-movil`,
+`H68-PocosDatos-movil`, `H68-EvoCargando-movil`, `H68-EvoError-movil`, `H68-Metricas-escritorio` y
+`H68-Periodo-escritorio`). Consume el contrato que publica la `[BE]`
+[reinalx/mic-lessoner#70](https://github.com/reinalx/mic-lessoner/issues/70) (change `70-evolucion-errores`).
 
-Sigue la propuesta funcional acordada en #68 (comentario `<!-- functional-brief: 68 -->`, versión v2), sus criterios de
-aceptación y las decisiones del diseño aprobado en [#69](https://github.com/reinalx/mic-lessoner/issues/69)
-(`<!-- design: 69 -->`):
-
-- la evolución es una sección de Métricas que sigue el periodo elegido arriba: por semanas (12 como mucho) o por meses
-  (12 como mucho), desde la primera clase o el primer registro, y marca el periodo elegido;
-- cada periodo de la serie trae errores, mejoras, clases terminadas, la media por clase (solo clases terminadas; la
-  clase en curso suma en los totales, no en la media) y si está en curso; un periodo sin clases ni registros se
-  distingue de uno con cero errores;
-- la tendencia compara las últimas 4 semanas con las 4 anteriores (o los últimos 3 meses con los 3 anteriores), con el
-  periodo en curso en el bloque reciente; la media de un bloque es la suma de sus errores en clases terminadas entre sus
-  clases terminadas; menos de un 10 % de diferencia es «Igual»; media anterior cero → «Igual» si la reciente también es
-  cero y «A repasar» si no; sin clases en alguno de los dos bloques no hay veredicto;
-- al tocar un periodo se compara con el periodo anterior que tuvo clases (añadido en el diseño), con la misma regla.
+Sigue la propuesta funcional acordada en #68 (comentario `<!-- functional-brief: 68 -->`, versión v2) y sus criterios
+de aceptación: la sección sigue el periodo elegido arriba (sin selector propio); una gráfica con dos pestañas, «Media
+por clase» (por defecto) y «Errores y mejoras»; los periodos sin clases se distinguen de los de cero errores; el periodo
+elegido y el periodo en curso se marcan; al tocar un periodo se ven sus cifras y se abren sus registros; una línea de
+tendencia con flecha y palabra; y se lee bien en el móvil.
 
 ## What Changes
 
-- Contrato OpenAPI (API-first, primer commit tras el change; desbloquea reinalx/spa-lessoner#22):
-  - `GET /api/metrics/evolution?from&to&granularity&timeZone`, los cuatro obligatorios. `from`–`to` es el periodo
-    elegido en Métricas (el mismo que se manda al resumen) y `granularity` (`WEEK` | `MONTH`) la decide la SPA, que es
-    quien conoce los atajos;
-  - respuesta `MetricsEvolution`: `granularity`, `periods` (de más antiguo a más reciente, 12 como mucho, vacío si no
-    hay nada apuntado) y `trend`. Cada periodo lleva sus fechas, sus indicadores (el `PeriodMetrics` del resumen), si
-    está en curso, si cae en el periodo elegido, a qué bloque de la tendencia pertenece y su comparación con el periodo
-    anterior con clases. La tendencia lleva los dos bloques con su media y el veredicto `BETTER | WORSE | SAME` o `null`;
-  - `400` en Problem Details (`VALIDATION_ERROR`) si falta un parámetro, una fecha no es válida, `to` es anterior a
-    `from`, la granularidad no es `WEEK` ni `MONTH` o la zona no es una región IANA; `401` sin sesión.
-- Dominio `metrics`: granularidad (semana de lunes a domingo, mes natural), serie de periodos, regla de tendencia con
-  tolerancia del 10 % y composición de la evolución.
-- Caso de uso `GetMetricsEvolution` (query CQRS) y una consulta nueva en el puerto `MetricsRepository`: la fecha de la
-  primera actividad del propietario.
-- Adaptador PostgreSQL: la consulta de primera actividad (QueryDSL); los contadores por periodo reutilizan
-  `countBetween`.
-- Operación `getMetricsEvolution` en `MetricsController` y test de integración en `boot`.
+- Sección `EvolutionSection` en `MetricsPage`, debajo del resumen, con su propia carga y su propio error.
+- Granularidad según el periodo elegido: «Semana» → semanas; «Mes», «3 meses» y «Año» → meses; fechas propias → semanas
+  si el rango dura 31 días o menos y meses si dura más.
+- Gráficas en SVG propio (sin librería nueva): línea de la media por clase con la media de cada bloque en discontinua, y
+  barras de errores y mejoras; huecos «Sin clases», periodo en curso con punto hueco o barras rayadas y banda del periodo
+  elegido.
+- Línea de tendencia (`↓ A mejor`, `↑ A repasar`, `= Igual`) o «Aún faltan clases para ver tu evolución» con el porqué.
+- Cifras del periodo tocado (o arrastrado con el dedo): fechas, clases, media, errores, mejoras, comparación con el
+  periodo anterior con clases y «Ver los N registros», que abre Registros filtrado por esas fechas. En escritorio, en una
+  columna junto a la gráfica.
+- Contrato sincronizado (`openapi.yml`, `schema.d.ts`) y mocks de MSW de `GET /api/metrics/evolution`.
+- `entries` exporta una forma de abrir Registros con un periodo de fechas como único filtro.
 
 ## Capabilities
 
@@ -47,22 +38,20 @@ aceptación y las decisiones del diseño aprobado en [#69](https://github.com/re
 <!-- Ninguna. -->
 
 ### Modified Capabilities
-- `metrics`: añade la evolución en el tiempo y la tendencia. La capacidad la crea `67-resumen-periodo`, ya mergeado y
-  aún sin archivar; este change solo añade requisitos.
+- `metrics`: la pantalla de Métricas añade la sección de evolución. La capacidad la crea `21-resumen-periodo`, ya
+  mergeado y aún sin archivar; este change solo añade requisitos.
 
 ## Impact
 
-- `apis/openapi/lessoner/`: `openapi-rest.yml` (path y esquemas), `v1/services/metrics/metrics-evolution.yml` y
-  `v1/components/metrics/components.yml`. La SPA lo sincroniza con `npm run api:sync`.
-- `domain/metrics`, `application` (query `getmetricsevolution` y `MetricsRepository`),
-  `infrastructure/lessoner-postgresql` (`MetricsPostgresqlAdapter`), `api-rest` (`MetricsController` y
-  `MetricsRestMapper`) y `boot` (IT).
-- Sin migraciones: bastan los índices `ix_entry_owner_occurred_at` e `ix_class_session_owner_finished_started_at`.
-- `GET /api/metrics/summary` no cambia.
+- `src/features/metrics/` (`api/`, `model/`, `hooks/`, `components/`, `pages/MetricsPage.tsx`, `testing/`).
+- `src/features/entries/` (hook exportado para abrir Registros con un periodo).
+- `src/shared/api/openapi.yml` y `schema.d.ts` regenerados.
+- Test de app nuevo `src/app/metricsEvolution.test.tsx`.
 
 ## Fuera de alcance
 
-- El desglose por tipo de error y el error más común ([#71](https://github.com/reinalx/mic-lessoner/issues/71)).
-- Líneas de tendencia calculadas (regresiones), objetivos y exportar los datos.
-- Decidir en el servidor la granularidad a partir del atajo: la SPA manda `granularity`.
-- Caché o tablas precalculadas de métricas.
+- El desglose por tipo de error y el error más común ([#71](https://github.com/reinalx/mic-lessoner/issues/71)), que irá
+  debajo con la misma cabecera de sección.
+- Líneas de tendencia calculadas, objetivos y exportar los datos.
+- Un selector de tiempo propio de la sección o recordar la pestaña elegida entre visitas.
+- Cambios en el resumen de #65 o en el comportamiento de Registros (solo se le pasa un filtro de fechas).
