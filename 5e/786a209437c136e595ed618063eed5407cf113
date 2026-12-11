@@ -1,0 +1,25 @@
+src/features/metrics/components/EvolutionChart.module.css
+  s_97cab86c618b72::t_404476d1723651 10-15
+src/features/metrics/components/EvolutionChart.tsx
+  s_97cab86c618b72::t_7644a8790105b6 27
+src/features/metrics/model/chartGeometry.test.ts
+  s_97cab86c618b72::t_29127a720d89ba 79
+src/features/metrics/model/chartGeometry.ts
+  s_97cab86c618b72::t_8702f421e3fb53 115
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5e786a209437c136e595ed618063eed5407cf113",
+  "prompts": {},
+  "sessions": {
+    "s_97cab86c618b72": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_97cab86c618b72",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
