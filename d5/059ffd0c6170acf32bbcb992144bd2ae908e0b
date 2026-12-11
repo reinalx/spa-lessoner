@@ -1,0 +1,27 @@
+openspec/changes/23-errores-por-etiqueta/design.md
+  s_163c557485f73e::t_0e33f026a0fc2b 1-153
+openspec/changes/23-errores-por-etiqueta/proposal.md
+  s_163c557485f73e::t_4f86d31dc0e1d4 1-64
+openspec/changes/23-errores-por-etiqueta/specs/entries/spec.md
+  s_163c557485f73e::t_ca5974ea7e5d41 1-72
+openspec/changes/23-errores-por-etiqueta/specs/metrics/spec.md
+  s_163c557485f73e::t_ad6923d62eb485 1-135
+openspec/changes/23-errores-por-etiqueta/tasks.md
+  s_163c557485f73e::t_e5bbfc6d971fde 1-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d5059ffd0c6170acf32bbcb992144bd2ae908e0b",
+  "prompts": {},
+  "sessions": {
+    "s_163c557485f73e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_163c557485f73e",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
