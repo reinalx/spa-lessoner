@@ -112,7 +112,7 @@ export function axisLabels(count: number, column: number, byWeeks: boolean) {
         (index % WEEK_LABEL_STEP === 0 && (last - index) * column >= ROOM_FOR_LABEL),
     )
     .map((index) => {
-      const pinned = byWeeks && index === 0 && column < ROOM_FOR_LABEL
+      const pinned = byWeeks && index === 0
       return pinned
         ? { index, x: 2, anchor: 'start' as const }
         : { index, x: column * index + column / 2, anchor: 'middle' as const }

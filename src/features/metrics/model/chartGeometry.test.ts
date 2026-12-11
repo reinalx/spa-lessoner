@@ -76,5 +76,6 @@ describe('chart geometry', () => {
     expect(axisLabels(12, 24.3, true).map(({ index }) => index)).toEqual([0, 4, 8, 11])
     expect(axisLabels(10, 29, true).map(({ index }) => index)).toEqual([0, 4, 9])
     expect(axisLabels(12, 24.3, true)[0]).toEqual({ index: 0, x: 2, anchor: 'start' })
+    expect(axisLabels(12, 47.2, true)[0]).toEqual({ index: 0, x: 2, anchor: 'start' })
   })
 })

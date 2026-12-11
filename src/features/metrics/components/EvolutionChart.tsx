@@ -24,7 +24,7 @@ export function EvolutionChart({ id, view, measure, selected, onSelect }: Evolut
   const Chart = measure === 'average' ? AverageChart : BarsChart
 
   return (
-    <div id={id} role="tabpanel" aria-label="Gráfica" ref={ref}>
+    <div id={id} role="tabpanel" aria-label="Gráfica" className={styles.panel} ref={ref}>
       <div
         key={`${measure} ${view.granularity} ${view.selectionLabel}`}
         className={cx(styles.chart, swap.swap)}
