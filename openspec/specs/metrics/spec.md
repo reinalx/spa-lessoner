@@ -155,3 +155,30 @@ control SHALL ser accesible: selector como `radiogroup` con flechas del teclado,
 #### Scenario: Selector con teclado
 - **WHEN** el foco está en el selector y el usuario pulsa la flecha derecha
 - **THEN** se marca el atajo siguiente y se cargan sus indicadores
+
+### Requirement: RenderMetricsEvolutionChartsWithCustomSvgComponentsInsteadOfAThirdpartyChartingLibrary
+
+The system SHALL render metrics evolution charts using custom SVG components backed by pure geometry functions, with no third-party charting library dependency.
+
+> Decision recorded: bc1f821b
+> Date: 2026-12-11
+
+#### Scenario: The decision requirement is enforced
+
+- **GIVEN** approved decision `bc1f821b`
+- **WHEN** the affected behavior is evaluated
+- **THEN** The system SHALL render metrics evolution charts using custom SVG components backed by pure geometry functions, with no third-party charting library dependency.
+
+## Decisions
+
+### Render metrics evolution charts with custom SVG components instead of a third-party charting library
+
+**Status:** Auto-accepted (unreviewed)
+**Date:** 2026-12-11
+**ID:** bc1f821b
+
+
+
+The design for the metrics evolution screen (change 22-evolucion-errores, design.md §4) requires custom visuals: 'Sin clases' gaps, period band, hatching, and dashed block averages. A charting library would need significant overrides to achieve these, while also adding non-trivial bundle weight to a mobile PWA. Custom SVG components (ChartFrame, AverageChart, BarsChart) with geometry computed in pure functions give full control at zero dependency cost.
+
+**Consequences:** All chart geometry lives in pure functions in model/chartGeometry.ts, making it independently unit-testable. SVG viewports are sized to the real rendered width via ResizeObserver (useElementWidth). No charting library dependency is introduced. Future chart types in this feature should follow the same SVG-first pattern.
