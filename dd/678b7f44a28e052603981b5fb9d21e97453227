@@ -1,0 +1,45 @@
+src/app/layout/AppLayout.module.css
+  s_0c9673a71d7ee9::t_d686ccec7d5f34 33,54,60,70,94,99,149-151,229
+src/features/auth/components/LogoutButton.module.css
+  s_0c9673a71d7ee9::t_e90095cbbf3124 4,12
+src/features/auth/components/LogoutButton.tsx
+  s_0c9673a71d7ee9::t_09d1b6a12f7250 17
+src/features/entries/components/AddEntryButton.module.css
+  s_0c9673a71d7ee9::t_a852afe1c25e81 5-7,12
+src/features/metrics/components/AverageCard.module.css
+  s_0c9673a71d7ee9::t_0fbb3ca31a0b84 163-168,195,199-215
+src/features/metrics/components/MetricsSkeleton.module.css
+  s_0c9673a71d7ee9::t_47617d16042c55 2-3,17,51
+src/features/metrics/components/RangeLine.module.css
+  s_0c9673a71d7ee9::t_8bf7efc3f715a0 4
+src/features/metrics/components/RatioCard.module.css
+  s_0c9673a71d7ee9::t_b7d623917cf523 10,20-25,93-97
+src/features/metrics/components/TotalCards.module.css
+  s_0c9673a71d7ee9::t_25bf7bec969e12 5
+src/features/metrics/pages/MetricsPage.module.css
+  s_0c9673a71d7ee9::t_59797f7d391ca9 5,9-10,14-21,23,33,62-68
+src/features/metrics/pages/MetricsPage.tsx
+  s_0c9673a71d7ee9::t_e5e2363bcd5021 61
+src/shared/ui/BrandMark.module.css
+  s_0c9673a71d7ee9::t_848f46dae6a18a 10-12
+src/shared/ui/Toast.module.css
+  s_0c9673a71d7ee9::t_2a60c680013d7e 5
+src/shared/ui/tokens.css
+  s_0c9673a71d7ee9::t_a3c886a66c440b 65-67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "dd678b7f44a28e052603981b5fb9d21e97453227",
+  "prompts": {},
+  "sessions": {
+    "s_0c9673a71d7ee9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_0c9673a71d7ee9",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
