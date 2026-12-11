@@ -1,0 +1,25 @@
+openspec/changes/22-evolucion-errores/design.md
+  s_cfbb2822bbf403::t_84a19309f07da8 3-16,21-23,26-27,31-50,53-165,169-177
+openspec/changes/22-evolucion-errores/proposal.md
+  s_cfbb2822bbf403::t_d2cf5eda9a9518 4-18,22-33,41-42,46-49,53-57
+openspec/changes/22-evolucion-errores/specs/metrics/spec.md
+  s_cfbb2822bbf403::t_d26f84dcafd9d2 3-135
+openspec/changes/22-evolucion-errores/tasks.md
+  s_cfbb2822bbf403::t_2546575d4ac3cd 1-62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "bfe6c1aacec57ddcb58526abf4d5134c4b53596b",
+  "prompts": {},
+  "sessions": {
+    "s_cfbb2822bbf403": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_cfbb2822bbf403",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
