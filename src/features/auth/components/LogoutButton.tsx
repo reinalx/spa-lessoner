@@ -14,7 +14,7 @@ export function LogoutButton() {
         if (!logOut.isPending) logOut.mutate()
       }}
     >
-      <Icon name="logout" size={20} />
+      <Icon name="logout" size={18} />
       Cerrar sesión
     </button>
   )

@@ -160,6 +160,12 @@
     font-size: 13px;
   }
 
+  .heading > span {
+    min-height: 30px;
+    padding: 0 var(--space-3);
+    font-size: 15px;
+  }
+
   .figure {
     flex-flow: row wrap;
     align-items: flex-end;
@@ -186,8 +192,25 @@
   }
 
   .bar {
-    height: 64px;
+    height: 74px;
     margin: auto 28px 0;
+  }
+
+  .currentDot {
+    top: 24px;
+    left: -10px;
+    width: 20px;
+    height: 20px;
+    box-shadow: 0 0 0 6px rgb(255 224 102 / 0.18);
+  }
+
+  .previousLabel {
+    top: 46px;
+    font-size: 13px;
+  }
+
+  .currentLabel {
+    font-size: 14px;
   }
 
   .track {
