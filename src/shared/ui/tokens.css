@@ -62,8 +62,9 @@
   --motion-sheet: 300ms;
 
   --touch-target: 44px;
-  --bottom-nav-height: 72px;
-  --sidebar-width: 260px;
+  --bottom-nav-inset: max(20px, calc(var(--space-3) + env(safe-area-inset-bottom)));
+  --bottom-nav-height: calc(66px + var(--bottom-nav-inset));
+  --sidebar-width: 240px;
   --detail-panel-width: 420px;
   --content-max-width: 1600px;
 }

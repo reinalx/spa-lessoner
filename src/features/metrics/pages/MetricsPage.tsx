@@ -58,6 +58,7 @@ export function MetricsPage({ emptyAction }: { emptyAction?: ReactNode }) {
             <Button
               variant="secondary"
               size="large"
+              className={styles.dates}
               icon={<Icon name="calendar" size={18} />}
               onClick={openDates}
             >
