@@ -1,0 +1,50 @@
+.failure {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 52px;
+  padding: 0 var(--space-2) 0 var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-error-bg);
+  box-shadow: 0 0 0 1px #f6c9b0;
+  color: var(--color-error-ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.retry {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+}
+
+.retry:active {
+  transform: scale(0.97);
+}
+
+@media (min-width: 900px) {
+  .failure {
+    min-height: 56px;
+    padding-left: 20px;
+    border-radius: 14px;
+  }
+
+  .retry {
+    padding: 0 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retry:active {
+    transform: none;
+  }
+}

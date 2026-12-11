@@ -24,6 +24,7 @@ beforeEach(() => {
     authHandlers.signedIn(),
     classSessionHandlers.none(),
     entriesHandlers.pendingCount(0),
+    metricsHandlers.noEvolution(),
     metricsHandlers.summary({}, () => {
       requests += 1
     }),

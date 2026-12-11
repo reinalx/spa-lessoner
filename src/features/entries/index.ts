@@ -19,6 +19,7 @@ export { NewEntrySheet } from './components/NewEntrySheet'
 export { useEntryCapture } from './hooks/useEntryCapture'
 export { useEntryEditor } from './hooks/useEntryEditor'
 export { useDeleteEntry } from './hooks/useDeleteEntry'
+export { useOpenEntriesInPeriod } from './hooks/useOpenEntriesInPeriod'
 export { entriesQueryKeys } from './model/entriesQueryKeys'
 export {
   entriesHandlers,

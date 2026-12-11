@@ -1,14 +1,18 @@
 import { useState, type ReactNode } from 'react'
 import { ActiveClassNotice } from '@/features/class-sessions'
+import { useOpenEntriesInPeriod } from '@/features/entries'
 import { Button, DESKTOP_QUERY, EmptyState, Icon, LoadFailure, useMediaQuery } from '@/shared/ui'
 import { AverageCard } from '../components/AverageCard'
 import { DateRangeSheet } from '../components/DateRangeSheet'
+import { EvolutionSection } from '../components/EvolutionSection'
 import { MetricsSkeleton } from '../components/MetricsSkeleton'
 import { PeriodSwitch } from '../components/PeriodSwitch'
 import { RangeLine } from '../components/RangeLine'
 import { RatioCard } from '../components/RatioCard'
 import { TotalCards } from '../components/TotalCards'
+import { useMetricsEvolution } from '../hooks/useMetricsEvolution'
 import { useMetricsSummary } from '../hooks/useMetricsSummary'
+import { evolutionGranularity, selectionLabel } from '../model/evolutionGranularity'
 import type { PeriodChoice } from '../model/periods'
 import { rangeLabel } from '../model/rangeLabel'
 import { summaryView } from '../model/summaryView'
@@ -18,7 +22,13 @@ export function MetricsPage({ emptyAction }: { emptyAction?: ReactNode }) {
   const [choice, setChoice] = useState<PeriodChoice>({ kind: 'preset', preset: 'month' })
   const [choosingDates, setChoosingDates] = useState(false)
   const desktop = useMediaQuery(DESKTOP_QUERY)
-  const { summary, today, period, comparison } = useMetricsSummary(choice)
+  const { summary, today, period, comparison, timeZone } = useMetricsSummary(choice)
+  const evolution = useMetricsEvolution({
+    period,
+    granularity: evolutionGranularity(choice, period),
+    timeZone,
+  })
+  const openEntries = useOpenEntriesInPeriod()
 
   const openDates = () => {
     setChoosingDates(true)
@@ -64,6 +74,12 @@ export function MetricsPage({ emptyAction }: { emptyAction?: ReactNode }) {
         onChange={desktop ? undefined : openDates}
       />
       <Summary query={summary} today={today} emptyAction={emptyAction} />
+      <EvolutionSection
+        query={evolution}
+        today={today}
+        selectionLabel={selectionLabel(choice, today)}
+        onOpenEntries={openEntries}
+      />
       <DateRangeSheet
         open={choosingDates}
         today={today}

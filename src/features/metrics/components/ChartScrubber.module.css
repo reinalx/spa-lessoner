@@ -1,0 +1,70 @@
+.guide,
+.spot {
+  position: absolute;
+  transition: transform 320ms var(--ease-out);
+}
+
+.guide {
+  top: 20px;
+  left: -1px;
+  width: 2px;
+  height: 156px;
+  border-radius: 2px;
+  background: var(--color-ink);
+}
+
+.spot {
+  top: -7px;
+  left: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+  background: var(--color-marker);
+  box-shadow:
+    0 0 0 2.5px var(--color-ink),
+    0 0 0 5px var(--color-surface);
+}
+
+.columns {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  height: 204px;
+  touch-action: pan-y;
+}
+
+.column {
+  height: 204px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) ease;
+}
+
+.column:focus-visible {
+  outline-offset: -3px;
+}
+
+.column:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .column:hover {
+    background: rgb(22 24 29 / 0.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide,
+  .spot {
+    transition: none;
+  }
+
+  .column:active {
+    transform: none;
+  }
+}

@@ -24,7 +24,11 @@ const record = (query: URLSearchParams) => {
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-10T10:00:00Z') })
   requests = []
-  server.use(classSessionHandlers.none(), metricsHandlers.summary({}, record))
+  server.use(
+    classSessionHandlers.none(),
+    metricsHandlers.summary({}, record),
+    metricsHandlers.noEvolution(),
+  )
 })
 
 afterEach(() => {

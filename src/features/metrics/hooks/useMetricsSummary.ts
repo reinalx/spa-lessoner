@@ -20,5 +20,5 @@ export function useMetricsSummary(choice: PeriodChoice) {
     placeholderData: keepPreviousData,
   })
 
-  return { summary, today, period, comparison }
+  return { summary, today, period, comparison, timeZone }
 }

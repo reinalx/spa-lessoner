@@ -60,7 +60,7 @@ const TOTAL_NAMES: Record<TotalKey, string> = {
 const BAR_HEADROOM = 1.15
 const MIN_BAR_POSITION = 4
 
-const decimal = new Intl.NumberFormat('es-ES', {
+export const decimal = new Intl.NumberFormat('es-ES', {
   minimumFractionDigits: 1,
   maximumFractionDigits: 1,
 })

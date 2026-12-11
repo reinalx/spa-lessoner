@@ -1,0 +1,15 @@
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.plot {
+  position: relative;
+}
+
+@media (min-width: 900px) {
+  .panel {
+    max-width: 600px;
+  }
+}
