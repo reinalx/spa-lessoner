@@ -1,0 +1,19 @@
+openspec/specs/metrics/spec.md
+  s_ccfe17eb438b52::t_38a6d68c0bb14b 158-184
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5f750d06cc19af355755e51add1748295aa92fdb",
+  "prompts": {},
+  "sessions": {
+    "s_ccfe17eb438b52": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_ccfe17eb438b52",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
