@@ -178,6 +178,12 @@
     padding: 0 var(--space-2);
   }
 
+  .light .name {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+  }
+
   .none {
     margin: 0 var(--space-2) var(--space-2);
   }

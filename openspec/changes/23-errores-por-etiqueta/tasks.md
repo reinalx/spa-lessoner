@@ -53,7 +53,7 @@
 
 ## 6. Cierre
 
-- [ ] 6.1 Comprobar en el navegador a 390 px y en escritorio frente a las mesas `H71-*` (estados, desplegar el ranking,
+- [x] 6.1 Comprobar en el navegador a 390 px y en escritorio frente a las mesas `H71-*` (estados, desplegar el ranking,
   tocar etiquetas, movimiento reducido) y el filtro «Sin etiqueta» de Registros.
-- [ ] 6.2 `npm run lint && npm run typecheck && npm test && npm run build` en verde y checklist de la definición de hecho
+- [x] 6.2 `npm run lint && npm run typecheck && npm test && npm run build` en verde y checklist de la definición de hecho
   de #23 marcado.
