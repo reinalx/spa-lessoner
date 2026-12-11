@@ -1,0 +1,23 @@
+openspec/changes/archive/2026-12-11-23-errores-por-etiqueta/specs/metrics/spec.md
+  s_fa9f30000a3cb3::t_cb56656b9547ff 121
+openspec/specs/entries/spec.md
+  s_fa9f30000a3cb3::t_7048a2b586c7b2 1573-1574,1594-1601,1686-1687,1693-1700,1965-1978
+openspec/specs/metrics/spec.md
+  s_fa9f30000a3cb3::t_d6b70307bd0103 172-439
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "14ab716a32719c842c9561c037fc173a815a9ab4",
+  "prompts": {},
+  "sessions": {
+    "s_fa9f30000a3cb3": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d9af78f96ffePjQ1DYDtv1ufBY",
+        "model": "gemini-4-neon"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
