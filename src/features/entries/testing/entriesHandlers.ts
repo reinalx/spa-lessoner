@@ -105,13 +105,18 @@ function matchesListQuery(candidate: Entry, query: URLSearchParams): boolean {
   const day = localDay(candidate.occurredAt, query.get('timeZone') ?? 'UTC')
   const type = query.get('type')
   const tagIds = query.getAll('tagId')
+  const untagged = query.get('untagged') === 'true'
+  const matchesTags =
+    (tagIds.length === 0 && !untagged) ||
+    candidate.tags.some(({ id }) => tagIds.includes(id)) ||
+    (untagged && candidate.tags.length === 0)
   const classSession = query.get('classSession')
   return (
     (pending === null || candidate.pending === (pending === 'true')) &&
     (from === null || day >= from) &&
     (to === null || day <= to) &&
     (type === null || candidate.type === type) &&
-    (tagIds.length === 0 || candidate.tags.some(({ id }) => tagIds.includes(id))) &&
+    matchesTags &&
     (classSession === null ||
       candidate.classSessionId === (classSession === 'none' ? null : classSession))
   )

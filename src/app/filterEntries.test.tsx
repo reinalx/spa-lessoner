@@ -205,6 +205,32 @@ describe('Filters on mobile', () => {
   })
 })
 
+const untagged = entry({ originalText: 'Loose one.', tags: [], occurredAt: hoursAgo(4) })
+
+describe('«Sin etiqueta» on mobile', () => {
+  beforeEach(() => {
+    setViewport('mobile')
+  })
+
+  it('filters the untagged entries, keeps its chip and unchecks on Limpiar', async () => {
+    const queries: URLSearchParams[] = []
+    serve([...ALL, untagged], (query) => queries.push(query))
+    renderRoutes(routes, '/')
+    const panel = await openPanel()
+
+    await userEvent.click(await within(panel).findByRole('button', { name: 'Sin etiqueta' }))
+    await userEvent.click(await within(panel).findByRole('button', { name: 'Ver 1 entrada' }))
+
+    await waitFor(() => {
+      expect(screen.queryByText('She go home.')).not.toBeInTheDocument()
+    })
+    expect(screen.getByText('Loose one.')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Quitar filtro Sin etiqueta' })).toBeInTheDocument()
+    expect(queries.at(-1)?.get('untagged')).toBe('true')
+    expect(queries.at(-1)?.getAll('tagId')).toEqual([])
+  })
+})
+
 describe('Filters on desktop', () => {
   beforeEach(() => {
     setViewport('desktop')
@@ -313,6 +339,33 @@ describe('Filters on desktop', () => {
     expect(within(menu).getByRole('checkbox', { name: 'Gramática' })).not.toBeChecked()
     expect(within(menu).getByRole('checkbox', { name: 'Orden de palabras' })).not.toBeChecked()
     expect(within(bar).getByRole('button', { name: 'Etiquetas' })).toBeInTheDocument()
+  })
+
+  it('adds «Sin etiqueta» to the chosen tags and Limpiar unchecks it', async () => {
+    const queries: URLSearchParams[] = []
+    serve([...ALL, untagged], (query) => queries.push(query))
+    renderRoutes(routes, '/')
+    const bar = await screen.findByRole('group', { name: 'Filtros' })
+    await userEvent.click(within(bar).getByRole('button', { name: 'Etiquetas' }))
+    const menu = screen.getByRole('dialog', { name: 'Etiquetas' })
+
+    await userEvent.click(await within(menu).findByRole('checkbox', { name: 'Gramática' }))
+    await userEvent.click(within(menu).getByRole('checkbox', { name: 'Sin etiqueta' }))
+
+    expect(within(bar).getByRole('button', { name: 'Etiquetas · 2' })).toBeInTheDocument()
+    await waitFor(() => {
+      expect(queries.at(-1)?.get('untagged')).toBe('true')
+    })
+    expect(queries.at(-1)?.getAll('tagId')).toEqual([grammar.id])
+    expect(await screen.findByText('Loose one.')).toBeInTheDocument()
+    expect(screen.getByText('She go home.')).toBeInTheDocument()
+    await waitFor(() => {
+      expect(screen.queryByText('I am agree.')).not.toBeInTheDocument()
+    })
+
+    await userEvent.click(within(menu).getByRole('button', { name: 'Limpiar' }))
+
+    expect(within(menu).getByRole('checkbox', { name: 'Sin etiqueta' })).not.toBeChecked()
   })
 
   it('names the chosen class on its chip', async () => {

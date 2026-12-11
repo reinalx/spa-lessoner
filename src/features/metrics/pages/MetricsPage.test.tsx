@@ -28,6 +28,7 @@ beforeEach(() => {
     classSessionHandlers.none(),
     metricsHandlers.summary({}, record),
     metricsHandlers.noEvolution(),
+    metricsHandlers.noErrorsByTag(),
   )
 })
 

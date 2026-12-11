@@ -1,6 +1,14 @@
 import { http, HttpResponse } from 'msw'
+import { tagNamed } from '@/features/tags'
 import type { components } from '@/shared/api/schema'
-import type { EvolutionPeriod, MetricsEvolution, MetricsSummary } from '../api/metricsApi'
+import type {
+  ErrorsByTag,
+  EvolutionPeriod,
+  MetricsEvolution,
+  MetricsSummary,
+  TagErrors,
+  TagTrend,
+} from '../api/metricsApi'
 import { days } from '../model/periods'
 
 type Problem = components['schemas']['Problem']
@@ -9,6 +17,7 @@ type OnRequest = (query: URLSearchParams) => void
 
 const SUMMARY_URL = '/api/metrics/summary'
 const EVOLUTION_URL = '/api/metrics/evolution'
+const ERRORS_BY_TAG_URL = '/api/metrics/errors-by-tag'
 const TODAY = '2026-12-10'
 
 function dateRange(from: string, to: string): DateRange {
@@ -252,6 +261,78 @@ export function shortEvolution(): MetricsEvolution {
 
 export const NO_EVOLUTION = { periods: [] } satisfies Partial<MetricsEvolution>
 
+export function tagErrors(
+  name: string | null,
+  errors: number,
+  previousErrors: number | null,
+  trend: TagTrend | null,
+): TagErrors {
+  const tag = name === null ? null : { id: tagNamed(name).id, name }
+  return { tag, errors, previousErrors, trend }
+}
+
+const VERBS = tagErrors('Tiempos verbales', 5, 4, 'UP')
+const GRAMMAR = tagErrors('Gramática', 3, 3, 'SAME')
+const PREPOSITIONS = tagErrors('Preposiciones', 3, 9, 'DOWN')
+const VOCABULARY = tagErrors('Vocabulario', 2, 4, 'DOWN')
+const COLLOCATIONS = tagErrors('Collocations', 0, 3, 'DOWN')
+
+const RANKING: TagErrors[] = [
+  VERBS,
+  GRAMMAR,
+  PREPOSITIONS,
+  tagErrors('Phrasal verbs', 2, 0, 'NEW'),
+  VOCABULARY,
+  tagErrors('Artículos', 1, 1, 'SAME'),
+  tagErrors(null, 1, 1, 'SAME'),
+  tagErrors('Orden de palabras', 1, 2, 'DOWN'),
+  tagErrors('False friends', 0, 1, 'DOWN'),
+  COLLOCATIONS,
+]
+
+export function errorsByTag(overrides: Partial<ErrorsByTag> = {}): ErrorsByTag {
+  return {
+    period: dateRange('2026-12-01', '2026-12-10'),
+    comparisonPeriod: dateRange('2026-11-01', '2026-11-10'),
+    errors: 14,
+    previousErrors: 19,
+    tags: RANKING,
+    mostErrors: [VERBS, GRAMMAR, PREPOSITIONS],
+    mostImproved: [PREPOSITIONS, COLLOCATIONS, VOCABULARY],
+    ...overrides,
+  }
+}
+
+function uncompared({ tag, errors }: TagErrors): TagErrors {
+  return { tag, errors, previousErrors: null, trend: null }
+}
+
+export const NO_TAG_COMPARISON = {
+  previousErrors: null,
+  tags: RANKING.filter(({ errors }) => errors > 0).map(uncompared),
+  mostErrors: [VERBS, GRAMMAR, PREPOSITIONS].map(uncompared),
+  mostImproved: [],
+} satisfies Partial<ErrorsByTag>
+
+function gone(name: string, previousErrors: number): TagErrors {
+  return tagErrors(name, 0, previousErrors, 'DOWN')
+}
+
+export const NO_ERRORS_NOW = {
+  errors: 0,
+  tags: [gone('Preposiciones', 9), gone('Tiempos verbales', 4), gone('Vocabulario', 4)],
+  mostErrors: [],
+  mostImproved: [gone('Preposiciones', 9), gone('Tiempos verbales', 4), gone('Vocabulario', 4)],
+} satisfies Partial<ErrorsByTag>
+
+export const NO_ERRORS_EITHER = {
+  errors: 0,
+  previousErrors: 0,
+  tags: [],
+  mostErrors: [],
+  mostImproved: [],
+} satisfies Partial<ErrorsByTag>
+
 function selected(evolution: MetricsEvolution, from: string, to: string): MetricsEvolution {
   return {
     ...evolution,
@@ -303,4 +384,21 @@ export const metricsHandlers = {
   noEvolution: () => metricsHandlers.evolution(NO_EVOLUTION),
 
   evolutionError: () => http.get(EVOLUTION_URL, problem),
+
+  errorsByTag: (overrides: Partial<ErrorsByTag> = {}, onRequest?: OnRequest) =>
+    http.get(ERRORS_BY_TAG_URL, ({ request }) => {
+      const query = new URL(request.url).searchParams
+      onRequest?.(query)
+      return HttpResponse.json(
+        errorsByTag({
+          period: requestedRange(query, 'from', 'to'),
+          comparisonPeriod: requestedRange(query, 'compareFrom', 'compareTo'),
+          ...overrides,
+        }),
+      )
+    }),
+
+  noErrorsByTag: () => metricsHandlers.errorsByTag(NO_ERRORS_EITHER),
+
+  errorsByTagError: () => http.get(ERRORS_BY_TAG_URL, problem),
 }

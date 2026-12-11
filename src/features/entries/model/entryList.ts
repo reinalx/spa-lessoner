@@ -5,7 +5,15 @@ export const ENTRY_PAGE_SIZE = 20
 
 export type EntryListCriteria = Pick<
   EntryListQuery,
-  'pending' | 'occurredFrom' | 'occurredTo' | 'timeZone' | 'type' | 'tagId' | 'classSession' | 'q'
+  | 'pending'
+  | 'occurredFrom'
+  | 'occurredTo'
+  | 'timeZone'
+  | 'type'
+  | 'tagId'
+  | 'untagged'
+  | 'classSession'
+  | 'q'
 >
 
 export function entryListKey(criteria: EntryListCriteria, size: number) {

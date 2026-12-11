@@ -4,12 +4,14 @@ import { useOpenEntriesInPeriod } from '@/features/entries'
 import { Button, DESKTOP_QUERY, EmptyState, Icon, LoadFailure, useMediaQuery } from '@/shared/ui'
 import { AverageCard } from '../components/AverageCard'
 import { DateRangeSheet } from '../components/DateRangeSheet'
+import { ErrorsByTagSection } from '../components/ErrorsByTagSection'
 import { EvolutionSection } from '../components/EvolutionSection'
 import { MetricsSkeleton } from '../components/MetricsSkeleton'
 import { PeriodSwitch } from '../components/PeriodSwitch'
 import { RangeLine } from '../components/RangeLine'
 import { RatioCard } from '../components/RatioCard'
 import { TotalCards } from '../components/TotalCards'
+import { useErrorsByTag } from '../hooks/useErrorsByTag'
 import { useMetricsEvolution } from '../hooks/useMetricsEvolution'
 import { useMetricsSummary } from '../hooks/useMetricsSummary'
 import { evolutionGranularity, selectionLabel } from '../model/evolutionGranularity'
@@ -22,7 +24,8 @@ export function MetricsPage({ emptyAction }: { emptyAction?: ReactNode }) {
   const [choice, setChoice] = useState<PeriodChoice>({ kind: 'preset', preset: 'month' })
   const [choosingDates, setChoosingDates] = useState(false)
   const desktop = useMediaQuery(DESKTOP_QUERY)
-  const { summary, today, period, comparison, timeZone } = useMetricsSummary(choice)
+  const { summary, query, today, period, comparison, timeZone } = useMetricsSummary(choice)
+  const errorsByTag = useErrorsByTag(query)
   const evolution = useMetricsEvolution({
     period,
     granularity: evolutionGranularity(choice, period),
@@ -80,6 +83,15 @@ export function MetricsPage({ emptyAction }: { emptyAction?: ReactNode }) {
         selectionLabel={selectionLabel(choice, today)}
         onOpenEntries={openEntries}
       />
+      {evolution.data?.periods.length !== 0 && (
+        <ErrorsByTagSection
+          query={errorsByTag}
+          today={today}
+          period={period}
+          comparison={comparison}
+          onOpenEntries={openEntries}
+        />
+      )}
       <DateRangeSheet
         open={choosingDates}
         today={today}

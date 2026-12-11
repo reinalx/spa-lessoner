@@ -40,7 +40,7 @@ export type {
   ClassFilterSlot,
   ClassFilterValueProps,
 } from './model/classFilterSlot'
-export { NO_CLASS_SESSION } from './model/entryFilters'
+export { NO_CLASS_SESSION, NO_TAG } from './model/entryFilters'
 export { usePendingCount } from './hooks/usePendingCount'
 export { usePendingEntries } from './hooks/usePendingEntries'
 export { useRecordCompletedEntry } from './hooks/useRecordCompletedEntry'

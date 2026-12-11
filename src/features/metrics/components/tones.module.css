@@ -12,3 +12,8 @@
   background: var(--color-skeleton);
   color: #3f4450;
 }
+
+.new {
+  background: #fff3b0;
+  color: var(--color-ink);
+}
