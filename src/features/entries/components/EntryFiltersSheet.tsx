@@ -11,6 +11,7 @@ import {
   PERIOD_CHOICE_LABELS,
   TAGS_HELP,
   seeEntriesLabel,
+  tagChoices,
 } from '../model/entryFilterLabels'
 import {
   NO_FILTERS,
@@ -194,7 +195,7 @@ function TagsSection({
   return (
     <Section title="Etiquetas">
       <div className={styles.tags}>
-        {catalog.map((tag) => (
+        {tagChoices(catalog).map((tag) => (
           <ChipToggle
             key={tag.id}
             variant="filter"

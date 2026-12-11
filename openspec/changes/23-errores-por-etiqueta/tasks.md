@@ -1,6 +1,6 @@
 ## 1. Contrato y mocks
 
-- [ ] 1.1 Rama apilada sobre la de reinalx/spa-lessoner#22. `npm run api:sync` con `mic-lessoner` en la rama de
+- [x] 1.1 Rama apilada sobre la de reinalx/spa-lessoner#22. `npm run api:sync` con `mic-lessoner` en la rama de
   reinalx/mic-lessoner#73 y commit de `openapi.yml` y `schema.d.ts`. Verificar con `npm run typecheck` que existen
   `ErrorsByTag`, `TagErrors`, `TagTrend` y `untagged` en la consulta de `/entries`.
 - [ ] 1.2 `testing/metricsHandlers.ts`: `errorsByTag(overrides)` y handlers de `GET /api/metrics/errors-by-tag` (datos
@@ -9,13 +9,13 @@
 
 ## 2. Registros: «Sin etiqueta» y abrir con filtros (`entries`)
 
-- [ ] 2.1 `NO_TAG`, `toCriteria` con `untagged`, `EntryListCriteria`, `tagsLabel`, `desktopTagsLabel` y
+- [x] 2.1 `NO_TAG`, `toCriteria` con `untagged`, `EntryListCriteria`, `tagsLabel`, `desktopTagsLabel` y
   `usePruneMissingFilters` (design.md §6). Verificar con tests unitarios: `[NO_TAG]` → `untagged: true` sin `tagId`;
   `[id, NO_TAG]` → los dos; valores «Sin etiqueta», «Gramática +1» y «Etiquetas · 2»; el prune no quita `NO_TAG`.
-- [ ] 2.2 «Sin etiqueta» en `TagsSection` del panel y en el desplegable de etiquetas de `EntryFilterBar`. Verificar con
+- [x] 2.2 «Sin etiqueta» en `TagsSection` del panel y en el desplegable de etiquetas de `EntryFilterBar`. Verificar con
   Testing Library y MSW: marcarlo pide `untagged=true`, «Ver N entradas» se actualiza, el chip activo dice «Sin
   etiqueta», «Limpiar» lo desmarca y el escenario de escritorio «Gramática» + «Sin etiqueta» → «Etiquetas · 2».
-- [ ] 2.3 Ampliar `useOpenEntriesInPeriod` con `type` y `tagIds` y exportar `NO_TAG` en `index.ts`. Verificar con un
+- [x] 2.3 Ampliar `useOpenEntriesInPeriod` con `type` y `tagIds` y exportar `NO_TAG` en `index.ts`. Verificar con un
   test: aplica solo periodo, tipo y etiqueta, vacía la búsqueda y navega a Registros; sin `extra` hace lo mismo que en
   #22.
 

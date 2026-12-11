@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { tagNamed } from '@/features/tags'
 import {
   NO_FILTERS,
+  NO_TAG,
   activeFilters,
   toCriteria,
   withoutFilter,
@@ -90,6 +91,19 @@ describe('toCriteria', () => {
   })
 })
 
+describe('toCriteria with «Sin etiqueta»', () => {
+  const criteriaFor = (tagIds: string[]) =>
+    toCriteria(filters({ tagIds }), new Date('2026-12-10T12:00:00Z'), MADRID)
+
+  it('asks for the untagged entries without any tag id', () => {
+    expect(criteriaFor([NO_TAG])).toEqual({ untagged: true })
+  })
+
+  it('asks for both when a tag is chosen too', () => {
+    expect(criteriaFor(['t1', NO_TAG])).toEqual({ tagId: ['t1'], untagged: true })
+  })
+})
+
 describe('active filters', () => {
   const all = filters({
     period: { preset: 'month' },
@@ -139,6 +153,16 @@ describe('filter labels', () => {
 
     expect(desktopTagsLabel([grammar.id], catalog)).toBe('Gramática')
     expect(desktopTagsLabel([tenses.id, grammar.id], catalog)).toBe('2')
+  })
+
+  it('names «Sin etiqueta» behind the catalog', () => {
+    const catalog = [tagNamed('Gramática')]
+    const both = [NO_TAG, tagNamed('Gramática').id]
+
+    expect(tagsLabel([NO_TAG], catalog)).toBe('Sin etiqueta')
+    expect(tagsLabel(both, catalog)).toBe('Gramática +1')
+    expect(desktopTagsLabel([NO_TAG], catalog)).toBe('Sin etiqueta')
+    expect(desktopTagsLabel(both, catalog)).toBe('2')
   })
 
   it('counts the entries', () => {

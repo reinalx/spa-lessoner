@@ -13,6 +13,7 @@ export function periodFor(choice: PeriodChoice): PeriodFilter {
 }
 
 export const NO_CLASS_SESSION = 'none'
+export const NO_TAG = 'none'
 
 export interface EntryFilters {
   period: PeriodFilter | null
@@ -127,7 +128,9 @@ export function toCriteria(filters: EntryFilters, now: Date, timeZone: string): 
     criteria.timeZone = timeZone
   }
   if (filters.type) criteria.type = filters.type
-  if (filters.tagIds.length) criteria.tagId = [...filters.tagIds]
+  const tagIds = filters.tagIds.filter((id) => id !== NO_TAG)
+  if (tagIds.length) criteria.tagId = tagIds
+  if (tagIds.length < filters.tagIds.length) criteria.untagged = true
   if (filters.classSession) criteria.classSession = filters.classSession
   if (filters.pendingOnly) criteria.pending = true
   return criteria

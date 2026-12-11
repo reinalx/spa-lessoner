@@ -8,6 +8,7 @@ import {
   PERIOD_CHOICE_LABELS,
   TAGS_HELP,
   desktopTagsLabel,
+  tagChoices,
   entryCountStatus,
 } from '../model/entryFilterLabels'
 import {
@@ -202,7 +203,7 @@ function FilterMenu({ filterKey, filters, update, close, classFilter }: FilterMe
     case 'tags':
       return (
         <MultiChoiceMenu
-          choices={catalog.map((tag) => ({ value: tag.id, label: tag.name }))}
+          choices={tagChoices(catalog).map((tag) => ({ value: tag.id, label: tag.name }))}
           chosen={filters.tagIds}
           onChange={(tagIds) => {
             update({ tagIds })

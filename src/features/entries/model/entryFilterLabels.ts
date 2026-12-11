@@ -1,6 +1,6 @@
 import { dayMonth } from '@/shared/format/dayMonth'
 import type { EntryType } from '../api/entriesApi'
-import type { PeriodChoice, PeriodFilter, PeriodPreset } from './entryFilters'
+import { NO_TAG, type PeriodChoice, type PeriodFilter, type PeriodPreset } from './entryFilters'
 
 export const PERIOD_PRESET_LABELS: Record<PeriodPreset, string> = {
   week: 'Esta semana',
@@ -41,11 +41,15 @@ export function periodLabel(period: PeriodFilter): string {
   return from ? `Desde ${from}` : `Hasta ${to ?? ''}`
 }
 
+export function tagChoices(catalog: readonly { id: string; name: string }[]) {
+  return [...catalog, { id: NO_TAG, name: 'Sin etiqueta' }]
+}
+
 export function tagsLabel(
   tagIds: readonly string[],
   catalog: readonly { id: string; name: string }[],
 ): string {
-  const first = catalog.find(({ id }) => tagIds.includes(id))
+  const first = tagChoices(catalog).find(({ id }) => tagIds.includes(id))
   if (!first) return FILTER_NAMES.tags
   return tagIds.length > 1 ? `${first.name} +${String(tagIds.length - 1)}` : first.name
 }
@@ -55,7 +59,7 @@ export function desktopTagsLabel(
   catalog: readonly { id: string; name: string }[],
 ): string {
   if (tagIds.length !== 1) return String(tagIds.length)
-  return catalog.find(({ id }) => id === tagIds[0])?.name ?? '1'
+  return tagChoices(catalog).find(({ id }) => id === tagIds[0])?.name ?? '1'
 }
 
 export function entryCountLabel(count: number): string {
