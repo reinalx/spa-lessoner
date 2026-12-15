@@ -44,6 +44,12 @@
   transition: background-color var(--motion-press) var(--ease-out);
 }
 
+.separator {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--color-line);
+}
+
 .danger {
   color: var(--color-danger);
 }
@@ -81,4 +87,10 @@
 .itemDescription {
   font-size: 13px;
   color: var(--color-ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger:active {
+    transform: none;
+  }
 }

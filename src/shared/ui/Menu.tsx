@@ -128,3 +128,7 @@ export function MenuItem({
     </button>
   )
 }
+
+export function MenuSeparator() {
+  return <div role="separator" className={styles.separator} />
+}

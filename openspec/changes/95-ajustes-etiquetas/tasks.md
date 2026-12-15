@@ -1,6 +1,6 @@
 ## 1. Piezas compartidas
 
-- [ ] 1.1 Añadir el icono `settings` (engranaje de `H144-Menu-movil`) a `src/shared/ui/Icon.tsx` y `MenuSeparator`
+- [x] 1.1 Añadir el icono `settings` (engranaje de `H144-Menu-movil`) a `src/shared/ui/Icon.tsx` y `MenuSeparator`
   (`role="separator"`) a `src/shared/ui/Menu.tsx`, exportado desde `shared/ui/index.ts`. Test en `Menu.test.tsx`: con
   un separador entre dos `MenuItem`, la flecha abajo lleva el foco del primero al segundo sin pararse en él.
 - [ ] 1.2 Con `prefers-reduced-motion: reduce`, `transform: none` en el `:active` de `Button` y del disparador de

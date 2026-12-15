@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { Menu, MenuItem } from './Menu'
+import { Menu, MenuItem, MenuSeparator } from './Menu'
 
 function renderMenu() {
   render(
@@ -87,5 +87,26 @@ describe('Menu', () => {
     await userEvent.click(screen.getByRole('menuitem', { name: 'Otra acción' }))
 
     expect(screen.queryByRole('menu')).not.toBeInTheDocument()
+  })
+
+  it('skips a separator when moving with the arrows', async () => {
+    render(
+      <Menu label="Más opciones" icon="⋮">
+        {() => (
+          <>
+            <MenuItem icon={null} label="Ajustes" />
+            <MenuSeparator />
+            <MenuItem icon={null} label="Cerrar sesión" />
+          </>
+        )}
+      </Menu>,
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'Más opciones' }))
+    expect(screen.getByRole('menuitem', { name: 'Ajustes' })).toHaveFocus()
+
+    await userEvent.keyboard('{ArrowDown}')
+
+    expect(screen.getByRole('menuitem', { name: 'Cerrar sesión' })).toHaveFocus()
+    expect(screen.getByRole('separator')).toBeInTheDocument()
   })
 })
