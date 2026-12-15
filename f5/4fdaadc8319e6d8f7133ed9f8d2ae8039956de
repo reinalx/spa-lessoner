@@ -1,0 +1,51 @@
+src/app/activeClass.test.tsx
+  s_01113a4b778cdc::t_3d72363c92b01c 46-64
+src/app/layout/AppLayout.module.css
+  s_01113a4b778cdc::t_ec37faa7afa1e2 24,69-70,227-230,236,255-260
+src/app/layout/AppLayout.test.tsx
+  s_01113a4b778cdc::t_25c97d16473558 27,35,83,96-155
+src/app/layout/AppLayout.tsx
+  s_01113a4b778cdc::t_02ab9dfb719b99 3-4,6,34,42,89-90
+src/app/manageTags.test.tsx
+  s_01113a4b778cdc::t_64bf8a96e54b93 51-62,76,92,97,103,110
+src/app/pastClasses.test.tsx
+  s_01113a4b778cdc::t_963353babbbf85 100-110
+src/app/pendingEntries.test.tsx
+  s_01113a4b778cdc::t_e68909972927b4 124
+src/app/router.test.tsx
+  s_01113a4b778cdc::t_94af5f51072a76 4-5,8-10,33-41,43-44,59,72-114,122-123
+src/app/router.tsx
+  s_01113a4b778cdc::t_15861568f45ed1 1,16,31-38,121,132,149-158,161-162,164,168
+src/shared/ui/Menu.module.css
+  s_01113a4b778cdc::t_84383764520f11 47-50
+src/shared/ui/Menu.tsx
+  s_01113a4b778cdc::t_138bbf3e00a98e 95,105,115
+src/app/layout/AccountMenuItems.tsx
+  s_a99509344a05ef::t_32cea3a405c48b 1-13
+src/app/settings.test.tsx
+  s_a99509344a05ef::t_ce6ffe87250829 1-128
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f54fdaadc8319e6d8f7133ed9f8d2ae8039956de",
+  "prompts": {},
+  "sessions": {
+    "s_01113a4b778cdc": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d873e7716ffe8gieNtZ5VOBE3S",
+        "model": "gemini-4-neon"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    },
+    "s_a99509344a05ef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_a99509344a05ef",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
