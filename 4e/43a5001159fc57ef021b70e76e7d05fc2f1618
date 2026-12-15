@@ -1,0 +1,31 @@
+openspec/changes/95-ajustes-etiquetas/tasks.md
+  s_8d79566793aede::t_e451c436c0c9f1 3
+src/shared/ui/Button.module.css
+  s_8d79566793aede::t_507a421238fc7f 94-99
+src/shared/ui/Icon.tsx
+  s_8d79566793aede::t_4449fe6b35a973 25-26
+src/shared/ui/Menu.module.css
+  s_8d79566793aede::t_65869bfd99379e 47-52,91-96
+src/shared/ui/Menu.test.tsx
+  s_8d79566793aede::t_34adfcdd5dcb34 4,91-111
+src/shared/ui/Menu.tsx
+  s_8d79566793aede::t_e81baca572e2f3 131-134
+src/shared/ui/index.ts
+  s_8d79566793aede::t_bf14cc95a3c6b6 15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4e43a5001159fc57ef021b70e76e7d05fc2f1618",
+  "prompts": {},
+  "sessions": {
+    "s_8d79566793aede": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_8d79566793aede",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
