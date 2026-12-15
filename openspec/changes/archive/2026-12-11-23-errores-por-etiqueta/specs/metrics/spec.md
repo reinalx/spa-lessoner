@@ -118,7 +118,7 @@ en 1–10 nov. Ver sus registros»). Al pulsarlo se marca su fondo; en escritori
 - **WHEN** en Registros estaba activo «Pendientes» y una búsqueda, y se toca una etiqueta en Métricas
 - **THEN** Registros muestra solo el periodo, «Error» y esa etiqueta, sin búsqueda
 
-### Requirement: Carga y error de la sección
+### Requirement: Carga y error de «Por tipo de error»
 Mientras cargan los errores por etiqueta, la sección SHALL mostrar un esqueleto con la forma de las dos tarjetas
 destacadas (nombre accesible «Cargando los errores por tipo»). Si la petición falla, SHALL mostrar solo en la sección el
 aviso «No se han podido cargar tus errores por tipo.» con «Reintentar», que vuelve a pedirlos, sin afectar al resumen ni
