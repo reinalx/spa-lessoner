@@ -1,0 +1,19 @@
+openspec/changes/95-ajustes-etiquetas/tasks.md
+  s_a0208149575aca::t_45cb0cb729e44f 6,58,71,75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a5b229f7c2a8a8e6b4b0e5645bd12aa1f9594fef",
+  "prompts": {},
+  "sessions": {
+    "s_a0208149575aca": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_a0208149575aca",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
