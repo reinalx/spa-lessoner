@@ -1,0 +1,45 @@
+src/features/tags/components/TagsList.module.css
+  s_01113a4b778cdc::t_63a207b635fba6 12,20-21,31-35,42,50,53-54,59-65
+src/features/tags/components/TagsList.tsx
+  s_01113a4b778cdc::t_c7ad2930afd76f 1,20,26,38-43,50-53
+src/features/tags/hooks/useNewTagSheet.ts
+  s_01113a4b778cdc::t_f37e1f54050a9e 1,7,9-10
+src/features/tags/pages/TagsPage.module.css
+  s_01113a4b778cdc::t_7bc510694ce0a7 5-8,11-38,41-104
+src/features/tags/pages/TagsPage.test.tsx
+  s_01113a4b778cdc::t_e5f199a83ef78d 28-29,37,61-64,69-114,119-158,296,313,334,434
+src/features/tags/pages/TagsPage.tsx
+  s_01113a4b778cdc::t_d06c6256eda554 1-2,4-5,22-26,68-69,72-85,88,92-95,99,139-140
+src/features/tags/components/NoTags.module.css
+  s_d5dde63ff96ad7::t_369105b5ffdcb6 1-40
+src/features/tags/components/NoTags.tsx
+  s_d5dde63ff96ad7::t_c9f322c6c7826b 1-20
+src/features/tags/components/TagsLoadFailure.module.css
+  s_d5dde63ff96ad7::t_0dea9195944c2d 1-28
+src/features/tags/components/TagsLoadFailure.tsx
+  s_d5dde63ff96ad7::t_dbd815d71458d5 2,4,6-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d0e6ac3b4d041a4ea68155af468a30680989e860",
+  "prompts": {},
+  "sessions": {
+    "s_01113a4b778cdc": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d873e7716ffe8gieNtZ5VOBE3S",
+        "model": "gemini-4-neon"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    },
+    "s_d5dde63ff96ad7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_d5dde63ff96ad7",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
