@@ -2,13 +2,14 @@
 
 Screaming architecture: el código se organiza por funcionalidad de negocio, no por tipo técnico.
 
-| Feature          | Qué contiene                                                      |
-| ---------------- | ----------------------------------------------------------------- |
-| `auth`           | Acceso, cierre de sesión y protección de rutas.                   |
-| `entries`        | Registro, edición, listado y detalle de errores y mejoras.        |
-| `class-sessions` | Sesiones de clase: iniciar, sesión activa, finalizar e historial. |
-| `tags`           | Etiquetas: catálogo, selector y gestión.                          |
-| `metrics`        | Métricas de evolución.                                            |
+| Feature          | Qué contiene                                                        |
+| ---------------- | ------------------------------------------------------------------- |
+| `auth`           | Acceso, cierre de sesión y protección de rutas.                     |
+| `entries`        | Registro, edición, listado y detalle de errores y mejoras.          |
+| `class-sessions` | Sesiones de clase: iniciar, sesión activa, finalizar e historial.   |
+| `tags`           | Etiquetas: catálogo, selector y gestión.                            |
+| `metrics`        | Métricas de evolución.                                              |
+| `settings`       | Ajustes: apartados por secciones, menú de la cuenta y vuelta atrás. |
 
 Dentro de cada feature, la estructura crece según se necesite: `components/`, `hooks/` (queries y mutations de
 TanStack Query), `api/` (llamadas con `apiClient`), `pages/` (rutas) y `model/` (tipos y lógica pura). Una

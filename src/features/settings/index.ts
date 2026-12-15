@@ -1,0 +1,5 @@
+export { SettingsPage } from './pages/SettingsPage'
+export { BackToSettings } from './components/BackToSettings'
+export { SettingsMenuItem } from './components/SettingsMenuItem'
+export { SettingsNavLink } from './components/SettingsNavLink'
+export { SETTINGS_PATH, TAGS_SETTINGS_PATH } from './paths'

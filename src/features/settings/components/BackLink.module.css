@@ -1,0 +1,45 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-ink);
+  text-decoration: none;
+  transition:
+    transform var(--motion-press) var(--ease-out),
+    background-color var(--motion-press) var(--ease-out);
+}
+
+.icon {
+  flex: none;
+  justify-content: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border-radius: 12px;
+}
+
+.text {
+  align-self: flex-start;
+  gap: 2px;
+  min-height: 32px;
+  margin-left: -2px;
+  padding: 0 8px 0 2px;
+  border-radius: 8px;
+  color: var(--color-ink-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.back:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .text:hover {
+    background: var(--color-paper);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back:active {
+    transform: none;
+  }
+}
