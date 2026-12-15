@@ -3,7 +3,7 @@
 - [x] 1.1 Añadir el icono `settings` (engranaje de `H144-Menu-movil`) a `src/shared/ui/Icon.tsx` y `MenuSeparator`
   (`role="separator"`) a `src/shared/ui/Menu.tsx`, exportado desde `shared/ui/index.ts`. Test en `Menu.test.tsx`: con
   un separador entre dos `MenuItem`, la flecha abajo lleva el foco del primero al segundo sin pararse en él.
-- [ ] 1.2 Con `prefers-reduced-motion: reduce`, `transform: none` en el `:active` de `Button` y del disparador de
+- [x] 1.2 Con `prefers-reduced-motion: reduce`, `transform: none` en el `:active` de `Button` y del disparador de
   `Menu`. Verificar en el navegador, con movimiento reducido emulado, que «Nueva entrada» no se encoge al mantenerlo
   pulsado, y sin él, que sí.
 
@@ -55,7 +55,7 @@
   `aria-label` «<nombre>, N entradas» («1 entrada», «0 entradas»), fondo `--color-paper` al pulsar y hover solo con
   puntero fino; esqueleto de 6 filas del mismo alto. Actualizar las aserciones de `TagsPage.test.tsx` que leían
   «Sin entradas»/«N entradas» en la fila (`getByRole('button', { name: 'Ortografía, 0 entradas' })`).
-- [ ] 4.3 Vacío y error según `H144-EtiquetasVacia-movil` y `H144-EtiquetasError-movil` (tarjeta naranja con
+- [x] 4.3 Vacío y error según `H144-EtiquetasVacia-movil` y `H144-EtiquetasError-movil` (tarjeta naranja con
   «Reintentar»), ajustando estilos en la página si `EmptyState`/`LoadFailure` no coinciden. Comprobar en el navegador
   a 390 px las tres variantes contra sus mesas.
 
@@ -68,10 +68,10 @@
 
 ## 6. Cierre
 
-- [ ] 6.1 Comprobar mesa a mesa en el navegador a 390 px (`H144-Menu-movil`, `H144-Ajustes-movil`,
+- [x] 6.1 Comprobar mesa a mesa en el navegador a 390 px (`H144-Menu-movil`, `H144-Ajustes-movil`,
   `H144-Etiquetas-movil` y sus tres estados) y a 1280 px (`H144-Ajustes-escritorio`, `H144-Etiquetas-escritorio`):
   tamaños, textos, pulsación a 0,97, menú que crece desde «⋯», y nada de escalas con movimiento reducido. Las hojas y
   diálogos de crear, renombrar y eliminar siguen igual que en la #48.
-- [ ] 6.2 `npm run lint && npm run typecheck && npm test && npm run build` en verde y checklist de la definición de hecho
+- [x] 6.2 `npm run lint && npm run typecheck && npm test && npm run build` en verde y checklist de la definición de hecho
   de la issue marcado (feature propia, mobile-first en 390 px y escritorio, estados de carga, vacío y error, tests con
   Testing Library, red con MSW).
