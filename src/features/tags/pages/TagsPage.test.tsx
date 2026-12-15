@@ -6,7 +6,6 @@ import { server } from '@/shared/test/server'
 import { setViewport } from '@/shared/test/matchMedia'
 import { newTag, tagsHandlers } from '../testing/tagsHandlers'
 import type { TagOverview } from '../model/tag'
-import { NewTagButton } from '../components/NewTagButton'
 import { TagsPage } from './TagsPage'
 
 const verbs = newTag('Tiempos verbales', 31)
@@ -26,18 +25,8 @@ function serve(initial: TagOverview[] = [verbs, grammar, articles, spelling]) {
 function open() {
   const user = userEvent.setup()
   renderRoutes(
-    [
-      {
-        path: '/etiquetas',
-        element: (
-          <>
-            <NewTagButton />
-            <TagsPage />
-          </>
-        ),
-      },
-    ],
-    '/etiquetas',
+    [{ path: '/ajustes/etiquetas', element: <TagsPage back={<a href="/ajustes">Volver</a>} /> }],
+    '/ajustes/etiquetas',
   )
   return user
 }
@@ -45,7 +34,7 @@ function open() {
 const rows = () =>
   within(screen.getByRole('list', { name: 'Mis etiquetas' }))
     .getAllByRole('button')
-    .map((row) => row.textContent)
+    .map((row) => row.getAttribute('aria-label'))
 const row = (name: string) => screen.findByRole('button', { name: new RegExp(`^${name}`) })
 const nameField = () => screen.getByRole('textbox', { name: 'Nombre' })
 const button = (name: string) => screen.getByRole('button', { name })
@@ -69,20 +58,104 @@ describe('TagsPage', () => {
     expect(screen.getByRole('status', { name: 'Cargando etiquetas' })).toBeInTheDocument()
     await screen.findByRole('list', { name: 'Mis etiquetas' })
     expect(rows()).toEqual([
-      'Tiempos verbales31 entradas',
-      'Gramática23 entradas',
-      'Artículos9 entradas',
-      'OrtografíaSin entradas',
+      'Tiempos verbales, 31 entradas',
+      'Gramática, 23 entradas',
+      'Artículos, 9 entradas',
+      'Ortografía, 0 entradas',
     ])
     expect(screen.getByText('4 etiquetas')).toBeInTheDocument()
   })
 
-  it('says how the list is ordered on desktop', async () => {
+  it('shows only the number of entries in each row', async () => {
+    serve()
+    open()
+
+    const list = await screen.findByRole('list', { name: 'Mis etiquetas' })
+
+    expect(
+      within(list)
+        .getAllByRole('listitem')
+        .map((item) => item.textContent),
+    ).toEqual(['Tiempos verbales31', 'Gramática23', 'Artículos9', 'Ortografía0'])
+  })
+
+  it('announces a single entry in the singular', async () => {
+    serve([newTag('Inglés de oficina', 1)])
+    open()
+
+    expect(await row('Inglés de oficina')).toHaveAccessibleName('Inglés de oficina, 1 entrada')
+    expect(screen.getByText('1 etiqueta')).toBeInTheDocument()
+  })
+
+  it('explains the number at the foot of the list', async () => {
+    serve()
+    open()
+
+    expect(
+      await screen.findByText(
+        'El número es cuántas entradas tiene cada etiqueta. Toca una para renombrarla o eliminarla.',
+      ),
+    ).toBeInTheDocument()
+  })
+
+  it('has its own header, with the back link in the slot and Nueva next to the total', async () => {
+    serve()
+    open()
+    await screen.findByRole('list', { name: 'Mis etiquetas' })
+
+    const header = screen.getByRole('heading', { level: 1, name: 'Etiquetas' }).parentElement
+      ?.parentElement
+    if (!header) throw new Error('The title has no header')
+    expect(within(header).getByRole('link', { name: 'Volver' })).toBeInTheDocument()
+    expect(within(header).getByText('4 etiquetas')).toBeInTheDocument()
+    expect(within(header).getByRole('button', { name: 'Nueva' })).toBeInTheDocument()
+  })
+
+  it('adapts the copy to desktop', async () => {
     setViewport('desktop')
     serve()
     open()
 
-    expect(await screen.findByText('4 etiquetas · las más usadas primero')).toBeInTheDocument()
+    expect(await screen.findByText('4 etiquetas')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Nueva etiqueta' })).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'El número es cuántas entradas tiene cada etiqueta. Pulsa una para renombrarla o eliminarla.',
+      ),
+    ).toBeInTheDocument()
+  })
+
+  it.each(['loading', 'failure', 'empty'] as const)(
+    'has neither Nueva, the total nor the note while the list is %s, but keeps the title and the back link',
+    async (state) => {
+      if (state === 'loading') server.use(tagsHandlers.listPending())
+      if (state === 'failure') server.use(tagsHandlers.listError())
+      if (state === 'empty') serve([])
+      open()
+
+      if (state === 'loading') {
+        expect(screen.getByRole('status', { name: 'Cargando etiquetas' })).toBeInTheDocument()
+      } else {
+        await screen.findByRole(state === 'failure' ? 'alert' : 'heading', {
+          name: state === 'failure' ? undefined : 'Aún no tienes etiquetas',
+        })
+      }
+
+      expect(screen.getByRole('heading', { level: 1, name: 'Etiquetas' })).toBeInTheDocument()
+      expect(screen.getByRole('link', { name: 'Volver' })).toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: 'Nueva' })).not.toBeInTheDocument()
+      expect(screen.queryByText(/^\d+ etiquetas?$/)).not.toBeInTheDocument()
+      expect(screen.queryByText(/^El número es/)).not.toBeInTheDocument()
+    },
+  )
+
+  it('shows six rows while loading', () => {
+    server.use(tagsHandlers.listPending())
+    open()
+
+    const loading = screen.getByRole('status', { name: 'Cargando etiquetas' })
+
+    expect(loading.children).toHaveLength(6)
   })
 
   it('retries after a failure', async () => {
@@ -220,7 +293,7 @@ describe('TagsPage', () => {
       expect(await screen.findByText('Esta etiqueta ya no existe.')).toBeInTheDocument()
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
       await waitFor(() => {
-        expect(rows()).toEqual(['Gramática23 entradas'])
+        expect(rows()).toEqual(['Gramática, 23 entradas'])
       })
     })
   })
@@ -237,7 +310,7 @@ describe('TagsPage', () => {
       await user.type(nameField(), 'Modismos')
       await user.click(button('Crear'))
 
-      expect(await row('Modismos')).toHaveTextContent('Sin entradas')
+      expect(await row('Modismos')).toHaveAccessibleName('Modismos, 0 entradas')
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     })
 
@@ -258,7 +331,7 @@ describe('TagsPage', () => {
       expect(await screen.findByText(notice)).toBeInTheDocument()
       await user.click(button('Recuperar'))
 
-      expect(await row(name)).toHaveTextContent(`${String(count)} entradas`)
+      expect(await row(name)).toHaveAccessibleName(`${name}, ${String(count)} entradas`)
     })
 
     it('does not send a name in use, and starts blank the next time', async () => {
@@ -358,7 +431,7 @@ describe('TagsPage', () => {
       expect(
         await screen.findByText('No se ha podido eliminar. La etiqueta sigue ahí.'),
       ).toBeInTheDocument()
-      expect(rows()).toContain('Artículos9 entradas')
+      expect(rows()).toContain('Artículos, 9 entradas')
 
       server.use(
         tagsHandlers.remove((id) => (world.tags = world.tags.filter((tag) => tag.id !== id))),

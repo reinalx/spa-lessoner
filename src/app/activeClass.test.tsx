@@ -43,6 +43,25 @@ describe('the class in progress inside the app', () => {
     expect(screen.getAllByRole('button', { name: 'Más opciones' })).toHaveLength(1)
   })
 
+  it('offers Ajustes above Cerrar sesión in its menu and comes back to the class from it', async () => {
+    inProgress()
+    const { router } = renderRoutes(routes, ACTIVE_CLASS_SESSION_PATH)
+    await screen.findByRole('heading', { level: 1, name: 'Clase con Sarah' })
+
+    await userEvent.click(screen.getByRole('button', { name: 'Más opciones' }))
+
+    const names = screen.getAllByRole('menuitem').map((item) => item.textContent)
+    expect(names.indexOf('Ajustes')).toBeGreaterThanOrEqual(0)
+    expect(names.indexOf('Ajustes')).toBeLessThan(
+      names.findIndex((name) => name.startsWith('Cerrar sesión')),
+    )
+
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Ajustes' }))
+    await userEvent.click(await screen.findByRole('link', { name: 'Volver' }))
+
+    expect(router.state.location.pathname).toBe(ACTIVE_CLASS_SESSION_PATH)
+  })
+
   it('keeps the indicator on the other screens and takes to the class from it', async () => {
     inProgress()
 

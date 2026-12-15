@@ -121,7 +121,7 @@ describe('the pending count in the navigation', () => {
     await screen.findByText('Already done.')
     expect(
       within(screen.getByRole('navigation', { name: 'Principal' })).getAllByRole('link'),
-    ).toHaveLength(4)
+    ).toHaveLength(3)
     expect(screen.queryByRole('link', { name: /pendiente/ })).not.toBeInTheDocument()
   })
 

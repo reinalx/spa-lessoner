@@ -91,3 +91,9 @@
     transform: rotate(360deg);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .button:active:not(:disabled, [aria-busy='true']) {
+    transform: none;
+  }
+}

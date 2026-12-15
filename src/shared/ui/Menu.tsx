@@ -92,6 +92,7 @@ interface MenuItemProps extends Omit<ComponentProps<'button'>, 'role' | 'type' |
   description?: string
   busy?: boolean
   tone?: 'danger'
+  compact?: boolean
   trailing?: ReactNode
 }
 
@@ -101,6 +102,7 @@ export function MenuItem({
   description,
   busy = false,
   tone,
+  compact = false,
   trailing,
   onClick,
   ...props
@@ -110,7 +112,7 @@ export function MenuItem({
       {...props}
       type="button"
       role="menuitem"
-      className={cx(styles.item, tone && styles[tone])}
+      className={cx(styles.item, compact && styles.compact, tone && styles[tone])}
       aria-disabled={busy || undefined}
       onClick={busy ? undefined : onClick}
     >
@@ -127,4 +129,8 @@ export function MenuItem({
       {trailing && <span className={styles.trailing}>{trailing}</span>}
     </button>
   )
+}
+
+export function MenuSeparator() {
+  return <div role="separator" className={styles.separator} />
 }
