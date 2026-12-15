@@ -1,14 +1,8 @@
-import { useState } from 'react'
-import {
-  Button,
-  DESKTOP_QUERY,
-  EmptyState,
-  Icon,
-  LoadFailure,
-  useMediaQuery,
-  useToast,
-} from '@/shared/ui'
+import { useState, type ReactNode } from 'react'
+import { Button, DESKTOP_QUERY, Icon, useMediaQuery, useToast } from '@/shared/ui'
 import { DeleteTagConfirm } from '../components/DeleteTagConfirm'
+import { NoTags } from '../components/NoTags'
+import { TagsLoadFailure } from '../components/TagsLoadFailure'
 import { TagSheet } from '../components/TagSheet'
 import { TagsList, TagsListSkeleton } from '../components/TagsList'
 import { useDeleteTag } from '../hooks/useDeleteTag'
@@ -25,7 +19,11 @@ interface Selection {
   session: number
 }
 
-export function TagsPage() {
+interface TagsPageProps {
+  back?: ReactNode
+}
+
+export function TagsPage({ back }: TagsPageProps) {
   const tags = useTags()
   const toast = useToast()
   const desktop = useMediaQuery(DESKTOP_QUERY)
@@ -67,33 +65,38 @@ export function TagsPage() {
     )
   }
 
+  const total = tags.data?.length ?? 0
+
   return (
     <div className={styles.page}>
+      <header className={styles.header}>
+        {back && <div className={styles.back}>{back}</div>}
+        <div className={styles.heading}>
+          <h1 className={styles.title}>Etiquetas</h1>
+          {total > 0 && <p className={styles.total}>{countLabel(total)}</p>}
+        </div>
+        {total > 0 && (
+          <Button className={styles.newTag} onClick={newTag.show}>
+            <Icon name="add" size={18} strokeWidth={2.5} />
+            {desktop ? 'Nueva etiqueta' : 'Nueva'}
+          </Button>
+        )}
+      </header>
+
       {tags.data ? (
         tags.data.length === 0 ? (
-          <EmptyState
-            icon="tag"
-            title="Aún no tienes etiquetas"
-            description="Crea una para clasificar tus entradas. También puedes crearlas al añadir una entrada."
-            action={
-              <Button onClick={newTag.show}>
-                <Icon name="add" size={18} strokeWidth={2.5} />
-                Nueva etiqueta
-              </Button>
-            }
-          />
+          <NoTags onCreate={newTag.show} />
         ) : (
           <>
-            <p className={styles.summary}>{summary(tags.data.length, desktop)}</p>
             <TagsList tags={tags.data} onOpen={open} />
+            <p className={styles.note}>
+              El número es cuántas entradas tiene cada etiqueta. {desktop ? 'Pulsa' : 'Toca'} una
+              para renombrarla o eliminarla.
+            </p>
           </>
         )
       ) : tags.isError ? (
-        <LoadFailure
-          variant="block"
-          message="No se han podido cargar tus etiquetas."
-          onRetry={() => void tags.refetch()}
-        />
+        <TagsLoadFailure onRetry={() => void tags.refetch()} />
       ) : (
         <TagsListSkeleton />
       )}
@@ -133,7 +136,6 @@ export function TagsPage() {
   )
 }
 
-function summary(count: number, desktop: boolean): string {
-  const total = count === 1 ? '1 etiqueta' : `${String(count)} etiquetas`
-  return desktop ? `${total} · las más usadas primero` : total
+function countLabel(count: number): string {
+  return count === 1 ? '1 etiqueta' : `${String(count)} etiquetas`
 }

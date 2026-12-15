@@ -1,0 +1,28 @@
+.failure {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-error-bg);
+  box-shadow: 0 0 0 1px var(--color-error-line);
+  color: var(--color-error-ink);
+}
+
+.message {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.failure .retry {
+  gap: 6px;
+  padding: 0 14px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1.5px var(--color-error-line);
+  color: var(--color-error-ink);
+  font-size: 15px;
+  font-weight: 700;
+}

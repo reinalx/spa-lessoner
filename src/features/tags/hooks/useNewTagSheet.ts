@@ -1,12 +1,13 @@
-import { useSearchParams } from 'react-router'
+import { useLocation, useSearchParams } from 'react-router'
 
 const PARAM = 'nueva'
 
-// In the URL because the button that opens the sheet lives in the app header, not in the page.
 export function useNewTagSheet() {
   const [params, setParams] = useSearchParams()
+  const state: unknown = useLocation().state
   const set = (open: boolean) => {
-    setParams(open ? { [PARAM]: '' } : {}, { replace: true })
+    // The back links of the settings screens read the location state, so it has to survive this replace.
+    setParams(open ? { [PARAM]: '' } : {}, { replace: true, state })
   }
 
   return {

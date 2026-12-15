@@ -1,7 +1,6 @@
 export { TagChip } from './components/TagChip'
 export { TagList } from './components/TagList'
 export { TagPicker, type TagPickerHandle } from './components/TagPicker'
-export { NewTagButton } from './components/NewTagButton'
 export { tagsQueryKeys, useTags } from './hooks/useTags'
 export { TagsPage } from './pages/TagsPage'
 export type { Tag, TagOverview } from './model/tag'

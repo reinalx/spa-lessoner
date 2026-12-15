@@ -1,5 +1,4 @@
-import { cx, DESKTOP_QUERY, Icon, Skeleton, useMediaQuery } from '@/shared/ui'
-import { formatEntryCount } from '../model/formatEntryCount'
+import { Skeleton } from '@/shared/ui'
 import type { TagOverview } from '../model/tag'
 import styles from './TagsList.module.css'
 
@@ -11,8 +10,6 @@ interface TagsListProps {
 }
 
 export function TagsList({ tags, onOpen }: TagsListProps) {
-  const desktop = useMediaQuery(DESKTOP_QUERY)
-
   return (
     <ul aria-label="Mis etiquetas" className={styles.list}>
       {tags.map((tag) => (
@@ -20,13 +17,13 @@ export function TagsList({ tags, onOpen }: TagsListProps) {
           <button
             type="button"
             className={styles.row}
+            aria-label={`${tag.name}, ${entriesLabel(tag.entryCount)}`}
             onClick={() => {
               onOpen(tag)
             }}
           >
             <span className={styles.name}>{tag.name}</span>
-            <span className={styles.count}>{formatEntryCount(tag.entryCount)}</span>
-            <Icon name={desktop ? 'edit' : 'chevron'} size={18} />
+            <span className={styles.count}>{tag.entryCount}</span>
           </button>
         </li>
       ))}
@@ -38,13 +35,19 @@ export function TagsListSkeleton() {
   return (
     <div role="status" aria-label="Cargando etiquetas" className={styles.list}>
       {SKELETON_WIDTHS.map((width) => (
-        <div key={width} className={cx(styles.item, styles.row)}>
-          <span className={styles.name}>
-            <Skeleton width={width} height="14px" radius="6px" />
+        <div key={width} className={styles.item}>
+          <span className={styles.row}>
+            <span className={styles.name}>
+              <Skeleton width={width} height="12px" radius="6px" />
+            </span>
+            <Skeleton width="20px" height="12px" radius="6px" />
           </span>
-          <Skeleton width="64px" height="12px" radius="6px" />
         </div>
       ))}
     </div>
   )
+}
+
+function entriesLabel(count: number): string {
+  return count === 1 ? '1 entrada' : `${String(count)} entradas`
 }
