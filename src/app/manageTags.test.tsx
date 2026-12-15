@@ -48,12 +48,18 @@ function serve() {
   return { tag: original, requests }
 }
 
-const goTo = (user: ReturnType<typeof userEvent.setup>, section: string) =>
-  user.click(
-    within(screen.getByRole('navigation', { name: 'Principal' })).getByRole('link', {
-      name: new RegExp(section),
-    }),
-  )
+type User = ReturnType<typeof userEvent.setup>
+
+async function openTags(user: User) {
+  await user.click(screen.getByRole('button', { name: 'Más opciones' }))
+  await user.click(screen.getByRole('menuitem', { name: 'Ajustes' }))
+  await user.click(await screen.findByRole('link', { name: /^Etiquetas/ }))
+}
+
+async function backToRegistros(user: User) {
+  await user.click(screen.getByRole('link', { name: 'Volver a Ajustes' }))
+  await user.click(await screen.findByRole('link', { name: 'Volver' }))
+}
 
 describe('managing tags across the app', () => {
   it('keeps a tag created from a new entry that is never saved', async () => {
@@ -67,7 +73,7 @@ describe('managing tags across the app', () => {
     await user.type(within(dialog).getByRole('combobox'), 'Inglés de oficina{Enter}')
     await within(dialog).findByRole('button', { name: 'Inglés de oficina', pressed: true })
     await user.click(within(dialog).getByRole('button', { name: 'Cerrar' }))
-    await goTo(user, 'Etiquetas')
+    await openTags(user)
 
     const list = await screen.findByRole('list', { name: 'Mis etiquetas' })
     expect(within(list).getByText('Inglés de oficina')).toBeInTheDocument()
@@ -83,25 +89,25 @@ describe('managing tags across the app', () => {
     await user.click(await within(panel).findByRole('button', { name: /^Ver / }))
     expect(requests.at(-1)?.getAll('tagId')).toEqual([tag.id])
 
-    await goTo(user, 'Etiquetas')
+    await openTags(user)
     await user.click(await screen.findByRole('button', { name: /^Artículos/ }))
     await user.clear(screen.getByRole('textbox', { name: 'Nombre' }))
     await user.type(screen.getByRole('textbox', { name: 'Nombre' }), 'Articles{Enter}')
     await screen.findByRole('button', { name: /^Articles/ })
-    await goTo(user, 'Registros')
+    await backToRegistros(user)
     const filters = await screen.findByRole('group', { name: 'Filtros activos' })
     await waitFor(() => {
       expect(filters).toHaveTextContent('Articles')
     })
 
-    await goTo(user, 'Etiquetas')
+    await openTags(user)
     await user.click(await screen.findByRole('button', { name: /^Articles/ }))
     await user.click(screen.getByRole('button', { name: 'Eliminar etiqueta' }))
     await user.click(
       within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Eliminar etiqueta' }),
     )
     await screen.findByText('Etiqueta «Articles» eliminada')
-    await goTo(user, 'Registros')
+    await backToRegistros(user)
 
     await waitFor(() => {
       expect(screen.queryByRole('group', { name: 'Filtros activos' })).not.toBeInTheDocument()

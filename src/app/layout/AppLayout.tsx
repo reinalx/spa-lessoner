@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react'
 import { Link, Outlet, useLocation } from 'react-router'
-import { LogoutButton, LogoutMenuItem } from '@/features/auth'
+import { LogoutButton } from '@/features/auth'
+import { SettingsNavLink } from '@/features/settings'
 import { BrandMark, cx, DESKTOP_QUERY, Icon, Menu, motion, useMediaQuery } from '@/shared/ui'
+import { AccountMenuItems } from './AccountMenuItems'
 import { isActive, NAVIGATION } from './navigation'
 import {
   useDesktopOnlySessionIndicator,
-  useFloatingEntryActionHidden,
   useHeaderAction,
   useHeaderRenderer,
   useMobileChromeHidden,
@@ -30,8 +31,7 @@ export function AppLayout({ primaryAction, activeSession, pendingIndicator }: Ap
   const desktop = useMediaQuery(DESKTOP_QUERY)
   const ownHeader = useOwnHeader(desktop)
   const showChrome = desktop || !mobileChromeHidden
-  const floatingEntryActionHidden = useFloatingEntryActionHidden()
-  const showPrimaryAction = desktop || (showChrome && !floatingEntryActionHidden)
+  const showPrimaryAction = desktop || showChrome
   const header = (
     <header className={styles.topbar}>
       <h1 className={styles.title}>{title}</h1>
@@ -39,7 +39,7 @@ export function AppLayout({ primaryAction, activeSession, pendingIndicator }: Ap
         {headerAction}
         <div className={styles.more}>
           <Menu label="Más opciones" icon={<Icon name="more" strokeWidth={3} />}>
-            {(close) => <LogoutMenuItem onFailure={close} />}
+            {(close) => <AccountMenuItems close={close} />}
           </Menu>
         </div>
       </div>
@@ -86,7 +86,8 @@ export function AppLayout({ primaryAction, activeSession, pendingIndicator }: Ap
             {activeSession}
           </div>
         )}
-        <div className={styles.logout}>
+        <div className={styles.account}>
+          <SettingsNavLink />
           <LogoutButton />
         </div>
       </div>

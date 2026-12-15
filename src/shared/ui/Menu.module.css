@@ -44,6 +44,10 @@
   transition: background-color var(--motion-press) var(--ease-out);
 }
 
+.compact {
+  min-height: 48px;
+}
+
 .separator {
   height: 1px;
   margin: 4px 6px;

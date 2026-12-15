@@ -1,4 +1,4 @@
-import { createBrowserRouter, type RouteObject } from 'react-router'
+import { createBrowserRouter, Navigate, type RouteObject } from 'react-router'
 import {
   ENTRY_DETAIL_PATH,
   EntriesHeader,
@@ -13,7 +13,7 @@ import {
   PendingTabBadge,
   PendingTabLabel,
 } from '@/features/entries'
-import { LoginPage, LogoutMenuItem, RequireAuth } from '@/features/auth'
+import { LoginPage, RequireAuth } from '@/features/auth'
 import {
   ACTIVE_CLASS_SESSION_PATH,
   ActiveClassSessionPage,
@@ -28,7 +28,14 @@ import {
   entryClassSlot,
 } from '@/features/class-sessions'
 import { MetricsPage } from '@/features/metrics'
-import { NewTagButton, TagsPage } from '@/features/tags'
+import {
+  BackToSettings,
+  SETTINGS_PATH,
+  SettingsPage,
+  TAGS_SETTINGS_PATH,
+} from '@/features/settings'
+import { TagsPage } from '@/features/tags'
+import { AccountMenuItems } from './layout/AccountMenuItems'
 import { AppLayout } from './layout/AppLayout'
 import { EntryAction } from './layout/EntryAction'
 import type { RouteHandle } from './layout/routeHandle'
@@ -111,9 +118,7 @@ export const routes: RouteObject[] = [
             path: ACTIVE_CLASS_SESSION_PATH.slice(1),
             handle: { title: 'Clase en curso', ownHeader: true } satisfies RouteHandle,
             element: (
-              <ActiveClassSessionPage
-                accountMenu={(close) => <LogoutMenuItem onFailure={close} />}
-              />
+              <ActiveClassSessionPage accountMenu={(close) => <AccountMenuItems close={close} />} />
             ),
           },
           {
@@ -124,7 +129,7 @@ export const routes: RouteObject[] = [
               sessionIndicator: 'desktop',
             } satisfies RouteHandle,
             element: (
-              <ClassSessionPage accountMenu={(close) => <LogoutMenuItem onFailure={close} />} />
+              <ClassSessionPage accountMenu={(close) => <AccountMenuItems close={close} />} />
             ),
           },
           {
@@ -141,16 +146,26 @@ export const routes: RouteObject[] = [
             ),
           },
           {
-            path: 'etiquetas',
+            path: SETTINGS_PATH.slice(1),
+            handle: {
+              title: 'Ajustes',
+              ownHeader: true,
+              mobileChrome: 'hidden',
+            } satisfies RouteHandle,
+            element: <SettingsPage />,
+          },
+          {
+            path: TAGS_SETTINGS_PATH.slice(1),
             handle: {
               title: 'Etiquetas',
-              headerAction: <NewTagButton />,
-              floatingEntryAction: 'hidden',
+              ownHeader: true,
+              mobileChrome: 'hidden',
             } satisfies RouteHandle,
-            element: <TagsPage />,
+            element: <TagsPage back={<BackToSettings />} />,
           },
         ],
       },
+      { path: 'etiquetas', element: <Navigate to={TAGS_SETTINGS_PATH} replace /> },
     ],
   },
 ]

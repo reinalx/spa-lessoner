@@ -12,7 +12,6 @@ export const NAVIGATION: readonly NavigationItem[] = [
   { to: '/', label: 'Registros', icon: 'entries', alsoActiveOn: ['/entradas/*', '/pendientes'] },
   { to: '/clases', label: 'Clases', icon: 'classes' },
   { to: '/metricas', label: 'Métricas', icon: 'metrics' },
-  { to: '/etiquetas', label: 'Etiquetas', icon: 'tag' },
 ]
 
 export function isActive(item: NavigationItem, pathname: string): boolean {

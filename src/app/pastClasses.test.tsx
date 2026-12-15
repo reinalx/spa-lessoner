@@ -97,6 +97,17 @@ describe('past classes inside the app', () => {
     expect(screen.getByRole('link', { name: 'Clase con Sarah' })).toBeInTheDocument()
   })
 
+  it('offers Ajustes in the menu of the class and comes back to it', async () => {
+    serveTheClass({ session: finished, entries: entriesOfTheClass() })
+    const { person, router } = await openTheClass()
+
+    await person.click(await screen.findByRole('button', { name: 'Más opciones' }))
+    await person.click(screen.getByRole('menuitem', { name: 'Ajustes' }))
+    await person.click(await screen.findByRole('link', { name: 'Volver' }))
+
+    expect(router.state.location.pathname).toBe(classSessionPath(finished.id))
+  })
+
   it('shows the new title in the list after editing it from the class', async () => {
     serveTheClass({ session: finished, entries: entriesOfTheClass() })
     const { person } = await openTheClass()

@@ -24,7 +24,7 @@ async function renderAt(path: string) {
 }
 
 describe('AppLayout', () => {
-  it('shows the four sections in the main navigation', async () => {
+  it('shows the three sections in the main navigation', async () => {
     await renderAt('/')
 
     const navigation = screen.getByRole('navigation', { name: 'Principal' })
@@ -32,7 +32,7 @@ describe('AppLayout', () => {
       within(navigation)
         .getAllByRole('link')
         .map((link) => link.textContent),
-    ).toEqual(['Registros', 'Clases', 'Métricas', 'Etiquetas'])
+    ).toEqual(['Registros', 'Clases', 'Métricas'])
   })
 
   it.each(['mobile', 'desktop'] as const)(
@@ -72,7 +72,6 @@ describe('AppLayout', () => {
     ['/', 'Registros'],
     ['/clases', 'Clases'],
     ['/metricas', 'Métricas'],
-    ['/etiquetas', 'Etiquetas'],
   ])('offers to log out from %s', async (path, title) => {
     await renderAt(path)
 
@@ -81,7 +80,7 @@ describe('AppLayout', () => {
     expect(screen.getByRole('button', { name: 'Cerrar sesión' })).toBeInTheDocument()
   })
 
-  it('only has the log out menu item while the menu is open', async () => {
+  it('only has the account menu items while the menu is open', async () => {
     await renderAt('/')
     expect(screen.queryByRole('menuitem')).not.toBeInTheDocument()
 
@@ -92,6 +91,66 @@ describe('AppLayout', () => {
     await userEvent.keyboard('{Escape}')
 
     expect(screen.queryByRole('menuitem')).not.toBeInTheDocument()
+  })
+
+  it('offers Ajustes, a separator and then Cerrar sesión in the account menu, starting on Ajustes', async () => {
+    await renderAt('/')
+
+    await userEvent.click(screen.getByRole('button', { name: 'Más opciones' }))
+
+    const menu = screen.getByRole('menu', { name: 'Más opciones' })
+    expect(Array.from(menu.children).map((child) => child.getAttribute('role'))).toEqual([
+      'menuitem',
+      'separator',
+      'menuitem',
+    ])
+    expect(
+      within(menu)
+        .getAllByRole('menuitem')
+        .map((item) => item.textContent),
+    ).toEqual(['Ajustes', 'Cerrar sesión Solo en este dispositivo'])
+    expect(within(menu).getByRole('menuitem', { name: 'Ajustes' })).toHaveFocus()
+  })
+
+  it('closes the account menu and opens Ajustes from it', async () => {
+    const { router } = await renderAt('/metricas')
+    await userEvent.click(screen.getByRole('button', { name: 'Más opciones' }))
+
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Ajustes' }))
+
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument()
+    expect(router.state.location.pathname).toBe('/ajustes')
+    expect(screen.getByRole('heading', { level: 1, name: 'Ajustes' })).toBeInTheDocument()
+  })
+
+  it('marks no main section inside Ajustes and its sections', async () => {
+    setViewport('desktop')
+
+    await renderAt('/ajustes/etiquetas')
+
+    const navigation = screen.getByRole('navigation', { name: 'Principal' })
+    expect(within(navigation).queryByRole('link', { current: 'page' })).not.toBeInTheDocument()
+  })
+
+  it('puts Ajustes above Cerrar sesión in the side menu and marks it inside Ajustes on desktop', async () => {
+    setViewport('desktop')
+
+    await renderAt('/ajustes/etiquetas')
+
+    const logOut = screen.getByRole('button', { name: 'Cerrar sesión' })
+    const sideMenu = logOut.parentElement
+    if (!sideMenu) throw new Error('Cerrar sesión is not in the side menu')
+    const settings = within(sideMenu).getByRole('link', { name: 'Ajustes' })
+    expect(settings).toHaveAttribute('aria-current', 'page')
+    expect(settings.compareDocumentPosition(logOut)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+  })
+
+  it('does not mark Ajustes in the side menu outside it', async () => {
+    setViewport('desktop')
+
+    await renderAt('/metricas')
+
+    expect(screen.getByRole('link', { name: 'Ajustes' })).not.toHaveAttribute('aria-current')
   })
 
   it.each(['/', '/clases', '/metricas'])(
@@ -106,20 +165,6 @@ describe('AppLayout', () => {
       expect(router.state.location.pathname).toBe(path)
     },
   )
-
-  it('has no floating button to add an entry on /etiquetas', async () => {
-    await renderAt('/etiquetas')
-
-    expect(screen.queryByRole('button', { name: 'Nueva entrada' })).not.toBeInTheDocument()
-  })
-
-  it('keeps offering a new entry on /etiquetas on desktop', async () => {
-    setViewport('desktop')
-
-    await renderAt('/etiquetas')
-
-    expect(screen.getByRole('button', { name: /Nueva entrada/ })).toBeInTheDocument()
-  })
 
   it('does not offer to write a new entry on the access screen', async () => {
     server.use(authHandlers.signedOut())

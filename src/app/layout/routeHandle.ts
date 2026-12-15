@@ -8,7 +8,6 @@ export interface RouteHandle {
   ownHeader?: boolean | 'desktop'
   sessionIndicator?: 'desktop'
   mobileChrome?: 'hidden'
-  floatingEntryAction?: 'hidden'
 }
 
 export function useSectionTitle(): string | undefined {
@@ -42,11 +41,5 @@ export function useDesktopOnlySessionIndicator(): boolean {
 export function useMobileChromeHidden(): boolean {
   return useMatches().some(
     (match) => (match.handle as RouteHandle | undefined)?.mobileChrome === 'hidden',
-  )
-}
-
-export function useFloatingEntryActionHidden(): boolean {
-  return useMatches().some(
-    (match) => (match.handle as RouteHandle | undefined)?.floatingEntryAction === 'hidden',
   )
 }
