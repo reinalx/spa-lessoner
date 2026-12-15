@@ -1,0 +1,33 @@
+openspec/changes/95-ajustes-etiquetas/design.md
+  s_115369e5e177e9::t_307e2f0a603ff0 1-108
+openspec/changes/95-ajustes-etiquetas/proposal.md
+  s_115369e5e177e9::t_b609e7457683b1 1-67
+openspec/changes/95-ajustes-etiquetas/specs/auth/spec.md
+  s_115369e5e177e9::t_8429b65f71170c 1-40
+openspec/changes/95-ajustes-etiquetas/specs/entries/spec.md
+  s_115369e5e177e9::t_53d2f30ece5fad 1-34
+openspec/changes/95-ajustes-etiquetas/specs/layout/spec.md
+  s_115369e5e177e9::t_77552fac84e02c 1-63
+openspec/changes/95-ajustes-etiquetas/specs/settings/spec.md
+  s_115369e5e177e9::t_7b4685ad1a09bd 1-66
+openspec/changes/95-ajustes-etiquetas/specs/tags/spec.md
+  s_115369e5e177e9::t_c3a9b15f9f72be 1-71
+openspec/changes/95-ajustes-etiquetas/tasks.md
+  s_115369e5e177e9::t_522384c1c2e143 1-77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9168eb130d40882620d1f3dfc2a5484a80bd1ae5",
+  "prompts": {},
+  "sessions": {
+    "s_115369e5e177e9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_115369e5e177e9",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
