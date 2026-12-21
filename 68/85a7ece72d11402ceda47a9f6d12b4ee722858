@@ -1,0 +1,103 @@
+openspec/changes/97-repasar-con-test/tasks.md
+  s_5435921e190f31::t_5d1aab8463b6d7 3,5,9,11,18,22,27,34,37,39,41,47,49,53,56,62,64,67,73,75,81
+src/app/router.test.tsx
+  s_5435921e190f31::t_4e5b4c57825a80 13,123-127
+src/app/router.tsx
+  s_5435921e190f31::t_ea1ff5b83090bd 39,44-45,198-203
+src/features/practice/api/practiceTestsApi.ts
+  s_5435921e190f31::t_368da368edad0a 1-41
+src/features/practice/components/AnswerFeedbackPanel.module.css
+  s_5435921e190f31::t_08de5cf15dd806 1-231
+src/features/practice/components/AnswerFeedbackPanel.tsx
+  s_5435921e190f31::t_d7e75a15b2a5f1 1-117
+src/features/practice/components/ChooseCorrectQuestion.module.css
+  s_5435921e190f31::t_6563f5b12daf42 1-88
+src/features/practice/components/ChooseCorrectQuestion.tsx
+  s_5435921e190f31::t_cc7d973cf0d634 1-68
+src/features/practice/components/ExitPracticeSheet.module.css
+  s_5435921e190f31::t_5d661901f26260 1-115
+src/features/practice/components/ExitPracticeSheet.tsx
+  s_5435921e190f31::t_60360fe25ec50e 1-80
+src/features/practice/components/GapOptions.module.css
+  s_5435921e190f31::t_f742c57e245494 1-59
+src/features/practice/components/GapOptions.tsx
+  s_5435921e190f31::t_ffb56ad3335ed5 1-40
+src/features/practice/components/GapSentence.module.css
+  s_5435921e190f31::t_172cc2e0053cf7 1-68
+src/features/practice/components/GapSentence.tsx
+  s_5435921e190f31::t_e795802be6f5c5 1-60
+src/features/practice/components/GapWriteForm.module.css
+  s_5435921e190f31::t_5556f3019bf631 1-65
+src/features/practice/components/GapWriteForm.tsx
+  s_5435921e190f31::t_70c9da1f4e97cd 1-81
+src/features/practice/components/PracticeTestHeader.module.css
+  s_5435921e190f31::t_c0e8d2e5c5954c 1-86
+src/features/practice/components/PracticeTestHeader.tsx
+  s_5435921e190f31::t_876128bb88455c 1-76
+src/features/practice/components/PrepareFailure.tsx
+  s_5435921e190f31::t_11d9ddcd350e4c 1-25
+src/features/practice/components/PreparePractice.module.css
+  s_5435921e190f31::t_dec19fedb789af 1-106
+src/features/practice/components/PreparingPractice.tsx
+  s_5435921e190f31::t_36ad4c797e49b8 1-23
+src/features/practice/components/QuestionHeading.module.css
+  s_5435921e190f31::t_eb3184cb50f360 1-52
+src/features/practice/components/QuestionHeading.tsx
+  s_5435921e190f31::t_73b296d1f83804 1-32
+src/features/practice/components/QuestionRunner.module.css
+  s_5435921e190f31::t_e0c40f591fa658 1-113
+src/features/practice/components/QuestionRunner.tsx
+  s_5435921e190f31::t_768328991e26e0 1-330
+src/features/practice/components/TestProgressBar.module.css
+  s_5435921e190f31::t_d5d2c81853a674 26-42
+src/features/practice/components/TestProgressBar.tsx
+  s_5435921e190f31::t_c776582b9d2a61 1,7-8,11-21,29,33
+src/features/practice/components/UnsavedAnswerAlert.module.css
+  s_5435921e190f31::t_9868e0774e95ce 1-33
+src/features/practice/components/UnsavedAnswerAlert.tsx
+  s_5435921e190f31::t_8c75293bbc9b3f 1-14
+src/features/practice/components/practiceTest.module.css
+  s_5435921e190f31::t_3c6074e014e9c7 1-57
+src/features/practice/hooks/practiceTestHooks.ts
+  s_5435921e190f31::t_83ab31e6f8a12f 1-78
+src/features/practice/hooks/usePracticeShortcuts.ts
+  s_5435921e190f31::t_5a0ef9a416773e 1-38
+src/features/practice/index.ts
+  s_5435921e190f31::t_797a4b45d57c08 7-8
+src/features/practice/model/lastInput.ts
+  s_5435921e190f31::t_992a548dbf0b0c 1-21
+src/features/practice/model/practiceSession.test.ts
+  s_5435921e190f31::t_b206bff7114c13 1-92
+src/features/practice/model/practiceSession.ts
+  s_5435921e190f31::t_354b843d937ccd 1-66
+src/features/practice/model/questionView.ts
+  s_5435921e190f31::t_c97c6b570de616 1-26
+src/features/practice/pages/PracticeTestPage.module.css
+  s_5435921e190f31::t_b30cae1eb01293 1-37
+src/features/practice/pages/PracticeTestPage.test.tsx
+  s_5435921e190f31::t_5026bc5bd65240 1-526
+src/features/practice/pages/PracticeTestPage.tsx
+  s_5435921e190f31::t_57189e0b188813 1-67
+src/features/practice/pages/PreparePracticeTestPage.tsx
+  s_5435921e190f31::t_e107e83be15332 1-30
+src/features/practice/paths.ts
+  s_5435921e190f31::t_12b63ffa4716ba 3-10
+src/features/practice/testing/practiceTestHandlers.ts
+  s_5435921e190f31::t_91e747156b3cb4 1-221
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6885a7ece72d11402ceda47a9f6d12b4ee722858",
+  "prompts": {},
+  "sessions": {
+    "s_5435921e190f31": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_5435921e190f31",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
