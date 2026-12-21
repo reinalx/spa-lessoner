@@ -1,0 +1,23 @@
+src/app/practiceNavigation.test.tsx
+  s_f2f3774a74db94::t_e4d9f023defb18 1,3,6-14,96-145
+src/features/practice/index.ts
+  s_f2f3774a74db94::t_c9ab8a57ece7d3 8
+src/features/practice/pages/PracticePage.test.tsx
+  s_f2f3774a74db94::t_79abe2cb87e4ee 124-134
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "dc5f35e68f61819ace5fce884d7625664cbfbf40",
+  "prompts": {},
+  "sessions": {
+    "s_f2f3774a74db94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_f2f3774a74db94",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
