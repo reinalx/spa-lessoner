@@ -14,6 +14,8 @@
   --color-marker: #ffe066;
   --color-marker-soft: #fff6cc;
   --color-marker-strong: #e8c400;
+  --color-marker-line: #ebd98a;
+  --color-marker-ink: #6b5300;
 
   --color-error: #c2410c;
   --color-error-bg: #fdeee6;
@@ -28,6 +30,7 @@
   --color-success: #15803d;
   --color-success-bg: #e7f5ec;
   --color-success-line: #bfe3cc;
+  --color-success-ink: #166534;
   --color-danger: #b91c1c;
   --color-focus: #1d4ed8;
   --color-scrim: rgb(22 24 29 / 0.45);

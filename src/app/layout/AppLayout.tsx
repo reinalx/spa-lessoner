@@ -15,13 +15,19 @@ import {
 } from './routeHandle'
 import styles from './AppLayout.module.css'
 
+interface NavIndicator {
+  badge: ReactNode
+  label: ReactNode
+  chip: ReactNode
+}
+
 interface AppLayoutProps {
   primaryAction?: ReactNode
   activeSession?: ReactNode
-  pendingIndicator?: { badge: ReactNode; label: ReactNode; chip: ReactNode }
+  indicators?: Partial<Record<string, NavIndicator>>
 }
 
-export function AppLayout({ primaryAction, activeSession, pendingIndicator }: AppLayoutProps) {
+export function AppLayout({ primaryAction, activeSession, indicators = {} }: AppLayoutProps) {
   const title = useSectionTitle()
   const { pathname } = useLocation()
   const headerAction = useHeaderAction()
@@ -60,7 +66,7 @@ export function AppLayout({ primaryAction, activeSession, pendingIndicator }: Ap
         {showChrome && (
           <nav className={styles.nav} aria-label="Principal">
             {NAVIGATION.map((item) => {
-              const indicator = item.to === '/' ? pendingIndicator : undefined
+              const indicator = indicators[item.to]
               return (
                 <div key={item.to} className={cx(styles.navItem, indicator && styles.withChip)}>
                   <Link
