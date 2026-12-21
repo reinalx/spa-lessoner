@@ -33,6 +33,11 @@
   --color-success-ink: #166534;
   --color-danger: #b91c1c;
   --color-focus: #1d4ed8;
+  --color-line-hover: #9aa0ac;
+  --color-paper-hover: #e9ebef;
+  --color-success-track: rgb(22 101 52 / 0.15);
+  --color-focus-ring: rgb(29 78 216 / 0.25);
+  --color-on-ink-subtle: rgb(255 255 255 / 0.16);
   --color-scrim: rgb(22 24 29 / 0.45);
 
   --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
