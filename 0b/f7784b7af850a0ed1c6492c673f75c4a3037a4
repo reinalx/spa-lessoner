@@ -1,0 +1,31 @@
+src/app/layout/AppLayout.test.tsx
+  s_f9220a0d3a3231::t_39ba04fa9b0f0d 7,18,29,37,66-73
+src/app/pendingEntries.test.tsx
+  s_f9220a0d3a3231::t_f2b09f72d08240 8,58,126
+src/app/practiceNavigation.test.tsx
+  s_f9220a0d3a3231::t_ca16fad66b1a9a 1-89
+src/features/practice/components/MasteredCard.tsx
+  s_f9220a0d3a3231::t_7e28079ead8598 13
+src/features/practice/components/ReviewCard.tsx
+  s_f9220a0d3a3231::t_c0cb7e0520d40e 67
+src/features/practice/hooks/usePracticeSummary.test.tsx
+  s_f9220a0d3a3231::t_a94bd986033378 1-54
+src/features/practice/pages/PracticePage.test.tsx
+  s_f9220a0d3a3231::t_a1c7dc44fd9a82 1-231
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0bf7784b7af850a0ed1c6492c673f75c4a3037a4",
+  "prompts": {},
+  "sessions": {
+    "s_f9220a0d3a3231": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_f9220a0d3a3231",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
