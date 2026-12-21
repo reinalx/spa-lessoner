@@ -1,0 +1,95 @@
+src/app/layout/AppLayout.tsx
+  s_6e2349787dd99a::t_0fac1e99e36a94 18-23,27,30,69
+src/app/layout/navigation.ts
+  s_6e2349787dd99a::t_d46a25146ad015 14
+src/app/router.tsx
+  s_6e2349787dd99a::t_928869aa83ed78 37-43,65-75,149-161
+src/features/practice/api/practiceApi.ts
+  s_6e2349787dd99a::t_f9470f16835884 1-10
+src/features/practice/components/LevelLadder.module.css
+  s_6e2349787dd99a::t_868536b9b9525b 1-84
+src/features/practice/components/LevelLadder.tsx
+  s_6e2349787dd99a::t_42d8aebf595bd7 1-46
+src/features/practice/components/MasteredCard.module.css
+  s_6e2349787dd99a::t_f798baef5c1b0a 1-80
+src/features/practice/components/MasteredCard.tsx
+  s_6e2349787dd99a::t_198762a7505d23 1-20
+src/features/practice/components/PastTestsEmpty.module.css
+  s_6e2349787dd99a::t_a9aac75765dfe1 1-78
+src/features/practice/components/PastTestsEmpty.tsx
+  s_6e2349787dd99a::t_ea529e938c5fa1 1-23
+src/features/practice/components/PracticeEmpty.tsx
+  s_6e2349787dd99a::t_0b56b96514ebe6 1-13
+src/features/practice/components/PracticeFailure.module.css
+  s_6e2349787dd99a::t_b7ed45067f4bf1 1-41
+src/features/practice/components/PracticeFailure.tsx
+  s_6e2349787dd99a::t_3c40ea51808ed9 1-19
+src/features/practice/components/PracticeNavIndicators.module.css
+  s_6e2349787dd99a::t_3f18036f7fadc6 1-47
+src/features/practice/components/PracticeNavIndicators.tsx
+  s_6e2349787dd99a::t_c36c42f62389ce 1-25
+src/features/practice/components/PracticeSkeleton.module.css
+  s_6e2349787dd99a::t_b08ffb3b1793e8 1-36
+src/features/practice/components/PracticeSkeleton.tsx
+  s_6e2349787dd99a::t_b97a66655e0c88 1-12
+src/features/practice/components/ProgressBand.module.css
+  s_6e2349787dd99a::t_1a19a311ca3b67 1-18
+src/features/practice/components/ProgressBand.tsx
+  s_6e2349787dd99a::t_3c5f1b41d23a12 1-12
+src/features/practice/components/ReviewCard.module.css
+  s_6e2349787dd99a::t_8b9de0077cfeeb 1-201
+src/features/practice/components/ReviewCard.tsx
+  s_6e2349787dd99a::t_83d6c63633e9a3 1-94
+src/features/practice/components/ReviewSplitBar.module.css
+  s_6e2349787dd99a::t_357fd6461713a4 1-80
+src/features/practice/components/ReviewSplitBar.tsx
+  s_6e2349787dd99a::t_0f0fcebb7a8b3d 1-34
+src/features/practice/components/TestProgressBar.module.css
+  s_6e2349787dd99a::t_1d52864735f6c9 1-25
+src/features/practice/components/TestProgressBar.tsx
+  s_6e2349787dd99a::t_3116d343840fa4 1-24
+src/features/practice/components/UpToDateCard.module.css
+  s_6e2349787dd99a::t_e6b42f712e8d29 1-56
+src/features/practice/components/UpToDateCard.tsx
+  s_6e2349787dd99a::t_92575e7b3d493a 1-32
+src/features/practice/hooks/usePracticeSummary.ts
+  s_6e2349787dd99a::t_1de6165fa89ffe 1-20
+src/features/practice/index.ts
+  s_6e2349787dd99a::t_e33a50c5eefc7e 1-8
+src/features/practice/model/practiceTexts.test.ts
+  s_6e2349787dd99a::t_1d980aa05b13c6 1-35
+src/features/practice/model/practiceTexts.ts
+  s_6e2349787dd99a::t_6e80b1c21767ce 1-38
+src/features/practice/model/practiceView.test.ts
+  s_6e2349787dd99a::t_c0ea8f630c0d2b 1-49
+src/features/practice/model/practiceView.ts
+  s_6e2349787dd99a::t_d0c378dc8fe47e 1-16
+src/features/practice/pages/PracticePage.module.css
+  s_6e2349787dd99a::t_bb568daceec6c4 1-51
+src/features/practice/pages/PracticePage.tsx
+  s_6e2349787dd99a::t_140d2ef95313ae 1-62
+src/features/practice/paths.ts
+  s_6e2349787dd99a::t_616c2af66b9421 1-2
+src/features/practice/testing/practiceHandlers.ts
+  s_6e2349787dd99a::t_5ca19c8049d707 1-64
+src/shared/ui/Icon.tsx
+  s_6e2349787dd99a::t_b25b5f8808797f 33-41
+src/shared/ui/tokens.css
+  s_6e2349787dd99a::t_13b9d1ba073e49 17-18,33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d6a1e0a8ec77d9de8b48b96d6d2dd3ecf3b7a461",
+  "prompts": {},
+  "sessions": {
+    "s_6e2349787dd99a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_6e2349787dd99a",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
