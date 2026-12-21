@@ -1,0 +1,25 @@
+openspec/changes/97-repasar-con-test/design.md
+  s_5212ae8e4875fc::t_5ac91470351111 1-168
+openspec/changes/97-repasar-con-test/proposal.md
+  s_5212ae8e4875fc::t_15ac77de26dd97 1-81
+openspec/changes/97-repasar-con-test/specs/practice/spec.md
+  s_5212ae8e4875fc::t_b07de5e114bec8 1-242
+openspec/changes/97-repasar-con-test/tasks.md
+  s_5212ae8e4875fc::t_659672563e964d 1-82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "8b58350de77cecb3d355af31ba261601d2aefb07",
+  "prompts": {},
+  "sessions": {
+    "s_5212ae8e4875fc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_5212ae8e4875fc",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
