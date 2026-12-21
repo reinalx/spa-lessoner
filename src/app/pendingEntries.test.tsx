@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { authHandlers } from '@/features/auth'
 import { classSession, classSessionHandlers, classSessionSummary } from '@/features/class-sessions'
 import { entriesHandlers, entry, type Entry } from '@/features/entries'
+import { practiceHandlers } from '@/features/practice'
 import { tagNamed, tagsHandlers } from '@/features/tags'
 import { setReducedMotion, setViewport } from '@/shared/test/matchMedia'
 import { renderRoutes } from '@/shared/test/render'
@@ -54,6 +55,7 @@ function serve(initial: readonly Entry[] = [newest, middle, oldest, done]) {
     classSessionHandlers.listEmpty(),
     classSessionHandlers.summary(lesson.id, () => classSessionSummary({ session: lesson })),
     tagsHandlers.list(),
+    practiceHandlers.noReminder(),
     entriesHandlers.pendingCount(() => list.filter(({ pending }) => pending).length),
     entriesHandlers.list(() => list),
     http.patch('/api/entries/:id', async ({ request, params }) => {
@@ -121,7 +123,7 @@ describe('the pending count in the navigation', () => {
     await screen.findByText('Already done.')
     expect(
       within(screen.getByRole('navigation', { name: 'Principal' })).getAllByRole('link'),
-    ).toHaveLength(3)
+    ).toHaveLength(4)
     expect(screen.queryByRole('link', { name: /pendiente/ })).not.toBeInTheDocument()
   })
 

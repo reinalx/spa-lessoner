@@ -64,7 +64,7 @@ export function ReviewCard({ summary }: { summary: PracticeSummary }) {
       <div className={styles.body}>
         <div className={styles.figure}>
           <h2 id="practice-review" className={styles.heading}>
-            <span className={styles.number}>{text.figure}</span>
+            <span className={styles.number}>{text.figure}</span>{' '}
             <span className={styles.numberText}>{text.figureText}</span>
           </h2>
           {inProgressTest ? (

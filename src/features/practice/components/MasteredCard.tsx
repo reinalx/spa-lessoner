@@ -10,7 +10,7 @@ export function MasteredCard({ count }: { count: number }) {
       </span>
       <div className={styles.text}>
         <h2 id="practice-mastered" className={styles.heading}>
-          <span className={styles.number}>{count}</span>
+          <span className={styles.number}>{count}</span>{' '}
           <span className={styles.label}>{masteredLabel(count)}</span>
         </h2>
         <span className={styles.note}>Vuelven a los 60 días para comprobarlas</span>
