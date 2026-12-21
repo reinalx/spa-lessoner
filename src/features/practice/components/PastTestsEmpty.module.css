@@ -7,6 +7,9 @@
 
 .title {
   padding: 0 var(--space-1);
+  font-family: var(--font-ui);
+  letter-spacing: normal;
+  line-height: normal;
   color: var(--color-ink-soft);
   font-size: 13px;
   font-weight: 700;
@@ -42,6 +45,7 @@
 
 .heading {
   font-size: 15px;
+  line-height: normal;
   font-weight: 600;
 }
 

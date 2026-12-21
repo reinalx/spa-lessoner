@@ -38,6 +38,7 @@
 @media (prefers-reduced-motion: reduce) {
   .enter {
     animation: fade 200ms ease both;
+    animation-duration: 200ms !important;
   }
 }
 
