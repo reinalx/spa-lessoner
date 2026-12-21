@@ -121,6 +121,17 @@ describe('PracticePage', () => {
     expect(screen.queryByRole('link', { name: 'Empezar repaso' })).not.toBeInTheDocument()
   })
 
+  it('marks 7 of the 20 segments of the review in progress', async () => {
+    server.use(practiceHandlers.summary(IN_PROGRESS))
+    renderPage()
+
+    const segments = [...(await screen.findByRole('progressbar')).children]
+    const marked = segments.filter((segment) => segment.className === segments[0]?.className)
+    expect(segments).toHaveLength(20)
+    expect(marked).toHaveLength(7)
+    expect(segments.slice(0, 7)).toEqual(marked)
+  })
+
   it('tells when everything is done and when the next review is', async () => {
     server.use(practiceHandlers.summary(UP_TO_DATE))
     renderPage()
