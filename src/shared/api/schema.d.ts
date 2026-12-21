@@ -425,6 +425,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/practice/tests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start a review or get the one in progress
+         * @description Returns the review in progress of the authenticated owner or, when there is none, prepares a new one with up to 20 of the entries to review today. Today is the calendar day in timeZone.
+         */
+        post: operations["startPracticeTest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/practice/tests/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a review
+         * @description Progress and, while it is in progress, current question of a review of the authenticated owner.
+         */
+        get: operations["getPracticeTest"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/practice/tests/{id}/questions/{questionId}/answers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Answer the current question
+         * @description Corrects and saves an answer to the current question of a review, asks for the hint or for the solution. Sending again a step that was already saved returns the saved result without changing anything.
+         */
+        post: operations["answerPracticeQuestion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/practice/tests/{id}/abandon": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Abandon a review
+         * @description Ends a review in progress. What was answered still counts and the other entries are left to review. Abandoning an abandoned review changes nothing.
+         */
+        post: operations["abandonPracticeTest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -958,6 +1038,114 @@ export interface components {
              * @description Questions of the review
              */
             questions: number;
+        };
+        StartPracticeTestRequest: {
+            /**
+             * @description IANA region time zone of the client. Today is computed with it.
+             * @example Europe/Madrid
+             */
+            timeZone: string;
+        };
+        PracticeTest: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * @description Whether the review is in progress, completed or abandoned
+             * @enum {string}
+             */
+            status: "IN_PROGRESS" | "COMPLETED" | "ABANDONED";
+            /**
+             * Format: date-time
+             * @description When the review was prepared
+             */
+            startedAt: string;
+            /**
+             * Format: int32
+             * @description Questions that count, the skipped ones are left out
+             */
+            questions: number;
+            /**
+             * Format: int32
+             * @description Questions already answered
+             */
+            answered: number;
+            /** @description The question to answer now, or null when the review is not in progress */
+            currentQuestion: components["schemas"]["PracticeQuestion"] | null;
+        };
+        PracticeQuestion: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: int32
+             * @description Position of the question among the ones that count
+             */
+            number: number;
+            entryType: components["schemas"]["EntryType"];
+            /**
+             * @description WRITE_FAILED when the written answer was wrong and the hint or the solution can be asked for
+             * @enum {string}
+             */
+            state: "PENDING" | "WRITE_FAILED";
+            /** @description What was written in each gap, only in WRITE_FAILED */
+            writtenAttempt: string[] | null;
+            exercise: components["schemas"]["PracticeExercise"];
+        };
+        PracticeExercise: {
+            /** @enum {string} */
+            kind: "CHOOSE_CORRECT" | "FILL_GAP";
+            /** @description In CHOOSE_CORRECT, the two sentences in the order to show them; empty otherwise */
+            sentences: string[];
+            /**
+             * @description How the gaps are filled, only in FILL_GAP
+             * @enum {string|null}
+             */
+            mode: "CHOICE" | "WRITE" | null;
+            /** @description In FILL_GAP, the text between the gaps, one more than gaps; empty otherwise */
+            parts: string[];
+            /** @description In FILL_GAP, the gaps of the sentence; empty otherwise */
+            gaps: components["schemas"]["PracticeGap"][];
+        };
+        PracticeGap: {
+            /** @description Options in the order to show them, "" means nothing. Null in WRITE while the question is PENDING. */
+            options: string[] | null;
+        };
+        PracticeAnswerRequest: {
+            /**
+             * @description CHOOSE picks a sentence or an option per gap, WRITE writes each gap, HINT picks an option per gap after failing to write it and SOLUTION gives up after failing to write it
+             * @enum {string}
+             */
+            step: "CHOOSE" | "WRITE" | "HINT" | "SOLUTION";
+            /** @description The chosen sentence, or one element per gap; empty in SOLUTION */
+            response: string[];
+            /**
+             * Format: int32
+             * @description Milliseconds taken by this step
+             */
+            elapsedMs: number;
+        };
+        PracticeAnswerResult: {
+            /** Format: uuid */
+            questionId: string;
+            /**
+             * @description RETRY when the written answer was wrong and the question is still the current one
+             * @enum {string}
+             */
+            outcome: "CORRECT" | "CORRECT_WITH_HINT" | "WRONG" | "RETRY";
+            /** @description The response that counts */
+            response: string[];
+            /** @description The correction of the question, or null in RETRY */
+            correction: components["schemas"]["PracticeCorrection"] | null;
+            test: components["schemas"]["PracticeTest"];
+        };
+        PracticeCorrection: {
+            /** @description The whole corrected sentence */
+            sentence: string;
+            /** @description What changed inside sentence, it can be empty */
+            changes: components["schemas"]["TextRange"][];
+            /** @description The corrected sentence in CHOOSE_CORRECT, the answer of each gap in FILL_GAP */
+            answer: string[];
+            /** @description Explanation of the entry, or null when it had none */
+            explanation: string | null;
         };
         /**
          * @description ERROR when what was said was wrong; IMPROVEMENT when it was correct but could sound more natural. Both have the same fields and rules.
@@ -1955,6 +2143,185 @@ export interface operations {
             };
             400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    startPracticeTest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartPracticeTestRequest"];
+            };
+        };
+        responses: {
+            /** @description The review that was already in progress */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeTest"];
+                };
+            };
+            /** @description The review just prepared */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeTest"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            /** @description There is nothing to review. The code is NOTHING_TO_PRACTICE. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    getPracticeTest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The review */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeTest"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            /** @description The review does not exist or belongs to another user (PRACTICE_TEST_NOT_FOUND). */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    answerPracticeQuestion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                questionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PracticeAnswerRequest"];
+            };
+        };
+        responses: {
+            /** @description What happened with the answer and the updated review */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeAnswerResult"];
+                };
+            };
+            /** @description The request is not valid (VALIDATION_ERROR) or the step or the response do not fit the question (INVALID_PRACTICE_ANSWER). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            /** @description The review (PRACTICE_TEST_NOT_FOUND) or the question (PRACTICE_QUESTION_NOT_FOUND) does not exist. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The review is over (PRACTICE_TEST_FINISHED) or the question is skipped or not the current one (PRACTICE_QUESTION_UNAVAILABLE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    abandonPracticeTest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The abandoned review */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeTest"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            /** @description The review does not exist or belongs to another user (PRACTICE_TEST_NOT_FOUND). */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The review was already completed (PRACTICE_TEST_FINISHED). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
             500: components["responses"]["InternalServerError"];
         };
     };
