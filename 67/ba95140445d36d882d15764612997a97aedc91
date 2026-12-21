@@ -1,0 +1,31 @@
+src/features/entries/components/AddEntryButton.module.css
+  s_24a5983f341092::t_b88b8e949aae9c 72-82
+src/features/practice/components/LevelLadder.module.css
+  s_24a5983f341092::t_25ff3c3ab2c6cf 14,68
+src/features/practice/components/MasteredCard.module.css
+  s_24a5983f341092::t_94521d386db283 41,46,48
+src/features/practice/components/PastTestsEmpty.module.css
+  s_24a5983f341092::t_83dcd96b88f2cb 10-12,48
+src/features/practice/components/PracticeFailure.module.css
+  s_24a5983f341092::t_8d75a848e50d17 24
+src/features/practice/components/ReviewCard.module.css
+  s_24a5983f341092::t_cdd7c32eac1609 73,75,111,114,194-198
+src/features/practice/pages/PracticePage.module.css
+  s_24a5983f341092::t_46316233d0e8e6 41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "67ba95140445d36d882d15764612997a97aedc91",
+  "prompts": {},
+  "sessions": {
+    "s_24a5983f341092": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_24a5983f341092",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
