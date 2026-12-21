@@ -1,6 +1,7 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { getMetricsSummary } from '../api/metricsApi'
-import { deviceTimeZone, rangesFor, todayIn, type PeriodChoice } from '../model/periods'
+import { deviceTimeZone, todayIn } from '@/shared/format/deviceDate'
+import { rangesFor, type PeriodChoice } from '../model/periods'
 
 export function useMetricsSummary(choice: PeriodChoice) {
   const timeZone = deviceTimeZone()

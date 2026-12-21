@@ -1,6 +1,6 @@
 import type { Query, QueryClient } from '@tanstack/react-query'
 
-export type Resource = 'entries'
+export type Resource = 'entries' | 'class-sessions'
 
 declare module '@tanstack/react-query' {
   interface Register {

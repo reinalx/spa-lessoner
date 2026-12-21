@@ -9,8 +9,10 @@ describe('invalidateDependentQueries', () => {
     queryClient = new QueryClient()
   })
 
-  const seed = (queryKey: readonly unknown[], dependsOn?: readonly 'entries'[]) =>
-    queryClient.query({ queryKey, queryFn: () => 'data', meta: { dependsOn } })
+  const seed = (
+    queryKey: readonly unknown[],
+    dependsOn?: readonly ('entries' | 'class-sessions')[],
+  ) => queryClient.query({ queryKey, queryFn: () => 'data', meta: { dependsOn } })
 
   const isInvalidated = (queryKey: readonly unknown[]) =>
     queryClient.getQueryState(queryKey)?.isInvalidated
@@ -43,5 +45,17 @@ describe('invalidateDependentQueries', () => {
 
     expect(isInvalidated(['tags'])).toBe(false)
     expect(isInvalidated(['session'])).toBe(false)
+  })
+
+  it('invalidates the queries under the class-sessions key and those that depend on them', async () => {
+    await seed(['class-sessions', 'list'])
+    await seed(['practice', 'summary'], ['class-sessions'])
+    await seed(['entries'])
+
+    invalidateDependentQueries(queryClient, 'class-sessions')
+
+    expect(isInvalidated(['class-sessions', 'list'])).toBe(true)
+    expect(isInvalidated(['practice', 'summary'])).toBe(true)
+    expect(isInvalidated(['entries'])).toBe(false)
   })
 })

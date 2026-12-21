@@ -16,14 +16,6 @@ export type PeriodChoice =
 
 const MS_PER_DAY = 86_400_000
 
-export function deviceTimeZone(): string {
-  return new Intl.DateTimeFormat().resolvedOptions().timeZone
-}
-
-export function todayIn(timeZone: string, now: Date): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone }).format(now)
-}
-
 function toTime(day: string): number {
   return Date.parse(`${day}T00:00:00Z`)
 }
