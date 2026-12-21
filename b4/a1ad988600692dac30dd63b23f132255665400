@@ -1,0 +1,33 @@
+index.html
+  s_29d836420954af::t_ec30a01a1bd48e 5-8
+src/shared/ui/HighlightedText.tsx
+  s_29d836420954af::t_0f2c4921837f4e 22,26,33
+src/shared/ui/Icon.tsx
+  s_29d836420954af::t_0d9e447ac0e579 36-37
+src/shared/ui/Sheet.tsx
+  s_29d836420954af::t_554165cd48037d 22,40,61
+src/shared/ui/index.ts
+  s_29d836420954af::t_45f930c565b183 25
+src/shared/ui/tokens.css
+  s_29d836420954af::t_c596a335081151 36-40
+src/shared/ui/useKeyboardInset.test.ts
+  s_29d836420954af::t_85c4e71ac3c6de 1-29
+src/shared/ui/useKeyboardInset.ts
+  s_29d836420954af::t_080a0253b29896 1-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b4a1ad988600692dac30dd63b23f132255665400",
+  "prompts": {},
+  "sessions": {
+    "s_29d836420954af": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_29d836420954af",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
