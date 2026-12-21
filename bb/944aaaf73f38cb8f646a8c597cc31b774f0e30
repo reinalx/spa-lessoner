@@ -1,0 +1,35 @@
+src/features/README.md
+  s_6f501245aa29df::t_99e02b3de5ad49 12,32-33
+src/features/class-sessions/hooks/useFinishClassSession.ts
+  s_6f501245aa29df::t_973ef970e3ccb1 3,6,38
+src/features/class-sessions/hooks/useStartClassSession.ts
+  s_6f501245aa29df::t_7a7a6cba77f708 2,14
+src/features/metrics/hooks/useMetricsSummary.ts
+  s_6f501245aa29df::t_3c5c69de806dd0 3-4
+src/features/metrics/model/periods.test.ts
+  s_6f501245aa29df::t_e54bdf14814400 2
+src/shared/api/dependentQueries.test.ts
+  s_6f501245aa29df::t_ae0c970dd05e3f 12-15,49-60
+src/shared/api/dependentQueries.ts
+  s_6f501245aa29df::t_7913aae23af26d 3
+src/shared/format/deviceDate.test.ts
+  s_6f501245aa29df::t_6d9c60b500cff7 1-11
+src/shared/format/deviceDate.ts
+  s_6f501245aa29df::t_309b33ac347cd9 1-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "bb944aaaf73f38cb8f646a8c597cc31b774f0e30",
+  "prompts": {},
+  "sessions": {
+    "s_6f501245aa29df": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_6f501245aa29df",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
