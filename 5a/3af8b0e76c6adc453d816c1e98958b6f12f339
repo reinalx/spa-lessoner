@@ -1,0 +1,33 @@
+openspec/changes/96-apartado-tests/tasks.md
+  s_1a6d6531708a8d::t_77f48cca534a93 3-4,7,9,14,16,23,26,30,34,36,43,47,53,56,61
+src/app/layout/EntryAction.tsx
+  s_1a6d6531708a8d::t_616fdbebd8a2ca 9
+src/app/router.tsx
+  s_1a6d6531708a8d::t_cba3c117c58644 158
+src/features/entries/components/AddEntryButton.module.css
+  s_1a6d6531708a8d::t_919e6dff2643ae 58-72
+src/features/entries/components/AddEntryButton.test.tsx
+  s_1a6d6531708a8d::t_97ad08e771b4ca 98-107
+src/features/entries/components/AddEntryButton.tsx
+  s_1a6d6531708a8d::t_34ea0ba7e6cefd 10,57-62
+src/features/practice/components/PracticeEmpty.module.css
+  s_1a6d6531708a8d::t_921411d013f47e 1-39
+src/features/practice/components/PracticeEmpty.tsx
+  s_1a6d6531708a8d::t_b053df2baf784b 2-3,7-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5a3af8b0e76c6adc453d816c1e98958b6f12f339",
+  "prompts": {},
+  "sessions": {
+    "s_1a6d6531708a8d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_1a6d6531708a8d",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
