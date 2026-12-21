@@ -1,0 +1,52 @@
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.chips {
+  display: flex;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 0 9px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.error {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+.improvement {
+  background: var(--color-improvement-bg);
+  color: var(--color-improvement);
+}
+
+.hint {
+  background: var(--color-marker);
+  color: var(--color-ink);
+}
+
+.title {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 32px;
+}
+
+.compact {
+  gap: 8px;
+}
+
+.compact .title {
+  font-size: 24px;
+  line-height: 30px;
+}

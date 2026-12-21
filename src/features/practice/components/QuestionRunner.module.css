@@ -1,0 +1,113 @@
+.runner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.question {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 28px 16px 0;
+}
+
+.written {
+  padding-top: 22px;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+  animation: enter var(--motion-base) var(--ease-out) backwards;
+}
+
+.written .content {
+  gap: 16px;
+}
+
+.typing .content {
+  padding-bottom: calc(90px + env(safe-area-inset-bottom));
+}
+
+.instant {
+  animation: none;
+}
+
+.gapCount {
+  margin-top: -8px;
+  padding: 0 4px;
+  color: var(--color-ink-soft);
+  font-size: 14px;
+}
+
+.hintNote {
+  padding: 0 4px;
+  color: var(--color-ink-soft);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+}
+
+.options > [role='alert'] {
+  margin-inline: 0;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 900px) {
+  .question {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: var(--space-6) var(--space-5) var(--space-7);
+    gap: 18px;
+  }
+
+  .content {
+    flex: none;
+    gap: 18px;
+  }
+
+  .written .content {
+    gap: 18px;
+  }
+
+  .typing .content {
+    padding-bottom: 0;
+  }
+
+  .options {
+    margin-top: 0;
+    gap: 10px;
+  }
+}
+
+/* The global reduced-motion rule zeroes every duration; the design asks for a fade instead. */
+@media (prefers-reduced-motion: reduce) {
+  .content {
+    animation: fade-in var(--motion-base) ease backwards !important;
+    animation-duration: var(--motion-base) !important;
+  }
+
+  .content.instant {
+    animation: none !important;
+  }
+}

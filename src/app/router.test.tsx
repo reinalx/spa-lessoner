@@ -10,6 +10,7 @@ import { tagsHandlers } from '@/features/tags'
 import { setViewport } from '@/shared/test/matchMedia'
 import { createTestQueryClient, renderRoutes } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
+import { PRACTICE_TEST_PATH } from '@/features/practice'
 import { AppLayout } from './layout/AppLayout'
 import { EntryAction } from './layout/EntryAction'
 import { routes } from './router'
@@ -119,7 +120,11 @@ describe('routes', () => {
     for (const guard of privateRoutes) {
       expect(isElementOf(guard, RequireAuth)).toBe(true)
       expect(guard.children?.length).toBeGreaterThan(0)
-      const screens = (guard.children ?? []).filter((route) => !isElementOf(route, Navigate))
+      // The practice test is taken in focus mode, without the app navigation.
+      const screens = (guard.children ?? []).filter(
+        (route) =>
+          !isElementOf(route, Navigate) && !`/${route.path ?? ''}`.startsWith(PRACTICE_TEST_PATH),
+      )
       for (const layout of screens) {
         expect(isElementOf(layout, AppLayout)).toBe(true)
         const { primaryAction } = (layout.element as ReactElement<{ primaryAction: unknown }>).props

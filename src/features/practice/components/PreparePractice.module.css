@@ -1,0 +1,106 @@
+.preparing,
+.failure {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.preparing {
+  gap: 18px;
+  padding: 0 40px 120px;
+}
+
+.failure {
+  gap: 14px;
+  padding: 0 32px 120px;
+  animation: fade-in var(--motion-base) ease both;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+}
+
+.preparing .badge {
+  background: var(--color-marker);
+}
+
+.failure .badge {
+  background: var(--color-error-bg);
+  color: var(--color-error-ink);
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 30px;
+  text-wrap: balance;
+}
+
+.text {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.wave {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: 3px;
+  width: 100%;
+  max-width: 260px;
+}
+
+.wave > span {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-line);
+  animation: wave 1.2s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    background-color: var(--color-line);
+  }
+
+  40%,
+  60% {
+    background-color: var(--color-ink);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave > span {
+    animation: none;
+  }
+
+  .failure {
+    animation-duration: var(--motion-base) !important;
+  }
+}

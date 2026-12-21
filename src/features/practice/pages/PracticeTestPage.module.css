@@ -1,0 +1,37 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  line-height: normal;
+}
+
+.topBar {
+  display: flex;
+  flex: none;
+  padding: calc(12px + env(safe-area-inset-top)) 16px 0;
+}
+
+.leave {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  margin-left: -8px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+}
+
+.leave:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leave:active {
+    transform: none;
+  }
+}
