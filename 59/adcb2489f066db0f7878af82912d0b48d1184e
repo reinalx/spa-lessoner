@@ -1,0 +1,27 @@
+openspec/changes/96-apartado-tests/design.md
+  s_19232df87df52f::t_dd56c1e97aab86 1-126
+openspec/changes/96-apartado-tests/proposal.md
+  s_19232df87df52f::t_e86f91790538b2 1-63
+openspec/changes/96-apartado-tests/specs/layout/spec.md
+  s_19232df87df52f::t_4fc6c89ce180f8 1-29
+openspec/changes/96-apartado-tests/specs/practice/spec.md
+  s_19232df87df52f::t_ea94dc47153c96 1-167
+openspec/changes/96-apartado-tests/tasks.md
+  s_19232df87df52f::t_17793e20810d2f 1-62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "59adcb2489f066db0f7878af82912d0b48d1184e",
+  "prompts": {},
+  "sessions": {
+    "s_19232df87df52f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_19232df87df52f",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
