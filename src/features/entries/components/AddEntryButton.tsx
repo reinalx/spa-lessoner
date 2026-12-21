@@ -7,7 +7,7 @@ import { NewEntrySheet } from './NewEntrySheet'
 import styles from './AddEntryButton.module.css'
 
 interface AddEntryButtonProps {
-  variant?: 'floating' | 'inline'
+  variant?: 'floating' | 'inline' | 'prominent'
   label?: string
   renderClassField?: ClassFieldSlot
   onSaved?: (entry: Entry) => void
@@ -54,7 +54,12 @@ export function AddEntryButton({
           </span>
         </button>
       ) : (
-        <button type="button" className={styles.inline} onClick={openSheet}>
+        <button
+          type="button"
+          className={variant === 'prominent' ? styles.prominent : styles.inline}
+          onClick={openSheet}
+        >
+          {variant === 'prominent' && <Icon name="add" size={20} strokeWidth={2.5} />}
           {label}
         </button>
       )}

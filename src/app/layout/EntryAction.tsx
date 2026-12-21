@@ -6,7 +6,7 @@ import {
 import { AddEntryButton } from '@/features/entries'
 
 interface EntryActionProps {
-  variant?: 'floating' | 'inline'
+  variant?: 'floating' | 'inline' | 'prominent'
   label?: string
 }
 

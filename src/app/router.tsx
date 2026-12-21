@@ -155,7 +155,7 @@ export const routes: RouteObject[] = [
             } satisfies RouteHandle,
             element: (
               <PracticePage
-                emptyAction={<EntryAction variant="inline" label="Registrar un error" />}
+                emptyAction={<EntryAction variant="prominent" label="Registrar un error" />}
               />
             ),
           },
