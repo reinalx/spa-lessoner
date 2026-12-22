@@ -56,7 +56,7 @@ export function GapWriteForm({
           className={styles.input}
           value={value}
           readOnly={locked}
-          maxLength={2000}
+          maxLength={500}
           placeholder="Escribe lo que va en el hueco"
           autoComplete="off"
           autoCorrect="off"

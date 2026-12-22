@@ -54,10 +54,15 @@ function RunningTest({ test, onReload }: { test: PracticeTest; onReload: () => v
       onReload={onReload}
       onFinished={toResult}
       onLater={() => void navigate(PRACTICE_PATH)}
-      onAbandon={() => {
+      onAbandon={(onFailure) => {
         abandon.mutate(undefined, {
           onSuccess: toResult,
-          onError: () => {
+          onError: (error) => {
+            if (error instanceof ApiError && error.code === 'PRACTICE_TEST_FINISHED') {
+              toResult()
+              return
+            }
+            onFailure()
             toast.show({ message: 'No se ha podido abandonar el repaso', tone: 'error' })
           },
         })

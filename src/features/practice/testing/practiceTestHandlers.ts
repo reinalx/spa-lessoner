@@ -216,6 +216,8 @@ export const practiceTestHandlers = {
       () => problem(status, code),
       { once: true },
     ),
+  abandonProblem: (status: number, code: string) =>
+    http.post('/api/practice/tests/:id/abandon', () => problem(status, code), { once: true }),
   missingTest: () =>
     http.get('/api/practice/tests/:id', () => problem(404, 'PRACTICE_TEST_NOT_FOUND')),
 }

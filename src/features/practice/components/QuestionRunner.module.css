@@ -55,6 +55,10 @@
   margin-top: auto;
 }
 
+.content > [role='alert'] {
+  margin: 0;
+}
+
 .options > [role='alert'] {
   margin-inline: 0;
 }

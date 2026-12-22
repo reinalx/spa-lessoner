@@ -43,6 +43,8 @@ export function ExitPracticeSheet({
   onLater,
   onAbandon,
 }: ExitPracticeSheetProps) {
+  const left = questions - answered
+
   return (
     <Sheet
       open={open}
@@ -67,7 +69,11 @@ export function ExitPracticeSheet({
         <Row
           icon="flag"
           title="Abandonar repaso"
-          note={`Las ${(questions - answered).toString()} que faltan siguen para repasar`}
+          note={
+            left === 1
+              ? 'La que falta sigue para repasar'
+              : `Las ${left.toString()} que faltan siguen para repasar`
+          }
           danger
           onClick={onAbandon}
         />

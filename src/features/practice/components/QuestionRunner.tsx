@@ -32,7 +32,7 @@ interface QuestionRunnerProps {
   onReload: () => void
   onFinished: () => void
   onLater: () => void
-  onAbandon: () => void
+  onAbandon: (onFailure: () => void) => void
 }
 
 function normalized(value: string | undefined): string {
@@ -43,6 +43,9 @@ function gapsOnScreen(question: PracticeQuestion, session: PracticeSession): Gap
   const { result, stage, values, gap } = session
   const written = question.writtenAttempt ?? []
 
+  // An empty string is a choice, «(nada)», but in the text field it means nothing typed yet.
+  const choosing = stage === 'hint' || question.exercise.mode === 'CHOICE'
+
   return question.exercise.gaps.map((_, index): Gap => {
     if (result) {
       const value = result.response[index] ?? written[index] ?? ''
@@ -52,7 +55,7 @@ function gapsOnScreen(question: PracticeQuestion, session: PracticeSession): Gap
       return { state: right ? 'right' : 'wrong', value }
     }
     const value = values[index]
-    if (value !== undefined && value !== '') {
+    if (value !== undefined && (choosing || value !== '')) {
       return { state: index < gap ? 'kept' : 'filled', value }
     }
     if (stage === 'retry') return { state: 'wrong', value: written[index] ?? '' }
@@ -78,6 +81,8 @@ export function QuestionRunner({
   const [enteredByKeyboard] = useState(byKeyboard)
   const [answeredByKeyboard, setAnsweredByKeyboard] = useState(false)
   const [exitByKeyboard, setExitByKeyboard] = useState(false)
+  // Kept apart so that asking for the solution with the mouse does not replay the panel.
+  const [failedByKeyboard, setFailedByKeyboard] = useState(false)
   const shownAt = useRef(0)
 
   const { exercise } = question
@@ -92,21 +97,27 @@ export function QuestionRunner({
   const correct = result !== null && result.outcome !== 'WRONG'
   const correction = result?.correction
 
+  // The server adds up the time of each step, so the clock starts again with every one.
   useEffect(() => {
     shownAt.current = performance.now()
-  }, [hint])
+  }, [stage])
 
   const advance = () => {
     onHold(null)
   }
 
   const askToExit = () => {
+    if (test.status !== 'IN_PROGRESS') {
+      onFinished()
+      return
+    }
     setExitByKeyboard(byKeyboard())
     setExiting(true)
   }
 
   const send = (next: PracticeAnswerRequest) => {
     setAnsweredByKeyboard(byKeyboard())
+    if (next.step === 'WRITE') setFailedByKeyboard(byKeyboard())
     dispatch({ type: 'sent', request: next })
     onHold(question)
     answer.mutate(
@@ -186,7 +197,8 @@ export function QuestionRunner({
   const chosen = result?.response[0] ?? request?.response[0]
   const alert = failed ? <UnsavedAnswerAlert onRetry={retry} /> : null
 
-  const choiceShortcut = choose && exercise.sentences.length === 2 ? '1 y 2' : '1, 2 y 3'
+  const choices = choose ? exercise.sentences.length : options.length
+  const choiceShortcut = choices === 2 ? '1 y 2' : '1, 2 y 3'
   let shortcuts = 'Esc para salir'
   if (result) shortcuts = `Intro para seguir · ${shortcuts}`
   else if (writing) shortcuts = `Intro para comprobar · ${shortcuts}`
@@ -196,8 +208,9 @@ export function QuestionRunner({
     <div
       className={styles.runner}
       onClick={(event) => {
-        // Touching anywhere skips the countdown, but the buttons keep their own meaning.
-        if (correct && !(event.target as Element).closest('button, dialog')) advance()
+        // Touching anywhere skips the countdown, except on the way out and its sheet.
+        const leaving = (event.target as Element).closest('[aria-haspopup="dialog"], dialog')
+        if (correct && !leaving) advance()
       }}
     >
       <PracticeTestHeader
@@ -223,6 +236,8 @@ export function QuestionRunner({
             hint={hint}
             compact={!desktop && exercise.mode === 'WRITE'}
           />
+
+          {!result && choose && alert}
 
           {choose ? (
             <ChooseCorrectQuestion
@@ -260,7 +275,6 @@ export function QuestionRunner({
               <GapOptions options={options} numbered={desktop} onPick={pick} />
             </div>
           )}
-          {!result && choose && alert}
         </div>
 
         {writing && (
@@ -287,6 +301,7 @@ export function QuestionRunner({
         {!result && stage === 'retry' && (
           <RetryPanel
             alert={alert}
+            instant={failedByKeyboard}
             onSolution={() => {
               answerWith('SOLUTION', [])
             }}
@@ -323,7 +338,12 @@ export function QuestionRunner({
           setExiting(false)
         }}
         onLater={onLater}
-        onAbandon={onAbandon}
+        onAbandon={() => {
+          // The sheet is modal and would hide the warning.
+          onAbandon(() => {
+            setExiting(false)
+          })
+        }}
       />
     </div>
   )

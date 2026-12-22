@@ -7,8 +7,11 @@ interface Shortcuts {
   onExit: () => void
 }
 
-function isControl(target: EventTarget | null): boolean {
-  return target instanceof HTMLButtonElement || target instanceof HTMLAnchorElement
+// Buttons turn Intro into a click by themselves. The cards are radios, and once the question is
+// corrected a click on them does nothing, so there Intro goes on.
+function keepsEnter(target: EventTarget | null): boolean {
+  if (target instanceof HTMLAnchorElement) return true
+  return target instanceof HTMLButtonElement && target.getAttribute('role') !== 'radio'
 }
 
 export function usePracticeShortcuts({ enabled, onPick, onEnter, onExit }: Shortcuts): void {
@@ -19,11 +22,11 @@ export function usePracticeShortcuts({ enabled, onPick, onEnter, onExit }: Short
       onExit()
       return
     }
-    if (event.target instanceof HTMLInputElement) return
     if (event.key === 'Enter') {
-      // A focused button already turns Intro into a click.
-      if (!isControl(event.target) && onEnter()) event.preventDefault()
-    } else if (/^[1-3]$/.test(event.key)) {
+      // There is nothing to go on from until the correction is on screen, so in the field
+      // the Intro that sends the answer still submits the form.
+      if (!keepsEnter(event.target) && onEnter()) event.preventDefault()
+    } else if (!(event.target instanceof HTMLInputElement) && /^[1-3]$/.test(event.key)) {
       onPick(Number(event.key) - 1)
     }
   })

@@ -22,7 +22,7 @@ function gapLabel({ state, value }: Gap, index: number, total: number): string {
   switch (state) {
     case 'empty':
     case 'active':
-      return `${name} por completar`
+      return total > 1 ? `${name}, por completar` : `${name} por completar`
     case 'filled':
     case 'kept':
       return `${name}: ${text}`

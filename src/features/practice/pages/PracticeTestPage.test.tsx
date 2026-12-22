@@ -524,3 +524,218 @@ describe('on desktop', () => {
     expect(fake.answers).toHaveLength(0)
   })
 })
+
+describe('corrections after review', () => {
+  const card = (name: RegExp) => screen.getByRole('radio', { name })
+  const sheet = () => screen.queryByRole('dialog', { name: '¿Salir del repaso?' })
+
+  it('goes on with Intro although the focus stays on the answered card', async () => {
+    setViewport('desktop')
+    start([practiceQuestion('choose', 1), practiceQuestion('options', 2)])
+    const { user } = open()
+    await heading('¿Cuál es correcta?')
+    await user.click(card(/explained me/))
+    await screen.findByRole('alert')
+    expect(card(/explained me/)).toHaveFocus()
+
+    await user.keyboard('{Enter}')
+
+    await heading('Completa la frase')
+  })
+
+  it('keeps Intro as the click of a focused «Salir»', async () => {
+    setViewport('desktop')
+    start([practiceQuestion('choose', 1), practiceQuestion('options', 2)])
+    const { user } = open()
+    await heading('¿Cuál es correcta?')
+    await user.click(card(/explained me/))
+    await screen.findByRole('alert')
+    button('Salir').focus()
+
+    await user.keyboard('{Enter}')
+
+    expect(sheet()).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: '¿Cuál es correcta?' })).toBeInTheDocument()
+  })
+
+  it('goes on with Intro after writing the right answer, not with the one that sends it', async () => {
+    setViewport('desktop')
+    start([practiceQuestion('write', 1), practiceQuestion('choose', 2)])
+    const { user } = open()
+    await heading('Escribe lo que falta')
+
+    await user.type(screen.getByRole('textbox'), 'went{Enter}')
+    await successPanel()
+    expect(screen.getByRole('textbox')).toHaveFocus()
+
+    await user.keyboard('{Enter}')
+
+    expect(screen.getByRole('heading', { name: '¿Cuál es correcta?' })).toBeInTheDocument()
+  })
+
+  it('advances when a card is touched with the success panel', async () => {
+    start([practiceQuestion('choose', 1), practiceQuestion('options', 2)])
+    const { user } = open()
+    await heading('¿Cuál es correcta?')
+    await user.click(card(/the problem to me/))
+    await successPanel()
+
+    await user.click(card(/explained me/))
+
+    expect(screen.getByRole('heading', { name: 'Completa la frase' })).toBeInTheDocument()
+  })
+
+  it('shows «(nada)» as chosen in the first of two gaps', async () => {
+    const fake = practiceQuestion('twoGaps', 1)
+    fake.question.exercise.gaps = [{ options: ['', 'live'] }, { options: ['from', 'since'] }]
+    start([fake])
+    const { user } = open()
+    await heading('Completa la frase')
+    expect(screen.getByRole('img', { name: 'Hueco 2, por completar' })).toBeInTheDocument()
+
+    await user.click(button('(nada)'))
+
+    expect(screen.getByRole('img', { name: 'Hueco 1: (nada)' })).toHaveTextContent('(nada)')
+  })
+
+  it('counts the time of the solution and of the hint from when each one appears', async () => {
+    const written = () => practiceQuestion('write', 1)
+    const fake = start([written(), practiceQuestion('write', 2)])
+    const { user } = open()
+    const fail = async () => {
+      await heading('Escribe lo que falta')
+      await wait(5000)
+      await user.type(screen.getByRole('textbox'), 'goed{Enter}')
+      await screen.findByText(/Pide una pista/)
+    }
+
+    await fail()
+    await wait(1000)
+    await user.click(button('Ver solución'))
+    await user.click(await screen.findByRole('button', { name: 'Siguiente' }))
+    await fail()
+    await wait(5000)
+    await user.click(button('Pedir pista'))
+    await wait(1000)
+    await user.click(button('went'))
+    await successPanel()
+
+    const [, solution, , hint] = fake.answers
+    expect(solution?.elapsedMs).toBeGreaterThanOrEqual(1000)
+    expect(solution?.elapsedMs).toBeLessThan(5000)
+    expect(hint?.elapsedMs).toBeGreaterThanOrEqual(1000)
+    expect(hint?.elapsedMs).toBeLessThan(5000)
+  })
+
+  it('closes the sheet and says so when abandoning fails', async () => {
+    start([practiceQuestion('choose', 1)])
+    server.use(practiceTestHandlers.abandonProblem(500, 'INTERNAL_ERROR'))
+    const { user } = open()
+    await heading('¿Cuál es correcta?')
+    await user.click(button('Salir del repaso'))
+
+    await user.click(button(/Abandonar repaso/))
+
+    expect(await screen.findByText('No se ha podido abandonar el repaso')).toBeInTheDocument()
+    await waitFor(() => {
+      expect(sheet()).not.toBeInTheDocument()
+    })
+  })
+
+  it('goes to the result without a warning when abandoning a finished test', async () => {
+    start([practiceQuestion('choose', 1)])
+    server.use(practiceTestHandlers.abandonProblem(409, 'PRACTICE_TEST_FINISHED'))
+    const { user } = open()
+    await heading('¿Cuál es correcta?')
+    await user.click(button('Salir del repaso'))
+
+    await user.click(button(/Abandonar repaso/))
+
+    expect(await screen.findByText('Resultado')).toBeInTheDocument()
+    expect(screen.queryByText('No se ha podido abandonar el repaso')).not.toBeInTheDocument()
+  })
+
+  it.each([
+    ['mobile', 'the X'],
+    ['desktop', 'Esc'],
+  ] as const)(
+    'goes straight to the result of a finished test on %s with %s',
+    async (viewport, how) => {
+      setViewport(viewport)
+      start([practiceQuestion('choose', 1)])
+      const { user } = open()
+      await heading('¿Cuál es correcta?')
+      await user.click(card(/explained me/))
+      await screen.findByRole('alert')
+
+      if (how === 'Esc') await user.keyboard('{Escape}')
+      else await user.click(button('Salir del repaso'))
+
+      expect(await screen.findByText('Resultado')).toBeInTheDocument()
+      expect(sheet()).not.toBeInTheDocument()
+    },
+  )
+
+  it('speaks of the only question left in singular', async () => {
+    start([practiceQuestion('choose', 20)], { answered: 19, questions: 20 })
+    const { user } = open()
+    await heading('¿Cuál es correcta?')
+
+    await user.click(button('Salir del repaso'))
+
+    expect(sheet()).toHaveTextContent('La que falta sigue para repasar')
+  })
+
+  it.each([
+    ['{Enter}', true],
+    ['click', false],
+  ])(
+    'animates the failed writing panel unless it was sent with the keyboard (%s)',
+    async (how, instant) => {
+      setViewport('desktop')
+      start([practiceQuestion('write', 1)])
+      const { user } = open()
+      await heading('Escribe lo que falta')
+
+      await user.type(screen.getByRole('textbox'), 'goed')
+      if (how === 'click') await user.click(button(/Comprobar/))
+      else await user.keyboard(how)
+
+      const panel = (await screen.findByText(/Pide una pista/)).closest('section')
+      expect(panel?.className.includes('instant')).toBe(instant)
+    },
+  )
+
+  it('puts the unsaved warning above the cards', async () => {
+    start([practiceQuestion('choose', 1)])
+    server.use(practiceTestHandlers.offlineAnswer())
+    const { user } = open()
+    await heading('¿Cuál es correcta?')
+
+    await user.click(card(/explained me/))
+
+    const alert = await screen.findByRole('alert')
+    expect(alert.compareDocumentPosition(screen.getByRole('radiogroup'))).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    )
+  })
+
+  it('names only the shortcuts of the options there are', async () => {
+    setViewport('desktop')
+    const fake = practiceQuestion('options', 1)
+    fake.question.exercise.gaps = [{ options: ['went', 'have went'] }]
+    start([fake])
+    open()
+    await heading('Completa la frase')
+
+    expect(screen.getByText('1 y 2 para elegir · Esc para salir')).toBeInTheDocument()
+  })
+
+  it('does not let a gap take more than the API accepts', async () => {
+    start([practiceQuestion('write', 1)])
+    open()
+    await heading('Escribe lo que falta')
+
+    expect(screen.getByRole('textbox')).toHaveAttribute('maxlength', '500')
+  })
+})

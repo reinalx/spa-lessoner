@@ -91,13 +91,14 @@ export function WrongPanel({ solution, correction, desktop, instant, onNext }: W
 
 interface RetryPanelProps {
   alert: ReactNode
+  instant: boolean
   onSolution: () => void
   onHint: () => void
 }
 
-export function RetryPanel({ alert, onSolution, onHint }: RetryPanelProps) {
+export function RetryPanel({ alert, instant, onSolution, onHint }: RetryPanelProps) {
   return (
-    <section role="alert" className={cx(styles.panel, styles.wrong)}>
+    <section role="alert" className={cx(styles.panel, styles.wrong, instant && styles.instant)}>
       <Title icon="close" text="Respuesta incorrecta" />
       {alert}
       <p className={cx(styles.explanation, styles.inset)}>
