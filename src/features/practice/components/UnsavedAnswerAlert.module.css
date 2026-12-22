@@ -1,0 +1,33 @@
+.alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  margin: 0 12px 8px;
+  padding: 0 8px 0 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-error-bg);
+  box-shadow: 0 0 0 1px var(--color-error-line);
+  color: var(--color-error-ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.retry {
+  min-height: var(--touch-target);
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-error-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (min-width: 900px) {
+  .alert {
+    margin: 0;
+  }
+}

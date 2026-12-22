@@ -36,10 +36,13 @@ import {
 } from '@/features/settings'
 import {
   PRACTICE_PATH,
+  PRACTICE_TEST_PATH,
   PracticeNavDot,
   PracticeNavLabel,
   PracticeNavRowDot,
   PracticePage,
+  PracticeTestPage,
+  PreparePracticeTestPage,
 } from '@/features/practice'
 import { TagsPage } from '@/features/tags'
 import { AccountMenuItems } from './layout/AccountMenuItems'
@@ -191,6 +194,12 @@ export const routes: RouteObject[] = [
             element: <TagsPage back={<BackToSettings />} />,
           },
         ],
+      },
+      { path: PRACTICE_TEST_PATH.slice(1), element: <PreparePracticeTestPage /> },
+      { path: `${PRACTICE_TEST_PATH.slice(1)}/:testId`, element: <PracticeTestPage /> },
+      {
+        path: `${PRACTICE_TEST_PATH.slice(1)}/:testId/resultado`,
+        element: <Navigate to={PRACTICE_PATH} replace />,
       },
       { path: 'etiquetas', element: <Navigate to={TAGS_SETTINGS_PATH} replace /> },
     ],

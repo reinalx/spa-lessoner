@@ -1,0 +1,115 @@
+dialog.sheet {
+  --sheet-gutter: 16px;
+}
+
+.sheet > div {
+  gap: 14px;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+}
+
+.sheet header {
+  gap: 4px;
+  padding: 0 4px;
+}
+
+.sheet h2 {
+  letter-spacing: normal;
+}
+
+.summary {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 12px 14px;
+  border: 0;
+  background: var(--color-surface);
+  text-align: left;
+  cursor: pointer;
+}
+
+.row + .row {
+  position: relative;
+}
+
+.row + .row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 68px;
+  height: 1px;
+  background: var(--color-line);
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--color-marker-soft);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.note {
+  color: var(--color-ink-soft);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.danger .icon {
+  background: var(--color-error-bg);
+  color: var(--color-danger);
+}
+
+.danger .title {
+  color: var(--color-danger);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .row:hover {
+    background: var(--color-row-active);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.sheet[open] {
+    animation: fade-in var(--motion-base) ease both !important;
+    animation-duration: var(--motion-base) !important;
+  }
+}

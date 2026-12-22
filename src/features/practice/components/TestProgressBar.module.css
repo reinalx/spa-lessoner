@@ -23,3 +23,20 @@
     max-width: 420px;
   }
 }
+
+.test {
+  margin-top: 0;
+  max-width: none;
+}
+
+.test > span {
+  height: 6px;
+}
+
+.current {
+  background: var(--color-marker);
+}
+
+.test .pending {
+  background: var(--color-line);
+}

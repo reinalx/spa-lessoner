@@ -19,6 +19,7 @@ interface SheetProps {
   instant?: boolean
   footer?: ReactNode
   alert?: { describedBy: string }
+  className?: string
   children: ReactNode
 }
 
@@ -36,6 +37,7 @@ export function Sheet({
   instant = false,
   footer,
   alert,
+  className,
   children,
 }: SheetProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -56,6 +58,7 @@ export function Sheet({
         size === 'tall' && styles.tall,
         compact && styles.compact,
         footer !== undefined && styles.withFooter,
+        className,
       )}
       aria-labelledby={titleId}
       role={alert && 'alertdialog'}

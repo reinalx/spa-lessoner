@@ -19,16 +19,18 @@ function fitted(ranges: readonly TextRange[], length: number): TextRange[] {
 export function HighlightedText({
   text,
   ranges = [],
+  markClassName = styles.match,
 }: {
   text: string
   ranges?: readonly TextRange[]
+  markClassName?: string
 }) {
   const parts: ReactNode[] = []
   let cursor = 0
   for (const { start, end } of fitted(ranges, text.length)) {
     if (start > cursor) parts.push(text.slice(cursor, start))
     parts.push(
-      <mark key={start} className={styles.match}>
+      <mark key={start} className={markClassName}>
         {text.slice(start, end)}
       </mark>,
     )
