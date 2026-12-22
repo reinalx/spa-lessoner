@@ -1,0 +1,23 @@
+openspec/specs/entries/spec.md
+  s_5960c1c33a2246::t_0666cfe6ef8035 1989-2006
+openspec/specs/layout/spec.md
+  s_5960c1c33a2246::t_0d11b624401078 70-91
+openspec/specs/practice/spec.md
+  s_5960c1c33a2246::t_2b943f46a0441a 1-662
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a1ddde5bb92f3f576a370a5109882c9bf3588d63",
+  "prompts": {},
+  "sessions": {
+    "s_5960c1c33a2246": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_5960c1c33a2246",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
