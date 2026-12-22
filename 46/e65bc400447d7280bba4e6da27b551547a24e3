@@ -1,0 +1,19 @@
+src/features/practice/components/GapSentence.module.css
+  s_5f15e81a409403::t_979445f2cf6d58 18,65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "46e65bc400447d7280bba4e6da27b551547a24e3",
+  "prompts": {},
+  "sessions": {
+    "s_5f15e81a409403": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_5f15e81a409403",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
