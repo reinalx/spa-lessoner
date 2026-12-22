@@ -15,7 +15,7 @@
 
 .gap {
   display: inline-block;
-  min-width: 72px;
+  min-width: 88px;
   margin: 0 2px;
   padding: 0 8px;
   border-radius: 8px;
@@ -62,7 +62,7 @@
   }
 
   .gap {
-    min-width: 80px;
+    min-width: 96px;
     line-height: 36px;
   }
 }
