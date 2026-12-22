@@ -1,0 +1,19 @@
+openspec/changes/97-repasar-con-test/tasks.md
+  s_c0994b90b27032::t_5d89dfdbcef2f8 75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fa42f731918dc098cf17817aee15cce836581b18",
+  "prompts": {},
+  "sessions": {
+    "s_c0994b90b27032": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_c0994b90b27032",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
