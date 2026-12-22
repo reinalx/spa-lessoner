@@ -1,0 +1,23 @@
+openspec/changes/98-resultado-repaso/specs/practice/spec.md
+  s_ed8088f29623d5::t_726eaefe77aa5e 123-126,133-137
+src/features/practice/components/result/Achievements.tsx
+  s_ed8088f29623d5::t_db5491788767ce 29-33,58-60
+src/features/practice/pages/PracticeResultPage.test.tsx
+  s_ed8088f29623d5::t_bf3653a2fc5533 195,200-217
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b2057dd6ef836658cd6e51045bd1939cfa767c06",
+  "prompts": {},
+  "sessions": {
+    "s_ed8088f29623d5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_ed8088f29623d5",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
