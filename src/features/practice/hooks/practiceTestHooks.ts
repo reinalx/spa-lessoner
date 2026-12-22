@@ -3,6 +3,7 @@ import { deviceTimeZone } from '@/shared/format/deviceDate'
 import {
   abandonPracticeTest,
   answerPracticeQuestion,
+  getPracticeResult,
   getPracticeTest,
   startPracticeTest,
   type PracticeAnswerRequest,
@@ -43,6 +44,15 @@ export function usePracticeTest(id: string) {
     staleTime: Infinity,
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
+    networkMode: 'always',
+  })
+}
+
+export function usePracticeResult(id: string) {
+  return useQuery({
+    queryKey: ['practice', 'results', id],
+    queryFn: () => getPracticeResult(id),
+    meta: { dependsOn: ['entries'] },
     networkMode: 'always',
   })
 }

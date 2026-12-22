@@ -1,0 +1,107 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.heading {
+  padding: 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: normal;
+}
+
+.mastered {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--color-success-bg);
+  box-shadow: 0 0 0 1px var(--color-success-line);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-success-ink);
+}
+
+.texts {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.note {
+  font-size: 14px;
+}
+
+.mastered .title {
+  color: var(--color-success-ink);
+}
+
+.mastered .note {
+  color: var(--color-ink-muted);
+}
+
+.sentences {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sentences li {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--color-surface);
+  font-family: var(--font-phrase);
+  font-size: 15px;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+}
+
+.mark {
+  padding: 0 3px;
+  border-radius: 3px;
+  background: var(--color-marker);
+  color: inherit;
+}
+
+.restarted {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+.restarted .icon {
+  background: var(--color-improvement-bg);
+  color: var(--color-improvement);
+}
+
+.restarted .note {
+  color: var(--color-ink-soft);
+  line-height: 20px;
+}

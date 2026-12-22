@@ -3,6 +3,7 @@ import { useBlocker, useLocation, useNavigate } from 'react-router'
 import { useQueryClient } from '@tanstack/react-query'
 import { cx, EXIT_MS, usePresence, useToast } from '@/shared/ui'
 import type { Entry } from '../api/entriesApi'
+import { useCloseEntryDetail } from '../hooks/useCloseEntryDetail'
 import { useDeleteEntry } from '../hooks/useDeleteEntry'
 import { entriesQueryKeys } from '../model/entriesQueryKeys'
 import type { EntryClassSlot } from '../model/entryClassSlot'
@@ -61,9 +62,7 @@ export function EntryDetailContent({ detail, desktop, renderClass }: EntryDetail
     dirty.current = value
   }, [])
 
-  const close = () => {
-    void navigate({ pathname: '/', search: location.search })
-  }
+  const close = useCloseEntryDetail()
 
   const closeGone = () => {
     dirty.current = false
@@ -72,7 +71,7 @@ export function EntryDetailContent({ detail, desktop, renderClass }: EntryDetail
   }
 
   const open = (id: string) => {
-    void navigate(entryDetailPath(id), { replace: true })
+    void navigate(entryDetailPath(id), { replace: true, state: location.state as unknown })
   }
 
   const goNext = async () => {

@@ -41,6 +41,7 @@ import {
   PracticeNavLabel,
   PracticeNavRowDot,
   PracticePage,
+  PracticeResultPage,
   PracticeTestPage,
   PreparePracticeTestPage,
 } from '@/features/practice'
@@ -199,7 +200,7 @@ export const routes: RouteObject[] = [
       { path: `${PRACTICE_TEST_PATH.slice(1)}/:testId`, element: <PracticeTestPage /> },
       {
         path: `${PRACTICE_TEST_PATH.slice(1)}/:testId/resultado`,
-        element: <Navigate to={PRACTICE_PATH} replace />,
+        element: <PracticeResultPage />,
       },
       { path: 'etiquetas', element: <Navigate to={TAGS_SETTINGS_PATH} replace /> },
     ],

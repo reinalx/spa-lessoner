@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render } from '@testing-library/react'
 import type { ReactNode } from 'react'
-import { createMemoryRouter, MemoryRouter, type RouteObject } from 'react-router'
+import { createMemoryRouter, MemoryRouter, type InitialEntry, type RouteObject } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { ToastProvider } from '@/shared/ui'
 
@@ -31,7 +31,11 @@ function renderWithClient(
   return { queryClient }
 }
 
-export function renderRoutes(routes: RouteObject[], path: string, options: RenderOptions = {}) {
+export function renderRoutes(
+  routes: RouteObject[],
+  path: InitialEntry,
+  options: RenderOptions = {},
+) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
   // As a transition, a navigation can render after the toast raised with it, and tests turn flaky.
   const { queryClient } = renderWithClient(
