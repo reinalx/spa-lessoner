@@ -1,0 +1,37 @@
+src/features/practice/components/AnswerFeedbackPanel.tsx
+  s_be32a0a7d9874f::t_8ce8a60cb083bf 94,99,101
+src/features/practice/components/ExitPracticeSheet.tsx
+  s_be32a0a7d9874f::t_452c0a8d8c7a27 46-47,72-76
+src/features/practice/components/GapSentence.tsx
+  s_be32a0a7d9874f::t_28a8630188b2a5 25
+src/features/practice/components/GapWriteForm.tsx
+  s_be32a0a7d9874f::t_fb010918a3cccc 59
+src/features/practice/components/QuestionRunner.module.css
+  s_be32a0a7d9874f::t_c526f187e8e43b 58-61
+src/features/practice/components/QuestionRunner.tsx
+  s_be32a0a7d9874f::t_aa365a04e4fb8d 35,46-48,58,84-85,100,103,110-113,120,200-201,211-213,240-241,304,341-346
+src/features/practice/hooks/usePracticeShortcuts.ts
+  s_be32a0a7d9874f::t_5af3333f34706e 10-14,26-29
+src/features/practice/pages/PracticeTestPage.test.tsx
+  s_be32a0a7d9874f::t_76d350dfa376f9 527-741
+src/features/practice/pages/PracticeTestPage.tsx
+  s_be32a0a7d9874f::t_6a21ffe8af2f4b 57,60-65
+src/features/practice/testing/practiceTestHandlers.ts
+  s_be32a0a7d9874f::t_c31a3c24aa7106 219-220
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d16cacb4985f0c1de6f55c2fd64c79c0b943022e",
+  "prompts": {},
+  "sessions": {
+    "s_be32a0a7d9874f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_be32a0a7d9874f",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
