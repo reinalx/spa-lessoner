@@ -172,12 +172,11 @@ describe('Already active dialog', () => {
   }
 
   it('says which class is in progress and since when', async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 9, 13, 18, 5) })
     const { dialog } = await openConflict()
 
-    const startedAt = new Date()
-    const time = `${String(startedAt.getHours()).padStart(2, '0')}:${String(startedAt.getMinutes()).padStart(2, '0')}`
     expect(dialog).toHaveAccessibleDescription(
-      `«Clase con Sarah» empezó hoy a las ${time} y sigue abierta. Solo puede haber una clase en curso a la vez.`,
+      '«Clase con Sarah» empezó hoy a las 18:05 y sigue abierta. Solo puede haber una clase en curso a la vez.',
     )
     expect(within(dialog).getByRole('button', { name: 'Volver a la clase' })).toHaveFocus()
   })
