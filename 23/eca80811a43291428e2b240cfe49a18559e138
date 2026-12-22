@@ -1,0 +1,19 @@
+src/features/practice/components/result/ScoreCard.module.css
+  s_c2737b29ffe608::t_e315f0a2d9c98d 274,278-281,292-295,329
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "23eca80811a43291428e2b240cfe49a18559e138",
+  "prompts": {},
+  "sessions": {
+    "s_c2737b29ffe608": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_c2737b29ffe608",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
