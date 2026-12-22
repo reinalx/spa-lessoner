@@ -1,0 +1,27 @@
+openspec/changes/96-apartado-tests/specs/practice/spec.md
+  s_d5842c7c26ad3e::t_ed609a3dbb3ec8 100-103,109-112
+src/features/practice/components/MasteredCard.tsx
+  s_d5842c7c26ad3e::t_242005bc1da0d5 2,16
+src/features/practice/components/result/Achievements.tsx
+  s_d5842c7c26ad3e::t_534c76603622fc 3,30
+src/features/practice/model/practiceTexts.ts
+  s_d5842c7c26ad3e::t_26407dea0d2561 16-18
+src/features/practice/pages/PracticePage.test.tsx
+  s_d5842c7c26ad3e::t_cdf3ee600f6a8a 188-196
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "36b6c7c5b5116bd9433d754930760ff193c6503e",
+  "prompts": {},
+  "sessions": {
+    "s_d5842c7c26ad3e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_d5842c7c26ad3e",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
