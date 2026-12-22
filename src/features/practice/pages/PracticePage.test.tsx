@@ -186,6 +186,15 @@ describe('PracticePage', () => {
     expect(screen.getByText('Aún no has terminado ningún repaso')).toBeInTheDocument()
   })
 
+  it('speaks in singular of a single mastered entry', async () => {
+    server.use(practiceHandlers.summary(practiceSummary({ masteredEntries: 1 })))
+    renderPage()
+
+    await card()
+    expect(screen.getByRole('heading', { name: '1 dominada' })).toBeInTheDocument()
+    expect(screen.getByText('Vuelve a los 60 días para comprobarla')).toBeInTheDocument()
+  })
+
   it('uses the long level names on desktop', async () => {
     setViewport('desktop')
     server.use(practiceHandlers.summary())

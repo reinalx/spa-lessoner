@@ -13,6 +13,9 @@ export const RECALL_LABEL = 'para recordar'
 
 export const masteredLabel = (count: number) => (count === 1 ? 'dominada' : 'dominadas')
 
+export const masteredNote = (count: number) =>
+  count === 1 ? 'Vuelve a los 60 días para comprobarla' : 'Vuelven a los 60 días para comprobarlas'
+
 export const answeredOf = (questions: number) => `de ${questions.toString()} respondidas`
 
 export const questionsLeft = (answered: number, questions: number) =>

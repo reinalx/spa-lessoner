@@ -1,5 +1,6 @@
 import { cx, HighlightedText, Icon } from '@/shared/ui'
 import type { PracticeResult } from '../../api/practiceTestsApi'
+import { masteredNote } from '../../model/practiceTexts'
 import entrance from './entrance.module.css'
 import styles from './Achievements.module.css'
 
@@ -26,11 +27,7 @@ export function Achievements({ result, instant }: { result: PracticeResult; inst
               <span className={styles.title}>
                 {mastered.length === 1 ? '1 dominada' : `${mastered.length.toString()} dominadas`}
               </span>
-              <span className={styles.note}>
-                {mastered.length === 1
-                  ? 'Vuelve a los 60 días para comprobarla'
-                  : 'Vuelven a los 60 días para comprobarlas'}
-              </span>
+              <span className={styles.note}>{masteredNote(mastered.length)}</span>
             </span>
           </div>
           <ul className={styles.sentences}>

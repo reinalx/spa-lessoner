@@ -97,14 +97,18 @@ los repasos anteriores.
 
 ### Requirement: Progreso y repasos anteriores
 Con la tarjeta de repaso, el repaso a medias o «Estás al día», la pantalla SHALL mostrar debajo «N dominadas» con «Vuelven
-a los 60 días para comprobarlas» (N = `masteredEntries`), sin enlace; la escalera fija «Cada acierto la aleja un poco
-más» (nivel 1, 1 día; nivel 2, 3 días; nivel 3, 7 días; nivel 4, 14 días; nivel 5, 30 días; dominada, 60 días), y la
-sección «Repasos anteriores» con «Aún no has terminado ningún repaso» y «Aquí verás cada uno con lo que acertaste y lo
-que fallaste.».
+a los 60 días para comprobarlas» (N = `masteredEntries`; «1 dominada» y «Vuelve a los 60 días para comprobarla» si es 1),
+sin enlace; la escalera fija «Cada acierto la aleja un poco más» (nivel 1, 1 día; nivel 2, 3 días; nivel 3, 7 días;
+nivel 4, 14 días; nivel 5, 30 días; dominada, 60 días), y la sección «Repasos anteriores» con «Aún no has terminado ningún
+repaso» y «Aquí verás cada uno con lo que acertaste y lo que fallaste.».
 
 #### Scenario: Nueve dominadas
 - **WHEN** el resumen trae `masteredEntries` 9
 - **THEN** se ve «9 dominadas», la escalera de seis peldaños y «Repasos anteriores» con su estado vacío
+
+#### Scenario: Una sola dominada
+- **WHEN** el resumen trae `masteredEntries` 1
+- **THEN** se ve «1 dominada» con «Vuelve a los 60 días para comprobarla»
 
 #### Scenario: Ninguna dominada
 - **WHEN** el resumen trae `masteredEntries` 0 y `dueEntries` 3
