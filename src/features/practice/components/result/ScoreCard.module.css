@@ -271,7 +271,12 @@
   flex-wrap: wrap;
   gap: 24px 36px;
   padding: 26px 32px;
+  box-shadow: 0 0 0 1px var(--color-line);
   text-align: left;
+}
+
+.band.perfect {
+  box-shadow: 0 0 0 1px var(--color-marker);
 }
 
 .band .score {
@@ -282,6 +287,10 @@
 
 .band .percent {
   font-size: 32px;
+}
+
+.band.perfect .percent {
+  color: var(--tone);
 }
 
 .band .summary {
@@ -317,6 +326,7 @@
 .band .legend {
   justify-content: flex-start;
   gap: 4px 14px;
+  color: var(--color-ink-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {
