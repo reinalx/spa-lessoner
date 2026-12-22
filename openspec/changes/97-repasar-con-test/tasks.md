@@ -72,7 +72,7 @@
 
 - [ ] 7.1 Movimiento de design.md §8 con `motion` de `shared/ui`. Verificar con un test que con movimiento reducido no hay
   transformaciones.
-- [ ] 7.2 Comprobar en el navegador, contra los mocks o el backend local, cada mesa de la página h149: a 390 px todas las
+- [x] 7.2 Comprobar en el navegador, contra los mocks o el backend local, cada mesa de la página h149: a 390 px todas las
   variantes de Elegir, Opciones, Escribir (con el teclado abierto), Salir y Preparando, y a 1280 px las tres de
   escritorio; los paneles de fallo con «Respuesta incorrecta».
 
