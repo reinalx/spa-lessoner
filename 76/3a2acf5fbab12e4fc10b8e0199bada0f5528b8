@@ -1,0 +1,91 @@
+openspec/changes/98-resultado-repaso/tasks.md
+  s_659f7342493af0::t_3fd5b8fb41a073 3,5,8,13,20,23,26,28,31,37,40,46,54,58,60,66
+src/app/practiceResult.test.tsx
+  s_659f7342493af0::t_9f0bf301da7ce2 1-125
+src/app/router.tsx
+  s_659f7342493af0::t_8cb15e1cbb693b 44,203
+src/features/entries/components/EntryDetailContent.tsx
+  s_659f7342493af0::t_ed9fccd72ba069 6,65,74
+src/features/entries/components/EntryDetailRoute.tsx
+  s_659f7342493af0::t_2915465d21ed24 4,23
+src/features/entries/hooks/useCloseEntryDetail.ts
+  s_659f7342493af0::t_0dea74954abac1 1-12
+src/features/entries/index.ts
+  s_659f7342493af0::t_7ab421a6b0e0cb 60
+src/features/entries/model/detailOrigin.ts
+  s_659f7342493af0::t_c1706ef5d23b43 1-5
+src/features/practice/api/practiceTestsApi.ts
+  s_659f7342493af0::t_63a38fc3554b8f 8-9,26-32
+src/features/practice/components/result/Achievements.module.css
+  s_659f7342493af0::t_bb4ed8b1866d26 1-107
+src/features/practice/components/result/Achievements.tsx
+  s_659f7342493af0::t_585c96eb34093f 1-60
+src/features/practice/components/result/AnswerGroups.module.css
+  s_659f7342493af0::t_eb991261ec60ef 1-176
+src/features/practice/components/result/AnswerGroups.tsx
+  s_659f7342493af0::t_294c5d334acdc3 1-118
+src/features/practice/components/result/NextStep.module.css
+  s_659f7342493af0::t_e4b66329e119e6 1-119
+src/features/practice/components/result/NextStep.tsx
+  s_659f7342493af0::t_59b7858589df5e 1-115
+src/features/practice/components/result/ResultBar.tsx
+  s_659f7342493af0::t_f7a687e74cbe19 1-82
+src/features/practice/components/result/ResultPlaceholders.module.css
+  s_659f7342493af0::t_8105bd10db8d9d 1-112
+src/features/practice/components/result/ResultPlaceholders.tsx
+  s_659f7342493af0::t_024dc6805e1af4 1-46
+src/features/practice/components/result/ScoreCard.module.css
+  s_659f7342493af0::t_7011b43f79e95f 1-343
+src/features/practice/components/result/ScoreCard.tsx
+  s_659f7342493af0::t_8e31f343ab5be4 1-97
+src/features/practice/components/result/entrance.module.css
+  s_659f7342493af0::t_50e9c337cd2cb4 1-36
+src/features/practice/components/result/segmentClasses.ts
+  s_659f7342493af0::t_838d1073f6c73c 1-9
+src/features/practice/hooks/practiceTestHooks.ts
+  s_659f7342493af0::t_9bbaaa844cbb50 6,51-59
+src/features/practice/index.ts
+  s_659f7342493af0::t_eddbabb5c1000d 7,12
+src/features/practice/model/confetti.ts
+  s_659f7342493af0::t_8b0c8511755afa 1-25
+src/features/practice/model/practiceResultView.test.ts
+  s_659f7342493af0::t_3ed9e36a84c66e 1-126
+src/features/practice/model/practiceResultView.ts
+  s_659f7342493af0::t_200e2e12e9cd96 1-124
+src/features/practice/model/resultHistory.ts
+  s_659f7342493af0::t_4a2351dd630db3 1-13
+src/features/practice/pages/PracticeResultPage.module.css
+  s_659f7342493af0::t_cbd41bbfbdca4a 1-125
+src/features/practice/pages/PracticeResultPage.test.tsx
+  s_659f7342493af0::t_980d801012c88f 1-465
+src/features/practice/pages/PracticeResultPage.tsx
+  s_659f7342493af0::t_37675e207e0d9c 1-156
+src/features/practice/pages/PracticeTestPage.test.tsx
+  s_659f7342493af0::t_b059a148736aaa 421,430-431,436-449,473-474,487-489,492
+src/features/practice/pages/PracticeTestPage.tsx
+  s_659f7342493af0::t_911dfac662282a 9,43,45-48,50-57,65-68,74-77
+src/features/practice/testing/practiceResultHandlers.ts
+  s_659f7342493af0::t_4ba1cf2a0f75d6 1-82
+src/shared/test/render.tsx
+  s_659f7342493af0::t_5ccb822302ef43 4,34-38
+src/shared/ui/Icon.tsx
+  s_659f7342493af0::t_cb0b3165a25955 42-45
+src/shared/ui/tokens.css
+  s_659f7342493af0::t_1ffa09f2058d7c 12,20-21,27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "763a2acf5fbab12e4fc10b8e0199bada0f5528b8",
+  "prompts": {},
+  "sessions": {
+    "s_659f7342493af0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_659f7342493af0",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
