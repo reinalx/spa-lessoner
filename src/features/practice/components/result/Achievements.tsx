@@ -26,7 +26,11 @@ export function Achievements({ result, instant }: { result: PracticeResult; inst
               <span className={styles.title}>
                 {mastered.length === 1 ? '1 dominada' : `${mastered.length.toString()} dominadas`}
               </span>
-              <span className={styles.note}>Vuelven a los 60 días para comprobarlas</span>
+              <span className={styles.note}>
+                {mastered.length === 1
+                  ? 'Vuelve a los 60 días para comprobarla'
+                  : 'Vuelven a los 60 días para comprobarlas'}
+              </span>
             </span>
           </div>
           <ul className={styles.sentences}>
@@ -51,7 +55,9 @@ export function Achievements({ result, instant }: { result: PracticeResult; inst
             <span className={styles.title}>
               {restarted === 1 ? '1 vuelve a empezar' : `${restarted.toString()} vuelven a empezar`}
             </span>
-            <span className={styles.note}>Las verás pronto otra vez</span>
+            <span className={styles.note}>
+              {restarted === 1 ? 'La verás pronto otra vez' : 'Las verás pronto otra vez'}
+            </span>
           </span>
         </div>
       )}

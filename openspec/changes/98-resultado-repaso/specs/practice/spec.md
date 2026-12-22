@@ -120,15 +120,20 @@ SHALL seguir desplegados como estaban.
 
 ### Requirement: Lo que has conseguido
 Si alguna respuesta tiene `mastered`, SHALL mostrarse el bloque verde con trofeo «N dominadas» («1 dominada»), «Vuelven a
-los 60 días para comprobarlas» y sus frases con el cambio en amarillo. Si alguna tiene `restarted`, «N vuelven a empezar»
-(«1 vuelve a empezar») y «Las verás pronto otra vez», sin contar las falladas que no bajaron. La sección SHALL titularse «Lo que
-has conseguido» si hay dominadas y «Para seguir practicando» si solo hay entradas que vuelven a empezar. Sin ninguna de las
-dos, la sección MUST NOT mostrarse.
+los 60 días para comprobarlas» («Vuelve a los 60 días para comprobarla» si es 1) y sus frases con el cambio en amarillo. Si
+alguna tiene `restarted`, «N vuelven a empezar» («1 vuelve a empezar») y «Las verás pronto otra vez» («La verás pronto otra
+vez» si es 1), sin contar las falladas que no bajaron. La sección SHALL titularse «Lo que has conseguido» si hay dominadas y
+«Para seguir practicando» si solo hay entradas que vuelven a empezar. Sin ninguna de las dos, la sección MUST NOT mostrarse.
 
 #### Scenario: Dominadas y vuelven a empezar
 - **WHEN** 2 respuestas tienen `mastered` y 3 `restarted`
 - **THEN** se ve «Lo que has conseguido» con «2 dominadas», sus dos frases y «3 vuelven a empezar», como en
   `H152-Resultado-movil` (`estado` `normal`)
+
+#### Scenario: Una sola dominada y una sola que vuelve a empezar
+- **WHEN** 1 respuesta tiene `mastered` y 1 `restarted`
+- **THEN** se ve «1 dominada» con «Vuelve a los 60 días para comprobarla» y «1 vuelve a empezar» con «La verás pronto otra
+  vez»
 
 #### Scenario: Fallos que no bajan
 - **WHEN** hay 3 falladas y solo una tiene `restarted`

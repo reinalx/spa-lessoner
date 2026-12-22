@@ -192,8 +192,27 @@ describe('achievements', () => {
 
     const section = await screen.findByRole('region', { name: 'Lo que has conseguido' })
     expect(within(section).getByText('2 dominadas')).toBeInTheDocument()
+    expect(within(section).getByText('Vuelven a los 60 días para comprobarlas')).toBeInTheDocument()
     expect(within(section).getByText("I'm used to waking up early.")).toBeInTheDocument()
     expect(within(section).getByText('1 vuelve a empezar')).toBeInTheDocument()
+  })
+
+  it('speaks in singular of a single entry', async () => {
+    serve(
+      practiceResult({
+        answers: [
+          practiceAnswer(1, { mastered: true }),
+          practiceAnswer(2, { grade: 'WRONG', restarted: true }),
+        ],
+      }),
+    )
+    open()
+
+    const section = await screen.findByRole('region', { name: 'Lo que has conseguido' })
+    expect(within(section).getByText('1 dominada')).toBeInTheDocument()
+    expect(within(section).getByText('Vuelve a los 60 días para comprobarla')).toBeInTheDocument()
+    expect(within(section).getByText('1 vuelve a empezar')).toBeInTheDocument()
+    expect(within(section).getByText('La verás pronto otra vez')).toBeInTheDocument()
   })
 
   it('is about practising when nothing was mastered', async () => {
