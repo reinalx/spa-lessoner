@@ -1,0 +1,19 @@
+src/features/class-sessions/components/StartClassSheet.test.tsx
+  s_4e252df654c26b::t_cdd8377cbe1fea 175,179
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0fce9c5afd58cbea076ff6acf138feaaa6b6bd62",
+  "prompts": {},
+  "sessions": {
+    "s_4e252df654c26b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_4e252df654c26b",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
