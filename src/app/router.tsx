@@ -34,6 +34,13 @@ import {
   SettingsPage,
   TAGS_SETTINGS_PATH,
 } from '@/features/settings'
+import {
+  PRACTICE_PATH,
+  PracticeNavDot,
+  PracticeNavLabel,
+  PracticeNavRowDot,
+  PracticePage,
+} from '@/features/practice'
 import { TagsPage } from '@/features/tags'
 import { AccountMenuItems } from './layout/AccountMenuItems'
 import { AppLayout } from './layout/AppLayout'
@@ -55,10 +62,17 @@ export const routes: RouteObject[] = [
               </>
             }
             activeSession={<ClassSessionIndicator />}
-            pendingIndicator={{
-              badge: <PendingTabBadge />,
-              label: <PendingTabLabel />,
-              chip: <PendingNavChip />,
+            indicators={{
+              '/': {
+                badge: <PendingTabBadge />,
+                label: <PendingTabLabel />,
+                chip: <PendingNavChip />,
+              },
+              [PRACTICE_PATH]: {
+                badge: <PracticeNavDot />,
+                label: <PracticeNavLabel />,
+                chip: <PracticeNavRowDot />,
+              },
             }}
           />
         ),
@@ -130,6 +144,19 @@ export const routes: RouteObject[] = [
             } satisfies RouteHandle,
             element: (
               <ClassSessionPage accountMenu={(close) => <AccountMenuItems close={close} />} />
+            ),
+          },
+          {
+            path: PRACTICE_PATH.slice(1),
+            handle: {
+              title: 'Tests',
+              ownHeader: 'desktop',
+              sessionIndicator: 'desktop',
+            } satisfies RouteHandle,
+            element: (
+              <PracticePage
+                emptyAction={<EntryAction variant="prominent" label="Registrar un error" />}
+              />
             ),
           },
           {

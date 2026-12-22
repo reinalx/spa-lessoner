@@ -95,3 +95,13 @@ describe('AddEntryButton inline', () => {
     expect(screen.getByRole('dialog', { name: 'Nueva entrada' })).toBeInTheDocument()
   })
 })
+
+describe('AddEntryButton prominent variant', () => {
+  it('shows its label and opens the form', async () => {
+    renderWithProviders(<AddEntryButton variant="prominent" label="Registrar un error" />)
+
+    await userEvent.click(screen.getByRole('button', { name: 'Registrar un error' }))
+
+    expect(screen.getByRole('dialog', { name: 'Nueva entrada' })).toBeInTheDocument()
+  })
+})

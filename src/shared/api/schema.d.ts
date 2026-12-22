@@ -405,6 +405,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/practice/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * See what there is to review
+         * @description What the authenticated owner has to review today, whether it is time to review, the review in progress and, when there is nothing to review, the next review day. Today is the calendar day in timeZone.
+         */
+        get: operations["getPracticeSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -874,6 +894,70 @@ export interface components {
              * @example 4.3
              */
             errorsPerClass: number | null;
+        };
+        PracticeSummary: {
+            /**
+             * Format: int32
+             * @description Entries that take part in the reviews, errors and improvements, complete or pending. Deleted ones are left out.
+             */
+            totalEntries: number;
+            /**
+             * Format: int32
+             * @description Entries to review today, newEntries plus recallEntries
+             */
+            dueEntries: number;
+            /**
+             * Format: int32
+             * @description Entries never practiced
+             */
+            newEntries: number;
+            /**
+             * Format: int32
+             * @description Practiced entries that are due today or overdue, mastered ones included
+             */
+            recallEntries: number;
+            /**
+             * Format: int32
+             * @description Mastered entries, whether they are due today or not
+             */
+            masteredEntries: number;
+            /**
+             * Format: int32
+             * @description Classes finished after the last answer in a review, or after the first entry when nothing has ever been answered
+             */
+            finishedClassesSinceLastPractice: number;
+            /** @description Whether it is time to review: at least 2 finished classes since the last practice, something due today and no class in progress */
+            reminder: boolean;
+            /** @description The next day with entries to review and how many, only when the owner has entries and nothing is due today. Null otherwise. */
+            nextReview: components["schemas"]["NextReview"] | null;
+            /** @description The review that is neither finished nor abandoned, or null when there is none */
+            inProgressTest: components["schemas"]["PracticeTestProgress"] | null;
+        };
+        NextReview: {
+            /**
+             * Format: date
+             * @description Calendar day in the time zone of the client
+             */
+            date: string;
+            /**
+             * Format: int32
+             * @description Entries due that day
+             */
+            entries: number;
+        };
+        PracticeTestProgress: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: int32
+             * @description Questions already answered
+             */
+            answered: number;
+            /**
+             * Format: int32
+             * @description Questions of the review
+             */
+            questions: number;
         };
         /**
          * @description ERROR when what was said was wrong; IMPROVEMENT when it was correct but could sound more natural. Both have the same fields and rules.
@@ -1841,6 +1925,32 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorsByTag"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    getPracticeSummary: {
+        parameters: {
+            query: {
+                /** @description IANA region time zone of the client. Today is computed with it. */
+                timeZone: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The review summary */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeSummary"];
                 };
             };
             400: components["responses"]["BadRequest"];

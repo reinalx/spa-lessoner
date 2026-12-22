@@ -1,0 +1,83 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px var(--space-4);
+  border-radius: 16px;
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--color-success-bg);
+  color: var(--color-success-ink);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.number {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 30px;
+  letter-spacing: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  font-family: var(--font-ui);
+  font-size: 16px;
+  letter-spacing: normal;
+  font-weight: 600;
+}
+
+.note {
+  color: var(--color-ink-soft);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+@media (min-width: 900px) {
+  .card {
+    flex: none;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .heading {
+    gap: var(--space-2);
+  }
+
+  .label {
+    font-size: 15px;
+  }
+}

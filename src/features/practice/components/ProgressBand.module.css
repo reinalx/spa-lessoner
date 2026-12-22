@@ -1,0 +1,18 @@
+.band {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+@media (min-width: 900px) {
+  .band {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+    padding: var(--space-4) 22px;
+    border-radius: var(--space-4);
+    background: var(--color-surface);
+    box-shadow: 0 0 0 1px var(--color-line);
+  }
+}

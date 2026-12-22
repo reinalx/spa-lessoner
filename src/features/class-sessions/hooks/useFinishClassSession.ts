@@ -1,8 +1,9 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useLocation, useNavigate } from 'react-router'
+import { invalidateDependentQueries } from '@/shared/api/dependentQueries'
 import { useToast } from '@/shared/ui'
 import { finishClassSession } from '../api/classSessionsApi'
-import { activeClassSessionKey, classSessionsKey, type ClassSession } from '../model/classSession'
+import { activeClassSessionKey, type ClassSession } from '../model/classSession'
 import { finishFailure } from '../model/finishFailure'
 import { clearStillInClass } from '../model/stillInClass'
 import { formatClockTime } from '../model/time'
@@ -34,7 +35,7 @@ export function useFinishClassSession() {
         flushSync: true,
       })
       queryClient.setQueryData<ClassSession | null>(activeClassSessionKey, null)
-      void queryClient.invalidateQueries({ queryKey: classSessionsKey })
+      invalidateDependentQueries(queryClient, 'class-sessions')
       clearStillInClass(id)
       if (finished?.endedAt) {
         toast.show({

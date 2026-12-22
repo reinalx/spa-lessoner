@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { authHandlers } from '@/features/auth'
 import { classSessionHandlers } from '@/features/class-sessions'
 import { metricsHandlers } from '@/features/metrics'
+import { practiceHandlers } from '@/features/practice'
 import { setViewport } from '@/shared/test/matchMedia'
 import { renderRoutes } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
@@ -14,6 +15,7 @@ async function renderAt(path: string) {
     authHandlers.signedIn(),
     classSessionHandlers.none(),
     classSessionHandlers.listEmpty(),
+    practiceHandlers.noReminder(),
     metricsHandlers.summary(),
     metricsHandlers.noEvolution(),
     metricsHandlers.noErrorsByTag(),
@@ -24,7 +26,7 @@ async function renderAt(path: string) {
 }
 
 describe('AppLayout', () => {
-  it('shows the three sections in the main navigation', async () => {
+  it('shows the four sections in the main navigation', async () => {
     await renderAt('/')
 
     const navigation = screen.getByRole('navigation', { name: 'Principal' })
@@ -32,7 +34,7 @@ describe('AppLayout', () => {
       within(navigation)
         .getAllByRole('link')
         .map((link) => link.textContent),
-    ).toEqual(['Registros', 'Clases', 'Métricas'])
+    ).toEqual(['Registros', 'Clases', 'Tests', 'Métricas'])
   })
 
   it.each(['mobile', 'desktop'] as const)(
@@ -59,6 +61,14 @@ describe('AppLayout', () => {
     expect(screen.getByRole('link', { name: 'Métricas' })).toHaveAttribute('aria-current', 'page')
     expect(screen.getByRole('link', { name: 'Registros' })).not.toHaveAttribute('aria-current')
     expect(screen.getByRole('heading', { level: 1, name: 'Métricas' })).toBeInTheDocument()
+  })
+
+  it.each(['mobile', 'desktop'] as const)('marks Tests on %s', async (viewport) => {
+    setViewport(viewport)
+    await renderAt('/tests')
+
+    expect(screen.getByRole('link', { name: 'Tests' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: 'Registros' })).not.toHaveAttribute('aria-current')
   })
 
   it('only marks Registros on the root, so that a subroute marks its own section', async () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { automaticComparison, days, presetRanges, rangesFor, todayIn, type Preset } from './periods'
+import { automaticComparison, days, presetRanges, rangesFor, type Preset } from './periods'
 
 const TODAY = '2026-12-10'
 
@@ -53,15 +53,6 @@ describe('automaticComparison', () => {
 describe('days', () => {
   it('counts both ends', () => {
     expect(days(range('2026-12-01', TODAY))).toBe(10)
-  })
-})
-
-describe('todayIn', () => {
-  it('is the calendar day of the time zone', () => {
-    const now = new Date('2026-12-09T23:30:00Z')
-
-    expect(todayIn('Europe/Madrid', now)).toBe(TODAY)
-    expect(todayIn('UTC', now)).toBe('2026-12-09')
   })
 })
 

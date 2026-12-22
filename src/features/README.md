@@ -9,6 +9,7 @@ Screaming architecture: el código se organiza por funcionalidad de negocio, no 
 | `class-sessions` | Sesiones de clase: iniciar, sesión activa, finalizar e historial.   |
 | `tags`           | Etiquetas: catálogo, selector y gestión.                            |
 | `metrics`        | Métricas de evolución.                                              |
+| `practice`       | Apartado «Tests»: resumen de repaso y aviso «te toca repasar».      |
 | `settings`       | Ajustes: apartados por secciones, menú de la cuenta y vuelta atrás. |
 
 Dentro de cada feature, la estructura crece según se necesite: `components/`, `hooks/` (queries y mutations de
@@ -28,3 +29,5 @@ Cuando se guarda, cambia o elimina una entrada, se refresca todo lo que muestra 
 - Toda mutación que cree, cambie o elimine entradas llama a `invalidateDependentQueries(queryClient, 'entries')`
   (`@/shared/api/dependentQueries`) sin esperarla.
 - Una vista muestra el esqueleto solo mientras no tiene datos (`isPending`), no mientras refresca (`isFetching`).
+- Lo que depende de las clases (p. ej. el aviso de repaso) declara `meta: { dependsOn: ['class-sessions'] }`, y
+  empezar o terminar una clase llama a `invalidateDependentQueries(queryClient, 'class-sessions')`.

@@ -1,0 +1,25 @@
+.bar {
+  display: grid;
+  gap: 3px;
+  margin-top: var(--space-4);
+}
+
+.bar > span {
+  height: 10px;
+  border-radius: 3px;
+}
+
+.done {
+  background: var(--color-ink);
+}
+
+.pending {
+  background: var(--color-skeleton);
+}
+
+@media (min-width: 900px) {
+  .bar {
+    margin-top: 0;
+    max-width: 420px;
+  }
+}

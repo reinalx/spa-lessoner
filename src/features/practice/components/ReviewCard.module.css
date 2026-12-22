@@ -1,0 +1,210 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.highlighted {
+  background: var(--color-marker-soft);
+  box-shadow:
+    0 0 0 1px var(--color-marker-line),
+    0 1px 2px rgb(22 24 29 / 0.06);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 12px 0 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-skeleton);
+  color: var(--color-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.highlighted .chip {
+  background: var(--color-marker);
+}
+
+.line,
+.note {
+  color: var(--color-ink-soft);
+}
+
+.highlighted .line,
+.highlighted .note {
+  color: var(--color-marker-ink);
+}
+
+.line {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  margin: 18px 0 0;
+}
+
+.number {
+  font-family: var(--font-display);
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 72px;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.numberText {
+  margin-top: 2px;
+  font-family: var(--font-ui);
+  font-size: 17px;
+  letter-spacing: normal;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.left {
+  margin: 10px 0 0;
+  color: var(--color-ink-soft);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  margin-top: 20px;
+  border-radius: 14px;
+  background: var(--color-ink);
+  box-shadow: 0 6px 16px rgb(22 24 29 / 0.18);
+  color: var(--color-surface);
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform var(--motion-press) var(--ease-out),
+    background-color var(--motion-fast) ease;
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.note {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: normal;
+  text-align: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    background: #2a2d35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .button:active {
+    transform: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .card {
+    gap: 14px;
+    padding: 22px 24px 24px;
+  }
+
+  .head {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+
+  .body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 40px;
+  }
+
+  .figure {
+    display: flex;
+    flex: 1 1 380px;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .heading {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin: 0;
+  }
+
+  .number {
+    font-size: 64px;
+    line-height: 60px;
+  }
+
+  .numberText {
+    margin-top: 0;
+    font-size: 18px;
+  }
+
+  .left {
+    margin: 0;
+  }
+
+  .action {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: var(--space-2);
+    width: 220px;
+    max-width: 100%;
+  }
+
+  .button svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .button {
+    min-height: 48px;
+    margin-top: 0;
+    border-radius: var(--radius-md);
+    box-shadow: 0 4px 12px rgb(22 24 29 / 0.16);
+    font-size: 16px;
+  }
+
+  .note {
+    margin-top: 0;
+  }
+}
