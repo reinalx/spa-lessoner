@@ -1,0 +1,27 @@
+openspec/changes/98-resultado-repaso/design.md
+  s_7d97c563aa881f::t_ff91c8c440efff 1-144
+openspec/changes/98-resultado-repaso/proposal.md
+  s_7d97c563aa881f::t_128d0115b28ca6 1-66
+openspec/changes/98-resultado-repaso/specs/entries/spec.md
+  s_7d97c563aa881f::t_ee36c5654534da 1-19
+openspec/changes/98-resultado-repaso/specs/practice/spec.md
+  s_7d97c563aa881f::t_4db28d1558f819 1-283
+openspec/changes/98-resultado-repaso/tasks.md
+  s_7d97c563aa881f::t_7d4fe6e22c8a6c 1-67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "bda5281251e087766d80a1e404c379f6bc257c4a",
+  "prompts": {},
+  "sessions": {
+    "s_7d97c563aa881f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_7d97c563aa881f",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
