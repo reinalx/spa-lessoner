@@ -9,6 +9,7 @@
   --color-disabled: #e2e4e9;
   --color-disabled-ink: #6b7280;
   --color-row-active: #f9fafb;
+  --color-row-hover: #f8f9fa;
   --color-skeleton: #edeff3;
 
   --color-marker: #ffe066;
@@ -16,11 +17,14 @@
   --color-marker-strong: #e8c400;
   --color-marker-line: #ebd98a;
   --color-marker-ink: #6b5300;
+  --color-marker-text: #3d3300;
+  --color-marker-edge: #f5e3a0;
 
   --color-error: #c2410c;
   --color-error-bg: #fdeee6;
   --color-error-ink: #9a3412;
   --color-error-line: #f6cdb6;
+  --color-error-soft: #f4b8a0;
   --color-improvement: #1d4ed8;
   --color-improvement-bg: #e8eefd;
   --color-pending: #7a4e00;

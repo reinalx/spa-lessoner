@@ -6,6 +6,7 @@ import type { PracticeQuestion, PracticeTest } from '../api/practiceTestsApi'
 import { PreparingPractice } from '../components/PreparingPractice'
 import { QuestionRunner } from '../components/QuestionRunner'
 import { useAbandonPracticeTest, usePracticeTest } from '../hooks/practiceTestHooks'
+import { justFinished } from '../model/resultHistory'
 import { PRACTICE_PATH, practiceTestResultPath } from '../paths'
 import styles from './PracticeTestPage.module.css'
 
@@ -39,10 +40,21 @@ function RunningTest({ test, onReload }: { test: PracticeTest; onReload: () => v
   const abandon = useAbandonPracticeTest(test.id)
   // The question being corrected stays on screen although the test has already moved on.
   const [held, setHeld] = useState<PracticeQuestion | null>(null)
+  const [answeredHere, setAnsweredHere] = useState(false)
   const question = held ?? (test.status === 'IN_PROGRESS' ? test.currentQuestion : null)
-  const toResult = () => void navigate(practiceTestResultPath(test.id), { replace: true })
+  // Only the answer that completes the review is celebrated on its result.
+  const resultState = answeredHere && test.status === 'COMPLETED' ? justFinished : null
+  const toResult = () =>
+    void navigate(practiceTestResultPath(test.id), { replace: true, state: resultState })
 
-  if (!question) return <Navigate to={practiceTestResultPath(test.id)} replace />
+  if (!question) {
+    const nothingAnswered = test.status === 'ABANDONED' && test.answered === 0
+    return nothingAnswered ? (
+      <Navigate to={PRACTICE_PATH} replace />
+    ) : (
+      <Navigate to={practiceTestResultPath(test.id)} replace state={resultState} />
+    )
+  }
 
   return (
     <QuestionRunner
@@ -50,13 +62,19 @@ function RunningTest({ test, onReload }: { test: PracticeTest; onReload: () => v
       test={test}
       question={question}
       desktop={desktop}
-      onHold={setHeld}
+      onHold={(next) => {
+        if (next) setAnsweredHere(true)
+        setHeld(next)
+      }}
       onReload={onReload}
       onFinished={toResult}
       onLater={() => void navigate(PRACTICE_PATH)}
       onAbandon={(onFailure) => {
         abandon.mutate(undefined, {
-          onSuccess: toResult,
+          onSuccess: (abandoned) => {
+            if (abandoned.answered === 0) void navigate(PRACTICE_PATH, { replace: true })
+            else toResult()
+          },
           onError: (error) => {
             if (error instanceof ApiError && error.code === 'PRACTICE_TEST_FINISHED') {
               toResult()

@@ -505,6 +505,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/practice/tests/{id}/result": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the result of a review
+         * @description Score, time and answered questions of a finished or abandoned review of the authenticated owner, as they were when it was done.
+         */
+        get: operations["getPracticeTestResult"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1146,6 +1166,72 @@ export interface components {
             answer: string[];
             /** @description Explanation of the entry, or null when it had none */
             explanation: string | null;
+        };
+        PracticeTestResult: {
+            /** Format: uuid */
+            id: string;
+            /** @enum {string} */
+            status: "COMPLETED" | "ABANDONED";
+            /**
+             * Format: date-time
+             * @description When the review was finished or abandoned
+             */
+            finishedAt: string;
+            /**
+             * Format: int32
+             * @description Questions of the review, skipped ones excluded
+             */
+            questions: number;
+            /** Format: int32 */
+            answered: number;
+            /**
+             * Format: int32
+             * @description Right without the hint
+             */
+            correct: number;
+            /** Format: int32 */
+            correctWithHint: number;
+            /**
+             * Format: int32
+             * @description Failed, including the ones where the solution was asked for
+             */
+            wrong: number;
+            /**
+             * Format: int32
+             * @description Right answers over the answered ones, with hint included, rounded
+             */
+            scorePercentage: number;
+            /** @description Completed with every answer right and without hints */
+            perfect: boolean;
+            /**
+             * Format: int64
+             * @description Total time of the answered questions
+             */
+            elapsedMs: number;
+            /** @description Answered questions, in the order of the review */
+            answers: components["schemas"]["PracticeTestAnswer"][];
+        };
+        PracticeTestAnswer: {
+            /** Format: uuid */
+            questionId: string;
+            /**
+             * Format: uuid
+             * @description Null when the entry has been deleted
+             */
+            entryId: string | null;
+            entryType: components["schemas"]["EntryType"];
+            /** @enum {string} */
+            grade: "CORRECT" | "CORRECT_WITH_HINT" | "WRONG";
+            /** @description The chosen sentence or what was put in each gap, "" means nothing */
+            response: string[];
+            /** @description The whole corrected sentence */
+            sentence: string;
+            /** @description What changed inside sentence, it can be empty */
+            changes: components["schemas"]["TextRange"][];
+            /** @description The entry became mastered with this answer */
+            mastered: boolean;
+            /** @description The entry went back to level 1 with this answer */
+            restarted: boolean;
         };
         /**
          * @description ERROR when what was said was wrong; IMPROVEMENT when it was correct but could sound more natural. Both have the same fields and rules.
@@ -2315,6 +2401,40 @@ export interface operations {
             };
             /** @description The review was already completed (PRACTICE_TEST_FINISHED). */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    getPracticeTestResult: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The result of the review */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeTestResult"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            /** @description The review does not exist or belongs to another user (PRACTICE_TEST_NOT_FOUND), or it is in progress or was abandoned without answers (PRACTICE_RESULT_NOT_FOUND). */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

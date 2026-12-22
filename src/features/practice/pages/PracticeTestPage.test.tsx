@@ -418,7 +418,7 @@ describe('leaving and finishing', () => {
   it('abandons and opens the result, refreshing the summary', async () => {
     const queryClient = createTestQueryClient()
     queryClient.setQueryData(['practice', 'summary', 'UTC'], {})
-    const fake = start([practiceQuestion('choose', 1)])
+    const fake = start([practiceQuestion('choose', 3)], { answered: 2, questions: 20 })
     const { user, router } = open(QUESTION_PATH, queryClient)
     await heading('¿Cuál es correcta?')
 
@@ -427,8 +427,24 @@ describe('leaving and finishing', () => {
 
     await screen.findByText('Resultado')
     expect(router.state.location.pathname).toBe(RESULT_PATH)
+    expect(router.state.location.state).toBeNull()
+    expect(router.state.historyAction).toBe('REPLACE')
     expect(fake.calls.abandons).toBe(1)
     expect(queryClient.getQueryState(['practice', 'summary', 'UTC'])?.isInvalidated).toBe(true)
+  })
+
+  it('abandons with nothing answered and goes to Tests without opening a result', async () => {
+    start([practiceQuestion('choose', 1)])
+    const { user, router } = open()
+    const visited: string[] = []
+    router.subscribe(({ location }) => visited.push(location.pathname))
+    await heading('¿Cuál es correcta?')
+
+    await user.click(button('Salir del repaso'))
+    await user.click(button(/Abandonar repaso/))
+
+    expect(await screen.findByText('Pantalla Tests')).toBeInTheDocument()
+    expect(visited).not.toContain(RESULT_PATH)
   })
 
   it('keeps answering after closing the sheet', async () => {
@@ -454,6 +470,8 @@ describe('leaving and finishing', () => {
     await wait(1000)
 
     expect(await screen.findByText('Resultado')).toBeInTheDocument()
+    expect(router.state.location.state).toEqual({ justFinished: true })
+    expect(router.state.historyAction).toBe('REPLACE')
     expect(queryClient.getQueryState(['practice', 'summary', 'UTC'])?.isInvalidated).toBe(true)
   })
 
@@ -466,10 +484,12 @@ describe('leaving and finishing', () => {
 
   it('goes to the result of a test that is no longer in progress', async () => {
     const fake = start([practiceQuestion('choose', 1)])
-    fake.state.status = 'ABANDONED'
-    open()
+    fake.state.status = 'COMPLETED'
+    fake.state.answered = 1
+    const { router } = open()
 
     expect(await screen.findByText('Resultado')).toBeInTheDocument()
+    expect(router.state.location.state).toBeNull()
   })
 
   it('asks for the test again when an entry changes', async () => {

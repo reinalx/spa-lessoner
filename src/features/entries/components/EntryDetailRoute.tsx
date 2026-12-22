@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router'
 import { DESKTOP_QUERY, LoadFailure, useMediaQuery } from '@/shared/ui'
+import { useCloseEntryDetail } from '../hooks/useCloseEntryDetail'
 import { useEntryDetail } from '../hooks/useEntryDetail'
 import { useEntryDetailKeys } from '../hooks/useEntryDetailKeys'
 import type { EntryClassSlot } from '../model/entryClassSlot'
@@ -19,9 +20,7 @@ export function EntryDetailRoute({ renderClass }: { renderClass?: EntryClassSlot
   const { data } = query
   const gone = query.error?.code === 'ENTRY_NOT_FOUND'
 
-  const close = () => {
-    void navigate({ pathname: '/', search })
-  }
+  const close = useCloseEntryDetail()
 
   useEffect(() => {
     if (gone) void navigate({ pathname: '/', search }, { replace: true })

@@ -57,4 +57,5 @@ export { PendingNavChip, PendingTabBadge, PendingTabLabel } from './components/P
 export { PendingEntriesPage } from './pages/PendingEntriesPage'
 export { formatEntryDateTime, formatEntryTime } from './model/entryTime'
 export { EntryDetailRoute } from './components/EntryDetailRoute'
+export { entryDetailFromResult } from './model/detailOrigin'
 export type { EntryClassProps, EntryClassSlot } from './model/entryClassSlot'

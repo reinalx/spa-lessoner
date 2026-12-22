@@ -1,0 +1,119 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.main {
+  min-height: 54px;
+}
+
+.due,
+.upToDate {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+}
+
+.due {
+  background: var(--color-marker-soft);
+  box-shadow: 0 0 0 1px var(--color-marker-edge);
+}
+
+.upToDate {
+  background: var(--color-success-bg);
+  box-shadow: 0 0 0 1px var(--color-success-line);
+}
+
+.figure {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 32px;
+}
+
+.texts {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.upToDate .title {
+  color: var(--color-success-ink);
+}
+
+.more {
+  color: var(--color-marker-ink);
+  font-size: 14px;
+}
+
+.next {
+  color: var(--color-ink-muted);
+  font-size: 14px;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-success-ink);
+}
+
+.skeleton {
+  display: block;
+  height: 196px;
+  border-radius: 16px;
+  background: var(--color-line);
+}
+
+.aside {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 208px;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.line {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.line strong {
+  color: var(--color-ink);
+}
+
+/* On the yellow card of a perfect review. */
+:global([data-perfect]) .line {
+  color: var(--color-marker-text);
+}
+
+.aside .main {
+  min-height: 48px;
+  border-radius: var(--radius-md);
+  font-size: 16px;
+}
+
+.asideSkeleton {
+  display: block;
+  height: 78px;
+  border-radius: var(--radius-md);
+  background: rgb(22 24 29 / 0.08);
+}

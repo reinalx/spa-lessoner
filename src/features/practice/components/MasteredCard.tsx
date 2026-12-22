@@ -1,5 +1,5 @@
 import { Icon } from '@/shared/ui'
-import { masteredLabel } from '../model/practiceTexts'
+import { masteredLabel, masteredNote } from '../model/practiceTexts'
 import styles from './MasteredCard.module.css'
 
 export function MasteredCard({ count }: { count: number }) {
@@ -13,7 +13,7 @@ export function MasteredCard({ count }: { count: number }) {
           <span className={styles.number}>{count}</span>{' '}
           <span className={styles.label}>{masteredLabel(count)}</span>
         </h2>
-        <span className={styles.note}>Vuelven a los 60 días para comprobarlas</span>
+        <span className={styles.note}>{masteredNote(count)}</span>
       </div>
     </section>
   )
