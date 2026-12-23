@@ -5,13 +5,19 @@ import { useCloseEntryDetail } from '../hooks/useCloseEntryDetail'
 import { useEntryDetail } from '../hooks/useEntryDetail'
 import { useEntryDetailKeys } from '../hooks/useEntryDetailKeys'
 import type { EntryClassSlot } from '../model/entryClassSlot'
+import type { EntryReviewSlot } from '../model/entryReviewSlot'
 import { EntryDetailContent } from './EntryDetailContent'
 import { HeaderButton } from './EntryDetailHeader'
 import { EntryDetailFrame } from './EntryDetailFrame'
 import { EntryDetailSkeleton } from './EntryDetailSkeleton'
 import styles from './EntryDetail.module.css'
 
-export function EntryDetailRoute({ renderClass }: { renderClass?: EntryClassSlot }) {
+interface EntryDetailRouteProps {
+  renderClass?: EntryClassSlot
+  renderReview?: EntryReviewSlot
+}
+
+export function EntryDetailRoute({ renderClass, renderReview }: EntryDetailRouteProps) {
   const { id = '' } = useParams()
   const desktop = useMediaQuery(DESKTOP_QUERY)
   const navigate = useNavigate()
@@ -29,7 +35,15 @@ export function EntryDetailRoute({ renderClass }: { renderClass?: EntryClassSlot
   useEntryDetailKeys({ enabled: !data, desktop, onEscape: close })
 
   if (data) {
-    return <EntryDetailContent key={id} detail={data} desktop={desktop} renderClass={renderClass} />
+    return (
+      <EntryDetailContent
+        key={id}
+        detail={data}
+        desktop={desktop}
+        renderClass={renderClass}
+        renderReview={renderReview}
+      />
+    )
   }
   return (
     <EntryDetailFrame desktop={desktop} entryId={id} label="Detalle de la entrada" onClose={close}>

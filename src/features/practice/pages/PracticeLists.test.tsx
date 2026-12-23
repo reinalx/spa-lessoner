@@ -7,6 +7,7 @@ import { setViewport } from '@/shared/test/matchMedia'
 import { renderRoutes } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
 import { originState } from '@/shared/ui'
+import { entriesHandlers, EntriesPage, entry, EntryDetailRoute } from '@/features/entries'
 import {
   PRACTICE_MASTERED_PATH,
   PRACTICE_PAST_TESTS_PATH,
@@ -150,6 +151,66 @@ describe('PastTestsPage', () => {
       PRACTICE_PATH,
     )
     expect(screen.getByRole('heading', { level: 1, name: 'Repasos anteriores' })).toBeVisible()
+  })
+})
+
+describe('entry detail opened from a list', () => {
+  const [first, second] = [entry({ explanation: 'First one.' }), entry({ explanation: 'Second.' })]
+
+  function serve() {
+    server.use(
+      practiceProgressHandlers.entries('STRUGGLING', [practiceEntry({ entryId: first.id })]),
+      entriesHandlers.list([first, second]),
+      entriesHandlers.detail((id) => ({
+        entry: id === first.id ? first : second,
+        classSession: null,
+        review: null,
+      })),
+    )
+  }
+
+  async function open() {
+    serve()
+    const view = renderRoutes(
+      [
+        {
+          path: '/',
+          element: <EntriesPage />,
+          children: [{ path: 'entradas/:id', element: <EntryDetailRoute /> }],
+        },
+        { path: PRACTICE_STRUGGLING_PATH, element: <PracticeEntriesPage filter="STRUGGLING" /> },
+      ],
+      PRACTICE_STRUGGLING_PATH,
+    )
+    const user = userEvent.setup()
+    await user.click(await screen.findByRole('link', { name: /Nivel 1/ }))
+    await screen.findByRole('dialog', { name: 'Detalle de la entrada' })
+    return { ...view, user }
+  }
+
+  it.each(['✕', 'Esc'])('goes back to the list with %s', async (way) => {
+    setViewport('desktop')
+    const { router, user } = await open()
+
+    if (way === 'Esc') await user.keyboard('{Escape}')
+    else await user.click(screen.getByRole('button', { name: 'Cerrar (Esc)' }))
+
+    expect(router.state.location.pathname).toBe(PRACTICE_STRUGGLING_PATH)
+  })
+
+  it('still goes back to the list after moving to the next entry', async () => {
+    setViewport('desktop')
+    const { router, user } = await open()
+    await vi.waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Entrada siguiente (→)' })).toBeEnabled()
+    })
+
+    await user.keyboard('{ArrowRight}')
+    await screen.findByRole('dialog', { name: 'Detalle de la entrada' })
+    expect(router.state.location.pathname).toBe(`/entradas/${second.id}`)
+    await user.keyboard('{Escape}')
+
+    expect(router.state.location.pathname).toBe(PRACTICE_STRUGGLING_PATH)
   })
 })
 

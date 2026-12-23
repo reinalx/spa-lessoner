@@ -41,6 +41,7 @@ import {
   PRACTICE_PATH,
   PRACTICE_STRUGGLING_PATH,
   PRACTICE_TEST_PATH,
+  entryReviewSlot,
   PracticeEntriesPage,
   PracticeNavDot,
   PracticeNavLabel,
@@ -114,7 +115,9 @@ export const routes: RouteObject[] = [
             children: [
               {
                 path: ENTRY_DETAIL_PATH.slice(1),
-                element: <EntryDetailRoute renderClass={entryClassSlot} />,
+                element: (
+                  <EntryDetailRoute renderClass={entryClassSlot} renderReview={entryReviewSlot} />
+                ),
               },
             ],
           },

@@ -6,6 +6,7 @@ import { setReducedMotion, setViewport } from '@/shared/test/matchMedia'
 import { renderRoutes } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
 import type { EntryClassSlot } from '../model/entryClassSlot'
+import type { EntryReviewSlot } from '../model/entryReviewSlot'
 import { EntriesPage } from '../pages/EntriesPage'
 import { entriesHandlers, entry, type CapturedEdit } from '../testing/entriesHandlers'
 import { EntryDetailRoute } from './EntryDetailRoute'
@@ -26,6 +27,16 @@ const session = {
   startedAt: today(9, 0),
   endedAt: today(10, 0),
 }
+
+const renderReview: EntryReviewSlot = ({ review }) => (
+  <p>
+    {review === undefined
+      ? 'Repaso cargando'
+      : review
+        ? `Repaso nivel ${review.level.toString()}`
+        : 'Repaso nueva'}
+  </p>
+)
 
 const renderClass: EntryClassSlot = ({ classSession }) => (
   <p>
@@ -64,7 +75,10 @@ function renderDetail(path: string) {
         path: '/',
         element: <EntriesPage />,
         children: [
-          { path: 'entradas/:id', element: <EntryDetailRoute renderClass={renderClass} /> },
+          {
+            path: 'entradas/:id',
+            element: <EntryDetailRoute renderClass={renderClass} renderReview={renderReview} />,
+          },
         ],
       },
     ],

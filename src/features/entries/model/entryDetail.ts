@@ -4,6 +4,8 @@ import type { Entry, EntryDetail, EntryPage } from '../api/entriesApi'
 export interface EntryDetailView {
   entry: Entry
   classSession: EntryDetail['classSession'] | undefined
+  // Null for an entry never reviewed; undefined until the detail arrives.
+  review?: EntryDetail['review']
 }
 
 export function findCachedEntry(

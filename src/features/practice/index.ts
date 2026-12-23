@@ -3,6 +3,7 @@ export {
   PracticeNavLabel,
   PracticeNavRowDot,
 } from './components/PracticeNavIndicators'
+export { entryReviewSlot } from './components/entryReviewSlot'
 export { PastTestsPage } from './pages/PastTestsPage'
 export { PracticeEntriesPage } from './pages/PracticeEntriesPage'
 export { PracticePage } from './pages/PracticePage'

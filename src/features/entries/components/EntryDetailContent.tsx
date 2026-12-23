@@ -7,6 +7,7 @@ import { useCloseEntryDetail } from '../hooks/useCloseEntryDetail'
 import { useDeleteEntry } from '../hooks/useDeleteEntry'
 import { entriesQueryKeys } from '../model/entriesQueryKeys'
 import type { EntryClassSlot } from '../model/entryClassSlot'
+import type { EntryReviewSlot } from '../model/entryReviewSlot'
 import type { EntryDetailView as EntryDetailData } from '../model/entryDetail'
 import { useEntryListContext } from '../model/entryListContext'
 import { flattenEntryPages } from '../model/entryList'
@@ -20,13 +21,22 @@ import styles from './EntryDetail.module.css'
 
 const SAVED_NOTICE_MS = 5000
 
+const samePhrases = (before: Entry, after: Entry) =>
+  before.originalText === after.originalText && before.correctedText === after.correctedText
+
 interface EntryDetailContentProps {
   detail: EntryDetailData
   desktop: boolean
   renderClass?: EntryClassSlot
+  renderReview?: EntryReviewSlot
 }
 
-export function EntryDetailContent({ detail, desktop, renderClass }: EntryDetailContentProps) {
+export function EntryDetailContent({
+  detail,
+  desktop,
+  renderClass,
+  renderReview,
+}: EntryDetailContentProps) {
   const { entry } = detail
   const navigate = useNavigate()
   const location = useLocation()
@@ -95,6 +105,8 @@ export function EntryDetailContent({ detail, desktop, renderClass }: EntryDetail
     if (savedEntry) {
       queryClient.setQueryData<EntryDetailData>(entriesQueryKeys.detail(entry.id), (old) => ({
         classSession: old?.classSession ?? detail.classSession,
+        // Changing a sentence starts its review over; anything else keeps it.
+        review: samePhrases(entry, savedEntry) ? (old?.review ?? detail.review) : null,
         entry: savedEntry,
       }))
       setSaved(true)
@@ -147,6 +159,7 @@ export function EntryDetailContent({ detail, desktop, renderClass }: EntryDetail
           detail={detail}
           desktop={desktop}
           renderClass={renderClass}
+          renderReview={renderReview}
           paused={discarding}
           navigation={{
             canGoPrevious: around.previous !== undefined,

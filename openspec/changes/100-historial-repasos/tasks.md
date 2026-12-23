@@ -37,13 +37,13 @@
 
 ## 4. Detalle de una entrada
 
-- [ ] 4.1 `model/reviewBlock.ts` y `ReviewBlock` según `H155-BloqueRepaso` y los tres estados de `H155-BloqueRepasoEstados-movil`.
+- [x] 4.1 `model/reviewBlock.ts` y `ReviewBlock` según `H155-BloqueRepaso` y los tres estados de `H155-BloqueRepasoEstados-movil`.
   Verificar con tests: hoy, atrasada, mañana, 7 y 8 días, cambio de día en la zona del dispositivo; «1 acierto» y «1 fallo»;
   nueva y dominada.
-- [ ] 4.2 `EntryReviewSlot`, `renderReview` y `entryReviewSlot` en `router.tsx` (design.md §4), según `H155-Detalle-movil` y
+- [x] 4.2 `EntryReviewSlot`, `renderReview` y `entryReviewSlot` en `router.tsx` (design.md §4), según `H155-Detalle-movil` y
   `H155-Detalle-escritorio`. Verificar con tests: encima de «Clase», en gris mientras llega, «Nueva» tras editar una frase y sin
   cambios tras editar la explicación.
-- [ ] 4.3 Origen del detalle (design.md §5). Verificar con tests: cerrar con ✕, `Esc` y deslizando vuelve a Tests y a cada lista,
+- [x] 4.3 Origen del detalle (design.md §5). Verificar con tests: cerrar con ✕, `Esc` y deslizando vuelve a Tests y a cada lista,
   también tras pasar a la entrada siguiente; desde un resultado y desde «Registros», como antes.
 
 ## 5. Resultado con otro repaso a medias
