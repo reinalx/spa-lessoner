@@ -1,0 +1,23 @@
+openspec/changes/100-historial-repasos/tasks.md
+  s_31c98f4878c26e::t_4d23b7f0420e69 51
+src/features/practice/components/result/NextStep.tsx
+  s_31c98f4878c26e::t_b11d0341fffa60 23,30,62,91-93
+src/features/practice/pages/PracticeResultPage.test.tsx
+  s_31c98f4878c26e::t_5d58f3d4fa5a15 11,246-267
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f6de81d653c7617c58278b05e5bf08df159ca2a2",
+  "prompts": {},
+  "sessions": {
+    "s_31c98f4878c26e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_31c98f4878c26e",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
