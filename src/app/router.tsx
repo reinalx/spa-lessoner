@@ -35,8 +35,13 @@ import {
   TAGS_SETTINGS_PATH,
 } from '@/features/settings'
 import {
+  PastTestsPage,
+  PRACTICE_MASTERED_PATH,
+  PRACTICE_PAST_TESTS_PATH,
   PRACTICE_PATH,
+  PRACTICE_STRUGGLING_PATH,
   PRACTICE_TEST_PATH,
+  PracticeEntriesPage,
   PracticeNavDot,
   PracticeNavLabel,
   PracticeNavRowDot,
@@ -162,6 +167,33 @@ export const routes: RouteObject[] = [
                 emptyAction={<EntryAction variant="prominent" label="Registrar un error" />}
               />
             ),
+          },
+          {
+            path: PRACTICE_PAST_TESTS_PATH.slice(1),
+            handle: {
+              title: 'Repasos anteriores',
+              ownHeader: true,
+              mobileChrome: 'hidden',
+            } satisfies RouteHandle,
+            element: <PastTestsPage />,
+          },
+          {
+            path: PRACTICE_STRUGGLING_PATH.slice(1),
+            handle: {
+              title: 'Se te resisten',
+              ownHeader: true,
+              mobileChrome: 'hidden',
+            } satisfies RouteHandle,
+            element: <PracticeEntriesPage key="STRUGGLING" filter="STRUGGLING" />,
+          },
+          {
+            path: PRACTICE_MASTERED_PATH.slice(1),
+            handle: {
+              title: 'Dominadas',
+              ownHeader: true,
+              mobileChrome: 'hidden',
+            } satisfies RouteHandle,
+            element: <PracticeEntriesPage key="MASTERED" filter="MASTERED" />,
           },
           {
             path: 'metricas',

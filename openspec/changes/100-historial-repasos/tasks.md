@@ -29,10 +29,10 @@
 
 ## 3. Listas completas
 
-- [ ] 3.1 `PracticeListPage` y `PastTestsPage` según `H155-Repasos-movil`, `H155-RepasosCargando-movil` y `H155-RepasosError-movil`,
+- [x] 3.1 `PracticeListPage` y `PastTestsPage` según `H155-Repasos-movil`, `H155-RepasosCargando-movil` y `H155-RepasosError-movil`,
   con su ruta. Verificar con tests: totales y singulares, sin «incompletos» con 0, mes partido entre dos páginas, reintento de la
   primera página y de la segunda, y volver a Tests desde Tests y con enlace directo.
-- [ ] 3.2 `PracticeEntriesPage` según `H155-Resisten-movil` y `H155-Dominadas-movil`, con sus rutas. Verificar con tests: `filter` de
+- [x] 3.2 `PracticeEntriesPage` según `H155-Resisten-movil` y `H155-Dominadas-movil`, con sus rutas. Verificar con tests: `filter` de
   cada una, notas, «Dominada el 16 dic · Vuelve el 14 feb», «Vuelve hoy» y lista vacía → `/tests`.
 
 ## 4. Detalle de una entrada
