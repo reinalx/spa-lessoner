@@ -13,17 +13,17 @@
 
 ## 2. Tests en el móvil
 
-- [ ] 2.1 `model/progressView.ts` (design.md §2). Verificar con tests unitarios: altos con máximo, con 0 y con todo a 0; «1
+- [x] 2.1 `model/progressView.ts` (design.md §2). Verificar con tests unitarios: altos con máximo, con 0 y con todo a 0; «1
   dominada»; «7 de 20 preguntas · 2 min», «1 pregunta»; fecha con y sin año; texto alternativo de los porcentajes.
-- [ ] 2.2 `LevelsSection` según `H155-Tests-movil` (`normal`), y los tokens de los niveles. Verificar con tests: seis escalones con su
+- [x] 2.2 `LevelsSection` según `H155-Tests-movil` (`normal`), y los tokens de los niveles. Verificar con tests: seis escalones con su
   cifra y su plazo, enlace con 9 dominadas y sin enlace con 0.
-- [ ] 2.3 `ResultsSection` según `H155-Tests-movil` (`historial` `completo`). Verificar con tests: 10 y 4 barras, sus textos, y la
+- [x] 2.3 `ResultsSection` según `H155-Tests-movil` (`historial` `completo`). Verificar con tests: 10 y 4 barras, sus textos, y la
   sección ausente con `results` `null`.
-- [ ] 2.4 `StrugglingSection` según `H155-Tests-movil` (`completo`). Verificar con tests: «Ver las 7», sin fila con 3, y ausente sin
+- [x] 2.4 `StrugglingSection` según `H155-Tests-movil` (`completo`). Verificar con tests: «Ver las 7», sin fila con 3, y ausente sin
   ninguna.
-- [ ] 2.5 `PastTestsSection` según `H155-Tests-movil` (`completo`), `H155-TestsUnRepaso-movil` y `H155-TestsSinRepasos-movil`.
+- [x] 2.5 `PastTestsSection` según `H155-Tests-movil` (`completo`), `H155-TestsUnRepaso-movil` y `H155-TestsSinRepasos-movil`.
   Verificar con tests: chip «Incompleto», «Ver los 14», enlace al resultado y estado vacío.
-- [ ] 2.6 `PracticePage` con las cuatro secciones, la carga de `H155-TestsCargando-movil` y el fallo del progreso; borrar
+- [x] 2.6 `PracticePage` con las cuatro secciones, la carga de `H155-TestsCargando-movil` y el fallo del progreso; borrar
   `ProgressBand`, `MasteredCard` y `LevelLadder`. Verificar con `PracticePage.test.tsx`: orden, las tarjetas `medias` y `aldia` con
   secciones, `vacia` sin ellas, `error`, y progreso fallido con «Empezar repaso» utilizable.
 

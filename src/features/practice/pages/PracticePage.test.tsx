@@ -13,15 +13,54 @@ import {
   practiceSummary,
   UP_TO_DATE,
 } from '../testing/practiceHandlers'
-import { PRACTICE_TEST_PATH } from '../paths'
+import {
+  pastTest,
+  practiceEntry,
+  practiceProgress,
+  practiceProgressHandlers,
+} from '../testing/practiceProgressHandlers'
+import {
+  PRACTICE_MASTERED_PATH,
+  PRACTICE_PAST_TESTS_PATH,
+  PRACTICE_STRUGGLING_PATH,
+  PRACTICE_TEST_PATH,
+} from '../paths'
 import { PracticePage } from './PracticePage'
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-15T10:00:00Z') })
+  server.use(practiceProgressHandlers.progress())
 })
 
 afterEach(() => {
   vi.useRealTimers()
+})
+
+const FULL = practiceProgress({
+  newEntries: 6,
+  levels: [8, 11, 7, 5, 0].map((entries, index) => ({ level: index + 1, entries })),
+  masteredEntries: 9,
+  results: {
+    completedTests: 12,
+    scorePercentage: 77,
+    tests: [
+      pastTest({ finishedAt: '2026-11-04T10:00:00Z', scorePercentage: 60 }),
+      pastTest({ finishedAt: '2026-12-16T10:00:00Z', scorePercentage: 85 }),
+    ],
+  },
+  strugglingEntries: 7,
+  topStruggling: [practiceEntry({ entryId: 'entry-1' }, { wrongAnswers: 5 })],
+  finishedTests: 14,
+  lastTests: [
+    pastTest({ id: 'last', finishedAt: '2026-12-16T10:00:00Z' }),
+    pastTest({
+      finishedAt: '2026-12-12T10:00:00Z',
+      status: 'ABANDONED',
+      answered: 7,
+      scorePercentage: 57,
+      elapsedMs: 120_000,
+    }),
+  ],
 })
 
 function renderPage() {
@@ -169,30 +208,126 @@ describe('PracticePage', () => {
     expect(screen.queryByText(/dominadas/)).not.toBeInTheDocument()
   })
 
-  it('shows the mastered entries, the ladder and the empty past reviews under the card', async () => {
+  it('shows the card and the four sections in the order of the design', async () => {
+    server.use(practiceHandlers.summary(), practiceProgressHandlers.progress(FULL))
+    renderPage()
+
+    await screen.findByRole('region', { name: 'Se te resisten' })
+    expect(screen.getAllByRole('heading', { level: 2 }).map((title) => title.textContent)).toEqual([
+      '18 para repasar',
+      'Tus niveles',
+      'Tus resultados',
+      'Se te resisten',
+      'Repasos anteriores',
+    ])
+  })
+
+  it('shows how many entries are at each level and links the mastered ones', async () => {
+    server.use(practiceHandlers.summary(), practiceProgressHandlers.progress(FULL))
+    renderPage()
+
+    const levels = await screen.findByRole('region', { name: 'Tus niveles' })
+    expect(
+      within(levels)
+        .getAllByRole('listitem')
+        .map((item) => item.textContent),
+    ).toEqual(['6Nuevashoy', '8N11 día', '11N23 días', '7N37 días', '5N414 días', '0N530 días'])
+    const mastered = within(levels).getByRole('link', { name: /9 dominadas/ })
+    expect(mastered).toHaveAttribute('href', PRACTICE_MASTERED_PATH)
+    expect(mastered).toHaveTextContent('Vuelven a los 60 días para comprobarlas')
+  })
+
+  it('says how to master an entry instead of linking an empty list', async () => {
     server.use(practiceHandlers.summary())
     renderPage()
 
-    await card()
-    expect(screen.getByRole('heading', { name: '9 dominadas' })).toBeInTheDocument()
-    expect(screen.getByText('Vuelven a los 60 días para comprobarlas')).toBeInTheDocument()
-    const ladder = screen.getByRole('list', { name: 'Cuándo vuelve cada entrada según su nivel' })
-    expect(
-      within(ladder)
-        .getAllByRole('listitem')
-        .map((item) => item.textContent),
-    ).toEqual(['N11 día', 'N23 días', 'N37 días', 'N414 días', 'N530 días', 'Dominada60 días'])
-    expect(screen.getByRole('heading', { name: 'Repasos anteriores' })).toBeInTheDocument()
-    expect(screen.getByText('Aún no has terminado ningún repaso')).toBeInTheDocument()
+    const levels = await screen.findByRole('region', { name: 'Tus niveles' })
+    expect(within(levels).getByText('Se dominan al acertarlas en el nivel 5')).toBeInTheDocument()
+    expect(within(levels).queryByRole('link')).not.toBeInTheDocument()
   })
 
   it('speaks in singular of a single mastered entry', async () => {
-    server.use(practiceHandlers.summary(practiceSummary({ masteredEntries: 1 })))
+    server.use(
+      practiceHandlers.summary(),
+      practiceProgressHandlers.progress({ masteredEntries: 1 }),
+    )
     renderPage()
 
-    await card()
-    expect(screen.getByRole('heading', { name: '1 dominada' })).toBeInTheDocument()
-    expect(screen.getByText('Vuelve a los 60 días para comprobarla')).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: /1 dominada/ })).toHaveTextContent(
+      'Vuelve a los 60 días para comprobarla',
+    )
+  })
+
+  it('shows the average and the percentages of the last complete reviews', async () => {
+    server.use(practiceHandlers.summary(), practiceProgressHandlers.progress(FULL))
+    renderPage()
+
+    const results = await screen.findByRole('region', { name: 'Tus resultados' })
+    expect(within(results).getByText('12 repasos completos')).toBeInTheDocument()
+    expect(within(results).getByText('Últimos 2 repasos completos')).toBeInTheDocument()
+    expect(within(results).getByRole('img')).toHaveAccessibleName(
+      'Porcentaje de aciertos de tus últimos 2 repasos, del más antiguo al más reciente: 60, 85',
+    )
+    expect(within(results).getByText('4 nov')).toBeInTheDocument()
+    expect(within(results).getByText('16 dic · 85%')).toBeInTheDocument()
+  })
+
+  it('lists the entries that resist, with the way to all of them', async () => {
+    server.use(practiceHandlers.summary(), practiceProgressHandlers.progress(FULL))
+    renderPage()
+
+    const struggling = await screen.findByRole('region', { name: 'Se te resisten' })
+    expect(within(struggling).getByRole('link', { name: /Nivel 1.*5 fallos/ })).toHaveAttribute(
+      'href',
+      '/entradas/entry-1',
+    )
+    expect(within(struggling).getByRole('link', { name: 'Ver las 7' })).toHaveAttribute(
+      'href',
+      PRACTICE_STRUGGLING_PATH,
+    )
+  })
+
+  it('links the last reviews to their results, marking the incomplete one', async () => {
+    server.use(practiceHandlers.summary(), practiceProgressHandlers.progress(FULL))
+    renderPage()
+
+    const past = await screen.findByRole('region', { name: 'Repasos anteriores' })
+    expect(within(past).getByRole('link', { name: /Incompleto/ })).toHaveTextContent(
+      '57%Sáb 12 dicIncompleto7 de 20 preguntas · 2 min',
+    )
+    expect(within(past).getByRole('link', { name: /Mié 16 dic/ })).toHaveAttribute(
+      'href',
+      '/tests/repaso/last/resultado',
+    )
+    expect(within(past).getByRole('link', { name: 'Ver los 14' })).toHaveAttribute(
+      'href',
+      PRACTICE_PAST_TESTS_PATH,
+    )
+  })
+
+  it('hides the sections without anything to show and keeps the empty past reviews', async () => {
+    server.use(practiceHandlers.summary())
+    renderPage()
+
+    expect(await screen.findByText('Aún no has terminado ningún repaso')).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Tus resultados' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Se te resisten' })).not.toBeInTheDocument()
+  })
+
+  it('keeps the review card usable when the progress fails, and retries it', async () => {
+    server.use(practiceHandlers.summary(), practiceProgressHandlers.progressError())
+    const { user } = renderPage()
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'No se han podido cargar tus repasos.',
+    )
+    expect(screen.getByRole('link', { name: 'Empezar repaso' })).toBeInTheDocument()
+
+    server.use(practiceProgressHandlers.progress(FULL))
+    await user.click(screen.getByRole('button', { name: 'Reintentar' }))
+
+    expect(await screen.findByRole('region', { name: 'Tus niveles' })).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
   it('uses the long level names on desktop', async () => {
@@ -200,7 +335,7 @@ describe('PracticePage', () => {
     server.use(practiceHandlers.summary())
     renderPage()
 
-    await card()
+    await screen.findByRole('region', { name: 'Tus niveles' })
     expect(screen.getByRole('heading', { level: 1, name: 'Tests' })).toBeInTheDocument()
     expect(screen.getByText('Nivel 1')).toBeInTheDocument()
   })

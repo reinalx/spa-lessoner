@@ -1,4 +1,4 @@
-export type Origin = 'fromApp' | 'fromSettings'
+export type Origin = 'fromApp' | 'fromSettings' | 'fromTests'
 
 export function originState(origin: Origin): Record<string, boolean> {
   return { [origin]: true }
