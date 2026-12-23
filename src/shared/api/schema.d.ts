@@ -425,6 +425,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/practice/progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * See the progress of the reviews
+         * @description How many entries of the authenticated owner are new, at each level and mastered, the results of the last completed reviews, the entries that struggle the most and the last reviews.
+         */
+        get: operations["getPracticeProgress"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/practice/entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the struggling or the mastered entries
+         * @description STRUGGLING entries have been failed at least twice and are below level 4, the most failed first and, with the same failures, the most recently reviewed first. MASTERED entries come the most recently mastered first.
+         */
+        get: operations["listPracticeEntries"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/practice/tests": {
         parameters: {
             query?: never;
@@ -432,7 +472,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /**
+         * List the past reviews
+         * @description The completed reviews of the authenticated owner and the abandoned ones with some answer, most recent first (when they were finished or abandoned, then id). Months are computed with the time zone of the client.
+         */
+        get: operations["listPracticeTests"];
         put?: never;
         /**
          * Start a review or get the one in progress
@@ -664,11 +708,13 @@ export interface components {
             /** Format: date-time */
             updatedAt: string;
         };
-        /** @description An entry with the class session it belongs to */
+        /** @description An entry with the class session it belongs to and its review state */
         EntryDetail: {
             entry: components["schemas"]["Entry"];
             /** @description Class session of the entry (the one in entry.classSessionId), or null when it has none */
             classSession: components["schemas"]["ClassSession"] | null;
+            /** @description Review state of the entry, or null when it is new: never answered, or not since its original or corrected sentence was last edited */
+            review: components["schemas"]["EntryReview"] | null;
         };
         EntryPage: {
             /** @description Entries of the page, most recent first (occurredAt, then createdAt, then id, all descending) */
@@ -1232,6 +1278,155 @@ export interface components {
             mastered: boolean;
             /** @description The entry went back to level 1 with this answer */
             restarted: boolean;
+        };
+        PracticeProgress: {
+            /**
+             * Format: int32
+             * @description Entries never answered, or not since their sentences were last edited
+             */
+            newEntries: number;
+            /** @description Entries that are not mastered at each level, from 1 to 5 */
+            levels: components["schemas"]["PracticeLevel"][];
+            /** Format: int32 */
+            masteredEntries: number;
+            /** @description Results of the last completed reviews, or null with less than 2 completed ones */
+            results: components["schemas"]["PracticeResults"] | null;
+            /**
+             * Format: int32
+             * @description How many entries are struggling
+             */
+            strugglingEntries: number;
+            /** @description The first ones of the struggling list */
+            topStruggling: components["schemas"]["PracticeEntry"][];
+            /**
+             * Format: int32
+             * @description Completed reviews and abandoned ones with some answer
+             */
+            finishedTests: number;
+            /** @description The most recent of them, most recent first */
+            lastTests: components["schemas"]["PracticeTestOverview"][];
+        };
+        PracticeLevel: {
+            /** Format: int32 */
+            level: number;
+            /** Format: int32 */
+            entries: number;
+        };
+        PracticeResults: {
+            /**
+             * Format: int32
+             * @description Completed reviews in total
+             */
+            completedTests: number;
+            /**
+             * Format: int32
+             * @description Right answers over the answered ones of the reviews in tests, with hint included, rounded
+             */
+            scorePercentage: number;
+            /** @description The last 10 completed reviews, oldest first */
+            tests: components["schemas"]["PracticeTestOverview"][];
+        };
+        PracticeTestOverview: {
+            /** Format: uuid */
+            id: string;
+            /** @enum {string} */
+            status: "COMPLETED" | "ABANDONED";
+            /**
+             * Format: date-time
+             * @description When the review was finished or abandoned
+             */
+            finishedAt: string;
+            /**
+             * Format: int32
+             * @description Questions of the review, skipped ones excluded
+             */
+            questions: number;
+            /** Format: int32 */
+            answered: number;
+            /**
+             * Format: int32
+             * @description Right answers over the answered ones, with hint included, rounded
+             */
+            scorePercentage: number;
+            /**
+             * Format: int64
+             * @description Total time of the answered questions
+             */
+            elapsedMs: number;
+        };
+        PracticeTestPage: {
+            /** @description Past reviews, most recent first */
+            items: components["schemas"]["PracticeTestOverview"][];
+            /** @description One element per month with some review in items, most recent first */
+            months: components["schemas"]["PracticeMonth"][];
+            /**
+             * Format: int64
+             * @description How many of all the past reviews were abandoned
+             */
+            abandonedTests: number;
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: int64 */
+            totalElements: number;
+            /** Format: int32 */
+            totalPages: number;
+        };
+        PracticeMonth: {
+            /** @example 2026-12 */
+            month: string;
+            /**
+             * Format: int64
+             * @description All the past reviews of the month, whether or not they are in this page
+             */
+            testCount: number;
+        };
+        PracticeEntry: {
+            /** Format: uuid */
+            entryId: string;
+            /** @description The corrected sentence */
+            sentence: string;
+            /** @description What changed inside sentence, it can be empty */
+            changes: components["schemas"]["TextRange"][];
+            review: components["schemas"]["EntryReview"];
+        };
+        PracticeEntryPage: {
+            /** @description Entries of the page */
+            items: components["schemas"]["PracticeEntry"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: int64 */
+            totalElements: number;
+            /** Format: int32 */
+            totalPages: number;
+        };
+        EntryReview: {
+            /** Format: int32 */
+            level: number;
+            mastered: boolean;
+            /**
+             * Format: date-time
+             * @description When the entry is due, it can be in the past
+             */
+            dueAt: string;
+            /**
+             * Format: date-time
+             * @description Since when the entry is mastered, or null when it is not
+             */
+            masteredAt: string | null;
+            /**
+             * Format: int32
+             * @description Times answered right, with and without hint
+             */
+            correctAnswers: number;
+            /**
+             * Format: int32
+             * @description Times failed, including the ones where the solution was asked for
+             */
+            wrongAnswers: number;
         };
         /**
          * @description ERROR when what was said was wrong; IMPROVEMENT when it was correct but could sound more natural. Both have the same fields and rules.
@@ -2225,6 +2420,89 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PracticeSummary"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    getPracticeProgress: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The progress of the reviews */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeProgress"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    listPracticeEntries: {
+        parameters: {
+            query: {
+                /** @description Which entries to list */
+                filter: "STRUGGLING" | "MASTERED";
+                /** @description Page number, starting at 0 */
+                page?: number;
+                /** @description Entries per page */
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A page of entries */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeEntryPage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    listPracticeTests: {
+        parameters: {
+            query: {
+                /** @description IANA region time zone of the client. Months are computed with it. */
+                timeZone: string;
+                /** @description Page number, starting at 0 */
+                page?: number;
+                /** @description Reviews per page */
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A page of past reviews */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeTestPage"];
                 };
             };
             400: components["responses"]["BadRequest"];
