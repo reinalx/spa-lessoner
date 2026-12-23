@@ -1,7 +1,8 @@
-import { screen, within } from '@testing-library/react'
+import { act, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { delay, http } from 'msw'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { invalidateDependentQueries } from '@/shared/api/dependentQueries'
 import { setViewport } from '@/shared/test/matchMedia'
 import { renderRoutes } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
@@ -205,6 +206,7 @@ describe('PracticePage', () => {
     ).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Registrar un error' })).toBeInTheDocument()
     expect(screen.queryByText('Repasos anteriores')).not.toBeInTheDocument()
+    expect(screen.queryByText('Tus niveles')).not.toBeInTheDocument()
     expect(screen.queryByText(/dominadas/)).not.toBeInTheDocument()
   })
 
@@ -340,6 +342,53 @@ describe('PracticePage', () => {
 
     expect(await within(levels).findByRole('link', { name: /10 dominadas/ })).toBeInTheDocument()
     expect(screen.getByRole('region', { name: 'Tus niveles' })).toBe(levels)
+  })
+
+  it.each([
+    ['a review in progress', IN_PROGRESS],
+    ['nothing left for today', UP_TO_DATE],
+  ])('shows the sections with %s', async (_, summary) => {
+    server.use(practiceHandlers.summary(summary), practiceProgressHandlers.progress(FULL))
+    renderPage()
+
+    expect(await screen.findByRole('region', { name: 'Tus niveles' })).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Repasos anteriores' })).toBeInTheDocument()
+  })
+
+  it('draws a bar for each of the last ten reviews and no row to see three entries', async () => {
+    server.use(
+      practiceHandlers.summary(),
+      practiceProgressHandlers.progress({
+        ...FULL,
+        results: {
+          completedTests: 12,
+          scorePercentage: 77,
+          tests: Array.from({ length: 10 }, () => pastTest()),
+        },
+        strugglingEntries: 3,
+        topStruggling: [practiceEntry(), practiceEntry(), practiceEntry()],
+      }),
+    )
+    renderPage()
+
+    const results = await screen.findByRole('region', { name: 'Tus resultados' })
+    expect(within(results).getByRole('img').children).toHaveLength(10)
+    expect(screen.queryByRole('link', { name: /Ver las/ })).not.toBeInTheDocument()
+  })
+
+  it('asks for the progress again when an entry changes', async () => {
+    server.use(practiceHandlers.summary(), practiceProgressHandlers.progress(FULL))
+    const { queryClient } = renderPage()
+    await screen.findByRole('region', { name: 'Se te resisten' })
+
+    server.use(practiceProgressHandlers.progress())
+    act(() => {
+      invalidateDependentQueries(queryClient, 'entries')
+    })
+
+    await vi.waitFor(() => {
+      expect(screen.queryByRole('region', { name: 'Se te resisten' })).not.toBeInTheDocument()
+    })
   })
 
   it('uses the long level names on desktop', async () => {

@@ -19,8 +19,10 @@ import {
   practiceEntry,
   practiceProgressHandlers,
 } from '../testing/practiceProgressHandlers'
+import { practiceHandlers } from '../testing/practiceHandlers'
 import { PastTestsPage } from './PastTestsPage'
 import { PracticeEntriesPage } from './PracticeEntriesPage'
+import { PracticePage } from './PracticePage'
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-16T12:00:00Z') })
@@ -211,6 +213,40 @@ describe('entry detail opened from a list', () => {
     await user.keyboard('{Escape}')
 
     expect(router.state.location.pathname).toBe(PRACTICE_STRUGGLING_PATH)
+  })
+})
+
+describe('entry detail opened from Tests', () => {
+  it('goes back to Tests', async () => {
+    setViewport('desktop')
+    const reviewed = entry()
+    server.use(
+      practiceHandlers.summary(),
+      practiceProgressHandlers.progress({
+        strugglingEntries: 1,
+        topStruggling: [practiceEntry({ entryId: reviewed.id })],
+      }),
+      entriesHandlers.list([reviewed]),
+      entriesHandlers.detail({ entry: reviewed, classSession: null, review: null }),
+    )
+    const { router } = renderRoutes(
+      [
+        {
+          path: '/',
+          element: <EntriesPage />,
+          children: [{ path: 'entradas/:id', element: <EntryDetailRoute /> }],
+        },
+        { path: PRACTICE_PATH, element: <PracticePage /> },
+      ],
+      PRACTICE_PATH,
+    )
+    const user = userEvent.setup()
+
+    await user.click(await screen.findByRole('link', { name: /Nivel 1/ }))
+    await screen.findByRole('dialog', { name: 'Detalle de la entrada' })
+    await user.keyboard('{Escape}')
+
+    expect(router.state.location.pathname).toBe(PRACTICE_PATH)
   })
 })
 
