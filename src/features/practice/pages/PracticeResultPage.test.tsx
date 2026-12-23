@@ -8,7 +8,7 @@ import { setReducedMotion, setViewport } from '@/shared/test/matchMedia'
 import { createTestQueryClient, renderRoutes } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
 import { PRACTICE_TEST_PATH, practiceTestResultPath } from '../paths'
-import { practiceHandlers } from '../testing/practiceHandlers'
+import { IN_PROGRESS, practiceHandlers } from '../testing/practiceHandlers'
 import {
   practiceAnswer,
   practiceResult,
@@ -241,6 +241,28 @@ describe('next step', () => {
     await user.click(await screen.findByRole('button', { name: 'Empezar otro repaso' }))
 
     expect(router.state.location.pathname).toBe(PRACTICE_TEST_PATH)
+  })
+
+  it.each(['mobile', 'desktop'] as const)(
+    'continues the review in progress instead of offering another one on %s',
+    async (width) => {
+      setViewport(width)
+      serve(practiceResult(), { dueEntries: 13, ...IN_PROGRESS })
+      const { user, router } = open()
+
+      await user.click(await screen.findByRole('button', { name: 'Continuar repaso' }))
+
+      expect(router.state.location.pathname).toBe(PRACTICE_TEST_PATH)
+      expect(screen.queryByRole('button', { name: 'Empezar otro repaso' })).not.toBeInTheDocument()
+    },
+  )
+
+  it('says that there is a review in progress', async () => {
+    serve(practiceResult(), { dueEntries: 13, ...IN_PROGRESS })
+    open()
+
+    expect(await screen.findByText('Tienes un repaso a medias')).toBeInTheDocument()
+    expect(screen.queryByText('Otro repaso, si te apetece')).not.toBeInTheDocument()
   })
 
   it('uses the singular for one', async () => {

@@ -7,6 +7,7 @@ import { dayLabel } from '../model/entryDates'
 import { entryKind, type EntryKind } from '../model/entryKind'
 import { formatEntryTime } from '../model/entryTime'
 import type { EntryClassSlot } from '../model/entryClassSlot'
+import type { EntryReviewSlot } from '../model/entryReviewSlot'
 import type { EditFocus } from './EntryDetailEditor'
 import { CorrectedPhrase } from './CorrectedPhrase'
 import { HeaderButton } from './EntryDetailHeader'
@@ -31,6 +32,7 @@ interface EntryDetailViewProps {
   desktop: boolean
   navigation: EntryDetailNavigation
   renderClass?: EntryClassSlot
+  renderReview?: EntryReviewSlot
   paused: boolean
   notice?: ReactNode
   onClose: () => void
@@ -43,6 +45,7 @@ export function EntryDetailView({
   desktop,
   navigation,
   renderClass,
+  renderReview,
   paused,
   notice,
   onClose,
@@ -134,7 +137,10 @@ export function EntryDetailView({
             </AddAction>
           )}
         </section>
-        {renderClass?.({ classSession })}
+        <div className={styles.cards}>
+          {renderReview?.({ review: detail.review })}
+          {renderClass?.({ classSession })}
+        </div>
       </div>
       <footer className={styles.footer}>
         <Button

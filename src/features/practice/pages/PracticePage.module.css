@@ -10,6 +10,13 @@
   font-weight: 800;
 }
 
+.sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  margin-top: var(--space-3);
+}
+
 .enter {
   animation: enter 260ms var(--ease-out) both;
 }
@@ -20,6 +27,14 @@
 
 .third {
   animation-delay: 85ms;
+}
+
+.fourth {
+  animation-delay: 115ms;
+}
+
+.fifth {
+  animation-delay: 140ms;
 }
 
 @keyframes enter {
@@ -36,6 +51,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .sections {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    margin-top: var(--space-3);
+  }
+
   .enter {
     animation: fade 200ms ease both;
     animation-duration: 200ms !important;
@@ -48,5 +70,14 @@
     max-width: 960px;
     margin-top: 0;
     padding-top: var(--space-2);
+  }
+
+  .sections {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: 28px 20px;
+  }
+
+  .sections > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }

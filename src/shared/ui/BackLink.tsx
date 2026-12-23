@@ -1,7 +1,7 @@
 import type { ComponentProps, MouseEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
-import { cx } from '@/shared/ui'
-import { cameFrom, type Origin } from '../model/origin'
+import { cx } from './cx'
+import { cameFrom, type Origin } from './origin'
 import styles from './BackLink.module.css'
 
 interface BackLinkProps extends Omit<

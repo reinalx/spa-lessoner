@@ -1008,7 +1008,122 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalServerError'
+  /practice/progress:
+    get:
+      tags:
+        - practice
+      operationId: getPracticeProgress
+      summary: See the progress of the reviews
+      description: |
+        How many entries of the authenticated owner are new, at each level and mastered, the results of the last completed reviews, the entries that struggle the most and the last reviews.
+      responses:
+        '200':
+          description: The progress of the reviews
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PracticeProgress'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /practice/entries:
+    get:
+      tags:
+        - practice
+      operationId: listPracticeEntries
+      summary: List the struggling or the mastered entries
+      description: |
+        STRUGGLING entries have been failed at least twice and are below level 4, the most failed first and, with the same failures, the most recently reviewed first. MASTERED entries come the most recently mastered first.
+      parameters:
+        - name: filter
+          in: query
+          required: true
+          description: Which entries to list
+          schema:
+            type: string
+            enum:
+              - STRUGGLING
+              - MASTERED
+        - name: page
+          in: query
+          description: Page number, starting at 0
+          schema:
+            type: integer
+            format: int32
+            minimum: 0
+            default: 0
+        - name: size
+          in: query
+          description: Entries per page
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 50
+            default: 20
+      responses:
+        '200':
+          description: A page of entries
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PracticeEntryPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
   /practice/tests:
+    get:
+      tags:
+        - practice
+      operationId: listPracticeTests
+      summary: List the past reviews
+      description: |
+        The completed reviews of the authenticated owner and the abandoned ones with some answer, most recent first (when they were finished or abandoned, then id). Months are computed with the time zone of the client.
+      parameters:
+        - name: timeZone
+          in: query
+          required: true
+          description: IANA region time zone of the client. Months are computed with it.
+          schema:
+            type: string
+            maxLength: 64
+            example: Europe/Madrid
+        - name: page
+          in: query
+          description: Page number, starting at 0
+          schema:
+            type: integer
+            format: int32
+            minimum: 0
+            default: 0
+        - name: size
+          in: query
+          description: Reviews per page
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 50
+            default: 20
+      responses:
+        '200':
+          description: A page of past reviews
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PracticeTestPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
     post:
       tags:
         - practice
@@ -1470,10 +1585,11 @@ components:
         - updatedAt
     EntryDetail:
       type: object
-      description: An entry with the class session it belongs to
+      description: An entry with the class session it belongs to and its review state
       required:
         - entry
         - classSession
+        - review
       properties:
         entry:
           $ref: '#/components/schemas/Entry'
@@ -1483,6 +1599,13 @@ components:
           nullable: true
           allOf:
             - $ref: '#/components/schemas/ClassSession'
+        review:
+          description: |
+            Review state of the entry, or null when it is new: never answered, or not since its original or corrected sentence was last edited
+          type: object
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/EntryReview'
     EntryPage:
       type: object
       required:
@@ -2609,6 +2732,293 @@ components:
         restarted:
           type: boolean
           description: The entry went back to level 1 with this answer
+    PracticeProgress:
+      type: object
+      required:
+        - newEntries
+        - levels
+        - masteredEntries
+        - results
+        - strugglingEntries
+        - topStruggling
+        - finishedTests
+        - lastTests
+      properties:
+        newEntries:
+          type: integer
+          format: int32
+          minimum: 0
+          description: Entries never answered, or not since their sentences were last edited
+        levels:
+          type: array
+          minItems: 5
+          maxItems: 5
+          description: Entries that are not mastered at each level, from 1 to 5
+          items:
+            $ref: '#/components/schemas/PracticeLevel'
+        masteredEntries:
+          type: integer
+          format: int32
+          minimum: 0
+        results:
+          description: Results of the last completed reviews, or null with less than 2 completed ones
+          type: object
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/PracticeResults'
+        strugglingEntries:
+          type: integer
+          format: int32
+          minimum: 0
+          description: How many entries are struggling
+        topStruggling:
+          type: array
+          maxItems: 3
+          description: The first ones of the struggling list
+          items:
+            $ref: '#/components/schemas/PracticeEntry'
+        finishedTests:
+          type: integer
+          format: int32
+          minimum: 0
+          description: Completed reviews and abandoned ones with some answer
+        lastTests:
+          type: array
+          maxItems: 3
+          description: The most recent of them, most recent first
+          items:
+            $ref: '#/components/schemas/PracticeTestOverview'
+    PracticeLevel:
+      type: object
+      required:
+        - level
+        - entries
+      properties:
+        level:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 5
+        entries:
+          type: integer
+          format: int32
+          minimum: 0
+    PracticeResults:
+      type: object
+      required:
+        - completedTests
+        - scorePercentage
+        - tests
+      properties:
+        completedTests:
+          type: integer
+          format: int32
+          minimum: 2
+          description: Completed reviews in total
+        scorePercentage:
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 100
+          description: Right answers over the answered ones of the reviews in tests, with hint included, rounded
+        tests:
+          type: array
+          minItems: 2
+          maxItems: 10
+          description: The last 10 completed reviews, oldest first
+          items:
+            $ref: '#/components/schemas/PracticeTestOverview'
+    PracticeTestOverview:
+      type: object
+      required:
+        - id
+        - status
+        - finishedAt
+        - questions
+        - answered
+        - scorePercentage
+        - elapsedMs
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum:
+            - COMPLETED
+            - ABANDONED
+        finishedAt:
+          type: string
+          format: date-time
+          description: When the review was finished or abandoned
+        questions:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 20
+          description: Questions of the review, skipped ones excluded
+        answered:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 20
+        scorePercentage:
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 100
+          description: Right answers over the answered ones, with hint included, rounded
+        elapsedMs:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Total time of the answered questions
+    PracticeTestPage:
+      type: object
+      required:
+        - items
+        - months
+        - abandonedTests
+        - page
+        - size
+        - totalElements
+        - totalPages
+      properties:
+        items:
+          type: array
+          description: Past reviews, most recent first
+          items:
+            $ref: '#/components/schemas/PracticeTestOverview'
+        months:
+          type: array
+          description: One element per month with some review in items, most recent first
+          items:
+            $ref: '#/components/schemas/PracticeMonth'
+        abandonedTests:
+          type: integer
+          format: int64
+          minimum: 0
+          description: How many of all the past reviews were abandoned
+        page:
+          type: integer
+          format: int32
+          minimum: 0
+        size:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 50
+        totalElements:
+          type: integer
+          format: int64
+          minimum: 0
+        totalPages:
+          type: integer
+          format: int32
+          minimum: 0
+    PracticeMonth:
+      type: object
+      required:
+        - month
+        - testCount
+      properties:
+        month:
+          type: string
+          pattern: ^\d{4}-(0[1-9]|1[0-2])$
+          example: 2026-12
+        testCount:
+          type: integer
+          format: int64
+          minimum: 1
+          description: All the past reviews of the month, whether or not they are in this page
+    PracticeEntry:
+      type: object
+      required:
+        - entryId
+        - sentence
+        - changes
+        - review
+      properties:
+        entryId:
+          type: string
+          format: uuid
+        sentence:
+          type: string
+          description: The corrected sentence
+        changes:
+          type: array
+          description: What changed inside sentence, it can be empty
+          items:
+            $ref: '#/components/schemas/TextRange'
+        review:
+          $ref: '#/components/schemas/EntryReview'
+    PracticeEntryPage:
+      type: object
+      required:
+        - items
+        - page
+        - size
+        - totalElements
+        - totalPages
+      properties:
+        items:
+          type: array
+          description: Entries of the page
+          items:
+            $ref: '#/components/schemas/PracticeEntry'
+        page:
+          type: integer
+          format: int32
+          minimum: 0
+        size:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 50
+        totalElements:
+          type: integer
+          format: int64
+          minimum: 0
+        totalPages:
+          type: integer
+          format: int32
+          minimum: 0
+    EntryReview:
+      type: object
+      required:
+        - level
+        - mastered
+        - dueAt
+        - masteredAt
+        - correctAnswers
+        - wrongAnswers
+      properties:
+        level:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 5
+        mastered:
+          type: boolean
+        dueAt:
+          type: string
+          format: date-time
+          description: When the entry is due, it can be in the past
+        masteredAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: Since when the entry is mastered, or null when it is not
+        correctAnswers:
+          type: integer
+          format: int32
+          minimum: 0
+          description: Times answered right, with and without hint
+        wrongAnswers:
+          type: integer
+          format: int32
+          minimum: 0
+          description: Times failed, including the ones where the solution was asked for
     EntryType:
       type: string
       description: |

@@ -20,13 +20,14 @@ const today = () => todayIn(deviceTimeZone(), new Date())
 export function NextStep({ wide, instant, loading, summary, onStart, onLeave }: NextStepProps) {
   const due = summary?.dueEntries ?? 0
   const upToDate = summary?.dueEntries === 0 ? summary.nextReview : null
+  const inProgress = Boolean(summary?.inProgressTest)
   const startButton = (
     <button
       type="button"
       className={cx(shared.press, shared.primary, styles.main)}
       onClick={onStart}
     >
-      Empezar otro repaso
+      {inProgress ? 'Continuar repaso' : 'Empezar otro repaso'}
     </button>
   )
   const leaveButton = (secondary: boolean) => (
@@ -58,6 +59,7 @@ export function NextStep({ wide, instant, loading, summary, onStart, onLeave }: 
                 para hoy
               </p>
             )}
+            {due > 0 && inProgress && <p className={styles.line}>Tienes un repaso a medias</p>}
             {upToDate && (
               <p className={styles.line}>
                 <strong>Estás al día.</strong> Siguiente: {nextReviewDay(upToDate.date, today())},
@@ -86,7 +88,9 @@ export function NextStep({ wide, instant, loading, summary, onStart, onLeave }: 
               <span className={styles.title}>
                 {due === 1 ? 'Te queda para hoy' : 'Te quedan para hoy'}
               </span>
-              <span className={styles.more}>Otro repaso, si te apetece</span>
+              <span className={styles.more}>
+                {inProgress ? 'Tienes un repaso a medias' : 'Otro repaso, si te apetece'}
+              </span>
             </span>
           </div>
           {startButton}

@@ -1,6 +1,6 @@
 import { Link, matchPath, useLocation } from 'react-router'
 import { Icon } from '@/shared/ui'
-import { originState } from '../model/origin'
+import { originState } from '@/shared/ui'
 import { SETTINGS_PATH } from '../paths'
 import styles from './SettingsNavLink.module.css'
 

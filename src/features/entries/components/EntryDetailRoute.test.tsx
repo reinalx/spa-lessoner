@@ -6,6 +6,7 @@ import { setReducedMotion, setViewport } from '@/shared/test/matchMedia'
 import { renderRoutes } from '@/shared/test/render'
 import { server } from '@/shared/test/server'
 import type { EntryClassSlot } from '../model/entryClassSlot'
+import type { EntryReviewSlot } from '../model/entryReviewSlot'
 import { EntriesPage } from '../pages/EntriesPage'
 import { entriesHandlers, entry, type CapturedEdit } from '../testing/entriesHandlers'
 import { EntryDetailRoute } from './EntryDetailRoute'
@@ -26,6 +27,16 @@ const session = {
   startedAt: today(9, 0),
   endedAt: today(10, 0),
 }
+
+const renderReview: EntryReviewSlot = ({ review }) => (
+  <p>
+    {review === undefined
+      ? 'Repaso cargando'
+      : review
+        ? `Repaso nivel ${review.level.toString()}`
+        : 'Repaso nueva'}
+  </p>
+)
 
 const renderClass: EntryClassSlot = ({ classSession }) => (
   <p>
@@ -64,7 +75,10 @@ function renderDetail(path: string) {
         path: '/',
         element: <EntriesPage />,
         children: [
-          { path: 'entradas/:id', element: <EntryDetailRoute renderClass={renderClass} /> },
+          {
+            path: 'entradas/:id',
+            element: <EntryDetailRoute renderClass={renderClass} renderReview={renderReview} />,
+          },
         ],
       },
     ],
@@ -74,7 +88,9 @@ function renderDetail(path: string) {
 
 function serveDetail(id: string, classSession: typeof session | null = session) {
   const found = entries.find((candidate) => candidate.id === id)
-  server.use(entriesHandlers.detail(() => ({ entry: found ?? complete, classSession })))
+  server.use(
+    entriesHandlers.detail(() => ({ entry: found ?? complete, classSession, review: null })),
+  )
 }
 
 function serveEntries() {
@@ -83,6 +99,7 @@ function serveEntries() {
     entriesHandlers.detail((id) => ({
       entry: entries.find((candidate) => candidate.id === id) ?? complete,
       classSession: null,
+      review: null,
     })),
   )
 }
@@ -128,6 +145,7 @@ describe('entry detail on desktop', () => {
       entriesHandlers.detail(() => ({
         entry: { ...complete, explanation: long },
         classSession: null,
+        review: null,
       })),
     )
     const { router } = renderDetail(`/entradas/${complete.id}`)
@@ -137,7 +155,7 @@ describe('entry detail on desktop', () => {
     )
     expect(screen.getByText('Sin clase')).toBeInTheDocument()
 
-    server.use(entriesHandlers.detail(() => ({ entry: pending, classSession: null })))
+    server.use(entriesHandlers.detail(() => ({ entry: pending, classSession: null, review: null })))
     await act(() => router.navigate(`/entradas/${pending.id}`))
     expect(await screen.findByRole('button', { name: 'Añadir explicación' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Añadir etiquetas' })).toBeInTheDocument()
@@ -145,7 +163,7 @@ describe('entry detail on desktop', () => {
 
   it('opens the editor on the missing field from its action', async () => {
     server.use(entriesHandlers.list(entries))
-    server.use(entriesHandlers.detail(() => ({ entry: pending, classSession: null })))
+    server.use(entriesHandlers.detail(() => ({ entry: pending, classSession: null, review: null })))
     renderDetail(`/entradas/${pending.id}`)
 
     await userEvent.click(await screen.findByRole('button', { name: 'Añadir explicación' }))
@@ -194,7 +212,7 @@ describe('entry detail on desktop', () => {
 
   it('disables next on the last entry and ignores the arrow', async () => {
     server.use(entriesHandlers.list(entries))
-    server.use(entriesHandlers.detail(() => ({ entry: third, classSession: null })))
+    server.use(entriesHandlers.detail(() => ({ entry: third, classSession: null, review: null })))
     const { router } = renderDetail(`/entradas/${third.id}`)
     await screen.findByText('She go to school.')
 
@@ -210,7 +228,7 @@ describe('entry detail on desktop', () => {
     )
     server.use(entriesHandlers.list(many))
     const [last, firstOfNext] = [many[19] ?? complete, many[20] ?? complete]
-    server.use(entriesHandlers.detail(() => ({ entry: last, classSession: null })))
+    server.use(entriesHandlers.detail(() => ({ entry: last, classSession: null, review: null })))
     const { router } = renderDetail(`/entradas/${last.id}`)
     await screen.findByRole('button', { name: 'Entrada siguiente (→)' })
     await waitFor(() => {
@@ -312,7 +330,9 @@ describe('loading and failure', () => {
     renderDetail(`/entradas/${complete.id}`)
 
     expect(await screen.findByText('No se ha podido cargar la entrada')).toBeInTheDocument()
-    server.use(entriesHandlers.detail(() => ({ entry: complete, classSession: null })))
+    server.use(
+      entriesHandlers.detail(() => ({ entry: complete, classSession: null, review: null })),
+    )
     await userEvent.click(screen.getByRole('button', { name: 'Reintentar' }))
 
     const panel = await screen.findByRole('dialog', { name: 'Detalle de la entrada' })
@@ -327,7 +347,7 @@ describe('editing in place', () => {
 
   async function openEditor(target = pending, onEdit?: (edit: CapturedEdit) => void) {
     server.use(entriesHandlers.list(entries))
-    server.use(entriesHandlers.detail(() => ({ entry: target, classSession: null })))
+    server.use(entriesHandlers.detail(() => ({ entry: target, classSession: null, review: null })))
     server.use(entriesHandlers.edited(target, onEdit))
     const view = renderDetail(`/entradas/${target.id}`)
     await screen.findByText(target.originalText)
@@ -354,7 +374,7 @@ describe('editing in place', () => {
 
   it('shows the shortcuts in the tooltips without drawing any key', async () => {
     server.use(entriesHandlers.list(entries))
-    server.use(entriesHandlers.detail(() => ({ entry: pending, classSession: null })))
+    server.use(entriesHandlers.detail(() => ({ entry: pending, classSession: null, review: null })))
     renderDetail(`/entradas/${pending.id}`)
     await screen.findByText(pending.originalText)
 
@@ -390,6 +410,7 @@ describe('editing in place', () => {
             }
           : pending,
         classSession: null,
+        review: null,
       })),
     )
     server.use(entriesHandlers.edited(pending, (edit) => edits.push(edit)))
@@ -498,7 +519,7 @@ describe('editing in place', () => {
 
   it('keeps the form and offers to retry when saving fails', async () => {
     server.use(entriesHandlers.list(entries))
-    server.use(entriesHandlers.detail(() => ({ entry: pending, classSession: null })))
+    server.use(entriesHandlers.detail(() => ({ entry: pending, classSession: null, review: null })))
     server.use(entriesHandlers.editOffline())
     renderDetail(`/entradas/${pending.id}`)
     await screen.findByText('Everybody were happy.')
@@ -519,7 +540,7 @@ describe('editing in place', () => {
 
   it('closes with a notice when the entry disappeared while editing', async () => {
     server.use(entriesHandlers.list(entries))
-    server.use(entriesHandlers.detail(() => ({ entry: pending, classSession: null })))
+    server.use(entriesHandlers.detail(() => ({ entry: pending, classSession: null, review: null })))
     server.use(entriesHandlers.editNotFound())
     const { router } = renderDetail(`/entradas/${pending.id}`)
     await screen.findByText('Everybody were happy.')
@@ -541,7 +562,7 @@ describe('type and deletion', () => {
     const edits: CapturedEdit[] = []
     server.use(
       entriesHandlers.list(entries),
-      entriesHandlers.detail(() => ({ entry: complete, classSession: null })),
+      entriesHandlers.detail(() => ({ entry: complete, classSession: null, review: null })),
     )
     server.use(entriesHandlers.edited(complete, (edit) => edits.push(edit)))
     renderDetail(`/entradas/${complete.id}`)
@@ -568,7 +589,7 @@ describe('type and deletion', () => {
     const improvement = { ...complete, type: 'IMPROVEMENT' as const }
     server.use(
       entriesHandlers.list([improvement]),
-      entriesHandlers.detail(() => ({ entry: improvement, classSession: null })),
+      entriesHandlers.detail(() => ({ entry: improvement, classSession: null, review: null })),
     )
     renderDetail(`/entradas/${improvement.id}`)
 
@@ -585,7 +606,7 @@ describe('type and deletion', () => {
     const deleted: string[] = []
     server.use(
       entriesHandlers.list(entries),
-      entriesHandlers.detail(() => ({ entry: complete, classSession: null })),
+      entriesHandlers.detail(() => ({ entry: complete, classSession: null, review: null })),
     )
     server.use(entriesHandlers.remove((id) => deleted.push(id)))
     const { router } = renderDetail(`/entradas/${complete.id}`)
@@ -604,7 +625,7 @@ describe('type and deletion', () => {
     setViewport('mobile')
     server.use(
       entriesHandlers.list(entries),
-      entriesHandlers.detail(() => ({ entry: complete, classSession: null })),
+      entriesHandlers.detail(() => ({ entry: complete, classSession: null, review: null })),
     )
     renderDetail(`/entradas/${complete.id}`)
 
@@ -615,7 +636,9 @@ describe('type and deletion', () => {
 describe('entry detail on mobile', () => {
   it('opens as a modal sheet and closes with the close button', async () => {
     server.use(entriesHandlers.list(entries))
-    server.use(entriesHandlers.detail(() => ({ entry: complete, classSession: null })))
+    server.use(
+      entriesHandlers.detail(() => ({ entry: complete, classSession: null, review: null })),
+    )
     const { router } = renderDetail('/')
 
     await userEvent.click(
@@ -633,7 +656,9 @@ describe('entry detail on mobile', () => {
 
   it('closes when the backdrop is tapped', async () => {
     server.use(entriesHandlers.list(entries))
-    server.use(entriesHandlers.detail(() => ({ entry: complete, classSession: null })))
+    server.use(
+      entriesHandlers.detail(() => ({ entry: complete, classSession: null, review: null })),
+    )
     const { router } = renderDetail(`/entradas/${complete.id}`)
     const sheet = await screen.findByRole('dialog', { name: 'Detalle de la entrada' })
 
@@ -644,7 +669,7 @@ describe('entry detail on mobile', () => {
 
   it('does not change entry with the keyboard shortcuts', async () => {
     server.use(entriesHandlers.list(entries))
-    server.use(entriesHandlers.detail(() => ({ entry: pending, classSession: null })))
+    server.use(entriesHandlers.detail(() => ({ entry: pending, classSession: null, review: null })))
     const { router } = renderDetail(`/entradas/${pending.id}`)
     await screen.findByText('Everybody were happy.')
 
@@ -684,7 +709,9 @@ describe('with motion', () => {
 
   it('keeps the mobile sheet while it slides down', async () => {
     server.use(entriesHandlers.list(entries))
-    server.use(entriesHandlers.detail(() => ({ entry: complete, classSession: null })))
+    server.use(
+      entriesHandlers.detail(() => ({ entry: complete, classSession: null, review: null })),
+    )
     renderDetail(`/entradas/${complete.id}`)
     await screen.findByText('Use «to be» for age.')
     const sheet = screen.getByRole('dialog', { name: 'Detalle de la entrada' })
@@ -714,7 +741,7 @@ describe('with motion', () => {
   it('lets the discard card leave inside the panel', async () => {
     setViewport('desktop')
     server.use(entriesHandlers.list(entries))
-    server.use(entriesHandlers.detail(() => ({ entry: pending, classSession: null })))
+    server.use(entriesHandlers.detail(() => ({ entry: pending, classSession: null, review: null })))
     renderDetail(`/entradas/${pending.id}`)
     await userEvent.click(await screen.findByRole('button', { name: 'Editar entrada' }))
     await userEvent.type(screen.getByLabelText(/Explicación/), 'Algo')
@@ -732,7 +759,7 @@ describe('with motion', () => {
 
   it('lets the discard dialog leave on mobile', async () => {
     server.use(entriesHandlers.list(entries))
-    server.use(entriesHandlers.detail(() => ({ entry: pending, classSession: null })))
+    server.use(entriesHandlers.detail(() => ({ entry: pending, classSession: null, review: null })))
     renderDetail(`/entradas/${pending.id}`)
     await userEvent.click(await screen.findByRole('button', { name: 'Editar entrada' }))
     await userEvent.type(screen.getByLabelText(/Explicación/), 'Algo')

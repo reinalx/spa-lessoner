@@ -44,6 +44,14 @@
   --color-on-ink-subtle: rgb(255 255 255 / 0.16);
   --color-scrim: rgb(22 24 29 / 0.45);
 
+  --color-step: #dadde3;
+  --color-level-new: #c9cdd5;
+  --color-level-1: #cde7d6;
+  --color-level-2: #a3d3b4;
+  --color-level-3: #6fb78a;
+  --color-level-4: #3b8f5d;
+  --color-level-5: #166534;
+
   --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
   --font-ui: 'Figtree Variable', system-ui, sans-serif;
   --font-phrase: 'Literata Variable', Georgia, serif;

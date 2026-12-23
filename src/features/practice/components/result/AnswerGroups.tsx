@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { entryDetailFromResult, entryDetailPath } from '@/features/entries'
+import { entryDetailFromPractice, entryDetailPath } from '@/features/entries'
 import { cx, HighlightedText, Icon, motion, type IconName } from '@/shared/ui'
 import type { PracticeAnswer, PracticeResult } from '../../api/practiceTestsApi'
 import { answerGroups, responseText, type Grade } from '../../model/practiceResultView'
@@ -36,7 +36,7 @@ function Answer({ answer }: { answer: PracticeAnswer }) {
   return (
     <Link
       to={entryDetailPath(answer.entryId)}
-      state={entryDetailFromResult}
+      state={entryDetailFromPractice}
       className={cx(styles.answer, styles.link)}
     >
       {content}
