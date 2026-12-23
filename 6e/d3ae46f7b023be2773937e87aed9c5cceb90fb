@@ -1,0 +1,21 @@
+src/features/practice/pages/PracticeLists.test.tsx
+  s_dd16c85ae7b59b::t_9c271b8fcf46f5 22,25,219-252
+src/features/practice/pages/PracticePage.test.tsx
+  s_dd16c85ae7b59b::t_86b437d7674421 1,5,209,347-393
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6ed3ae46f7b023be2773937e87aed9c5cceb90fb",
+  "prompts": {},
+  "sessions": {
+    "s_dd16c85ae7b59b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_dd16c85ae7b59b",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
