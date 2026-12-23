@@ -1,5 +1,5 @@
-export const entryDetailFromResult = { fromResult: true }
+export const entryDetailFromPractice = { fromPractice: true }
 
-export function openedFromResult(state: unknown): boolean {
-  return typeof state === 'object' && state !== null && 'fromResult' in state
+export function openedFromPractice(state: unknown): boolean {
+  return typeof state === 'object' && state !== null && 'fromPractice' in state
 }

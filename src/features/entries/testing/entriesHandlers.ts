@@ -61,7 +61,7 @@ export function entryDetail(
   overrides: Partial<Entry> = {},
   classSession: ClassSession | null = null,
 ): EntryDetail {
-  return { entry: entry(overrides), classSession }
+  return { entry: entry(overrides), classSession, review: null }
 }
 
 function tagsOf(tagIds: readonly string[] | null | undefined): Tag[] {

@@ -1,8 +1,8 @@
 import { useId } from 'react'
 import { Link } from 'react-router'
 import { DESKTOP_QUERY, Icon, useMediaQuery } from '@/shared/ui'
-import { BackLink } from '../components/BackLink'
-import { originState } from '../model/origin'
+import { BackLink } from '@/shared/ui'
+import { originState } from '@/shared/ui'
 import {
   SETTINGS_SECTIONS,
   type SettingsItem,

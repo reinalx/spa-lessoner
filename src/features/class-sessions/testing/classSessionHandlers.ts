@@ -1,7 +1,7 @@
 import { http, HttpResponse } from 'msw'
 import type { components, operations } from '@/shared/api/schema'
 import type { ClassSession } from '../model/classSession'
-import { monthKey } from '../model/time'
+import { monthKey } from '@/shared/format/month'
 
 type Status<Operation extends keyof operations> = keyof operations[Operation]['responses']
 type ClassSessionEntries = components['schemas']['ClassSessionEntries']

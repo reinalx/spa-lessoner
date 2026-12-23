@@ -12,8 +12,17 @@ import {
 
 const testKey = (id: string) => ['practice', 'tests', id] as const
 
-function refreshSummary(queryClient: QueryClient) {
-  void queryClient.invalidateQueries({ queryKey: ['practice', 'summary'] })
+// Not all of ['practice']: that would ask again for the question being answered.
+const CHANGED_BY_PRACTICE = [
+  ['practice', 'summary'],
+  ['practice', 'progress'],
+  ['practice', 'past-tests'],
+  ['practice', 'entries'],
+  ['entries', 'detail'],
+]
+
+function refreshPractice(queryClient: QueryClient) {
+  for (const queryKey of CHANGED_BY_PRACTICE) void queryClient.invalidateQueries({ queryKey })
 }
 
 // A query and not a mutation, so that mounting twice (StrictMode) shares a single request. The server
@@ -26,7 +35,7 @@ export function useStartPracticeTest() {
     queryFn: async () => {
       const test = await startPracticeTest(deviceTimeZone())
       queryClient.setQueryData(testKey(test.id), test)
-      refreshSummary(queryClient)
+      refreshPractice(queryClient)
       return test
     },
     gcTime: 0,
@@ -65,7 +74,7 @@ export function useAnswerPracticeQuestion(testId: string) {
       answerPracticeQuestion(testId, questionId, request),
     onSuccess: (result) => {
       queryClient.setQueryData<PracticeTest>(testKey(testId), result.test)
-      refreshSummary(queryClient)
+      refreshPractice(queryClient)
     },
     // Offline must fail and offer «Reintentar», not wait silently for the connection.
     networkMode: 'always',
@@ -80,7 +89,7 @@ export function useAbandonPracticeTest(testId: string) {
     mutationFn: () => abandonPracticeTest(testId),
     onSuccess: (test) => {
       queryClient.setQueryData(testKey(testId), test)
-      refreshSummary(queryClient)
+      refreshPractice(queryClient)
     },
     networkMode: 'always',
     retry: 0,

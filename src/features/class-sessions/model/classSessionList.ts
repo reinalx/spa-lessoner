@@ -4,7 +4,7 @@ import type {
   ClassSessionPage,
 } from '../api/classSessionsApi'
 import { classSessionsKey } from './classSession'
-import { formatMonth, monthKey } from './time'
+import { formatMonth, monthKey } from '@/shared/format/month'
 
 export const PAGE_SIZE = 20
 

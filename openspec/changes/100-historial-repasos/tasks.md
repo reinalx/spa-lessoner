@@ -1,14 +1,14 @@
 ## 1. Contrato y base
 
-- [ ] 1.1 Rama `feat/100-historial-repasos` desde `main` actualizada y PR en borrador con `Closes #100`. Verificar con `gh pr
+- [x] 1.1 Rama `feat/100-historial-repasos` desde `main` actualizada y PR en borrador con `Closes #100`. Verificar con `gh pr
   view` que apunta a `main`.
-- [ ] 1.2 `npm run api:sync` con `mic-lessoner` en la rama `feat/157-historial-repasos` y commit de `openapi.yml` y `schema.d.ts`.
+- [x] 1.2 `npm run api:sync` con `mic-lessoner` en la rama `feat/157-historial-repasos` y commit de `openapi.yml` y `schema.d.ts`.
   Verificar que `schema.d.ts` tiene `/practice/progress`, `/practice/entries`, el `get` de `/practice/tests` y `EntryReview`. Si la
   rama aún no tiene la spec, seguir con los mocks (1.3) y hacer este paso antes de pasar la PR a revisión.
-- [ ] 1.3 Handlers y fábricas de MSW (design.md §8), funciones de `api/`, `usePracticeProgress`, `usePastTests`, `usePracticeEntries` y
+- [x] 1.3 Handlers y fábricas de MSW (design.md §8), funciones de `api/`, `usePracticeProgress`, `usePastTests`, `usePracticeEntries` y
   `refreshPractice` (design.md §1). Verificar con tests: responder y abandonar vuelven a pedir el progreso y el detalle de la
   entrada, y no la pregunta actual; eliminar una entrada vuelve a pedir el progreso.
-- [ ] 1.4 Enlace de volver y formato de los meses en `shared` (design.md §3). Verificar que los tests de `settings`, `tags` y
+- [x] 1.4 Enlace de volver y formato de los meses en `shared` (design.md §3). Verificar que los tests de `settings`, `tags` y
   `class-sessions` siguen en verde sin cambiar lo que comprueban.
 
 ## 2. Tests en el móvil

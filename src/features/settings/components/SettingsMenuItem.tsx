@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router'
 import { Icon, MenuItem } from '@/shared/ui'
-import { originState } from '../model/origin'
+import { originState } from '@/shared/ui'
 import { SETTINGS_PATH } from '../paths'
 
 export function SettingsMenuItem({ close }: { close: () => void }) {

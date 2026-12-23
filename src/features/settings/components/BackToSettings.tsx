@@ -1,6 +1,6 @@
 import { DESKTOP_QUERY, Icon, useMediaQuery } from '@/shared/ui'
 import { SETTINGS_PATH } from '../paths'
-import { BackLink } from './BackLink'
+import { BackLink } from '@/shared/ui'
 
 export function BackToSettings() {
   const desktop = useMediaQuery(DESKTOP_QUERY)
