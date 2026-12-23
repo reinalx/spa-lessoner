@@ -1,0 +1,33 @@
+openspec/specs/entries/spec.md
+  s_d8a31faefe0bcd::t_05a721ad931136 130-131,148-152
+src/app/entriesSessionEnded.test.tsx
+  s_d8a31faefe0bcd::t_2ae2502490e6a2 37-69
+src/features/auth/hooks/useLogIn.ts
+  s_d8a31faefe0bcd::t_c99103073bcb66 4,12-13
+src/features/auth/index.ts
+  s_d8a31faefe0bcd::t_2f3b828b423a28 6
+src/features/auth/model/signedInUser.test.ts
+  s_d8a31faefe0bcd::t_26db8e65cdc75c 1-31
+src/features/auth/model/signedInUser.ts
+  s_d8a31faefe0bcd::t_d2be0394b012bb 1-19
+src/features/entries/model/draftStorage.test.ts
+  s_d8a31faefe0bcd::t_849cc19b312097 2,41-62
+src/features/entries/model/draftStorage.ts
+  s_d8a31faefe0bcd::t_ca890a288090d5 1,8,11-24,74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9f8bb794a5b797db3b9e314ee5015ee6a3213487",
+  "prompts": {},
+  "sessions": {
+    "s_d8a31faefe0bcd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_d8a31faefe0bcd",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
