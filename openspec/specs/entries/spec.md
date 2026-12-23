@@ -127,7 +127,8 @@ Si `POST /api/entries` falla por red, la SPA SHALL mostrar «Sin conexión. La e
 escrito sigue aquí.»; si responde con un error del servidor u otro inesperado, «No se ha podido guardar. Inténtalo de
 nuevo.». En los dos casos SHALL conservar lo escrito, cambiar el botón a «Reintentar» y guardar el borrador en el
 dispositivo hasta que se guarde. Un `401` de sesión terminada SHALL llevar al acceso como en el resto de la app,
-conservando también el borrador.
+conservando también el borrador. El borrador SHALL ser del usuario que lo escribió: otro usuario que entre en el mismo
+navegador MUST NOT verlo, y su autor SHALL recuperarlo al volver a entrar, aunque haya cerrado la sesión.
 
 #### Scenario: Sin conexión
 - **WHEN** `POST /api/entries` falla por red
@@ -143,6 +144,11 @@ conservando también el borrador.
 - **WHEN** `POST /api/entries` responde `401` con `code` `SESSION_EXPIRED`
 - **THEN** se muestra el acceso con el aviso de sesión caducada
 - **AND** al volver a entrar y abrir el formulario, lo escrito sigue ahí
+
+#### Scenario: Entra otro usuario
+- **WHEN** queda un borrador sin guardar de un usuario y entra otro en el mismo navegador
+- **THEN** su formulario está vacío
+- **AND** cuando vuelve a entrar el primero, encuentra lo que había escrito
 
 ### Requirement: Reintento sin duplicar la entrada
 Al reintentar con el mismo contenido, la SPA SHALL reutilizar la clave de idempotencia del intento que falló, también

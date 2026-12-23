@@ -1,12 +1,27 @@
+import { signedInUser } from '@/features/auth'
 import type { EntryType } from '../api/entriesApi'
 import type { EntryDraft } from './entryDraft'
 import type { Attempt } from './idempotencyKey'
 
 const STORAGE_KEY = 'lessoner.entries.unsavedDraft'
 
-function storageKey(slot?: string): string {
+function keyWithoutUser(slot?: string): string {
   return slot ? `${STORAGE_KEY}.${slot}` : STORAGE_KEY
 }
+
+function storageKey(slot?: string): string {
+  const user = signedInUser()
+  return user ? `${keyWithoutUser(slot)}@${user}` : keyWithoutUser(slot)
+}
+
+// A session opened before the user was remembered leaves drafts without user: they go to the next one to log in.
+function adoptDraftWithoutUser(slot?: string): void {
+  const draft = localStorage.getItem(keyWithoutUser(slot))
+  if (draft === null || localStorage.getItem(storageKey(slot)) !== null) return
+  localStorage.setItem(storageKey(slot), draft)
+  localStorage.removeItem(keyWithoutUser(slot))
+}
+
 const VERSION = 3
 const READABLE_VERSIONS: readonly unknown[] = [1, 2, VERSION]
 
@@ -56,6 +71,7 @@ function readAttempt(value: unknown): Attempt | null {
 
 export function loadUnsaved(slot?: string): UnsavedEntry | null {
   try {
+    adoptDraftWithoutUser(slot)
     const stored = localStorage.getItem(storageKey(slot))
     if (stored === null) return null
     const parsed = JSON.parse(stored) as { version?: unknown; draft?: unknown; attempt?: unknown }
