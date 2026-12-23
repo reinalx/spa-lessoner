@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { rememberSignedInUser } from '@/features/auth'
 import type { EntryDraft } from './entryDraft'
 import { clearUnsaved, loadUnsaved, storeUnsaved } from './draftStorage'
 
@@ -35,6 +36,28 @@ describe('draftStorage', () => {
 
     clearUnsaved('class-session')
     expect(loadUnsaved('class-session')).toBeNull()
+  })
+
+  it.each([undefined, 'class-session'])('keeps the drafts of each user apart (slot %s)', (slot) => {
+    rememberSignedInUser('ana')
+    storeUnsaved(unsaved, slot)
+
+    rememberSignedInUser('luis')
+    expect(loadUnsaved(slot)).toBeNull()
+    clearUnsaved(slot)
+
+    rememberSignedInUser('ana')
+    expect(loadUnsaved(slot)).toEqual(unsaved)
+  })
+
+  it('gives a draft without user only to the first one who logs in', () => {
+    storeUnsaved(unsaved)
+
+    rememberSignedInUser('ana')
+    expect(loadUnsaved()).toEqual(unsaved)
+
+    rememberSignedInUser('luis')
+    expect(loadUnsaved()).toBeNull()
   })
 
   it('recovers a draft that has no attempt', () => {
