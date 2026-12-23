@@ -1399,6 +1399,7 @@ En lectura, el detalle SHALL mostrar, de arriba abajo:
   cambia resaltado en amarillo;
 - el bloque «Explicación» con la explicación completa, sin cortar;
 - el bloque «Etiquetas» con los chips neutros de sus etiquetas;
+- el bloque «Repaso» con su estado de repaso (capacidad `practice`);
 - la tarjeta «Clase» con el nombre de la clase (su título o, sin título, «Clase del <día>», como en «Clases») y el
   enlace «Ir a la clase», en tinta, o con «Sin clase» y sin enlace si la entrada no tiene clase;
 - un pie fijo con el botón oscuro «Editar entrada» (en escritorio, con el tooltip «Editar entrada (E)» y sin la tecla
@@ -1411,7 +1412,8 @@ desplazarse dentro del detalle sin mover la cabecera ni el pie.
 - **WHEN** se abre la entrada «I have 30 years» → «I am 30 years old», de hoy a las 18:20, con explicación y la
   etiqueta «Gramática», de la clase sin título del viernes 21 de noviembre
 - **THEN** se ven «Error» y «Hoy · 18:20», «I have 30 years» tachada, «Cómo se dice» con el cambio resaltado, la
-  explicación entera, el chip «Gramática» y la tarjeta «Clase» con «Clase del vie 21 nov» e «Ir a la clase»
+  explicación entera, el chip «Gramática», el bloque «Repaso» y, debajo, la tarjeta «Clase» con «Clase del vie 21 nov» e
+  «Ir a la clase», como en `H155-Detalle-movil` y `H155-Detalle-escritorio`
 
 #### Scenario: Explicación larga
 - **WHEN** la explicación ocupa diez líneas
@@ -1539,11 +1541,15 @@ ya no existe, el detalle SHALL cerrarse con el aviso «Esta entrada ya no existe
 - **THEN** se guardan los cambios y aparece «Cambios guardados»
 
 ### Requirement: Carga del detalle
-Al abrir una entrada que ya está en el listado, el detalle SHALL mostrarse al momento con sus datos y completar la
-tarjeta «Clase» en cuanto llega. Al abrir `/entradas/<id>` sin la entrada cargada (enlace directo o recarga), SHALL
+Al abrir una entrada que ya está en el listado, el detalle SHALL mostrarse al momento con sus datos y completar el
+bloque «Repaso» y la tarjeta «Clase», en gris hasta entonces, en cuanto llegan. Al abrir `/entradas/<id>` sin la entrada cargada (enlace directo o recarga), SHALL
 mostrar la hoja o el panel con bloques esqueleto mientras llega. Si no se puede cargar, SHALL mostrar «No se ha podido
 cargar la entrada» con «Reintentar». Si la entrada no existe o se elimina desde otro sitio mientras está abierta, el
 detalle SHALL cerrarse y quedar «Registros».
+
+#### Scenario: Entrada ya cargada
+- **WHEN** se abre una entrada del listado y su detalle aún no ha llegado
+- **THEN** se ven sus frases y sus etiquetas, y el bloque «Repaso» en gris, sin decir «Nueva»
 
 #### Scenario: Fallo al cargar
 - **WHEN** el servidor no responde al abrir el detalle de una entrada que no estaba cargada
@@ -1986,15 +1992,24 @@ N entradas». «Sin etiqueta» MUST NOT quitarse del filtro al recargar el catá
 - **WHEN** en el desplegable de «Etiquetas» se marcan «Gramática» y «Sin etiqueta»
 - **THEN** el chip dice «Etiquetas · 2» y el listado muestra las entradas con «Gramática» y las que no tienen etiquetas
 
-### Requirement: Volver al resultado del repaso desde el detalle
-Cuando el detalle de una entrada se abre desde el resultado de un repaso, cerrarlo (✕, `Esc`, deslizando la hoja o tocando
-el velo) o volver atrás SHALL volver a ese resultado, con los grupos que estaban desplegados. Pasar a la entrada anterior o
+### Requirement: Volver desde el detalle a donde se abrió
+Cuando el detalle de una entrada se abre desde el resultado de un repaso, desde «Tests» o desde una de sus listas de entradas,
+cerrarlo (✕, `Esc`, deslizando la hoja o tocando el velo) o volver atrás SHALL volver ahí: al resultado, con los grupos que
+estaban desplegados; a la lista, con las entradas que ya estaban cargadas. Pasar a la entrada anterior o
 siguiente MUST NOT cambiar a dónde se vuelve. Abierto desde cualquier otro sitio, cerrarlo SHALL seguir dejando
 «Registros». Eliminar la entrada desde el detalle SHALL seguir dejando «Registros», con «Entrada eliminada · Deshacer».
 
 #### Scenario: Cerrar y volver al resultado
 - **WHEN** desde el resultado, con «Falladas» desplegado, se abre una pregunta y se cierra el detalle con ✕
 - **THEN** se ve el resultado con «Falladas» desplegado y la URL es `/tests/repaso/<id>/resultado`
+
+#### Scenario: Cerrar y volver a la lista
+- **WHEN** desde `/tests/se-resisten` se abre una entrada y se cierra el detalle con ✕
+- **THEN** se ve la lista y la URL es `/tests/se-resisten`
+
+#### Scenario: Abierto desde Tests
+- **WHEN** en Tests se abre una entrada de «Se te resisten» y se pulsa `Esc`
+- **THEN** se vuelve a Tests
 
 #### Scenario: Tras pasar a otra entrada
 - **WHEN** se abre una entrada desde el resultado, se pasa a la siguiente y se pulsa `Esc`
