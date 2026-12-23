@@ -1,0 +1,59 @@
+openspec/changes/100-historial-repasos/tasks.md
+  s_b5eb537a2e9a92::t_1099d6f5bd0782 40,43,46
+src/app/router.tsx
+  s_b5eb537a2e9a92::t_f7a284881526c3 44,118-120
+src/features/entries/components/EntryDetail.module.css
+  s_b5eb537a2e9a92::t_dfb2fd464623b5 211-217
+src/features/entries/components/EntryDetailContent.tsx
+  s_b5eb537a2e9a92::t_8d74b8d94c9a12 10,24-26,31,34-39,108-109,162
+src/features/entries/components/EntryDetailReview.test.tsx
+  s_b5eb537a2e9a92::t_677e35e3005d45 1-114
+src/features/entries/components/EntryDetailRoute.test.tsx
+  s_b5eb537a2e9a92::t_2410197ad4881c 9,31-40,78-81
+src/features/entries/components/EntryDetailRoute.tsx
+  s_b5eb537a2e9a92::t_a2a38e0a1e554e 8,15-20,38-46
+src/features/entries/components/EntryDetailView.tsx
+  s_b5eb537a2e9a92::t_9387e9841ccf95 10,35,48,140-143
+src/features/entries/index.ts
+  s_b5eb537a2e9a92::t_d66c54c15e1225 62
+src/features/entries/model/entryDetail.ts
+  s_b5eb537a2e9a92::t_6f95c011953e9f 7-8
+src/features/entries/model/entryReviewSlot.ts
+  s_b5eb537a2e9a92::t_8ff57b491e572e 1-8
+src/features/practice/components/ReviewBlock.module.css
+  s_b5eb537a2e9a92::t_471e2982c5e942 1-105
+src/features/practice/components/ReviewBlock.test.tsx
+  s_b5eb537a2e9a92::t_e7a2edc20a18d4 1-43
+src/features/practice/components/ReviewBlock.tsx
+  s_b5eb537a2e9a92::t_e2aab40d541def 1-55
+src/features/practice/components/entryReviewSlot.tsx
+  s_b5eb537a2e9a92::t_21374d850b4e0a 1-4
+src/features/practice/hooks/practiceRefresh.test.tsx
+  s_b5eb537a2e9a92::t_d8ced3adb2e6ca 1-35
+src/features/practice/index.ts
+  s_b5eb537a2e9a92::t_bd9680892433ce 6
+src/features/practice/model/reviewBlock.test.ts
+  s_b5eb537a2e9a92::t_033cd5a8a7f658 1-52
+src/features/practice/model/reviewBlock.ts
+  s_b5eb537a2e9a92::t_003415876617e0 1-37
+src/features/practice/pages/PracticeLists.test.tsx
+  s_b5eb537a2e9a92::t_64798f52f6ca93 10,157-216
+src/shared/ui/tokens.css
+  s_b5eb537a2e9a92::t_f95cbd121b1a58 47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "00b68d538323b7a0c047e3407d1b398585502b81",
+  "prompts": {},
+  "sessions": {
+    "s_b5eb537a2e9a92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_b5eb537a2e9a92",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
