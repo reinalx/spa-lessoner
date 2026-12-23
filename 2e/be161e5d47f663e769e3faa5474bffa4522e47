@@ -1,0 +1,37 @@
+openspec/changes/100-historial-repasos/tasks.md
+  s_d21aecb2848679::t_08c8948904e0c3 32,35
+src/app/router.tsx
+  s_d21aecb2848679::t_fc3580fe57a83e 38-40,42,44,171-197
+src/features/practice/components/list/ListSkeleton.tsx
+  s_d21aecb2848679::t_5d62e16c50be95 1-17
+src/features/practice/components/list/PracticeList.module.css
+  s_d21aecb2848679::t_b7e583f028ab75 1-173
+src/features/practice/components/list/PracticeListPage.tsx
+  s_d21aecb2848679::t_f5a5c2facce746 1-103
+src/features/practice/index.ts
+  s_d21aecb2848679::t_eb07314b79468b 6-7,12-18
+src/features/practice/model/pastTestList.ts
+  s_d21aecb2848679::t_98be22524a726d 1-30
+src/features/practice/pages/PastTestsPage.tsx
+  s_d21aecb2848679::t_78823d6a2f6740 1-54
+src/features/practice/pages/PracticeEntriesPage.tsx
+  s_d21aecb2848679::t_60c02ec9a975b1 1-58
+src/features/practice/pages/PracticeLists.test.tsx
+  s_d21aecb2848679::t_ae16536f795b98 1-205
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2ebe161e5d47f663e769e3faa5474bffa4522e47",
+  "prompts": {},
+  "sessions": {
+    "s_d21aecb2848679": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_d21aecb2848679",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
