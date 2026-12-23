@@ -330,6 +330,18 @@ describe('PracticePage', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
+  it('keeps the sections on screen while refreshing, so they do not enter again', async () => {
+    server.use(practiceHandlers.summary(), practiceProgressHandlers.progress(FULL))
+    const { queryClient } = renderPage()
+    const levels = await screen.findByRole('region', { name: 'Tus niveles' })
+
+    server.use(practiceProgressHandlers.progress({ ...FULL, masteredEntries: 10 }))
+    await queryClient.invalidateQueries({ queryKey: ['practice', 'progress'] })
+
+    expect(await within(levels).findByRole('link', { name: /10 dominadas/ })).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Tus niveles' })).toBe(levels)
+  })
+
   it('uses the long level names on desktop', async () => {
     setViewport('desktop')
     server.use(practiceHandlers.summary())

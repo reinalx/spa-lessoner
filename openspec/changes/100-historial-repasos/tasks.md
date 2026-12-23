@@ -53,16 +53,16 @@
 
 ## 6. Escritorio y movimiento
 
-- [ ] 6.1 Rejilla de Tests según `H155-Tests-escritorio` y las tres listas según `H155-Repasos-escritorio` (design.md §3 y §7).
+- [x] 6.1 Rejilla de Tests según `H155-Tests-escritorio` y las tres listas según `H155-Repasos-escritorio` (design.md §3 y §7).
   Verificar con tests a 1280 px: «Nivel 1» en los escalones, enlace «Tests» y título en las listas; y en el navegador, dos filas
   de dos con la misma altura y «Repasos anteriores» a fila entera con tres secciones.
-- [ ] 6.2 Entradas escalonadas y movimiento reducido. Verificar con un test que con movimiento reducido no hay transformaciones y que
+- [x] 6.2 Entradas escalonadas y movimiento reducido. Verificar con un test que con movimiento reducido no hay transformaciones y que
   un refresco no repite la entrada.
-- [ ] 6.3 Comprobar en el navegador, mesa a mesa, todas las de la página h155 (proposal.md): las de móvil a 390 px y las de escritorio
+- [x] 6.3 Comprobar en el navegador, mesa a mesa, todas las de la página h155 (proposal.md): las de móvil a 390 px y las de escritorio
   a 1280 px. Verificar además que, con 45 repasos, al volver del resultado la lista sigue donde estaba, y añadir a la PR las
   capturas de lo que no tiene mesa: tres secciones en escritorio, las listas de entradas en escritorio y «Continuar repaso».
 
 ## 7. Cierre
 
-- [ ] 7.1 `npm run lint && npm run typecheck && npm test && npm run build` en verde y checklist de la definición de hecho de #100
+- [x] 7.1 `npm run lint && npm run typecheck && npm test && npm run build` en verde y checklist de la definición de hecho de #100
   marcado.
