@@ -1,0 +1,19 @@
+src/features/practice/components/list/PracticeList.module.css
+  s_b7fbf3234930ee::t_8f10ca9dc367d6 139,149-152
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c7a1c7163ce9a11e967965c6102c9d1a175f93a1",
+  "prompts": {},
+  "sessions": {
+    "s_b7fbf3234930ee": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_b7fbf3234930ee",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
