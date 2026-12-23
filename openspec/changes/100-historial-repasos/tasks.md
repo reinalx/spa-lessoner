@@ -48,7 +48,7 @@
 
 ## 5. Resultado con otro repaso a medias
 
-- [ ] 5.1 `NextStep` (design.md §6), en la tarjeta del móvil y en la banda de escritorio de `H152-Resultado-movil` y
+- [x] 5.1 `NextStep` (design.md §6), en la tarjeta del móvil y en la banda de escritorio de `H152-Resultado-movil` y
   `H152-Resultado-escritorio`. Verificar con tests: «Continuar repaso» con `inProgressTest` y «Empezar otro repaso» sin él.
 
 ## 6. Escritorio y movimiento
