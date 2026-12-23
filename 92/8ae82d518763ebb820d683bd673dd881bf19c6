@@ -1,0 +1,23 @@
+openspec/changes/100-historial-repasos/tasks.md
+  s_29b88028f88be1::t_7add43490842b9 56,59,61,67
+src/features/class-sessions/components/EntryClassCard.module.css
+  s_29b88028f88be1::t_d9468a6f3daeda 14,22,28-29
+src/features/practice/pages/PracticePage.test.tsx
+  s_29b88028f88be1::t_28adf71da5942a 333-344
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "928ae82d518763ebb820d683bd673dd881bf19c6",
+  "prompts": {},
+  "sessions": {
+    "s_29b88028f88be1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_29b88028f88be1",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
