@@ -55,9 +55,10 @@ assert_status() {
 }
 
 assert_header() {
-  local expected=$1
+  local expected=$1 headers
   shift
-  request "$@" | grep -qixF "$expected" || fail "missing header '$expected': $*"
+  headers=$(request "$@")
+  grep -qixF "$expected" <<<"$headers" || fail "missing header '$expected': $*"
 }
 
 assert_hsts_count() {
