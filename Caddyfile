@@ -1,0 +1,41 @@
+{
+	admin off
+	auto_https off
+	persist_config off
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+:8080 {
+	header {
+		Content-Security-Policy "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		defer
+	}
+	@https header X-Forwarded-Proto https
+	header @https >Strict-Transport-Security "max-age=31536000"
+	encode zstd gzip
+
+	route {
+		respond /healthz 200
+
+		@otherAddress `{env.LESSONER_PUBLIC_HOST} != "" && ({header.X-Forwarded-Proto} != "https" || {host} != {env.LESSONER_PUBLIC_HOST})`
+		redir @otherAddress https://{env.LESSONER_PUBLIC_HOST}{uri} 302
+
+		reverse_proxy /api/* {$LESSONER_BACKEND:backend:8080}
+
+		root * /srv
+		handle /assets/* {
+			@found file
+			header @found Cache-Control "public, max-age=31536000, immutable"
+			file_server
+		}
+		handle {
+			header Cache-Control no-cache
+			try_files {path} /index.html
+			file_server
+		}
+	}
+}
