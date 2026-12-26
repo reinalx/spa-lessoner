@@ -1,0 +1,19 @@
+openspec/changes/26-imagen-spa/tasks.md
+  s_d0b1100a311808::t_a13cf7db813ded 3-4,7,11-13,15,19,23,25,27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2d8ec7c060456bfea6c4dbbef39df914b2e763e0",
+  "prompts": {},
+  "sessions": {
+    "s_d0b1100a311808": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_d0b1100a311808",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
