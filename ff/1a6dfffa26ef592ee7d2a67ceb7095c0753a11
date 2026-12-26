@@ -1,0 +1,19 @@
+.github/workflows/ci.yml
+  s_42aaba70aaa575::t_e9fe63c724b973 96-107,113
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ff1a6dfffa26ef592ee7d2a67ceb7095c0753a11",
+  "prompts": {},
+  "sessions": {
+    "s_42aaba70aaa575": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_42aaba70aaa575",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
