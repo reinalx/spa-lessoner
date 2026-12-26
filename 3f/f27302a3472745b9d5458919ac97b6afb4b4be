@@ -1,0 +1,19 @@
+.github/scripts/smoke-test.sh
+  s_786c25542cbb93::t_d2d326c09cb3c3 58,60-61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3ff27302a3472745b9d5458919ac97b6afb4b4be",
+  "prompts": {},
+  "sessions": {
+    "s_786c25542cbb93": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_786c25542cbb93",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
