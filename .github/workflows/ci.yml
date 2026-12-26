@@ -93,11 +93,21 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # Re-running an old commit's workflow must not move `latest` back.
+      - name: Choose tags
+        id: image
+        run: |
+          image="ghcr.io/$GITHUB_REPOSITORY"
+          tags="$image:$GITHUB_SHA"
+          main_sha=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [ "$GITHUB_RUN_ATTEMPT" = 1 ] || [ "$main_sha" = "$GITHUB_SHA" ]; then
+            tags="$tags,$image:latest"
+          fi
+          echo "tags=$tags" >> "$GITHUB_OUTPUT"
+
       - uses: docker/build-push-action@v6
         with:
           context: .
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: |
-            ghcr.io/${{ github.repository }}:latest
-            ghcr.io/${{ github.repository }}:${{ github.sha }}
+          tags: ${{ steps.image.outputs.tags }}
