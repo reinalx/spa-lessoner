@@ -1,0 +1,19 @@
+README.md
+  s_4aa70f14d1ad8e::t_3e7812348a0d0a 45-69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4337261df672dd3e55901978b1b9686f9d49e697",
+  "prompts": {},
+  "sessions": {
+    "s_4aa70f14d1ad8e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_4aa70f14d1ad8e",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
