@@ -42,6 +42,31 @@ API_PROXY_TARGET=http://localhost:8081 npm run dev
 | `npm test`                        | Vitest                                                                                                            |
 | `npm run api:sync`                | Agrupa la spec de `../mic-lessoner` (o `MIC_LESSONER_DIR`) en `src/shared/api/openapi.yml` y genera `schema.d.ts` |
 
+## Imagen Docker
+
+Sirve la app y reenvía `/api` al backend en el puerto `8080`, con la comprobación de salud en `/healthz`. No
+gestiona certificados: el HTTPS lo pone lo que tenga delante (Tailscale), que indica el protocolo en
+`X-Forwarded-Proto`.
+
+Cada merge a `main` con la CI en verde publica `ghcr.io/reinalx/spa-lessoner` para `amd64` y `arm64`, con las
+etiquetas `latest` y el commit.
+
+| Variable               | Por defecto    | Qué es                                                                                                                                                                                 |
+| ---------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `LESSONER_BACKEND`     | `backend:8080` | Dirección del backend dentro de Docker                                                                                                                                                 |
+| `LESSONER_PUBLIC_HOST` | sin definir    | Solo el nombre (`lessoner.<tailnet>.ts.net`), sin `https://` ni barra final. Si se define, todo lo que no llegue por HTTPS y con ese nombre se redirige a él; sin ella, no se redirige |
+
+Para construirla y comprobarla en local:
+
+```bash
+npm run build
+docker build -t spa-lessoner .
+.github/scripts/smoke-test.sh spa-lessoner
+```
+
+> La imagen aplica una CSP que solo permite recursos del propio origen. El servidor de desarrollo no la aplica:
+> un recurso de otro dominio, un `data:` o un script en línea solo fallaría en producción.
+
 ## Estructura
 
 ```
