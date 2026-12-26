@@ -21,7 +21,7 @@
 ## 4. Comprobaciones con el backend real
 
 - [x] 4.1 Iniciar sesión y recorrer todas las pantallas en Chrome, a 390 px y en escritorio, sin violaciones de la CSP.
-- [ ] 4.2 Instalar la app, cambiar la imagen por otra versión y comprobar el aviso y la actualización.
+- [x] 4.2 Instalar la app, cambiar la imagen por otra versión y comprobar el aviso y la actualización.
 - [x] 4.3 Sustituir el contenedor del backend y comprobar que la API vuelve sin reiniciar la SPA; con él parado, que la app
       muestra su error habitual.
 - [x] 4.4 `npm run lint && npm run typecheck && npm test && npm run build` y los jobs `image` en verde.
