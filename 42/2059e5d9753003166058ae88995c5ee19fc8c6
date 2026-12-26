@@ -1,0 +1,19 @@
+openspec/changes/26-imagen-spa/tasks.md
+  s_dba2b9b030f55b::t_af5b1f267515d2 24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "422059e5d9753003166058ae88995c5ee19fc8c6",
+  "prompts": {},
+  "sessions": {
+    "s_dba2b9b030f55b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_dba2b9b030f55b",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
