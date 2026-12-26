@@ -1,0 +1,25 @@
+openspec/changes/26-imagen-spa/design.md
+  s_729635a56dca2d::t_7be41698179b94 1-143
+openspec/changes/26-imagen-spa/proposal.md
+  s_729635a56dca2d::t_6e8d5c0f68f4d1 1-38
+openspec/changes/26-imagen-spa/specs/container-image/spec.md
+  s_729635a56dca2d::t_681457ebf369b2 1-91
+openspec/changes/26-imagen-spa/tasks.md
+  s_729635a56dca2d::t_0bb88f6b4bb94b 1-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "8aee104f901e41a707665bb09443e95d58266b83",
+  "prompts": {},
+  "sessions": {
+    "s_729635a56dca2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_729635a56dca2d",
+        "model": "unknown"
+      },
+      "human_author": "reinalx <a.reicid345@gmail.com>"
+    }
+  }
+}
